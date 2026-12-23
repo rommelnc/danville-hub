@@ -1,0 +1,19 @@
+name: New source
+description: A public calendar, page or list we should include.
+labels: ["source"]
+body:
+  - type: input
+    id: link
+    attributes: { label: Public link }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: "What does it have that people need?" }
+    validations: { required: true }
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Before you send
+      options:
+        - label: Anyone can see this without logging in
+          required: true

@@ -1,0 +1,15 @@
+name: Something is wrong
+description: A wrong date, a dead link, a missing event.
+labels: ["data"]
+body:
+  - type: input
+    id: page
+    attributes: { label: "Which page?" }
+    validations: { required: true }
+  - type: textarea
+    id: wrong
+    attributes: { label: "What does it say, and what should it say?" }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Link to the right information }

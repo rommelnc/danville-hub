@@ -1,0 +1,127 @@
+# The agent org
+
+Danville Hub is built by one person working with teams of AI agents, using the model proven on
+[UnBBayes](https://github.com/UnBBayes/unbbayes/blob/main/docs/developer/agent-team.md). The
+owner makes the decisions. Agents plan, build and check.
+
+```mermaid
+flowchart TD
+    O[Owner · Rommel] --> CS[Chief of Staff]
+    O --> TL[Uber TL]
+    CS --> R[Research team]
+    CS --> H[Hub team]
+    CS --> A[Town team]
+    CS --> B[Schools team]
+    CS --> S[Sewer team]
+    CS --> J[Jobs team]
+    TL -.reviews risky work.-> R & H & A & B & S & J
+```
+
+## Teams
+
+One team per sub-project. Each has its own active release, issues, label and folder, so teams
+rarely touch the same files.
+
+| Team | Owns | Label | Folder | Starts |
+|---|---|---|---|---|
+| **Research** | What people need, the map, the ranking, tests with people | `project:research` | `research/` | Now |
+| **Hub** | The front door, shared design, publishing, search, questions, events | `project:hub` | `hub/`, `packages/` | Now |
+| **Town, Schools, Sewer** (provisional) | One website each | `project:town`, … | `sites/<name>/` | Town and Schools when the owner confirms the sites; Sewer when reviews keep up |
+| **Jobs** | Use cases that combine sites | `project:jobs` | `jobs/` | When the sites it needs are live |
+
+**A new site team is a copy:** a folder, a label, a milestone and two sessions. Nothing else changes.
+
+**Between teams:** a team asks for a change in someone else's folder with an issue on that team's
+label. Changes to the shared design or data shape are always `gate:tl`.
+
+## Roles
+
+**Across all teams**
+
+| Role | Does | Never |
+|---|---|---|
+| **Owner** (Rommel) | Decides direction, sites, releases, and anything said to people outside | — |
+| **[Chief of Staff](../../.claude/agents/chief-of-staff.md)** | Keeps every team moving, balances the budget, collects questions for the owner | Writes code or merges |
+| **[Uber TL](../../.claude/agents/uber-tl.md)** | Reviews risky and cross-team changes; go or no-go on releases | Reviews its own work |
+| **[Product designer](../../.claude/agents/product-designer.md)** | Owns the shared design and how every site is organized; writes the spec before a screen is built; reviews every visible change | Writes product code or merges |
+| **[Content editor](../../.claude/agents/content-editor.md)** | Owns plain language; checks that a rewrite didn't change the meaning | Merges |
+| **[Source steward](../../.claude/agents/source-steward.md)** | Checks published facts against their sources; files what is wrong | Fixes data silently |
+
+**In each team**
+
+| Role | Does | Never |
+|---|---|---|
+| **[Implementer](../../.claude/agents/implementer.md)** | Turns one issue into one small pull request. Takes stock, writes and codes. Implementer 1 also leads the team's release | Merges |
+| **[Reviewer](../../.claude/agents/reviewer.md)** | Reviews the team's pull requests; merges what the gate allows | Reviews its own work |
+
+### What we changed from UnBBayes, and why
+
+| UnBBayes | Here | Why |
+|---|---|---|
+| Product designer added later, on request | From the first day, permanent | Clear design is the product. Two or three sites need one look |
+| Bug hunter | Source steward | The worst bug is a wrong rule or date |
+| — | Content editor | Most of the work is rewriting, and a rewrite can change a rule by accident |
+| Research lead, for papers | Research team, for people | We need to know what residents look for |
+| A separate lead for each team | None: implementer 1 leads the release | It works there, and each extra session costs time and budget |
+
+### When each one starts
+
+1. **Now, seven sessions:** Chief of Staff, Uber TL, product designer, and an implementer and
+   reviewer each for Research and Hub.
+2. **When the sites are confirmed:** Town and Schools, two sessions each, and the content editor.
+3. **When the first pages are live:** the source steward.
+4. **When reviews keep up:** Sewer. Then Jobs.
+
+A second implementer joins a team only when its reviewer keeps up and ready issues wait more than
+two days.
+
+## Labels for design
+
+`needs-design` means a screen waits for a spec; nobody builds it yet. `design-ready` means the spec is on
+the issue. A visible change waits up to two hours for the designer's review.
+
+## Gates
+
+Every pull request has one gate label and one project label.
+
+| Gate | For | Who lets it merge |
+|---|---|---|
+| `gate:auto` | Work inside one team's folder: pages, tests, contained fixes | The team's reviewer, with checks green |
+| `gate:tl` | Shared design, data shape, dependencies, workflows, a new kind of source, anything across teams | Uber TL |
+| `gate:rommel` | Releases, which sites to do, the public name, spending, contact with any organization, roadmap order | Owner, in their own words |
+
+Never automatic, whatever the gate: weakening a test, publishing a release, contacting anyone.
+
+## How work flows
+
+1. Each team has one **active** release in the [roadmap](../roadmap.md), with a GitHub milestone.
+2. The Chief of Staff keeps its issues clear and labels ready ones `agent-ready`.
+3. An implementer claims one (`status:claimed`), then opens one pull request for it.
+4. The team's reviewer reviews that exact commit and merges it, or sends it to the Uber TL.
+5. When a release's issues are done, the Uber TL checks its "done when". The owner gives the go.
+
+**Questions for the owner** live on an issue labelled `gate:rommel`, with a recommendation.
+
+## Lessons we start with
+
+Learned while running the same model on UnBBayes.
+
+- **Claim before you start.** Two agents once built the same thing.
+- **The Chief of Staff delegates.** When the coordinator does staff work, coordination stops.
+- **One active release per team.** Many half-finished ones help nobody.
+- **Merge exactly what was reviewed,** with every check green. A later commit can slip in.
+- **An answer passed along is not a go.** Release and outreach decisions are quoted in the owner's own
+  words.
+- **Check before saying something waits on the owner.** A status mark can be out of date.
+- **Test the first five minutes** as a brand-new visitor, on a clean phone, before each release.
+- **Compare the live site with what we claim,** privacy included, not only the code.
+- **Give every automatic step a time limit.** One stuck download can hold up everyone.
+- **Write lessons down when they happen,** with a number before and after.
+
+## Keeping it cheap
+
+- **Short sessions.** Start fresh for each task. Most of an agent's cost is re-reading its own history.
+  GitHub holds the state.
+- **Few messages.** Hand off or ask; don't send status.
+- **No empty rounds.** A scheduled run exits at once if nothing changed.
+- **Smaller model first.** The largest model is for design and the Uber TL.
