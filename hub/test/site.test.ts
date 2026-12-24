@@ -19,13 +19,13 @@ test('every page says it is unofficial, when it was published, and sets its sky 
   }
 });
 
-// The School and Town teams' pages write their own dates.
+// The School team's pages write some of their own dates.
 test('a date on our pages stays on one line', () => {
   const { dir } = inject('built');
-  const pages = readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.html') && !/^(school|danville.permits)/.test(file));
+  const pages = readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.html') && !file.startsWith('school'));
   expect(pages.length).toBeGreaterThan(10);
   for (const file of pages) {
     const words = readFileSync(join(dir, file), 'utf8').replace(/<(head|script|style)\b[^]*?<\/\1>/g, '').replace(/<[^>]+>/g, '');
-    expect(words.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December) \d.*/)?.[0], file).toBeUndefined();
+    expect(words.match(/\b(Jan(uary)?|Feb(ruary)?|Mar(ch)?|Apr(il)?|May|June?|July?|Aug(ust)?|Sep(t|tember)?|Oct(ober)?|Nov(ember)?|Dec(ember)?) \d.*/)?.[0], file).toBeUndefined();
   }
 });
