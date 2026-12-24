@@ -26,7 +26,7 @@ async function open(name: string, { width = 390, text = 100, ...device }: { widt
   if (text !== 100) {
     const devtools = await context.newCDPSession(page);
     await devtools.send('Page.enable');
-    await devtools.send('Page.setFontSizes', { fontSizes: { standard: (16 * text) / 100, fixed: (13 * text) / 100 } });
+    await devtools.send('Page.setFontSizes', { fontSizes: { standard: Math.round((16 * text) / 100), fixed: Math.round((13 * text) / 100) } });
   }
   await page.goto(`${site.origin}/examples/${name}`);
   await page.evaluate(() => document.fonts.ready);
@@ -200,6 +200,55 @@ describe('a page where people type', () => {
     expect(await box.evaluate((input) => getComputedStyle(input).textOverflow)).toBe('ellipsis');
     await box.fill('san ramon');
     expect(await box.evaluate((input) => getComputedStyle(input).textOverflow)).toBe('clip');
+  });
+});
+
+describe('a school that a family keeps, and what this device remembers', () => {
+  /** What people tap there: its name, how tall it is, and whether all of it, with its words, is on the screen. */
+  const taps = (page: Page, picked: string) => page.$$eval(picked, (all) => all.map((part) => {
+    const { left, right, height } = part.getBoundingClientRect();
+    return { says: part.textContent.trim(), height: Math.round(height), inside: left >= 0 && right <= innerWidth && part.scrollWidth <= part.clientWidth };
+  }));
+
+  test.each([[390, 100], [320, 100], [360, 130], [320, 200]])('at %d pixels, with text at %d%, everything is tall enough to tap and inside the screen', async (width, text) => {
+    const front = await open('front.html', { width, text });
+    await front.$eval('.kept', (line) => {   // with a second school, and as the calendar ends it
+      const first = line.querySelector('.chip')!;
+      line.append(first.cloneNode(true), Object.assign(document.createElement('a'), { className: 'textlink', href: 'list.html', textContent: 'Another school' }));
+      line.querySelectorAll('.chip')[1]!.firstChild!.nodeValue = 'San Ramon Valley High';
+    });
+    const place = await open('place.html', { width, text });
+    await place.click('.keep summary');
+    await place.$eval('.keep > div', (inside) => inside.insertAdjacentHTML('beforeend', '<button type="button" class="textlink">Remove</button>'));
+    const device = await open('device.html', { width, text });
+    const all = [...await taps(front, '.kept a'), ...await taps(place, '.keep summary, .keep button'), ...await taps(device, '.list button')];
+    expect(all).toHaveLength(10);
+    expect(all.filter(({ height, inside }) => height < 44 || !inside)).toEqual([]);
+  });
+
+  test('on the smallest phone, where the sources and the row under them take two lines each, there is space between the two', async () => {
+    const page = await open('place.html', { width: 320 });
+    const lines = await page.$$eval('.sources summary span:not(.turn)', (all) => all.map((words) => {
+      const { top, bottom } = words.getBoundingClientRect();
+      return { top, bottom, lines: Math.round((bottom - top) / parseFloat(getComputedStyle(words).lineHeight)) };
+    }));
+    expect(lines.map(({ lines }) => lines)).toEqual([2, 2]);
+    expect(lines[1]!.top - lines[0]!.bottom).toBeGreaterThanOrEqual(8);
+  });
+
+  test('once a school is kept, its star is full', async () => {
+    const page = await open('place.html');
+    const fill = () => page.$eval('.keep summary > .icon', (star) => getComputedStyle(star).fill);
+    expect(await fill()).toBe('none');
+    await page.$eval('.keep summary > .icon', (star) => star.classList.add('full'));
+    expect(await fill()).not.toBe('none');
+  });
+
+  test.each([['front.html', '.kept'], ['place.html', '.keep']])('%s doesn’t print it', async (name, part) => {
+    const page = await open(name);
+    expect(await page.locator(part).isVisible()).toBe(true);
+    await page.emulateMedia({ media: 'print' });
+    expect(await page.locator(part).isVisible()).toBe(false);
   });
 });
 

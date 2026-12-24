@@ -13,6 +13,9 @@
   <meta property="og:description" content="Who to tell, what to say, and when school lets out.">
   <meta property="og:image" content="../art/share.png"><!-- On a site, the full address, https:// included -->
   <link rel="icon" href="../art/favicon.svg">
+  <!-- The picture and the name under it, when someone puts the page on their Home Screen: the school's name, with "Elem." for "Elementary" -->
+  <link rel="apple-touch-icon" href="../art/touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Alamo Elem.">
   <link rel="preload" href="../fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../tokens.css">
   <link rel="stylesheet" href="../design.css">
@@ -58,12 +61,27 @@
 
       <!-- 4. Every source on the page, folded -->
       <details class="sources">
-        <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span>3 official sources, checked Dec 23</span><span class="turn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-down"/></svg></span></summary>
+        <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span>3 official sources, checked Dec 23</span><span class="turn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-down"/></svg></span></summary>
         <ul>
           <li><a href="https://d16k74nzx9emoe.cloudfront.net/ed185d5e-e523-4646-bdff-a57c299fb094/2026-27%20Instructional%20Calendar%20Board%20Approved%203-5-24.pdf">School district calendar, 2026–27 (PDF)</a></li>
           <li><a href="https://ales.srvusd.net/School-Info/School-Resources/Attendance-Information/index.html">Alamo Elementary, attendance</a></li>
           <li><a href="https://ales.srvusd.net/School-Info/About-Us/Daily-Bell-Schedule/index.html">Alamo Elementary, bell schedule</a></li>
         </ul>
+      </details>
+      <!-- Only on a school's page, and only with scripts: families come back to the same one or two schools. The row opens, and says
+           what will happen before anyone taps. The last sentence of the first paragraph, and the second paragraph, are only for
+           Safari and for browsers on an iPhone or iPad, which forget. When the row opens, a script scrolls just enough to show all
+           of it above the bar at the bottom. On a second school's page it says "Your school too?".
+           Once it's kept, the star is full (class="icon full"), the row says "On this site’s front page", the button becomes
+           <a class="btn quiet" href="front.html">See it there</a>, and after the words comes
+           <button type="button" class="textlink">Remove</button>, where a second tap can't hit it by mistake -->
+      <details class="sources keep">
+        <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-star"/></svg><span>Your school? Keep it one tap away</span><span class="turn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-down"/></svg></span></summary>
+        <div>
+          <p class="do"><button type="button" class="btn" aria-label="Put it on this site’s front page: Alamo Elementary">Put it on this site’s front page</button></p>
+          <p>Only on this device. Anyone who uses it can see your school. This browser forgets it after a week without a visit.</p>
+          <p><b>To keep it for good,</b> put this page on your Home Screen: find Share in your browser, then tap Add to Home Screen.</p>
+        </div>
       </details>
     </div>
     <div class="view" style="--px:.655;--py:.233"><div class="hills" aria-hidden="true"><svg viewBox="0 0 1600 420"><use href="../skylines/danville.svg#skyline-danville"/></svg></div></div>
@@ -169,6 +187,7 @@
     <li><a href="../index.html#who">Who to call</a></li>
     <li><a href="../index.html#ask">Ask</a></li>
     <li><a href="../index.html#about">About this site</a></li>
+    <li><a href="device.html">What this device remembers</a></li>
   </ul></nav>
 </div></footer>
 

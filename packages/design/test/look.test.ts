@@ -123,7 +123,7 @@ describe('the finished pages in examples/', () => {
   const each = (text: string, pattern: RegExp) => [...text.matchAll(pattern)].map((match) => match[1] ?? '');
 
   test('there is one of each kind', () => {
-    expect(pages).toEqual(['front.html', 'list.html', 'lookup.html', 'place.html', 'topic.html']);
+    expect(pages).toEqual(['device.html', 'front.html', 'list.html', 'lookup.html', 'place.html', 'topic.html']);
   });
 
   test('lookup.html answers in every row before it opens, and names a source in every row that does', () => {
@@ -191,7 +191,7 @@ describe('the finished pages in examples/', () => {
 
   test.each(pages)('%s calls the number it shows, and only numbers from data.js', (name) => {
     const calls = [...page(name).matchAll(/href="tel:\+1(\d{10})"[^>]*>(.*?)<\/a>/gs)].map(([, dialed, words = '']) => [dialed, words.replace(/<[^>]+>/g, '').trim()] as const);
-    expect(calls.length).toBeGreaterThan(0);
+    expect(calls.length > 0, 'only the page about this device has nobody to call').toBe(name !== 'device.html');
     for (const [dialed, shown] of calls) expect(shown.replace(/\D/g, '').slice(-10)).toBe(dialed);
     expect((page(name).match(PHONE) ?? []).filter((number) => !file('preview/data.js').toString().includes(number))).toEqual([]);
   });
@@ -222,6 +222,7 @@ describe('the finished pages in examples/', () => {
   test('front.html says what the preview works out for that day', () => {
     expect(differ('front.html', pageHome().body)).toEqual({
       onlyHere: [
+        'Your school', 'Alamo Elementary',   // the preview doesn't keep a school
         'Find your school', 'Sick days, office, bell times', 'Who serves a home in Danville', 'The town handles permits and police. Almost everything else is someone else.',
         'We read each number on an official page. The oldest check was on December 23, 2026.',
       ],
@@ -234,7 +235,13 @@ describe('the finished pages in examples/', () => {
 
   test('place.html says what the preview works out for that day', () => {
     expect(differ('place.html', pageOneSchool().body)).toEqual({
-      onlyHere: ['All schools', 'Weekdays 7:30 to 4', 'Another school?', 'See all 36', 'This page is new. Something wrong or missing?', 'Tell us'],
+      onlyHere: [
+        'All schools',
+        // the preview doesn't keep a school
+        'Your school? Keep it one tap away', 'Put it on this site’s front page', 'Only on this device. Anyone who uses it can see your school. This browser forgets it after a week without a visit.',
+        'To keep it for good,', 'put this page on your Home Screen: find Share in your browser, then tap Add to Home Screen.',
+        'Weekdays 7:30 to 4', 'Another school?', 'See all 36', 'This page is new. Something wrong or missing?', 'Tell us',
+      ],
       onlyInPreview: [
         'Danville',   // the town in the top bar: a school's page doesn't change with it
         ', weekdays 7:30 to 4',   // on the site, and here, the hours have a line of their own
@@ -255,6 +262,12 @@ describe('the finished pages in examples/', () => {
     expect(closed).toMatch(/^Closed until /);
     expect(until(pageWho().body, '(925) 552-5500').map((text) => text.replaceAll('\u00a0', ' '))).toContain(closed);
   });
+});
+
+test('the icon for the Home Screen is as large as a phone shows it, and nothing in it is see-through, which a phone would paint black', () => {
+  const png = file('art/touch-icon.png');
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([180, 180]);
+  expect(png[25], 'plain colors, without transparency').toBe(2);
 });
 
 test('every class a page uses has its rule', () => {

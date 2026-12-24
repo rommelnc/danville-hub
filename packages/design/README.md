@@ -17,6 +17,7 @@ python3 -m http.server 8123 -d packages/design
 | <http://localhost:8123/examples/lookup.html> | A finished page to look things up in, with rows that open |
 | <http://localhost:8123/examples/list.html> | A finished list |
 | <http://localhost:8123/examples/place.html> | A finished page about one place |
+| <http://localhost:8123/examples/device.html> | The finished page about what this device remembers |
 
 ## Make a page
 
@@ -63,10 +64,10 @@ and a tap beside it need the script.
 |---|---|
 | `tokens.css` | Colors, sizes, fonts, the seasons and the light. Change a color here and nowhere else |
 | `design.css` | The blocks. Needs `tokens.css` first |
-| `examples/` | Five finished pages to copy from |
+| `examples/` | Six finished pages to copy from |
 | `fonts/` | Two typefaces, cut down to the letters we use, with their licenses |
 | `skylines/` | The view of Mount Diablo from each town. Colors come from the tokens |
-| `art/` | `tiles.svg`: the small posters. `icons.svg`: line drawings and the mark. `home.svg`: the house on the front page. `favicon.svg`: the browser tab. `share.png`: what a shared link shows |
+| `art/` | `tiles.svg`: the small posters. `icons.svg`: line drawings and the mark. `home.svg`: the house on the front page. `favicon.svg`: the browser tab. `touch-icon.png`: the Home Screen, 180 by 180 pixels with square corners, drawn from `touch-icon.svg`. `share.png`: what a shared link shows |
 | `astro/` | Parts for Astro pages: `Icon`, `Tile`, each town's view, and the season and sky for the hour |
 | `tools/skyline.py` | Draws a town's view from public elevation maps |
 | `preview/` | The clickable preview: plain scripts, no build. A reference, not the site's code |
@@ -104,8 +105,8 @@ import view from '@danville-hub/design/skylines/danville.svg?url&no-inline';
 
 - **Keep `&no-inline`.** Without it the build turns small files into `data:` addresses, which browsers don't
   draw with `<use>`.
-- **Never use `<img>` for a tile, an icon or a view.** The colors couldn't reach it. `favicon.svg` and
-  `share.png` carry their own.
+- **Never use `<img>` for a tile, an icon or a view.** The colors couldn't reach it. `favicon.svg`,
+  `touch-icon.png` and `share.png` carry their own.
 - **Tried in Chromium only.** Look at the drawings in Safari and Firefox before the front page goes live. If
   one doesn't show them, put the file's contents in the page, hidden, and point to `#tile-kitchen` alone.
 

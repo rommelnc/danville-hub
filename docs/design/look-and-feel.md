@@ -40,14 +40,14 @@ and a danger typed into the search.*
 **Try it.** Run `python3 -m http.server 8123 -d packages/design` and open <http://localhost:8123>. The gray
 bar at the top changes the day and the light; it isn't part of the design.
 
-**Build from it.** Five finished pages are ready to copy, in plain HTML: [the front
+**Build from it.** Six finished pages are ready to copy, in plain HTML: [the front
 page](../../packages/design/examples/front.html), [a guide](../../packages/design/examples/topic.html), [a
 page to look things up in](../../packages/design/examples/lookup.html), [a
-list](../../packages/design/examples/list.html) and [one place](../../packages/design/examples/place.html).
-Their comments use the numbers below. For anything they leave out, look at the live page. If it isn't built yet,
-the preview is the reference. The [README](../../packages/design/README.md) says how to use the styles, fonts and
-drawings in a site. All facts in these pages are samples, read on December 23, 2026: take yours from the official
-sources, never from here.
+list](../../packages/design/examples/list.html), [one place](../../packages/design/examples/place.html) and
+[what this device remembers](../../packages/design/examples/device.html). Their comments use the numbers below. For
+anything they leave out, look at the live page. If it isn't built yet, the preview is the reference. The
+[README](../../packages/design/README.md) says how to use the styles, fonts and drawings in a site. All facts in these
+pages are samples, read on December 23, 2026: take yours from the official sources, never from here.
 
 ### Who comes, and what they read first
 
@@ -76,8 +76,8 @@ sources, never from here.
    thing.
 7. **Back works.** It closes a sheet, or returns to the same spot on the page before. Official pages open in
    the same tab, so Back leads home from there too.
-8. **What people pick stays on their device.** Town, garbage day, finished steps. "Forget all of it" is on
-   the About page.
+8. **What people pick stays on their device.** Town, garbage day, their schools, finished steps. Every footer leads
+   to [what this device remembers](#what-this-device-remembers), where they can forget any of it.
 9. **A picture always has words beside it,** and never replaces them.
 
 ### Front page
@@ -87,7 +87,8 @@ sources, never from here.
 1. **Name, "Unofficial" and the town.** The town's name opens "Where's home?", a sheet over the page with the five
    towns. On a wide screen the main links and the search are here too.
 2. **The date and the big sentence.** One line for each service that is different today, with its poster.
-   The whole line is a link to the page that says more. [How to write the lines](#the-big-sentence).
+   The whole line is a link to the page that says more. [How to write the lines](#the-big-sentence). A family that
+   [keeps its school](#a-school-that-a-family-keeps) has it in one line right below.
 3. **Sources,** folded: "6 official sources, checked Dec 23". They are what the big sentence and the two weeks rest
    on. Then "This is for Danville. Live somewhere else?", which opens the same sheet, until they pick a town.
 4. **The view.** Mount Diablo is named. The sun and moon are drawn only when they are really in that part of
@@ -227,7 +228,8 @@ list](../../packages/design/examples/list.html) shows the first two.
 3. **One large button for what works right now,** and a second way beside it. A voicemail box works at any
    hour. An office's phone gives way to email while the office is closed. The line next to them says which:
    "It's voicemail, so any hour works", or "Open until 5".
-4. **Sources** for the whole page.
+4. **Sources** for the whole page. On a school's page, the row that [keeps the
+   school](#a-school-that-a-family-keeps) comes right under them.
 5. **Have this ready.** What they'll ask you for, in a shaded box. Then the office: number, hours, address.
 6. **Times.** For a school, when each grade gets out (`bells`). For a library or an office, the week
    (`hours`), then its next closings (`dates`).
@@ -238,13 +240,52 @@ list](../../packages/design/examples/list.html) shows the first two.
 The large button then says "Find your line" and leads to the shaded box, which lists them: "A to F", "G to
 L", one number each. Never print the names of the people who answer.
 
+### A school that a family keeps
+
+![A school's page with the row open, the same row after the tap, and the front page with the school in one line](look-and-feel/keep.webp)
+
+Families come back to the same one or two schools. They can keep them on their own device, and then the number to call is
+one tap from the front page. Nobody signs up, and we never ask on a first visit or remember a school by ourselves: many
+people look one up only once, and other people may use the same phone.
+
+**On the school's page,** a row under the sources (`keep`), closed until people tap it:
+
+- It says what will happen before anyone does it: where the school goes, who can see it, and for how long. Safari on a Mac,
+  and any browser on an iPhone or iPad, [forget what a site keeps after a week without a
+  visit](https://webkit.org/tracking-prevention/), so only there the row says so, and how to keep it for good.
+- When it opens, the page moves up just enough to show all of it above the bar at the bottom.
+- Afterwards the star is full, and "See it there" takes the place of the button. "Remove" comes last, after the words. A
+  second tap within half a second does nothing, so a double tap can't undo the choice.
+
+**On the front page and the school calendar,** one line right under the big sentence (`kept`), with the schools in the order
+they were kept. The two words in front follow the line about school above them, not the date: "Kid sick?" when it says
+there's school today or tomorrow, and "Your school" when it says anything else. On the calendar, "Another school" at the end
+takes the place of the box "Find your school", and the grades start with that school's.
+
+**For whoever builds it:** keep only the school's id, and skip an id you don't know. The line is there from the first moment,
+also after going back. Without scripts, or when a browser won't keep anything, neither part shows. What a button says aloud
+starts with the words on it, and a tap is confirmed aloud.
+
+### What this device remembers
+
+![The page with a town, a garbage day and two schools, and the same page after one is forgotten](look-and-feel/device.webp)
+
+1. **The way back and the poster.**
+2. **What it remembers,** as one sentence: "This device remembers your town, your garbage day and 2 schools. Nothing is
+   sent to us."
+3. **One row for each thing,** with "Forget" at its end, then "Forget all of it". A row stays where it is after a tap and
+   says "Forgotten", so a second tap can't forget the next one. It is gone the next time the page opens.
+4. **Good to know:** who can see it, how long it lasts, and what others see. These are facts, with their source.
+
+One file in the site knows everything it keeps, so that this page can't miss a thing.
+
 ### Pages made from the same parts
 
 | Page | What changes |
 |---|---|
 | **A calendar** (the school year) | The sentence answers for the day you pick. Arrows, a date box and the year below all change it. The day in the answer is orange. The key calls it that, because the page opens on today, before anyone picks. Today has a ring. Finals have a bar under the number, on a short day too |
 | **An answer** (`/ask/…`) | The question is small, the answer is the big sentence. Below: one paragraph, what we're not sure of, one button, "Where this comes from", then other questions |
-| **About** | Who makes it, where answers come from, what it isn't, and what this device remembers |
+| **About** | Who makes it, where answers come from, what it isn't, and a link to what this device remembers |
 
 ### On a wide screen
 
@@ -276,6 +317,10 @@ A page with nothing for the second column doesn't get one. Its text stays on the
   water heater needs a permit in Danville. It costs $122, plus small fees."
 - **Picture:** the view, with no words on it (`art/share.png`), until there is a name.
 - **Browser tab:** the small mountain (`art/favicon.svg`).
+- **Home Screen:** the mountain and its sun (`art/touch-icon.png`) on every page, so nobody takes it for an app of the
+  school or the town. Under it a short name: "Danville Hub" on the front page, and the school's own on its page, with
+  "Elem." for "Elementary". A phone cuts long names at the end. Don't add a web app manifest with a start page: the icon would
+  open that page, and not the one people put there.
 
 ## Blocks
 
@@ -298,7 +343,8 @@ Class names are in [`design.css`](../../packages/design/design.css). The
 | Groups of rows | `areas`, `area`, `titled`, `asks` | More than eight rows, each group under its poster. `asks` is the question over the answers | Two to four groups that follow what people already know |
 | What to ask | `speech` | Questions to read aloud on the phone | Questions |
 | Who to call | `calls` | Offices and numbers | Need, office, number, source, closings, doubts |
-| Names or questions | `list`, `jobs` | Schools, places, pages; questions people ask | A name that says it all, and where it leads |
+| Names or questions | `list`, `jobs` | Schools, places, pages; questions people ask. A row can end in a button (`act`) instead of leading somewhere | A name that says it all, and where it leads |
+| Kept school | `keep`, `kept` | [The row on its page, and the line on the front page](#a-school-that-a-family-keeps) | The school's name |
 | Box to type in | `field`, `field as` | The search, or a list that gets shorter while people type. `field as` is a link that looks like one and leads to such a page. On a phone the hills step aside by themselves, because the keyboard hides half the screen. When a script scrolls the box into view, as the list of schools does on a tap, it stops 8 pixels under the edge | What to type, or an example |
 | Times | `bells`, `hours` | When each grade gets out, when an office is open | Times, and which days they cover |
 | Call to action | `big`, `btn`, `btn quiet` | `big` once at the top of a page. One `btn` in each step; the second choice is `quiet`. The number beside a doubt turns quiet by itself when the step has a button of its own, and so does every button after the first in "Not inside the town?" | A verb, with its icon when it calls (`icon-phone`), texts (`icon-text`) or writes (`icon-mail`) |
@@ -366,7 +412,9 @@ to get wrong.
 | Offices, on a phone button | Permit desk · Planning · Development Services · Inspections |
 | Under the search box, always | Emergency: 911 · In crisis: 988. *Above a guess, in a box:* In danger? Call 911 · In crisis? Call or text 988 |
 | Report | Report a mistake. *Then:* What's wrong here? · Tell us in your own words · Your email, if you'd like an answer · Please leave out names and anything private. · Send |
-| Forget | Forget all of it |
+| Keep a school | Your school? Keep it one tap away. *On a second one:* Your school too? Keep it one tap away. *Inside:* Put it on this site's front page · Only on this device. Anyone who uses it can see your school. *Where browsers forget:* This browser forgets it after a week without a visit. · To keep it for good, put this page on your Home Screen: find Share in your browser, then tap Add to Home Screen. *On a Mac:* To keep it for good, bookmark this page |
+| A kept school | On this site's front page · See it there · Remove. *On the front page:* Kid sick? · Your school · Your schools. *On the calendar, at the end:* Another school |
+| Forget | Forget · Forgotten · Forget all of it |
 
 Buttons start with a verb and say what happens: "Open the town's checklist", not "More". Phone buttons say
 whose number it is, then the number: "Planning (925) 314-3310". Two offices' numbers can differ by one
