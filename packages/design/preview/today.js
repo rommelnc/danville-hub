@@ -1,6 +1,6 @@
 // What is different today: the rules behind the big sentence, the sky and "is there school".
 // Days are "YYYY-MM-DD" strings in Pacific time, so comparing two days is comparing two strings.
-import { OFF, SHORT, FINALS, YEAR, LIBRARY_CLOSED, LIBRARY_EARLY, LIBRARIES, MOVED } from "./data.js";
+import { OFF, SHORT, FINALS, YEAR, CLOSED, LIBRARIES, MOVED, TREES } from "./data.js";
 
 const at = (day) => new Date(day + "T12:00:00Z");
 export const add = (day, n) => { const d = at(day); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
@@ -85,6 +85,28 @@ export function pickup(day, bin) {
   }
 }
 
+// ---------- What we know about a day ----------
+const FIXED = { "01-01": "New Year’s Day", "03-31": "Cesar Chavez Day", "06-19": "Juneteenth", "07-04": "Independence Day", "11-11": "Veterans Day", "12-24": "Christmas Eve", "12-25": "Christmas Day", "12-31": "New Year’s Eve" };
+// Month, weekday, which one in the month, name. Memorial Day is the last Monday, so it is the 4th or the 5th.
+const FLOATING = [[1, 1, 3, "Martin Luther King Jr. Day"], [2, 1, 3, "Presidents’ Day"], [9, 1, 1, "Labor Day"], [10, 1, 2, "Indigenous Peoples’ Day"], [11, 4, 4, "Thanksgiving"]];
+/** The public holiday on this day, if there is one, also when it moves to a Friday or a Monday.
+    It never tells us that an office is closed. It tells us when not to guess. */
+export function holiday(day) {
+  const [, month, date] = day.split("-").map(Number), w = weekday(day), fixed = (d) => FIXED[d.slice(5)];
+  if (fixed(day)) return fixed(day);
+  if (w === 5 && fixed(add(day, 1))) return fixed(add(day, 1));
+  if (w === 1 && fixed(add(day, -1))) return fixed(add(day, -1));
+  if (month === 5 && w === 1 && date > 24) return "Memorial Day";
+  if (month === 11 && w === 5 && date > 22 && date < 30) return "the day after Thanksgiving";
+  return FLOATING.find(([m, d, nth]) => m === month && d === w && nth === Math.ceil(date / 7))?.[3] ?? "";
+}
+/** How sure we are about an office on a day. "closed": its own list says so. "known": its list covers the day, and says
+    nothing. "usual": its list doesn't reach an ordinary day. "unsure": its list doesn't reach a public holiday. */
+export function sure(office, day) {
+  const { from, through, days } = CLOSED[office];
+  return inside(days, day) ? "closed" : from <= day && day <= through ? "known" : holiday(day) ? "unsure" : "usual";
+}
+
 // ---------- The big sentence ----------
 // One short line for each service. A line is news when that service is not running as usual.
 // The bold words must be true when they are all you read, so "until", "back" and "closed" are always bold:
@@ -119,19 +141,20 @@ function schoolLine(day, hour) {
 }
 
 function officesLine(day, hour, town) {
-  if (town !== "danville" || day < "2026-12-20" || day > "2027-01-04") return null;
-  const line = (html) => ({ html, news: true, src: "holidays", tile: "tower", to: "#ask-town-offices" }), back = long("2027-01-04");
-  if (day < "2026-12-24") return line(`${b(`Town offices close ${when("2026-12-25", day)} until ${back}`)}.`);
-  if (day === "2026-12-24" && hour < 17) return line(`${b("Town offices are open today")}, then ${b(`closed until ${back}`)}.`);
-  return line(day < "2027-01-04" ? `${b(`Town offices are closed until ${when("2027-01-04", day)}`)}.` : `${b("Town offices are open again")}.`);
+  const closing = town === "danville" && CLOSED.town.days.find(([from, to]) => add(from, -5) <= day && day <= add(to, 1));
+  if (!closing) return null;
+  const line = (html) => ({ html, news: true, src: "holidays", tile: "tower", to: "#ask-town-offices" }), [from, to] = closing, last = add(from, -1), opens = add(to, 1);
+  if (day < last) return line(`${b(`Town offices close ${when(from, day)} until ${long(opens)}`)}.`);
+  if (day === last && hour < townHours(day)[1]) return line(`${b("Town offices are open today")}, then ${b(`closed until ${long(opens)}`)}.`);
+  return line(day < opens ? `${b(`Town offices are closed until ${when(opens, day)}`)}.` : `${b("Town offices are open again")}.`);
 }
 
 const clock = (h) => `${h > 12 ? h - 12 : h}`;
 /** The library for this town, and the hours it really keeps on a day: [10, 20], or 0 when it's closed. */
 function library(town) {
   const lib = LIBRARIES[town] ?? LIBRARIES.danville;
-  const hours = (d) => { const usual = lib.hours[weekday(d)]; return !usual || inside(LIBRARY_CLOSED, d) ? 0 : [usual[0], LIBRARY_EARLY[d] ?? usual[1]]; };
-  const nextOpen = (d) => { while (!hours(d)) d = add(d, 1); return d; };
+  const hours = (d) => { const usual = lib.hours[weekday(d)]; return !usual || sure("library", d) === "closed" ? 0 : [usual[0], CLOSED.library.early[d] ?? usual[1]]; };
+  const nextOpen = (d) => { while (!hours(d) || sure("library", d) === "unsure") d = add(d, 1); return d; };
   return { lib, hours, nextOpen };
 }
 /** "Closed today. It opens Saturday at 10." */
@@ -141,21 +164,37 @@ export function libraryNow({ day, hour, town }) {
   const next = nextOpen(later ? day : add(day, 1));
   return later ? `It opens today at ${clock(now[0])}.` : `Closed ${now ? "for the day" : "today"}. It opens ${when(next, day)} at ${clock(hours(next)[0])}.`;
 }
-/** Danville’s main office keeps short Fridays. */
-const townHours = (d) => (weekday(d) % 6 === 0 || inside([["2026-12-25", "2027-01-03"]], d) ? 0 : [8.5, weekday(d) === 5 ? 13 : 17]);
-const townOpens = (d) => { while (!townHours(d)) d = add(d, 1); return d; };
-/** "Are town offices open today?" */
-export function townNow({ day, hour }) {
-  const now = townHours(day), next = townOpens(add(day, 1));
-  if (now && hour < now[0]) return ["They open today at 8:30."];
-  if (now && hour < now[1]) return [`Yes, until ${clock(now[1])}.${daysTo(day, next) > 3 ? ` Then they’re closed until ${long(next)}.` : ""}`];
-  return [`No. They open ${when(next, day)} at 8:30.`];
+/** The next closings on an office’s own list, in a sentence: "It’s also closed December 24 to 25 and January 1." */
+export function closings(office, { day }, start = "It’s also closed") {
+  const { days, early = {} } = CLOSED[office], soon = Object.entries(early).find(([d]) => d >= day && daysTo(day, d) < 14);
+  const next = days.filter(([, to]) => to >= day).map(([from, to]) => [weekday(from) === 0 && to > from ? add(from, 1) : from, to]).slice(0, 2);   // closed every Sunday anyway
+  const span = ([from, to]) => (from === to ? plain(from) : `${plain(from)} to ${from.slice(0, 7) === to.slice(0, 7) ? +to.slice(8) : plain(to)}`);
+  return (next.length ? ` ${start} ${and(next.map(span))}.` : "") + (soon ? ` On ${plain(soon[0])} it closes at ${clock(soon[1])}.` : "");
 }
-/** "Is town hall open on January 6?" We know the holiday closing, but not yet the town’s other 2027 holidays. */
+/** Danville’s main office keeps short Fridays. The permit counter opens earlier, and closes at 2 on the second Thursday of the month. */
+function townHours(d, counter = false) {
+  const w = weekday(d);
+  if (w % 6 === 0 || sure("town", d) === "closed") return 0;
+  if (!counter) return [8.5, w === 5 ? 13 : 17];
+  return [7.5, w === 5 ? 13 : w === 4 && Math.ceil(+d.slice(8) / 7) === 2 ? 14 : 16];
+}
+/** The next day the offices open. A holiday we can’t vouch for is skipped. */
+const townOpens = (d) => { while (!townHours(d) || sure("town", d) === "unsure") d = add(d, 1); return d; };
+/** "Are town offices open today?" We say yes only on a day their own list covers. */
+export function townNow({ day, hour }) {
+  const known = sure("town", day) === "known", now = townHours(day), next = townOpens(add(day, 1));
+  if (now && sure("town", day) === "unsure") return [`We don’t know. Today is ${holiday(day)}.`];
+  if (now && hour < now[0]) return [known ? "They open today at 8:30." : "They should open today at 8:30."];
+  if (now && hour < now[1]) return [`${known ? "Yes" : "They should be"}, until ${clock(now[1])}.${daysTo(day, next) > 3 && known ? ` Then they’re closed until ${long(next)}.` : ""}`];
+  return [`No. They ${sure("town", next) === "known" ? "" : "should "}open ${when(next, day)} at 8:30.`];
+}
+/** "Is town hall open on January 6?" */
 export function townOn(day, counter = false) {
-  const now = townHours(day), name = counter ? "The permit counter is" : "Town offices are";
-  if (!now) return [`${name} <b>closed</b> on ${b(long(day))}.`, `${counter ? "It opens" : "They open"} again ${long(townOpens(day))} at ${counter ? "7:30" : "8:30"}.`];
-  return [`${name} open <b>${counter ? (now[1] === 13 ? "7:30 to 1" : "7:30 to noon and 1 to 4") : `8:30 to ${clock(now[1])}`}</b> on ${b(long(day))}.`, inside(OFF, day) || day.slice(0, 4) !== "2026" ? "We haven’t found their 2027 holidays yet, so call before you go on a holiday." : ""];
+  const now = townHours(day, counter), how = sure("town", day), name = counter ? "The permit counter" : "Town offices", they = counter ? "It" : "They", opens = townOpens(day);
+  if (!now) return [`${b(`${name} ${counter ? "is" : "are"} closed on ${long(day)}`)}.`, `${they} ${sure("town", opens) === "known" ? `open${counter ? "s" : ""}` : "should open"} again ${long(opens)} at ${counter ? "7:30" : "8:30"}.`];
+  if (how === "unsure") return [`${b(`We don’t know about ${long(day)}`)}.`, `It’s ${holiday(day)}, and we haven’t found the town’s list of 2027 holidays yet. Call before you go.`];
+  const hours = counter ? { 13: "7:30 to 1", 14: "7:30 to noon and 1 to 2", 16: "7:30 to noon and 1 to 4" }[now[1]] : `8:30 to ${clock(now[1])}`;
+  return [`${b(`${name} ${how === "known" ? (counter ? "is" : "are") : "should be"} open ${hours} on ${long(day)}`)}.`, how === "known" ? "" : "Those are the usual hours. We haven’t found the town’s list of 2027 holidays yet."];
 }
 /** "When is the next short day?" for the grades that have one. */
 export function nextShort({ day }) {
@@ -166,13 +205,15 @@ export function nextShort({ day }) {
 }
 /** "Open 10 to 8 on Friday, January 8." for any day. */
 export function libraryOn(day, town) {
-  const { lib, hours, nextOpen } = library(town), now = hours(day);
-  return now ? [`${b(lib.name)} is open <b>${clock(now[0])} to ${clock(now[1])}</b> on ${b(long(day))}.`, LIBRARY_EARLY[day] ? "It closes early that day." : ""] : [`${b(lib.name)} is <b>closed</b> on ${b(long(day))}.`, `It opens again ${long(nextOpen(day))} at ${clock(hours(nextOpen(day))[0])}.`];
+  const { lib, hours, nextOpen } = library(town), now = hours(day), how = sure("library", day);
+  if (!now) return [`${b(`${lib.name} is closed on ${dated(day)}`)}.`, `It opens again ${long(nextOpen(day))} at ${clock(hours(nextOpen(day))[0])}.`];
+  if (how === "unsure") return [`${b(`We don’t know about ${dated(day)}`)}.`, `It’s ${holiday(day)}, and the library’s list doesn’t reach that far. Call before you go.`];
+  return [`${b(`${lib.name} ${how === "known" ? "is" : "should be"} open ${clock(now[0])} to ${clock(now[1])} on ${dated(day)}`)}.`, CLOSED.library.early[day] ? "It closes early that day." : ""];
 }
 function libraryLine(day, hour, town) {
   const { lib, hours, nextOpen } = library(town);
   const closed = Array.from({ length: 6 }, (_, i) => add(day, i)).filter((d) => lib.hours[weekday(d)] && !hours(d));   // Sundays are never news
-  const to = "#ask-library-hours", days = closed.map((d) => when(d, day)), early = LIBRARY_EARLY[day];
+  const to = "#ask-library-hours", days = closed.map((d) => when(d, day)), early = CLOSED.library.early[day];
   if (early && hour < early) return { html: `${b(`Libraries close at ${clock(early)} today`)}${closed.length ? `, and ${b(`don’t open ${and(days)}`)}` : ""}.`, news: true, src: "library", tile: "book", to };
   if (closed.length) return { html: `${b("Libraries are closed")} ${and(days.map(b))}.`, news: true, src: "library", tile: "book", to };
   const now = hours(day), line = (says) => ({ html: `${b(`${lib.name} ${says}`)}.`, news: false, src: lib.src, tile: "book", to });
@@ -184,18 +225,18 @@ function libraryLine(day, hour, town) {
 
 function garbageLines(day, hour, town, bin) {
   const src = town === "san-ramon" ? "aci" : "republic", line = (html, news = true, tile = "bin") => ({ html, news, src, tile, to: tile === "tree" ? "#ask-holiday-tree" : news ? "#ask-holiday-garbage" : "#two-weeks" }), lines = [];
-  const trees = day >= "2027-01-02" && day <= "2027-01-08";
+  const [first, last] = TREES, trees = day >= add(first, -2) && day <= last;
   if (bin) {
-    const next = pickup(day, bin), n = daysTo(day, next.day), tree = trees && day <= add("2027-01-04", bin - 1);
+    const today = pickup(day, bin).day === day, next = pickup(today && hour >= 12 ? add(day, 1) : day, bin), n = daysTo(day, next.day), tree = trees && next.day >= first && next.day <= last;   // the pickup before that week doesn’t take trees
     if (n === 1 && hour >= 15) return [{ ...line(`${b(`Garbage${tree ? " and the holiday tree go" : " goes"} out tonight`)}.`), first: true }];
-    if (n === 0 && hour < 12) return [line(`${b("Garbage day is today")}${next.moved ? ", a day late" : tree ? ", and the holiday tree can go too" : ""}.`)];
+    if (n === 0) return [line(`${b("Garbage day is today")}${next.moved ? ", a day late" : tree ? ", and the holiday tree can go too" : ""}.`)];
     if (next.moved && n && n < 6) return [line(`${b("Your garbage")} is picked up ${b(when(next.day, day))}, not Friday.`)];
     if (tree) return [line(`${b("Your holiday tree")} goes out ${b(when(next.day, day))}, with the garbage.`, true, "tree")];
     return [line(`Your ${b(`next garbage day is ${when(next.day, day)}`)}.`, false)];
   }
   const moved = MOVED.map((d) => add(d, 1)).find((d) => daysTo(day, d) >= 0 && daysTo(day, d) < 6);
   if (moved) lines.push(line(`${b("Friday’s garbage")} is picked up ${b(when(moved, day))}.`));
-  if (trees) lines.push(line(`${b("Holiday trees")} go out on ${b("your garbage day")} ${day < "2027-01-04" ? "next" : "this"} week.`, true, "tree"));
+  if (trees) lines.push(line(`${b("Holiday trees")} go out on ${b("your garbage day")} ${day < first ? "next" : "this"} week.`, true, "tree"));
   return lines;
 }
 

@@ -1,6 +1,6 @@
 // Search and ask, in one box. It answers a date, a place, a thing ("trash"), a worry ("gas smell") or a whole question.
 // The rules: danger first; an answer only when every word fits; "the closest" when some do; and an honest no.
-import { CALLS, DATES, PLACES, QUESTIONS, SCHOOLS, TOWNS } from "./data.js";
+import { CALLS, DATES, PLACES, QUESTIONS, SAMPLE, SCHOOLS, TOWNS } from "./data.js";
 import { ours, state, town } from "./state.js";
 import * as T from "./today.js";
 import { AI, crumb, esc, icon, out, receipt, scene, tile, unknown } from "./parts.js";
@@ -13,20 +13,24 @@ import { callRow } from "./who.js";
 export const GUIDES = [
   { href: "#school", name: "See if there’s school", more: "Every day off this year", tile: "pack", names: "calendar", also: "holiday holidays break vacation minimum short closed open class classes day days off schedule finals exams escuela" },
   { href: "#kitchen", name: "Remodel a kitchen", more: "Permit, price, steps", tile: "kitchen", also: "kitchen remodel remodeling renovate renovation replace move add install permit permits building contractor island sink stove dishwasher cabinet cabinets counter construction hoa steps cocina permiso" },
-  { href: "#windemere", name: "My kid is sick", more: "Windemere Ranch Middle, our sample school", tile: "thermo", also: "sick absent absence attendance report excuse ill fever flu doctor appointment windemere call enfermo enferma" },
-  { href: "#who", name: "Find who to call", more: "Every office and number", tile: "phone", also: "phone number numbers office offices contact contacts list telefono" },
+  { href: "#alamo-elementary", name: "My kid is sick", more: "Alamo Elementary, our sample school", tile: "thermo", also: "sick absent absence attendance report excuse ill fever flu doctor appointment call enfermo enferma" },
+  { href: "#who", name: "Find who to call", more: "Every office and number", tile: "phone", names: "phone numbers contacts", also: "office offices list telefono" },
 ];
 const SITE = [
   { href: "#about", name: "About this site", more: "Who makes it, and what it knows about you", also: "privacy private data cookies tracking runs made makes owner official unofficial volunteer trust real ai site website hub" },
-  { report: true, name: "Report a mistake", more: "No account needed", also: "wrong error mistake incorrect outdated broken feedback contact fix correction suggest suggestion phone number site website" },
+  { report: true, name: "Report a mistake", more: "Tell us in your own words", names: "feedback", also: "wrong error mistake incorrect outdated broken phone number contact fix correction suggest suggestion site website" },
 ];
 
 // ---------- Answers that depend on the day ----------
-const LIVE = { library: (now) => [T.libraryNow(now)], town: T.townNow, back: T.schoolBack, off: T.nextOff, half: T.nextShort };
+const LIVE = {
+  library: (now, q) => [T.libraryNow(now), q.more + T.closings("library", now, now.town === "san-ramon" ? "They’re also closed" : "It’s also closed")],
+  town: (now, q) => [...T.townNow(now), q.more + T.closings("town", now, "Both are closed")],
+  back: T.schoolBack, off: T.nextOff, half: T.nextShort,
+};
 /** The short answer and the rest, worked out now when it has to be. */
 function told(q, place = state.town) {
   if (!q.live) return [q.a ?? q.unknown, q.more];
-  const [first, more] = LIVE[q.live]({ ...state, town: place });
+  const [first, more] = LIVE[q.live]({ ...state, town: place }, q);
   return [first, more ?? q.more];
 }
 
@@ -54,14 +58,16 @@ function placeCard({ name, key }) {
     : t.kind === "county" ? `${said} isn’t a town or city, so the county handles permits there.` : `${name === "dougherty valley" ? "Dougherty Valley is part of San Ramon. " : ""}The ${t.kind} handles permits, police and parks there.`;
   return `<div class="hit place"><strong>${said}</strong><p>${fact}</p>${key === state.town ? "<p>That’s the town you’re seeing now.</p>" : `<p class="do"><button class="btn" data-town="${key}">Switch to ${said}</button></p>`}</div>`;
 }
-/** A school named in the words. Names that are also places or plain words need the kind of school beside them. */
+/** A school named in the words. Names that are also places or plain words need the kind of school beside them.
+    The first word is enough when it is long and only one school has it: "windemere". */
 function schoolIn(text) {
-  const t = ` ${split(text).join(" ")} `;
+  const words = split(text), t = ` ${words.join(" ")} `, starts = [];
   for (const [kind, names] of Object.entries(SCHOOLS)) for (const name of names) {
     const level = kind.split(" ")[0].toLowerCase(), shared = /^(Alamo|California|Venture|Dougherty Valley|San Ramon Valley|Country Club|Live Oak|Iron Horse|Green Valley)$/.test(name);
     if (t.includes(` ${name.toLowerCase()}${shared ? ` ${level}` : ""} `)) return `${name} ${kind}`;
+    if (!shared && words.length === 1 && words[0].length > 7 && name.toLowerCase().startsWith(`${words[0]} `)) starts.push(`${name} ${kind}`);
   }
-  return "";
+  return starts.length === 1 ? starts[0] : "";
 }
 const titled = (name) => name.replace(/\b[a-z]/g, (c) => c.toUpperCase());
 
@@ -73,6 +79,7 @@ export function search(text, { typing = false } = {}) {
   if (alert.only) return { html: alert.html };
 
   const named = schoolIn(text);
+  if (named === SAMPLE) return { html: alert.html + list("Schools", [row("#alamo-elementary", named, "Sick days, and when school lets out", "pack")]), go: alert.html ? "" : "#alamo-elementary" };
   if (named) return { html: alert.html + card([`We haven’t written ${named}’s page yet.`, "For now, the district can point you to the right desk there."]) + calledFor("", ours(CALLS).filter((c) => /^(Schools|Grades|Messages)/.test(c.need))) };
 
   const place = placeIn(text), here = place?.key ?? state.town, moved = place && place.key !== state.town;
@@ -127,7 +134,9 @@ export function search(text, { typing = false } = {}) {
 const askRow = (q) => row("#" + q.id, q.q, told(q)[0]);
 const calledFor = (name, calls, title = `Who to call${name ? ` for ${name}` : ""}`) => `<h2>${title}</h2><ul class="calls">${calls.map(callRow).join("")}</ul>`;
 
-export const searchSheet = (text = "") => `<div class="inner"><div class="bar"><label class="field">${icon("search")}<span class="sr">Search or ask</span><input type="search" id="q" value="${esc(text)}" placeholder="Try “trash” or “jan 15”" autocomplete="off" enterkeyhint="search"></label><button class="close words" data-close>Close</button></div><div id="hits" aria-live="polite" tabindex="-1">${search(text).html}</div></div>`;
+/** Always there, whatever is typed: no list of danger words is ever complete. */
+const SOS = `<p class="sos"><a href="tel:911">Emergency: <b>911</b></a><a href="tel:988">In crisis: <b>988</b></a></p>`;
+export const searchSheet = (text = "") => `<div class="inner"><div class="bar"><label class="field">${icon("search")}<span class="sr">Search or ask</span><input type="search" id="q" value="${esc(text)}" placeholder="Try “trash” or “jan 15”" autocomplete="off" enterkeyhint="search"></label><button class="close words" data-close>Close</button></div>${SOS}<div id="hits" aria-live="polite" tabindex="-1">${search(text).html}</div></div>`;
 
 // ---------- Ask ----------
 export function pageAsk(id) {

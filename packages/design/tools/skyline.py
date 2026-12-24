@@ -116,7 +116,7 @@ def look(grid, light, town):
     sky = first >= len(d)
     i = np.minimum(first, len(d) - 1)
     c = np.arange(w)[None, :]
-    return dict(sky=sky, far=d[i], light=sample(light, x[i, c], y[i, c]), x=x, y=y, d=d, row=row, top=top)
+    return dict(sky=sky, far=d[i], light=sample(light, x[i, c], y[i, c]), x=x, y=y, d=d, row=row, top=top, left=left)
 
 
 def trace(mask, speck, tolerance):
@@ -194,8 +194,11 @@ def draw(name, grid, light, north):
     svg = "".join(parts)
     with open(f"{OUT}/{name}.svg", "w") as f:
         f.write(svg + "\n")
-    c = int(town["at"] * WIDTH * SCALE)
-    print(f"{name}: {len(svg) // 1024} KB, summit at {town['at']:.1%} across, {view['top'][-1, c] / SCALE:.0f} px from the top")
+    # What the page needs to know about this drawing, ready for TOWNS in the site's data.
+    summit = view["top"][-1, int(town["at"] * WIDTH * SCALE)] / SCALE / HEIGHT
+    per_degree = WIDTH / town["fov"] * town["tall"]
+    print(f"{name}: {len(svg) // 1024} KB")
+    print(f"  px: {town['at']:g}, py: {summit:.3f}, view: [{view['left']:.1f}, {town['fov']}, {town['eye']}, {per_degree:.1f}]")
 
 
 if __name__ == "__main__":

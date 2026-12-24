@@ -1,7 +1,7 @@
 // Small parts every page uses: icons, tiles, phone numbers, "who says so", the scene at the top and the footer.
 import { CHECKED, SOURCES } from "./data.js";
 import { state, town } from "./state.js";
-import { moment, short } from "./today.js";
+import { daysTo, moment, plain, short } from "./today.js";
 import { sunAndMoon } from "./sky.js";
 
 export const $ = (s, el = document) => el.querySelector(s);
@@ -10,20 +10,14 @@ export const esc = (s) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 export const and = (items) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
 export const capital = (s) => s[0].toUpperCase() + s.slice(1);
 
-const paths = {
-  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>', down: '<path d="m6 9 6 6 6-6"/>', go: '<path d="M4 12h16m-6-6 6 6-6 6"/>',
-  back: '<path d="M20 12H4m6 6-6-6 6-6"/>', x: '<path d="m6 6 12 12M18 6 6 18"/>', check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
-  source: '<path d="M6 3h9l4 4v14H6z"/><path d="m9 13.5 2.2 2.2 4.3-4.7"/>', ask: '<circle cx="12" cy="12" r="9" stroke-dasharray="3.6 3"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.9c-.7.3-1 .8-1 1.5"/><path d="M12 16.6v.1"/>',
-  out: '<path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/>', phone: '<path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/>', copy: '<path d="M9 9h11v11H9z"/><path d="M5 15H4V4h11v1"/>',
-  mail: '<path d="M3 6h18v12H3z"/><path d="m3.5 6.5 8.5 7 8.5-7"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
-};
-export const icon = (name) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${paths[name]}</svg>`;
+/** A line drawing from art/icons.svg, in the color of the text beside it. */
+export const icon = (name) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-${name}"/></svg>`;
 /** One of the tiny posters in art/tiles.svg. Always beside words, never instead of them. */
 export const tile = (name) => `<svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="#tile-${name}"/></svg>`;
 
 // ---------- Links, numbers and sources ----------
 export const out = (key, words, cls = "") => `<a${cls ? ` class="${cls}"` : ""} href="${SOURCES[key][1]}" target="_blank" rel="noopener">${words}</a>`;
-export const dial = (tel) => "tel:+1" + tel.replace(/\D/g, "").slice(-10);
+export const dial = (tel) => (tel.length === 3 ? `tel:${tel}` : "tel:+1" + tel.replace(/\D/g, "").slice(-10));   // 911 and 988 stay as they are
 /** who: read out with the number, so a list of numbers makes sense by ear. */
 export const phone = (tel, who = "") => `<a class="num" href="${dial(tel)}"${who ? ` aria-label="${who}, ${tel}"` : ""}>${tel}</a>`;
 const named = (key) => out(key, SOURCES[key][0]);
@@ -37,6 +31,8 @@ export function sources(keys) {
 }
 /** Dashed always means "we don't know this for sure". */
 export const unknown = (html) => `<div class="unknown">${icon("ask")}<p>${html}</p></div>`;
+/** Under the answer of every page but the front one, when its facts haven't been checked for more than 90 days. */
+export const stale = (day = state.day) => (daysTo(CHECKED, day) > 90 ? unknown(`We last checked this on ${plain(CHECKED)}, so it may have changed. Open the official page before you count on it.`) : "");
 
 // ---------- The scene every page starts with ----------
 const drawings = {};
@@ -46,7 +42,7 @@ export function draw(el, name) {
   (drawings[name] ??= fetch(name).then((r) => r.text()).then((svg) => (drawings[name] = svg))).then((svg) => { if (el.isConnected) el.innerHTML = svg; });
 }
 
-const mark = `<svg class="mark" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" fill="var(--sky)"/><path fill="var(--land-11)" d="M0 26l9-6 4 1 9-10 4 3 5 7 7 5v12H0z"/><path fill="var(--land-13)" d="M22 11l4 3 5 7-6 2-4-5z"/><path fill="var(--land-31)" d="M0 29l10-4 12 5 16-4v12H0z"/></svg>`;
+const mark = `<svg class="mark" viewBox="0 0 38 38" aria-hidden="true"><use href="#mark"/></svg>`;
 /** The places to go, in the order people need them. The front page shows them as posters. */
 export const NAV = [["#school", "School"], ["#kitchen", "Home projects"], ["#who", "Who to call"], ["#ask", "Ask"]];
 const top = (current) => `<div class="wrap top">
@@ -70,7 +66,7 @@ function orbs() {
 }
 /** kind: "home" is tall with the summit named; "low" is for every other page, with the poster of its topic. */
 export const scene = (kind, current, inner, poster) => `<header class="scene ${kind}">${top(current)}
-  <div class="wrap hello">${poster ? tile(poster).replace("tile", "tile poster") : ""}${inner}</div>
+  <div class="wrap hello">${poster ? tile(poster).replace("tile", "tile poster") : ""}${inner}${current === "#today" || current === "#about" ? "" : stale()}</div>
   <div class="view" style="--px:${town().px};--py:${town().py}">${kind === "home" ? `<div class="orbs" aria-hidden="true">${orbs()}</div>` : ""}<div class="hills" aria-hidden="true" data-drawing="skylines/${town().drawing}.svg"></div>${kind === "home" ? `<span class="peak">Mount Diablo</span>` : ""}</div>
 </header>`;
 export const crumb = (href, name) => `<a class="crumb" href="${href}">${icon("back")}${name}</a>`;

@@ -19,7 +19,7 @@ export function pageWho() {
       <div class="say"><h1><b>Who to call</b> ${town().at}.</h1></div>
       <div class="ring"><a class="big" href="tel:911">${icon("phone")}<span>Emergency: 911</span></a></div>
       <button class="field as" data-open="search">${icon("search")}<span>Garbage, permit, power…</span></button>
-      <nav class="jumps" aria-label="On this page">${AREAS.map((area) => `<button data-jump="#${anchor(area)}">${area}</button>`).join("")}</nav>`, "phone") + `
+      <nav class="jumps" aria-label="On this page">${AREAS.map((area) => `<a href="#who" data-jump="#${anchor(area)}">${area}</a>`).join("")}</nav>`, "phone") + `
     <section class="band"><div class="wrap">
       ${AREAS.map((area) => `<section class="area" id="${anchor(area)}"><h2>${area}</h2><ul class="calls">${calls.filter((c) => c.area === area).map(callRow).join("")}</ul></section>`).join("")}
       <p class="receipt from">${icon("source")}<span>We read each number on that office’s own page, on ${short(CHECKED)}. Tap an office’s name to see the page. Know one we’re missing? <button class="textlink" data-open="report">Tell us</button>.</span></p>

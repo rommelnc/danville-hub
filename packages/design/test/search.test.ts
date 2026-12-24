@@ -1,7 +1,7 @@
 // Real words people typed while we tested the preview, and what each must show first.
 // The day is Thursday, December 24, 2026, at noon, in Danville.
 import { beforeEach, describe, expect, test } from 'vitest';
-import { search } from '../preview/search.js';
+import { search, searchSheet } from '../preview/search.js';
 import { state } from '../preview/state.js';
 import phrases from './phrases.json' with { type: 'json' };
 
@@ -28,6 +28,26 @@ test.each(phrases.help)('help comes first for "%s"', (text, first) => {
   expect(found.go).toBe('');
 });
 
+describe('the cards that come before any answer', () => {
+  const buttons = (text: string) => [...search(text).html.matchAll(/<a class="btn[^"]*" href="(tel|sms):([+\d]+)">(.*?)<\/a>/gs)].map(([, , number = '', label = '']) => [number, words(label)]);
+
+  test.each(phrases.help)('every button on the card for "%s" dials the number it shows', (text) => {
+    expect(buttons(text).length).toBeGreaterThan(0);
+    for (const [number = '', label = ''] of buttons(text)) expect(number.replace(/^\+1/, ''), label).toBe(label.replace(/\D/g, '').replace(/^1(?=\d{10})/, ''));
+  });
+
+  test.each(phrases.help.filter(([, first]) => /^(You don’t|Is someone)/.test(first ?? '')))('"%s" shows help and nothing else', (text, first) => {
+    const { html } = search(text), care = first?.startsWith('You don’t');
+    expect(html.match(/class="hit/g)).toHaveLength(1);
+    expect(html).not.toMatch(/class="(list|calls)/);
+    expect(buttons(text).map(([number]) => number)).toEqual(care ? ['988', '988', '911'] : ['911', '+18007997233', '+18004224453']);
+  });
+
+  test('911 and 988 are under the search box, whatever is typed', () => {
+    for (const text of ['', 'trash', 'asdf']) expect(searchSheet(text)).toMatch(/href="tel:911".*href="tel:988"/s);
+  });
+});
+
 test.each(phrases.sure.map(([text, first, go = '']) => [text, first, go]))('"%s" shows "%s"', (text, first, go) => {
   const found = look(text);
   expect(found.first).toBe(first);
@@ -44,6 +64,7 @@ test.each(phrases.spelling)('"%s" asks what was meant', (text, first) => {
 test.each(phrases.closest)('"%s" is offered as the closest, never as the answer', (text, first) => {
   expect(look(text).first).toBe(first);
   expect(words(look(text).html)).toContain(CLOSEST);
+  expect(look(text).html).not.toMatch(URGENT);
   expect(look(text).go).toBe('');
 });
 

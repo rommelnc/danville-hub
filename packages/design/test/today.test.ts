@@ -1,9 +1,15 @@
 // The big sentence on the front page, for the days that are easy to get wrong.
 import { describe, expect, test } from 'vitest';
-import { add, nextOff, pickup, schoolBack, schoolOn, todaysLines, townNow } from '../preview/today.js';
+import { add, holiday, libraryOn, nextOff, pickup, schoolBack, schoolOn, todaysLines, townNow, townOn } from '../preview/today.js';
 
+const words = (html: string) => html.replace(/<\/?b>/g, '').replace(/\u00a0/g, ' ');
 const read = (day: string, hour: number, town = 'danville', bin = 0) =>
-  todaysLines({ day, hour, town, bin }).map((line) => line.html.replace(/<\/?b>/g, '').replace(/\u00a0/g, ' '));
+  todaysLines({ day, hour, town, bin }).map((line) => words(line.html));
+const days = (from: string, to: string) => {
+  const list: string[] = [];
+  for (let day = from; day <= to; day = add(day, 1)) list.push(day);
+  return list;
+};
 
 const BREAK = 'No school until Tuesday, January 5.';
 
@@ -63,9 +69,9 @@ test.each([
 });
 
 // People skim, and read only the bold words. "No school … January 5" would tell them the opposite of "No school until January 5".
-test('every day of the school year, the words that turn a meaning around are bold', () => {
+test('every day until the end of 2027, the words that turn a meaning around are bold', () => {
   const hidden: string[] = [];
-  for (let day = '2026-12-20'; day <= '2027-08-13'; day = add(day, 1)) {
+  for (const day of days('2026-12-20', '2027-12-31')) {
     for (const hour of [9, 16]) {
       for (const bin of [0, 5]) {
         for (const { html } of todaysLines({ day, hour, town: 'danville', bin })) {
@@ -87,6 +93,50 @@ describe('someone who told us their garbage day', () => {
     expect(read('2026-12-24', 9, 'danville', 5)).toContain('Your garbage is picked up Saturday, not Friday.');
     expect(pickup('2026-12-24', 5)).toEqual({ day: '2026-12-26', moved: true });
   });
+
+  test('puts the holiday tree out in the week they collect trees, not a pickup too early', () => {
+    expect(read('2027-01-01', 19, 'danville', 5)[0]).toBe('Garbage goes out tonight.');
+    expect(read('2027-01-02', 9, 'danville', 5).join(' ')).not.toContain('tree');
+    expect(read('2027-01-03', 9, 'danville', 5)).toContain('Your holiday tree goes out Friday, with the garbage.');
+    expect(read('2027-01-07', 19, 'danville', 5)[0]).toBe('Garbage and the holiday tree go out tonight.');
+    expect(read('2027-01-08', 19, 'danville', 5).join(' ')).not.toContain('tree');
+  });
+
+  test('is told about next week once today’s truck has come', () => {
+    expect(read('2027-01-21', 9, 'danville', 4)).toContain('Garbage day is today.');
+    expect(read('2027-01-21', 19, 'danville', 4)).toContain('Your next garbage day is Thursday, January 28.');
+  });
+});
+
+// An office's list of closings ends somewhere. After that, a public holiday is a day we know nothing about.
+describe('past the last day an office’s own list covers', () => {
+  const HOLIDAYS = ['2027-01-18', '2027-02-15', '2027-03-31', '2027-05-31', '2027-06-18', '2027-07-05', '2027-09-06', '2027-10-11', '2027-11-11', '2027-11-25', '2027-11-26', '2027-12-24', '2027-12-31'];
+
+  test('we know which weekdays of 2027 are public holidays', () => {
+    const weekdays = days('2027-01-04', '2027-12-31').filter((day) => ![0, 6].includes(new Date(`${day}T12:00Z`).getUTCDay()));
+    expect(weekdays.filter((day) => holiday(day))).toEqual(HOLIDAYS);
+  });
+
+  test.each(HOLIDAYS)('on %s nobody is told that town offices are open', (day) => {
+    expect(townNow({ day, hour: 10 })[0]).toBe(`We don’t know. Today is ${holiday(day)}.`);
+    for (const counter of [false, true]) expect(townOn(day, counter)[0]).toMatch(/^<b>We don’t know about /);
+  });
+
+  test('on an ordinary day they “should be” open', () => {
+    expect(townNow({ day: '2027-01-21', hour: 10 })[0]).toBe('They should be, until 5.');
+    expect(townOn('2027-01-21').map(words)[0]).toBe('Town offices should be open 8:30 to 5 on Thursday, January 21.');
+  });
+
+  test('the library’s list reaches the end of 2027, and no further', () => {
+    for (const day of ['2027-07-05', '2027-09-06', '2027-11-25', '2027-12-31']) expect(libraryOn(day, 'danville')[0], day).toContain('is closed on');
+    expect(read('2027-07-05', 12).join(' ')).not.toMatch(/library is open/i);
+    expect(libraryOn('2028-01-17', 'danville')[0]).toMatch(/^<b>We don’t know about /);
+  });
+});
+
+test('knows that the permit counter closes early on the second Thursday', () => {
+  expect(words(townOn('2027-01-14', true)[0])).toContain('7:30 to noon and 1 to 2');
+  expect(words(townOn('2027-01-21', true)[0])).toContain('7:30 to noon and 1 to 4');
 });
 
 test('says so when we have not read a school year', () => {

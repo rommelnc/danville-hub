@@ -1,12 +1,12 @@
 // The front page: what is different now, what you came to do, the next two weeks, and who serves your home.
-import { CALLS, DATES, LIBRARY_CLOSED, MOVED, OFF, SHORT, YEAR } from "./data.js";
+import { CALLS, CLOSED, DATES, MOVED, OFF, SHORT, TREES, YEAR } from "./data.js";
 import { isCounty, ours, state, town } from "./state.js";
 import * as T from "./today.js";
 import { and, capital, icon, receipt, scene, sources, tile } from "./parts.js";
 import { callRow } from "./who.js";
 
 const NUMBERS = "zero one two three four five six seven eight nine ten eleven twelve".split(" ");
-const JOBS = [["#school", "See if there’s school", "pack"], ["#windemere", "My kid is sick", "thermo", "Windemere Ranch for now"], ["#kitchen", "Remodel a kitchen", "kitchen"], ["#who", "Find who to call", "phone"], ["#ask", "Ask something else", "ask"]];
+const JOBS = [["#school", "See if there’s school", "pack"], ["#alamo-elementary", "My kid is sick", "thermo", "Alamo Elementary for now"], ["#kitchen", "Remodel a kitchen", "kitchen"], ["#who", "Find who to call", "phone"], ["#ask", "Ask something else", "ask"]];
 
 /** The big sentence. Each line starts with the tile of the service it is about, and leads to the page that says more. */
 export const sentence = (lines) => lines.map((l, i) => {
@@ -47,7 +47,7 @@ function later(after) {
   const school = OFF.map(([from, to, why]) => ({ from, to, what: `No school: ${why}` }))
     .concat(SHORT.map(([from, to, why, who]) => ({ from, to, what: who === "all" ? why : "Short school days for TK–8", more: who === "all" ? "A short day" : "Parent conferences" })))
     .concat({ from: YEAR.next, what: "First day of school", more: "A short day" });
-  const closed = LIBRARY_CLOSED.map(([from, to]) => ({ from: T.weekday(from) === 0 ? T.add(from, 1) : from, to, what: "Libraries are closed" }));   // closed every Sunday anyway
+  const closed = CLOSED.library.days.map(([from, to]) => ({ from: T.weekday(from) === 0 ? T.add(from, 1) : from, to, what: "Libraries are closed" }));   // closed every Sunday anyway
   const days = new Map();
   for (const e of [...school, ...closed, ...ours(DATES).filter((x) => x.src !== "library")]) {
     if (e.from <= after) continue;
@@ -79,17 +79,22 @@ export function twoWeeks() {
   row("School", state.day >= YEAR.next ? "We haven’t read the next calendar yet" : out ? `Off until ${T.long(back)}.${back === "2027-01-05" ? " Monday the 4th is a teacher work day" : ""}`
     : [offs.length && `Off ${spans(offs)}`, halves.length && `Short days ${spans(halves)}`].filter(Boolean).join(". ") || "On every weekday", (d) => (T.schoolOn(d).state === "unknown" ? "unknown" : school(d)), "calendar");
 
-  // Town, city or county offices
-  if (state.town === "danville" && state.day <= "2027-01-03") row("Town offices", `Closed ${T.short("2026-12-25")} to ${T.short("2027-01-03")}`, (d) => (within(d, "2026-12-25", "2027-01-03") ? "off" : weekend(d) ? "rest" : ""), "holidays");
-  else if (state.town === "danville") row("Town offices", "We haven’t found their 2027 holidays yet", () => "unknown");
-  else if (state.day <= "2027-01-03") row(isCounty() ? "County offices" : "City offices", "We haven’t found their holiday hours. Call before you go", () => "unknown");
+  // Town, city or county offices. A holiday we have no list for is dashed; the days around it are not.
+  if (state.town === "danville") {
+    const closed = soon(CLOSED.town.days), doubts = days.filter((d) => !weekend(d) && T.sure("town", d) === "unsure");
+    row("Town offices", [closed.length && `Closed ${spans(closed)}`, doubts.length && `We don’t know about ${and(doubts.map(T.short))}, a holiday`].filter(Boolean).join(". ") || "Usual hours",
+      (d) => (T.sure("town", d) === "closed" ? "off" : weekend(d) ? "rest" : doubts.includes(d) ? "unknown" : ""), closed.length ? "holidays" : "townhall");
+  } else {
+    const doubts = days.filter((d) => !weekend(d) && (T.holiday(d) || within(d, "2026-12-24", "2027-01-01")));
+    if (doubts.length) row(isCounty() ? "County offices" : "City offices", "We haven’t found their holiday hours. Call before you go", (d) => (doubts.includes(d) ? "unknown" : weekend(d) ? "rest" : ""));
+  }
 
-  const shut = soon(LIBRARY_CLOSED).filter(([a, z]) => a !== z || T.weekday(a) !== 0), early = within("2026-12-31", state.day, end);
-  row("Libraries", [shut.length && `Closed ${spans(shut)}`, early && `Close at 5 on ${T.short("2026-12-31")}`].filter(Boolean).join(". ") || "Usual hours",
-    (d) => (LIBRARY_CLOSED.some(([a, z]) => within(d, a, z)) ? "off" : d === "2026-12-31" ? "half" : T.weekday(d) === 0 ? "rest" : ""), "library");
+  const { days: shutDays, early } = CLOSED.library, shut = soon(shutDays).filter(([a, z]) => a !== z || T.weekday(a) !== 0), half = days.find((d) => early[d]);
+  row("Libraries", [shut.length && `Closed ${spans(shut)}`, half && `Close at ${early[half] - 12} on ${T.short(half)}`].filter(Boolean).join(". ") || "Usual hours",
+    (d) => (T.sure("library", d) === "closed" ? "off" : early[d] ? "half" : T.weekday(d) === 0 ? "rest" : ""), "library");
 
   // Garbage: your own day once you tell us, otherwise a way to tell us
-  const hauler = state.town === "san-ramon" ? "aci" : "republic", moved = MOVED.filter((d) => days.includes(d)), treeWeek = ["2027-01-04", "2027-01-08"];
+  const hauler = state.town === "san-ramon" ? "aci" : "republic", moved = MOVED.filter((d) => days.includes(d)), treeWeek = TREES;
   if (state.bin) {
     const mine = []; for (let d = state.day; d <= end;) { const p = T.pickup(d, state.bin).day; if (p <= end) mine.push(p); d = T.add(p, 1); }
     row("Garbage", `${capital(and(mine.map((d) => T.say(d, { weekday: "short", month: "short", day: "numeric" }))))}. <button class="textlink" data-bin="0">Change my day</button>`, (d) => (mine.includes(d) ? "yours" : "none"), hauler);

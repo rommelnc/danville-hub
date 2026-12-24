@@ -111,27 +111,34 @@ function wireYear() {
 }
 
 // ---------- One school ----------
-export function pageWindemere() {
-  const open = T.isSchool(state.day) && state.hour >= 7.5 && state.hour < 15.5;
-  const next = T.isSchool(state.day) && state.hour < 7.5 ? state.day : T.nextSchoolDay(state.day), mail = "WRAttend@srvusd.net";
-  const look = [["Grades and schedules", "Infinite Campus", "campus", "Sign in"], ["Messages from teachers", "ParentSquare", "square", "Sign in"], ["Flyers and activities", "Peachjar", "peachjar", "Open"], ["Lunch menus", "School district", "menus", "Open"]];
-  return { title: "Sick day at Windemere Ranch", body: scene("low", "#school", `
+// The sample is the first of the district's 36 schools in the alphabet. The plan is a page like this for each one.
+const VOICEMAIL = "(925) 855-7598", OFFICE = "(925) 855-4800", MAIL = "AlamoAttendance@srvusd.net";
+// When each grade gets out. Two times: half the class starts early, and half late.
+const GRADES = ["TK", "Kinder", "1st", "2nd to 5th"];
+const BELLS = [["Most days", "11:30", "11:30 or 12:30", "1:50 or 2:30", "2:30"], ["Wednesdays", "11:30", "11:30", "12:50", "12:50"], ["Short days", "10:30 or noon", "10:30", "Noon", "Noon"]];
+function bells() {
+  const { state: s } = T.schoolOn(state.day), now = s === "short" ? "Short days" : s !== "on" ? "" : T.weekday(state.day) === 3 ? "Wednesdays" : "Most days";
+  return `<div class="bells">${BELLS.map(([name, ...outs]) => `<section${name === now ? ' class="now"' : ""}><h3>${name}${name === now ? " <span>Today</span>" : ""}</h3>
+    <dl>${outs.map((time, i) => `<div><dt>${GRADES[i]}</dt><dd>${time.replace(/ or (.*)/, "<small>or $1</small>")}</dd></div>`).join("")}</dl></section>`).join("")}</div>`;
+}
+export function pageOneSchool() {
+  const look = [["Grades and schedules", "Infinite Campus", "campus", "Sign in"], ["Messages from teachers", "ParentSquare", "square", "Sign in"], ["Lunch menus", "School district", "menus", "Open"]];
+  return { title: "Sick day at Alamo Elementary", body: scene("low", "#school", `
       ${crumb("#school", "School")}
-      <p class="when">Windemere Ranch Middle School</p>
-      <div class="say"><h1><b>Kid sick?</b> Call or write <b>by 9:30</b>.</h1> <p>Do it every day they’re out.</p></div>
-      <div class="ring">${open ? "" : `<a class="big" href="mailto:${mail}">${icon("mail")}<span>Email the office now</span></a>`}
-        <a class="big${open ? "" : " second"}" href="${dial("(925) 479-7470")}" aria-label="Call the attendance office, (925) 479-7470">${icon("phone")}<span class="num">(925) 479-7470</span></a>
-        <p class="state${open ? "" : " shut"}">${open ? "The attendance office is open now, until 3:30" : `The attendance office opens ${T.when(next, state.day)} at 7:30`}</p></div>
-      ${sources(["windemere"])}`, "thermo") + `
+      <p class="when">Alamo Elementary School</p>
+      <div class="say"><h1><b>Kid sick?</b> Leave the school <b>a message</b>.</h1> <p><b>Say why</b>, or the day counts as <b>unexcused</b>.</p></div>
+      <div class="ring"><a class="big" href="${dial(VOICEMAIL)}" aria-label="Call the attendance line, ${VOICEMAIL}">${icon("phone")}<span class="num">${VOICEMAIL}</span></a>
+        <a class="big second" href="mailto:${MAIL}">${icon("mail")}<span>Email instead</span></a>
+        <p class="state">It’s voicemail, so any hour works</p></div>
+      ${sources(["alamo", "alamobells"])}`, "thermo") + `
     <section class="band"><div class="wrap split even">
       <div class="call"><h2>Have this ready</h2>
-        <ul class="bullets"><li>Your kid’s full name and student ID</li><li>The reason, and the day they’re out</li><li>Your name, and how you’re related</li></ul>
-        <p>Rather write? Email <a href="mailto:${mail}">${mail}</a>, use the Infinite Campus parent portal, or send a signed note. Students can’t call for themselves.</p>
-        <dl class="hours"><dt>Attendance</dt><dd>Weekdays 7:30 to 3:30</dd><dt>Front office</dt><dd>${phone("(925) 479-7400")}, 7:30 to 4</dd><dt>Address</dt><dd>11611 East Branch Parkway, San Ramon 94582</dd></dl></div>
-      <div class="flow"><h2>What happens next</h2><ol class="route">
-          <li><span class="stop">1</span><div><h3>Call or write by 9:30</h3><p>One message covers one day. If they’re out tomorrow, do it again.</p></div></li>
-          <li><span class="stop">2</span><div><h3>If you don’t, the school calls you at 10</h3><p>It’s a recorded call that says your kid was marked absent.</p></div></li>
-          <li><span class="stop">3</span><div><h3>Clear it within 48 hours</h3><p>After that, it goes on record as a “cut,” as if your kid had skipped class.</p></div></li></ol>${receipt("windemere")}</div>
+        <ul class="bullets"><li>Your kid’s name, and their teacher’s</li><li>The day they’re out, and why</li><li>Your name, how you’re related, and your phone number</li></ul>
+        <p>Rather write? Email the same things to <a href="mailto:${MAIL}">${MAIL}</a>.</p>
+        ${unknown("The school’s page doesn’t say by what time. If it’s late in the morning, call the office too.")}
+        <dl class="hours"><dt>Office</dt><dd>${phone(OFFICE)}, weekdays 7:30 to 4</dd><dt>Address</dt><dd>100 Wilson Road, Alamo 94507</dd></dl></div>
+      <div class="flow"><h2>When school lets out</h2>${bells()}
+        <p class="small soft">Two times? In kindergarten and 1st grade, half the class starts early and half starts late, and the teacher says which half is yours. In TK, noon is for the afternoon class. The school calls a short day a “minimum day.”</p>${receipt("alamobells")}</div>
     </div></section>
     <section class="band"><div class="wrap split"><div><h2>Where do I look for…</h2>
         ${unknown("Another school? This preview has one sample page. The plan is a page like this for each of the district’s 36 schools.")}</div>

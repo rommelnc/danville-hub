@@ -6,7 +6,7 @@ import * as T from "./today.js";
 import { $, $$, NAV, draw, esc, foot, icon, out } from "./parts.js";
 import { pageHome, sentence, twoWeeks } from "./home.js";
 import { drawKitchen, pageKitchen } from "./kitchen.js";
-import { askDay, pageSchool, pageWindemere } from "./school.js";
+import { askDay, pageOneSchool, pageSchool } from "./school.js";
 import { pageWho } from "./who.js";
 import { pageAsk, search, searchSheet } from "./search.js";
 import { drawKept, pageAbout } from "./about.js";
@@ -26,7 +26,7 @@ darkDevice.addEventListener("change", light);
 new MutationObserver(() => { const now = root.dataset.theme ?? ""; if (now !== (state.theme || host)) { host = now; light(); } }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
 
 // ---------- Pages ----------
-const PAGES = { today: pageHome, kitchen: pageKitchen, school: pageSchool, windemere: pageWindemere, who: pageWho, ask: pageAsk, about: pageAbout };
+const PAGES = { today: pageHome, kitchen: pageKitchen, school: pageSchool, "alamo-elementary": pageOneSchool, who: pageWho, ask: pageAsk, about: pageAbout };
 function where() {
   const hash = location.hash.slice(1), name = Object.keys(PAGES).find((p) => hash === p || hash.startsWith(p + "-")) ?? "today";
   return { name, rest: hash.slice(name.length + 1) };
@@ -199,5 +199,5 @@ document.addEventListener("change", (e) => {
 });
 $("[data-skip]").addEventListener("click", headline);
 
-draw($("#tiles"), "art/tiles.svg");
+for (const name of ["tiles", "icons"]) draw($(`#${name}`), `art/${name}.svg`);
 render();

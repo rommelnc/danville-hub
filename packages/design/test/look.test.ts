@@ -2,7 +2,9 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { describe, expect, test } from 'vitest';
-import { CALLS, DATES, QUESTIONS, SOURCES, TOWNS } from '../preview/data.js';
+import { CALLS, CHECKED, DATES, QUESTIONS, SOURCES, TOWNS } from '../preview/data.js';
+import { stale } from '../preview/parts.js';
+import { add } from '../preview/today.js';
 
 const file = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url));
 const css = file('tokens.css').toString();
@@ -65,9 +67,14 @@ describe('contrast', () => {
     expect(contrast('#0f2018', colors['poppy'] ?? ''), 'ink on orange').toBeGreaterThan(4.5);
   });
 
-  test('a device set to dark gets the same colors as someone who picks dark', () => {
-    expect(rule(':root:not([data-theme])')).toEqual(night);
-    expect(rule(':root:not([data-theme])[data-sky="dusk"]')).toEqual(rule(':root[data-theme="dark"][data-sky="dusk"]'));
+  test('a device set to dark gets the same rules as someone who picks dark', () => {
+    const inside = (selector: string) => {
+      const start = css.indexOf(`${selector} {`);
+      expect(start, `${selector} is in tokens.css`).toBeGreaterThan(-1);
+      return css.slice(css.indexOf('{', start) + 1, css.indexOf('}', start)).replace(/\s+/g, ' ').trim();
+    };
+    expect(inside(':root:not([data-theme])')).toBe(inside(':root[data-theme="dark"]'));
+    expect(inside(':root:not([data-theme])[data-sky="dusk"]')).toBe(inside(':root[data-theme="dark"][data-sky="dusk"]'));
   });
 });
 
@@ -92,6 +99,17 @@ test('every fact names a source that is there', () => {
   const facts = [...CALLS, ...DATES, ...QUESTIONS].filter((fact) => !fact.unknown);
   const loose = facts.filter((fact) => [fact.src].flat().some((key) => !SOURCES[key]?.[1]?.startsWith('https://')));
   expect(loose).toEqual([]);
+});
+
+test('a phone number is the same everywhere it is written', () => {
+  const written = (item: object) => JSON.stringify(item).match(/\(?\b\d{3}\)?[ -]\d{3}-\d{4}\b/g) ?? [];
+  const listed = new Set([...CALLS.flatMap(written), '(925) 314-3333']);   // the town’s inspection line is only in the guide
+  expect([...QUESTIONS, ...DATES].flatMap(written).filter((number) => !listed.has(number))).toEqual([]);
+});
+
+test('a page says so when its facts were last checked more than 90 days ago', () => {
+  expect(stale(add(CHECKED, 90))).toBe('');
+  expect(stale(add(CHECKED, 91))).toContain('class="unknown"');
 });
 
 test('the first page stays under 150 KB', () => {

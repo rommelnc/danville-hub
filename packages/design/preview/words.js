@@ -4,7 +4,7 @@
 // and words so general that they can’t make a match on their own ("post office" is not the town office).
 const SMALL = new Set("a about after all an and any anything are ask at be been by can come comes coming could did do does for from get gets getting give go goes going had has have having hello help here hi how i if in info information into is it its just kid kids child children know like look looking me my near need needs new not now of old on or our please put question rid should so some someone somewhere son daughter tell thank thanks that the their them there these they thing things this those to today tomorrow tonight up us want was we were what whats when where wheres which who whom whos why will with would yes yesterday you your".split(" "));
 const SOFT = new Set("again back day days first last late next no off out over still yet".split(" "));
-const GENERAL = new Set("address building card center city community county district high home hour hours house license line number numbers office offices open people phone public report school service services station street time town valley".split(" ").map((w) => stem(w)));
+const GENERAL = new Set("address building card center city community county district early high home hour hours house license line morning night number numbers office offices open people phone public report saturday school service services station street sunday time town valley weekend weekends".split(" ").map((w) => stem(w)));
 
 const clean = (text) => text.toLowerCase().replace(/pg ?(&|and) ?e\b/g, "pge").normalize("NFD").replace(/[\u0300-\u036f’']/g, "");
 export const split = (text) => clean(text).split(/[^a-z0-9&]+/).filter(Boolean);
@@ -57,9 +57,10 @@ export function find(items, text, { typing = false } = {}) {
   }
   const scored = items.map((item) => {
     const s = words.map((w, i) => has(item, w, i)), { title, also } = wordsOf(item);
-    return { item, found: s.filter(Boolean).length, strong: words.some((w, i) => s[i] && !GENERAL.has(stem(w))), total: s.reduce((x, y) => x + y, 0) + soft.filter((w) => title.has(stem(w)) || also.has(stem(w))).length };
+    const strong = words.some((w, i) => s[i] && !GENERAL.has(stem(w)));   // "this weekend" says nothing about building noise, though the item lists the word
+    return { item, found: s.filter(Boolean).length, strong, fits: strong || s.includes(3), total: s.reduce((x, y) => x + y, 0) + soft.filter((w) => title.has(stem(w)) || also.has(stem(w))).length };
   });
-  const sure = scored.some((x) => x.found === words.length), enough = sure ? words.length : Math.ceil(words.length / 2);
-  const kept = scored.filter((x) => x.found >= enough && x.found && (sure || x.strong)).sort((x, y) => y.found - x.found || y.total - x.total || !!y.item.front - !!x.item.front);
+  const sure = scored.some((x) => x.found === words.length && x.fits), enough = sure ? words.length : Math.ceil(words.length / 2);
+  const kept = scored.filter((x) => x.found >= enough && (sure ? x.fits : x.strong)).sort((x, y) => y.found - x.found || y.total - x.total || !!y.item.front - !!x.item.front);
   return { items: kept.map((x) => x.item), totals: kept.map((x) => x.total), sure, fixed, words: words.length + soft.length };
 }

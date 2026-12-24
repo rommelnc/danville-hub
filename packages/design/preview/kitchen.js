@@ -1,4 +1,5 @@
 // The permit guide: say what is changing, see what it costs, how long it takes and what to do, in order.
+import { CLOSED, PRICE } from "./data.js";
 import { state, town } from "./state.js";
 import * as T from "./today.js";
 import { $, and, capital, crumb, dial, icon, out, phone, receipt, scene, sources, unknown } from "./parts.js";
@@ -21,17 +22,17 @@ function project() {
   const full = changed.length > 0, sewer = has("move") || has("bigger"), structure = has("walls") || has("bigger"), bigger = has("bigger");
   const least = (sewer ? 2 : 0) + (bigger ? 3 : 1), most = (sewer ? 5 : 0) + (bigger ? 3 : 2);
   const offices = ["town", sewer && "sewer district", bigger && "fire district", bigger && "school district", has("hoa") && "your HOA"].filter(Boolean);
-  return { has, changed, full, sewer, structure, bigger, least, most, weeks: sewer ? `${least}\u00a0to\u00a0${most}\u00a0weeks` : `Up to ${most}\u00a0weeks`, price: structure ? "By value" : "$797", offices };
+  return { has, changed, full, sewer, structure, bigger, least, most, weeks: sewer ? `${least}\u00a0to\u00a0${most}\u00a0weeks` : `Up to ${most}\u00a0weeks`, price: structure ? "By value" : PRICE, offices };
 }
 
 /** The town's winter closing: "soon" from two weeks before, "now" while it lasts. */
-const [FROM, TO] = ["2026-12-25", "2027-01-03"];
+const [FROM, TO] = CLOSED.town.days[0];
 const closing = () => (state.day < T.add(FROM, -14) || state.day > TO ? "" : state.day < FROM ? "soon" : "now");
 
 const headline = () => {
   const k = project(), back = T.long(T.add(TO, 1));
   const shut = { soon: ` <p>The permit counter <b>closes ${T.when(FROM, state.day)} until ${back}</b>.</p>`, now: ` <p>The permit counter is <b>closed until ${T.when(T.add(TO, 1), state.day)}</b>.</p>` }[closing()] ?? "";
-  if (!k.full) return `<h1>Yes, <b>a kitchen remodel needs a permit</b> in Danville.</h1> <p>If nothing moves, it costs <b>$797</b>, plus small fees.</p> <p>The town’s review takes <b>up to 2 weeks</b>.</p>${shut}`;
+  if (!k.full) return `<h1>Yes, <b>a kitchen remodel needs a permit</b> in Danville.</h1> <p>If nothing moves, it costs <b>${PRICE}</b>, plus small fees.</p> <p>The town’s review takes <b>up to 2 weeks</b>.</p>${shut}`;
   return `<h1>Your kitchen needs <b>a permit and full plans</b>.</h1> ${k.sewer ? "<p><b>The sewer district goes first</b>.</p> " : ""}<p>Reviews take <b>${k.weeks.replace("Up", "up")}</b>, or more.</p>${shut}`;
 };
 
@@ -41,7 +42,7 @@ const verdict = () => {
     <p>${k.full ? `Because of ${and(k.changed.map((c) => c[2]))}.` : "Everything stays where it is. The town calls that “like-for-like.”"}</p>
     <dl class="sums">
       <div><dt>Permit</dt><dd>${k.price}</dd><dd class="note">${k.structure ? "When the structure changes, the price follows the value of the work" : "Plus small fees, about $70 on a $50,000 kitchen"}</dd></div>
-      <div><dt>Reviews</dt><dd>${k.weeks}</dd><dd class="note">${k.sewer ? "Or more. We added up what each office says, and the sewer district is the slow one" : "5 or 10 working days, depending on the work. More if they ask for changes"}</dd></div>
+      <div><dt>Reviews</dt><dd>${k.weeks}</dd><dd class="note">${k.sewer ? "Or more. We added up what each office says, and the sewer district is the slow one" : "5 or 10 working days, once you’ve paid the first bill. More if they ask for changes"}</dd></div>
       <div><dt>Offices</dt><dd>${k.offices.length}</dd><dd class="note">${capital(and(k.offices))}</dd></div>
     </dl>`;
 };
@@ -58,11 +59,11 @@ function lanes() {
 /** What to ask on the phone. Where the town's own pages disagree, the question says so. */
 function questions() {
   const k = project(), list = [];
-  if (!k.full) return ["Nothing moves in my kitchen. Does that count as like-for-like?", "What does the whole bill come to, with the smaller fees?"];
+  if (!k.full) return ["Nothing moves in my kitchen. Does that count as like-for-like?", "What does the whole bill come to, with the review and the smaller fees?"];
   list.push(`I’m ${and(k.changed.map((c) => c[3]))}. Which plans do you need from me?`);
   if (!k.bigger) list.push(`Page 1 of your checklist marks plot, landscape and structural plans for every remodel. Page 2 says some are only for certain work. Do I need them if I stay inside my walls${k.structure ? "" : " and keep the structure"}?`);
   if (k.has("move") && !k.bigger) list.push("Your permit page says a moved sink needs the sewer district’s stamp first. Your checklist says that’s for additions only. Which is right for me?");
-  if (k.structure) list.push("How will you work out my permit price?");
+  list.push(k.structure ? "How will you work out my permit price?" : `Does the ${PRICE} cover the review of my plans?`);
   return list;
 }
 
@@ -73,7 +74,7 @@ function steps() {
   const go = (key, words, more = "") => `<p class="do">${out(key, words + icon("out"), "btn")}${more}</p>`;
   const step = (id, title, who, facts, body, src, maybe) => list.push({ id, title, who, facts: facts.join(""), body, src, maybe });
 
-  step("call", "Call the town before you pay for anything", "Town of Danville, Building", pause === "now" ? [fact(`Closed until ${T.when(T.add(TO, 1), state.day)}`)] : [fact("Mon to Thu 7:30 to noon and 1 to 4"), fact("Fri 7:30 to 1"), pause ? fact(`Closed ${T.short(FROM)} to ${T.short(TO)}`) : ""],
+  step("call", "Call the town before you pay for anything", "Town of Danville, Building", pause === "now" ? [fact(`Closed until ${T.when(T.add(TO, 1), state.day)}`)] : [fact("Mon to Thu 7:30 to noon and 1 to 4"), fact("Fri 7:30 to 1"), fact("Closes at 2 on the second Thursday of the month"), pause ? fact(`Closed ${T.short(FROM)} to ${T.short(TO)}`) : ""],
     `<p>One call can save you a round of drawings. Ask them:</p><ul class="speech" id="questions">${questions().map((q) => `<li>${q}</li>`).join("")}</ul>
      <p class="do"><a class="btn" href="${dial(TOWN_DESK)}">${icon("phone")}${TOWN_DESK}</a><button class="btn quiet" data-copy="#questions">${icon("copy")}<span>Copy the questions</span></button></p>`, ["permits", ...(pause ? ["holidays"] : [])]);
   if (k.has("hoa")) step("hoa", "Ask your HOA for its rules", "Your HOA", [fact("Your HOA sets the time", true)],
@@ -86,19 +87,23 @@ function steps() {
     `<p>${k.has("move") ? "The town’s permit page says a sink or dishwasher that moves needs this stamp <b>before</b> they take your application." : "A bigger house needs this stamp <b>before</b> the town takes your application."} It’s the slowest office. They may charge a fee of their own, and they’ll contact you if so.</p>
      ${k.has("move") && !k.bigger ? unknown("The town’s checklist says something else: a stamp for additions only. Get their answer when you call.") : ""}
      <p>Drop off or mail your plans to 5019 Imhoff Place, Martinez 94553. The counter is open weekdays, 8 to 4.</p>${go("centralsan", "See what they need", `<a class="btn quiet" href="${dial("(925) 229-7371")}">${icon("phone")}(925) 229-7371</a>`)}`, ["centralsan", "sanphones", "permits", ...(k.bigger ? [] : ["full"])]);
-  step("apply", "Apply to the town", "Town of Danville, Building", [fact("Up to 5 or 10 working days, depending on the work"), fact("Online or in person")],
+  step("apply", "Apply to the town", "Town of Danville, Building", [fact("Online or in person"), fact("They aim to look it over in 3 working days")],
     `<p>If you have a contractor, let them apply. The town’s own form tells owners they can protect themselves that way. ${out("license", "Check their license")} first.</p>
      <p>Online, you make an account${k.full ? "" : " and choose “Interior Remodels”"}. In person, go to 500 La Gonda Way when someone can check plans: Monday to Thursday 8 to 11:30 and 1 to 3:30, Friday 8 to noon.</p>
-     <p>If they ask for changes, you have 180 days to answer.</p>${go("portal", "Apply online")}`, ["process", "permits", "owner"]);
+     ${go("portal", "Apply online")}`, ["process", "permits", "owner"]);
+  step("bill", "Pay the first bill, so the review can start", "You", [fact(k.structure ? "Priced by the value of the work" : `${PRICE}, plus small fees`), fact("Then 5 or 10 working days, depending on the work")],
+    `<p>Once they’ve looked it over, the town works out the fees. Nothing else happens until you pay. If the review asks for changes, you have 180 days to answer.</p>
+     <p>${k.structure ? `The ${PRICE} price is only for kitchens where the structure stays the same.` : "That’s the town’s set price for a kitchen where the structure stays the same."} The small fees are for paperwork, planning and the state. On a $50,000 kitchen they come to about $70, plus $1 for each page. Paying by credit card adds 2.99%.</p>
+     ${k.structure ? "" : unknown(`The town’s fee list doesn’t say whether the ${PRICE} covers the review, or how much of it comes first. Ask when you call.`)}`, ["process", "fees"]);
   if (k.bigger) {
     step("fire", "Get the fire district’s approval", "San Ramon Valley Fire", [fact("About 3 weeks"), fact("Online")],
       `<p>Every addition needs it before the town can issue the permit. You don’t need it to apply, so do this while the town reads your plans.</p>${go("fire", "Send them your plans")}`, ["fire", "full"]);
     step("fee", "Pay the school fee if you add more than 500 square feet", "School district", [fact("$5.17 a square foot"), fact("Check or cash")],
       `<p>By appointment, weekdays 8 to 3: ${phone("(925) 552-2944")}. The town fills in its part of the form first.</p>`, ["schoolfee"], true);
   }
-  step("pay", "Pay and pick up the permit", "Town of Danville, Building", [fact(k.structure ? "Priced by the value of the work" : "$797, plus small fees")],
-    `<p>${k.structure ? "The $797 price is only for kitchens where the structure stays the same. The town works out yours after its first review." : "That’s the town’s set price for a kitchen where the structure stays the same."} Starting without a permit can cost another $244 to $1,000.</p>
-     <p>The small fees are for paperwork, planning and the state. On a $50,000 kitchen they come to about $70, plus $1 for each page. Paying by credit card adds 2.99%.</p>`, ["fees", "permits"]);
+  step("pay", "Sign the permit and pay what’s left", "You", [fact("Within 180 days of the approval")],
+    `<p>Now the permit is yours, and work can start. If you leave it longer than 180 days, it runs out and you lose what you paid.</p>
+     <p>Starting without a permit can cost another $244 to $1,000.</p>`, ["process", "fees"]);
   step("build", "Build", "You and your contractor", [fact("Weekdays 7:30 to 7"), fact("Weekends and holidays 9 to 7")],
     `<p>You have 365 days from the day the permit is issued to finish the work.</p>`, ["permits", "process"]);
   const looks = [(k.has("move") || k.bigger) && "Rough plumbing, code 602", k.has("gas") && "Gas test, code 603", (k.has("outlets") || k.has("island") || k.bigger) && "Rough electric, code 404", k.structure && "Frame, code 310, and insulation, code 311"].filter(Boolean);

@@ -12,6 +12,7 @@
 </head>
 <body>
 <div id="tiles" hidden></div>
+<div id="icons" hidden></div>
 <button class="skip" data-skip>Skip to the answer</button>
 <div class="pv" role="region" aria-label="Preview controls">
   <b>Design preview</b>
@@ -20,7 +21,7 @@
 </div>
 <main id="page"></main>
 <div id="foot"></div>
-<div class="dock"><button data-open="search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search or ask</button><button data-open="menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button></div>
+<div class="dock"><button data-open="search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-search"/></svg>Search or ask</button><button data-open="menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-menu"/></svg>Menu</button></div>
 <div class="live" id="live" hidden></div>
 <dialog class="sheet" id="search" aria-label="Search or ask"></dialog>
 <dialog class="places" id="places" aria-label="Choose your town"></dialog>
