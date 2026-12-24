@@ -1,0 +1,396 @@
+# The pages behind facts.yaml: each school's own site, and files it links to. Read one page every five seconds.
+alamo-elementary-home:
+  title: "Alamo Elementary School"
+  publisher: "Alamo Elementary School"
+  url: https://ales.srvusd.net/
+  official: true
+alamo-elementary-absences:
+  title: "Attendance Information"
+  publisher: "Alamo Elementary School"
+  url: https://ales.srvusd.net/School-Info/School-Resources/Attendance-Information/
+  official: true
+alamo-elementary-bells:
+  title: "Daily Bell Schedule"
+  publisher: "Alamo Elementary School"
+  url: https://ales.srvusd.net/School-Info/About-Us/Daily-Bell-Schedule/
+  official: true
+bella-vista-elementary-home:
+  title: "Bella Vista Elementary School"
+  publisher: "Bella Vista Elementary School"
+  url: https://bves.srvusd.net/
+  official: true
+bella-vista-elementary-absences:
+  title: "Attendance Guidelines and Procedures"
+  publisher: "Bella Vista Elementary School"
+  url: https://bves.srvusd.net/School-Info/School-Resources/Attendance-Guidelines-and-Procedures/
+  official: true
+bollinger-canyon-elementary-home:
+  title: "Bollinger Canyon Elementary School"
+  publisher: "Bollinger Canyon Elementary School"
+  url: https://bces.srvusd.net/
+  official: true
+bollinger-canyon-elementary-absences:
+  title: "Attendance Line"
+  publisher: "Bollinger Canyon Elementary School"
+  url: https://bces.srvusd.net/School-Info/School-Resources/Attendance-Line-925-242-3299/
+  official: true
+country-club-elementary-home:
+  title: "Country Club Elementary School"
+  publisher: "Country Club Elementary School"
+  url: https://cces.srvusd.net/
+  official: true
+country-club-elementary-absences:
+  title: "Country Club Attendance Document (PDF)"
+  publisher: "Country Club Elementary School"
+  url: https://d16k74nzx9emoe.cloudfront.net/fb4c2624-5b85-4723-9e67-737b7e80f9f8/Country%20Club%20Attendance%20Document.pdf
+  official: true
+coyote-creek-elementary-home:
+  title: "Coyote Creek Elementary School"
+  publisher: "Coyote Creek Elementary School"
+  url: https://ckes.srvusd.net/
+  official: true
+coyote-creek-elementary-absences:
+  title: "Attendance"
+  publisher: "Coyote Creek Elementary School"
+  url: https://ckes.srvusd.net/School-Info/School-Resources/Attendance/
+  official: true
+creekside-elementary-home:
+  title: "Creekside Elementary School"
+  publisher: "Creekside Elementary School"
+  url: https://cres.srvusd.net/
+  official: true
+golden-view-elementary-home:
+  title: "Golden View Elementary School"
+  publisher: "Golden View Elementary School"
+  url: https://gles.srvusd.net/
+  official: true
+golden-view-elementary-absences:
+  title: "Universal Attendance Messaging (PDF)"
+  publisher: "Golden View Elementary School"
+  url: https://d16k74nzx9emoe.cloudfront.net/905382ed-35bd-4712-9b80-62f0ccf1dcfa.pdf
+  official: true
+green-valley-elementary-home:
+  title: "Green Valley Elementary School"
+  publisher: "Green Valley Elementary School"
+  url: https://gves.srvusd.net/
+  official: true
+green-valley-elementary-absences:
+  title: "Attendance Reporting"
+  publisher: "Green Valley Elementary School"
+  url: https://gves.srvusd.net/School-Info/Resources/Attendance-Reporting/
+  official: true
+greenbrook-elementary-home:
+  title: "Greenbrook Elementary School"
+  publisher: "Greenbrook Elementary School"
+  url: https://gbes.srvusd.net/
+  official: true
+hidden-hills-elementary-home:
+  title: "Hidden Hills Elementary School"
+  publisher: "Hidden Hills Elementary School"
+  url: https://hhes.srvusd.net/
+  official: true
+hidden-hills-elementary-absences:
+  title: "Attendance Policy"
+  publisher: "Hidden Hills Elementary School"
+  url: https://hhes.srvusd.net/School-Info/School-Resources/Attendance-Policy/
+  official: true
+john-baldwin-elementary-home:
+  title: "John Baldwin Elementary School"
+  publisher: "John Baldwin Elementary School"
+  url: https://jbes.srvusd.net/
+  official: true
+john-baldwin-elementary-absences:
+  title: "Attendance"
+  publisher: "John Baldwin Elementary School"
+  url: https://jbes.srvusd.net/School-Info/School-Resources/Attendance/
+  official: true
+john-baldwin-elementary-reporting:
+  title: "Reporting an Absence"
+  publisher: "John Baldwin Elementary School"
+  url: https://jbes.srvusd.net/School-Info/School-Resources/Attendance/Reporting-an-Absence/
+  official: true
+live-oak-elementary-home:
+  title: "Live Oak Elementary School"
+  publisher: "Live Oak Elementary School"
+  url: https://loes.srvusd.net/
+  official: true
+live-oak-elementary-absences:
+  title: "Attendance Policy"
+  publisher: "Live Oak Elementary School"
+  url: https://loes.srvusd.net/School-Info/School-Resources/Attendance-Policy/
+  official: true
+montair-elementary-home:
+  title: "Montair Elementary School"
+  publisher: "Montair Elementary School"
+  url: https://mtes.srvusd.net/
+  official: true
+montair-elementary-absences:
+  title: "Contact Us"
+  publisher: "Montair Elementary School"
+  url: https://mtes.srvusd.net/School-Info/About-Us/Contact-Us/
+  official: true
+montevideo-elementary-home:
+  title: "Montevideo Elementary School"
+  publisher: "Montevideo Elementary School"
+  url: https://moes.srvusd.net/
+  official: true
+montevideo-elementary-absences:
+  title: "Montevideo Student Family Handbook 2026-27 (PDF)"
+  publisher: "Montevideo Elementary School"
+  url: https://d16k74nzx9emoe.cloudfront.net/965aed7b-08bd-4436-935c-d461009f495c/Montevideo%20Student%20Family%20Handbook%2026_27.pdf
+  official: true
+neil-armstrong-elementary-home:
+  title: "Neil Armstrong Elementary School"
+  publisher: "Neil Armstrong Elementary School"
+  url: https://naes.srvusd.net/
+  official: true
+neil-armstrong-elementary-absences:
+  title: "Attendance Guidelines and Procedures"
+  publisher: "Neil Armstrong Elementary School"
+  url: https://naes.srvusd.net/School-Info/School-Resources/Attendance-Guidelines-and-Procedures/
+  official: true
+quail-run-elementary-home:
+  title: "Quail Run Elementary School"
+  publisher: "Quail Run Elementary School"
+  url: https://qres.srvusd.net/
+  official: true
+quail-run-elementary-absences:
+  title: "Attendance Guidelines and Procedures"
+  publisher: "Quail Run Elementary School"
+  url: https://qres.srvusd.net/School-Info/School-Resources/Attendance-Guidelines-and-Procedures/
+  official: true
+rancho-romero-elementary-home:
+  title: "Rancho Romero Elementary School"
+  publisher: "Rancho Romero Elementary School"
+  url: https://rres.srvusd.net/
+  official: true
+rancho-romero-elementary-absences:
+  title: "Attendance Procedures"
+  publisher: "Rancho Romero Elementary School"
+  url: https://rres.srvusd.net/School-Info/School-Resources/Attendance-Procedures/
+  official: true
+sycamore-valley-elementary-home:
+  title: "Sycamore Valley Elementary School"
+  publisher: "Sycamore Valley Elementary School"
+  url: https://syes.srvusd.net/
+  official: true
+sycamore-valley-elementary-absences:
+  title: "Attendance"
+  publisher: "Sycamore Valley Elementary School"
+  url: https://syes.srvusd.net/School-Info/School-Resources/Attendance/
+  official: true
+sycamore-valley-elementary-bells:
+  title: "Bell Schedule 2026-27 (PDF)"
+  publisher: "Sycamore Valley Elementary School"
+  url: https://d16k74nzx9emoe.cloudfront.net/eff58e15-9aa6-4bec-a09d-7e4b1a97bb23/26-27%20Bell%20Schedule%20TK%20-%205th.pdf
+  official: true
+tassajara-hills-elementary-home:
+  title: "Tassajara Hills Elementary School"
+  publisher: "Tassajara Hills Elementary School"
+  url: https://thes.srvusd.net/
+  official: true
+twin-creeks-elementary-home:
+  title: "Twin Creeks Elementary School"
+  publisher: "Twin Creeks Elementary School"
+  url: https://tces.srvusd.net/
+  official: true
+twin-creeks-elementary-absences:
+  title: "Attendance Guidelines and Procedures"
+  publisher: "Twin Creeks Elementary School"
+  url: https://tces.srvusd.net/School-Info/School-Resources/Attendance-Guidelines-and-Procedures/
+  official: true
+vista-grande-elementary-home:
+  title: "Vista Grande Elementary School"
+  publisher: "Vista Grande Elementary School"
+  url: https://vges.srvusd.net/
+  official: true
+walt-disney-elementary-home:
+  title: "Walt Disney Elementary School"
+  publisher: "Walt Disney Elementary School"
+  url: https://wdes.srvusd.net/
+  official: true
+walt-disney-elementary-absences:
+  title: "Attendance Policy"
+  publisher: "Walt Disney Elementary School"
+  url: https://wdes.srvusd.net/School-Info/School-Resources/Attendance-Policy/
+  official: true
+walt-disney-elementary-bells:
+  title: "Bell Schedule 2026-27, grades 1 to 5 (PDF)"
+  publisher: "Walt Disney Elementary School"
+  url: https://d16k74nzx9emoe.cloudfront.net/d03f46dc-2870-4261-a2ba-7b1c3cf796e5/2026-27%20WD%201-5%20%20%20Bell%20Schedule.pdf
+  official: true
+walt-disney-elementary-bells-tk-k:
+  title: "Bell Schedule 2026-27, TK and kindergarten (PDF)"
+  publisher: "Walt Disney Elementary School"
+  url: https://d16k74nzx9emoe.cloudfront.net/7600082e-de0f-4dd2-91bf-8ee71eb57c45/2026-27%20%20TK%20and%20Kindergarten%20Bell%20Schedule.pdf
+  official: true
+charlotte-wood-middle-home:
+  title: "Charlotte Wood Middle School"
+  publisher: "Charlotte Wood Middle School"
+  url: https://cwms.srvusd.net/
+  official: true
+charlotte-wood-middle-absences:
+  title: "Report An Absence"
+  publisher: "Charlotte Wood Middle School"
+  url: https://cwms.srvusd.net/School-Info/School-Resources/Report-An-Absence/
+  official: true
+charlotte-wood-middle-bells:
+  title: "Leaving Early/Tardies"
+  publisher: "Charlotte Wood Middle School"
+  url: https://cwms.srvusd.net/School-Info/School-Resources/Report-An-Absence/Leaving-EarlyTardies/
+  official: true
+diablo-vista-middle-home:
+  title: "Diablo Vista Middle School"
+  publisher: "Diablo Vista Middle School"
+  url: https://dvms.srvusd.net/
+  official: true
+diablo-vista-middle-absences:
+  title: "Report an absence"
+  publisher: "Diablo Vista Middle School"
+  url: https://dvms.srvusd.net/School-Info/School-Resources/Report-an-absence/
+  official: true
+diablo-vista-middle-policy:
+  title: "DVMS Attendance Policy"
+  publisher: "Diablo Vista Middle School"
+  url: https://dvms.srvusd.net/School-Info/School-Resources/DVMS-Attendance-Policy/
+  official: true
+gale-ranch-middle-home:
+  title: "Gale Ranch Middle School"
+  publisher: "Gale Ranch Middle School"
+  url: https://grms.srvusd.net/
+  official: true
+gale-ranch-middle-absences:
+  title: "Attendance & Independent Study"
+  publisher: "Gale Ranch Middle School"
+  url: https://grms.srvusd.net/School-Info/Attendance--Independent-Study/
+  official: true
+iron-horse-middle-home:
+  title: "Iron Horse Middle School"
+  publisher: "Iron Horse Middle School"
+  url: https://ihms.srvusd.net/
+  official: true
+iron-horse-middle-absences:
+  title: "Attendance Info"
+  publisher: "Iron Horse Middle School"
+  url: https://ihms.srvusd.net/School-Info/School-Resources/Attendance-Info/
+  official: true
+los-cerros-middle-home:
+  title: "Los Cerros Middle School"
+  publisher: "Los Cerros Middle School"
+  url: https://lcms.srvusd.net/
+  official: true
+los-cerros-middle-absences:
+  title: "Attendance Office"
+  publisher: "Los Cerros Middle School"
+  url: https://lcms.srvusd.net/School-Info/School-Resources/Attendance-Office/
+  official: true
+pine-valley-middle-home:
+  title: "Pine Valley Middle School"
+  publisher: "Pine Valley Middle School"
+  url: https://pvms.srvusd.net/
+  official: true
+pine-valley-middle-absences:
+  title: "PVMS Attendance Procedures (PDF)"
+  publisher: "Pine Valley Middle School"
+  url: https://d16k74nzx9emoe.cloudfront.net/b861f51e-f294-455d-b68e-a0e982a2d8b2/PVMS%20Attendance%20Procedures.pdf
+  official: true
+stone-valley-middle-home:
+  title: "Stone Valley Middle School"
+  publisher: "Stone Valley Middle School"
+  url: https://svms.srvusd.net/
+  official: true
+stone-valley-middle-absences:
+  title: "Attendance Information"
+  publisher: "Stone Valley Middle School"
+  url: https://svms.srvusd.net/School-Info/School-Resources/Attendance-Information/
+  official: true
+stone-valley-middle-bells:
+  title: "26/27 Bell Schedule"
+  publisher: "Stone Valley Middle School"
+  url: https://svms.srvusd.net/Students/School-Policies/2627-Bell-Schedule/
+  official: true
+windemere-ranch-middle-home:
+  title: "Windemere Ranch Middle School"
+  publisher: "Windemere Ranch Middle School"
+  url: https://wrms.srvusd.net/
+  official: true
+windemere-ranch-middle-absences:
+  title: "Attendance Hotline and Policy"
+  publisher: "Windemere Ranch Middle School"
+  url: https://wrms.srvusd.net/School-Info/All-About-Attendance/Attendance-Hotline-and-Policy/
+  official: true
+california-high-home:
+  title: "California High School"
+  publisher: "California High School"
+  url: https://chs.srvusd.net/
+  official: true
+california-high-absences:
+  title: "Attendance Office"
+  publisher: "California High School"
+  url: https://chs.srvusd.net/School-Info/Departments/Attendance-Office/
+  official: true
+california-high-bells:
+  title: "California High School 2026-27 Bell Schedule (PDF)"
+  publisher: "California High School"
+  url: https://d16k74nzx9emoe.cloudfront.net/610f74c0-ceb7-4a02-b3c9-6b8a5686daaa/26-27%20CHS%20Bell%20Schedule%20-1.pdf
+  official: true
+dougherty-valley-high-home:
+  title: "Dougherty Valley High School"
+  publisher: "Dougherty Valley High School"
+  url: https://dvhs.srvusd.net/
+  official: true
+dougherty-valley-high-contact:
+  title: "Contact Us"
+  publisher: "Dougherty Valley High School"
+  url: https://dvhs.srvusd.net/School-Info/About-Us/Contact-Us/
+  official: true
+dougherty-valley-high-absences:
+  title: "Attendance"
+  publisher: "Dougherty Valley High School"
+  url: https://dvhs.srvusd.net/School-Info/Departments/Attendance/
+  official: true
+monte-vista-high-home:
+  title: "Monte Vista High School"
+  publisher: "Monte Vista High School"
+  url: https://mvhs.srvusd.net/
+  official: true
+monte-vista-high-absences:
+  title: "Attendance Office"
+  publisher: "Monte Vista High School"
+  url: https://mvhs.srvusd.net/School-Info/About-Us/Attendance-Office/
+  official: true
+monte-vista-high-bells:
+  title: "Bell Schedule 2026-27"
+  publisher: "Monte Vista High School"
+  url: https://mvhs.srvusd.net/School-Info/About-Us/Bell-Schedule-2026-27/
+  official: true
+san-ramon-valley-high-home:
+  title: "San Ramon Valley High School"
+  publisher: "San Ramon Valley High School"
+  url: https://srvhs.srvusd.net/
+  official: true
+san-ramon-valley-high-absences:
+  title: "Attendance Office"
+  publisher: "San Ramon Valley High School"
+  url: https://srvhs.srvusd.net/School-Info/Departments/Attendance-Office/
+  official: true
+del-amigo-high-home:
+  title: "Del Amigo High School"
+  publisher: "Del Amigo High School"
+  url: https://dahs.srvusd.net/
+  official: true
+del-amigo-high-absences:
+  title: "Contact US"
+  publisher: "Del Amigo High School"
+  url: https://dahs.srvusd.net/About-Us/Contact-US/
+  official: true
+venture-independent-study-home:
+  title: "Venture Independent Study"
+  publisher: "Venture Independent Study"
+  url: https://veis.srvusd.net/
+  official: true
+venture-independent-study-absences:
+  title: "Venture Attendance Procedures (PDF)"
+  publisher: "Venture Independent Study"
+  url: https://veis.srvusd.net/documents/Venture-Attendance-Procedures-22-23.pdf
+  official: true
