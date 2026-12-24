@@ -550,7 +550,7 @@ street-inspection:
   checked: 2026-12-23
 street-notice-form:
   kind: duration
-  text: "at least 48 hours before you start, and again before you go back to work after a stop"
+  text: "at least 48 hours before you start, or before you go back to work after a stop"
   source: street-form
   section: "Page 2, item A"
   checked: 2026-12-23
