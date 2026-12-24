@@ -22,33 +22,54 @@ their permits. Not sure about yours? Call the permit desk: {{building-phone}}. Y
 - **Solar panels.** Yes. Many rooftop systems can use a
   [faster online check](https://www.danville.ca.gov/1042/SolarApp-Submittals), which your installer does.
 - **Pool or spa.** Yes, to build one, to redo one ({{pool-redo-fee}}) or to take one out ({{pool-removal-fee}}).
-  [New plaster](https://www.danville.ca.gov/DocumentCenter/View/785/-Pool-Spa-Remodel-PDF) counts as redoing it.
+  New plaster counts as redoing it, says the
+  [town's pool remodel sheet](https://www.danville.ca.gov/DocumentCenter/View/785/-Pool-Spa-Remodel-PDF).
 
 ## Jobs where it depends
 
-**A shed.** You don't need a permit if {{portable-shed}}. Placement still counts: {{shed-place}}. If yours needs a
+### A shed
+
+You don't need a permit if {{portable-shed}}. Placement still counts: {{shed-place}}. If yours needs a
 permit, the price is {{shed-fee}}.
 
-**A deck, patio cover or other small structure.** The town's sources differ. One says {{all-structures}}. Another says
+### A deck, patio cover or other small structure
+
+The town's sources differ. One says {{all-structures}}. Another says
 {{small-structure}}. Both agree that {{small-structure-trades}}. Ask before you build.
 
-**A retaining wall.** The town's sources differ here too. Two of them say a permit is needed {{wall-drawing}}. Another says
-{{wall-page}}. A lower wall can need one too: {{wall-load}}, or {{wall-uphill}}. A fence on top also matters, and a wall {{wall-fence}}
-needs one. Ask if yours is close.
+### A retaining wall
 
-**A tree.** Some kinds are protected: {{tree-list}}. You need a permit to take one down if it has {{tree-size}}. The same
+The town's sources differ here too. Two of them say a permit is needed {{wall-drawing}}. Another says
+{{wall-page}}. A lower wall can need one too: {{wall-load}}, or {{wall-uphill}}.
+The town's drawing also covers walls with a fence on top. It shows no permit needed {{wall-free}}. It shows one needed {{wall-fence}}.
+For anything in between, ask. When a permit is needed, so are {{wall-engineer}}.
+
+### A tree
+
+Some kinds are protected: {{tree-list}}. You need a permit to take one down if it has {{tree-size}}. The same
 goes for {{tree-heritage}}, of any kind. Measure {{tree-height}}.
 The [town's sheet](https://www.danville.ca.gov/DocumentCenter/View/1010/Tree-Removal-Requirements-PDF) has the full list. The permit costs {{tree-fee}}. The town's sheet doesn't say if pruning needs one.
 
-**Work near the street.** You need a separate permit for {{street-permit}}. A dumpster or a storage box there
+### Work near the street
+
+You need a separate permit for {{street-permit}}. A dumpster or a storage box there
 counts. Ask Development Services: {{street-phone}} or {{street-email}}.
 
 ## What we don't know
 
-**A fence.** The town's [fence sheet](https://www.danville.ca.gov/DocumentCenter/View/6246/Fence-Guidelines-PDF) gives heights and
+### A fence
+
+The town's [fence sheet](https://www.danville.ca.gov/DocumentCenter/View/6246/Fence-Guidelines-PDF) gives heights and
 distances, but doesn't say if a fence needs a building permit. Ask Planning: {{planning-phone}}.
 
-**Painting, floors and other light work.** We found no official list of jobs that are free of a permit.
+### Painting, floors and other light work
+
+We found no official list of jobs that are free of a permit.
+
+## How to get one
+
+You or your contractor applies, online or at the counter. The town doesn't say which is more usual. It aims to look at your papers in
+{{first-look}}, and a review of plans takes {{review-time}}. [The steps, one by one](apply-and-inspections.md).
 
 ## If you have an HOA
 

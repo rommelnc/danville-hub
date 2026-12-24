@@ -10,11 +10,13 @@ The steps every project shares. This is for homes inside the town limits. Not su
 
 ## Before you apply
 
-- **Decide who applies,** you or your contractor. If you do, the town calls you an "owner-builder": the permit is in
-  your name, and you are legally responsible for the work. Its form says {{owner-risk}}. You can
+- **Decide who applies,** you or your contractor. If the permit is in your name as the builder, the town calls you an
+  "owner-builder", and you are legally responsible for the work. Its form warns that {{owner-hurt}}. It also says
+  {{owner-employer}}, and that {{owner-risk}}. You can
   [check a contractor's license](https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx) with the state.
 - **Get other approvals that go first.** Ask your HOA, if you have one. Some projects need the sewer district's stamp before
-  you apply: additions, decks, covered patios, and sinks or toilets that are added, moved or taken out are on the Permit Center's list.
+  you apply: additions, decks, covered patios, and sinks or toilets that are added, moved or taken out are on the Permit Center's list, among others.
+- **Ask about the fire district.** One town page says {{fire-all}}. Other pages ask for it only on some projects.
 - **Fill in the [building permit application](https://www.danville.ca.gov/DocumentCenter/View/747/Building-Permit-Application-PDF).** Online,
   uploading it is {{form-upload}}.
 
@@ -27,7 +29,7 @@ it called Online Permit Center, Online Permit Portal, Citizen Access Portal and 
 **In person:** {{permit-office}}, {{counter-hours}}. It closes {{counter-early}}. The Permit Center also lists "plan check hours", {{plan-check-hours}},
 without saying what they are for. If you need someone to look at plans, call first.
 
-**Over the holidays:** the office is closed {{holiday-closing}}, and opens again {{holiday-reopen}}. There are a few inspections
+**Over the holidays:** the office is closed from {{holiday-closing}}, and opens again {{holiday-reopen}}. A few inspections are offered from
 {{holiday-inspections}}.
 
 ## Wait

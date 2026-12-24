@@ -91,7 +91,7 @@ small-structure-trades:
   checked: 2026-12-23
 all-structures:
   kind: rule
-  text: "accessory structures, such as patios and decks, need a permit, with no size given"
+  text: "accessory structures, such as patios and decks, need a permit, and gives no size"
   source: permit-center
   section: "Does my residential project/remodel require a construction permit?"
   checked: 2026-12-23
@@ -292,7 +292,7 @@ heater-wire:
   checked: 2026-12-23
 heater-pan:
   kind: rule
-  text: "where a leak would damage the house, a watertight pan sits underneath, at least 1½ inches deep, with a drain at least ¾ inch wide"
+  text: "where a leak would damage the house, a watertight pan that doesn't rust sits underneath, at least 1½ inches deep, with a drain at least ¾ inch wide that runs to an approved place"
   source: water-heater
   section: "Item 6"
   checked: 2026-12-23
@@ -401,7 +401,7 @@ window-center:
   checked: 2026-12-23
 reinspection-fee:
   kind: fee
-  text: "$122 or more"
+  text: "at least $122, and more if the town's real cost is higher"
   source: fee-schedule
   section: "Page 18"
   checked: 2026-12-23
@@ -441,13 +441,13 @@ form-upload:
   checked: 2026-12-23
 change-review-fee:
   kind: fee
-  text: "$158 an hour"
+  text: "$158 an hour, or the real cost if that is higher"
   source: fee-schedule
   section: "Page 18, additional plan review for changes or revisions"
   checked: 2026-12-23
 wall-fence:
   kind: rule
-  text: "over 4 feet with a fence on top that brings the total over 6 feet"
+  text: "for a wall over 4 feet with a fence on it, over 6 feet in all"
   source: retaining-drawing
   checked: 2026-12-23
 wall-uphill:
@@ -498,12 +498,12 @@ school-phone:
   checked: 2026-12-23
 school-steps:
   kind: rule
-  text: "the town first fills in its part of a Certificate of Compliance. Then you make an appointment and pay by check or cash"
+  text: "you fill in the first part of a Certificate of Compliance, and the town fills in the second. Then make an appointment, bring proof of the square footage, and pay by check or cash. Take the finished certificate back to the town to get your permit"
   source: school-fee
   checked: 2026-12-23
 window-fee:
   kind: fee
-  text: "$122 or $365 for 1 or 2, and $253 or $483 for 3 to 13. The schedule gives two prices without saying why"
+  text: "$122 or $365 each for 1 or 2 windows, or $253 or $483 in all for 3 to 13. The schedule gives two prices without saying why"
   source: fee-schedule
   section: "Page 18"
   checked: 2026-12-23
@@ -533,7 +533,7 @@ shed-fee:
   checked: 2026-12-23
 shed-place:
   kind: rule
-  text: "in the back yard it can stand anywhere, but it must keep the front distance"
+  text: "in the back yard it can sit right by the property line, but it must still keep the required distance from the front and, on a corner lot, from the side street"
   source: accessory-sheet
   section: "Portable storage sheds"
   checked: 2026-12-23
@@ -552,4 +552,37 @@ street-phone:
   kind: phone
   phone: 925-314-3310
   source: street-work
+  checked: 2026-12-23
+wall-free:
+  kind: rule
+  text: "for a wall up to 4 feet with level soil behind it and no fence, or for a wall up to 1 foot with a fence, 6 feet in all"
+  source: retaining-drawing
+  checked: 2026-12-23
+wall-engineer:
+  kind: rule
+  text: "calculations and plans signed by a registered civil or structural engineer"
+  source: retaining-drawing
+  checked: 2026-12-23
+sprinklers:
+  kind: rule
+  text: "if your house already has fire sprinklers, additions and remodels need them too"
+  source: full-remodel
+  section: "Page 2, cover sheet, item f"
+  checked: 2026-12-23
+owner-hurt:
+  kind: rule
+  text: "you may be liable if an unlicensed worker is hurt, and your home insurance may not cover it"
+  source: owner-builder
+  section: "Item 1"
+  checked: 2026-12-23
+owner-employer:
+  kind: rule
+  text: "hiring someone without a contractor's license for work worth $500 or more can make you their employer, with taxes and insurance to pay"
+  source: owner-builder
+  section: "Items 5 and 6"
+  checked: 2026-12-23
+waste-plan:
+  kind: rule
+  text: "a waste plan goes in with the application, and proof of what was recycled before the permit can be closed"
+  source: debris
   checked: 2026-12-23

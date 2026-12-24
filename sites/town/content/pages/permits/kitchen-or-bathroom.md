@@ -50,11 +50,11 @@ changes, there is another round. The sewer and fire districts, and an HOA, take 
 ## Where the town's pages disagree
 
 **Does the sewer district have to stamp your plans?** The Permit Center says {{sewer-fixtures}}. The full checklist says {{sewer-additions}}. If a
-sink, toilet or shower moves, get the town's answer first. The [sewer district](https://www.centralsan.org/permit-information) says on its own
-site how long its reviews take now.
+sink, toilet or shower moves, get the town's answer first. Ask the [sewer district](https://www.centralsan.org/) how long its
+review takes.
 
-**Does the fire district have to approve it?** One town page says {{fire-all}}. The full checklist asks for its approval only for additions, and
-says nothing about other work. Ask.
+**Does the fire district have to approve it?** One town page says {{fire-all}}. The full checklist asks for its approval letter only for additions. It also
+says that {{sprinklers}}. Ask.
 
 **Which plans does a full remodel need?** The first page of the checklist marks a plot plan (a drawing of the whole lot),
 structural plans and a landscape plan for every remodel. Further down, it says the plot plan and the structural plans are only for certain work. If you
@@ -64,14 +64,15 @@ don't enlarge the house or change its structure, ask which ones you can leave ou
 
 - For an addition, both pages agree that the sewer district goes first.
 - For the fire district, {{fire-additions}}.
-- The school district charges {{school-fee-rule}}. For that, {{school-steps}}. Call {{school-phone}}.
-- On recycling: {{debris-rule}}.
+- The school district charges {{school-fee-rule}}. For that, {{school-steps}}. Questions: {{school-phone}}.
+- On recycling: {{debris-rule}}. For an addition, {{waste-plan}}.
 - A very large remodel is treated differently: {{new-construction}}.
 
 ## Who usually does this
 
-The town doesn't say who usually applies. You or your contractor can. If you do, the town calls you an "owner-builder": the permit is in
-your name, and you are legally responsible for the work. Its form says {{owner-risk}}.
+The town doesn't say who usually applies. You or your contractor can. If the permit is in your name as the builder, the town calls you an
+"owner-builder", and you are legally responsible for the work. Its form warns that {{owner-hurt}}. It also says
+{{owner-employer}}, and that {{owner-risk}}.
 
 ## Who to ask
 
