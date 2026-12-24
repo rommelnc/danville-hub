@@ -54,7 +54,8 @@ Needs the Node version in `.nvmrc`. First time: `npm ci`, then `npx playwright i
 To publish again, use **Run workflow** on `main`. Never re-run an old run: it would put the old site back.
 
 **Where things are:** `hub/` is the site, `packages/design/` the shared look, `packages/content/` the shape of
-pages, facts and sources, and `packages/site-checks/` the link and accessibility checks.
+pages, facts and sources, `packages/search/` the search rules, and `packages/site-checks/` the link and
+accessibility checks.
 
 **Making a page?** Every site's pages are built in `hub/src/pages/`, in [your team's
 folder](docs/developer/agent-team.md#teams), so they share one menu and one link check. Its words and facts go in your site's content folder: [how to write one](docs/design/content.md).
