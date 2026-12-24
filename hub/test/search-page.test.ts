@@ -59,6 +59,24 @@ test('a danger card stays put while the rest of the words come, and the menu lea
   expect(await page.locator('#hits [role=alert]').count()).toBe(0);
 });
 
+test('the menu makes room for 988, and a "no" waits until the typing stops', async () => {
+  await page.fill('#q', 'trash');
+  const { found, waited } = await page.evaluate(async () => {
+    const box = document.querySelector<HTMLInputElement>('#q')!;
+    const hits = document.querySelector<HTMLElement>('#hits')!;
+    box.value = 'asdfgh';
+    box.dispatchEvent(new Event('input'));
+    return { found: hits.innerText.includes('Garbage pickup'), waited: hits.innerText.includes('We don’t have that yet') };
+  });
+  expect([found, waited]).toEqual([true, false]);
+  await page.waitForSelector('#hits > .loud');
+  expect(await page.locator('.dock').isVisible()).toBe(false);
+  for (const words of ['jan', 'gas smell']) await page.fill('#q', words);
+  expect(await page.locator('#hits [role=alert]').count()).toBe(1); // a danger never waits
+  await page.waitForTimeout(700);
+  expect(await page.locator('#hits [role=alert]').count()).toBe(1);
+});
+
 test('nothing typed leaves the device, or stays in the address or on it', async () => {
   await page.fill('#q', 'my secret words');
   await page.press('#q', 'Enter');

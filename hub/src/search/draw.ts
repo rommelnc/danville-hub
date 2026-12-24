@@ -31,13 +31,16 @@ const hit = (first: string, rest: string[], after = '') => `<div class="hit"><st
 export const SOS = '<a href="tel:911">Emergency: <b>911</b></a><a href="tel:988">In crisis: <b>988</b></a>';
 const LOUD = '<p class="sos loud"><span>In danger? <a href="tel:911">Call <b>911</b></a></span><span>In crisis? <a href="tel:988">Call</a> or <a href="sms:988">text <b>988</b></a></span></p>';
 
+/** The buttons come after the first lines, on the screen of a small phone. What only some people need comes after them. */
 export function cardHtml({ title, text, spanish, buttons, care, sources }: Card, around: Around): string {
   const button = ({ says, phone, text: sms }: Card['buttons'][number], i: number) =>
-    `<a class="btn${i > 0 ? ' quiet' : ''}" href="${sms ? `sms:${phone}` : dial(phone)}">${sms ? '' : icon(around, 'phone')}${says.replace('&', '&amp;')} ${phoneText(phone)}</a>`;
+    `<a class="btn${i > 0 ? ' quiet' : ''}" href="${sms ? `sms:${phone}` : dial(phone)}">${sms ? '' : icon(around, 'phone')}<span>${says.replace('&', '&amp;')} <span class="num">${phoneText(phone)}</span></span></a>`;
+  const [first, ...rest] = text.map((line) => `<p>${line.replaceAll('&', '&amp;')}</p>`);
   return `<div class="hit ${care ? 'care' : 'urgent'}" role="alert"><strong>${title}</strong>
-    ${text.map((line) => `<p>${line.replaceAll('&', '&amp;')}</p>`).join('')}
+    ${first ?? ''}
     <p lang="es">${spanish}</p>
     <p class="do">${buttons.map(button).join('')}</p>
+    ${rest.join('')}
     ${sources.length > 0 ? `<p class="small">From ${sources.map(({ publisher, title: page, url }) => `<a href="${url}">${`${publisher}: ${page}`.replace('&', '&amp;')}</a>`).join(', ')}</p>` : ''}</div>`;
 }
 
@@ -61,13 +64,13 @@ const pages = (title: string, list: readonly Guide[], around: Around) =>
     .join('')}</ul>`;
 
 const short = (day: Day) => say(day, { month: 'long', day: 'numeric' });
-/** Each date with its page. Dates that repeat ("Friday’s garbage…" twice) become one line. */
+/** Each date with its page. What repeats ("Friday’s garbage…" twice) is said once, with its next three dates. */
 function dates(title: string, list: readonly Dated[], { data }: Around): string {
   const line = (name: string) => {
     const same = list.filter((event) => event.title === name);
-    const on = same.map(({ on: only, from, to }) => (only ? long(only) : to && to !== from ? `${short(from)} to ${short(to)}` : long(from))).join('; ');
+    const on = same.slice(0, 3).map(({ on: only, from, to }) => (only ? long(only) : to && to !== from ? `${short(from)} to ${short(to)}` : long(from))).join('<br>');
     const page = data.pages[same[0]!.source]!;
-    return `<li><div class="row"><span class="need">${name}</span><span class="to">${on}. <a href="${page.url}">${page.publisher}</a></span></div></li>`;
+    return `<li><div class="row"><span class="need">${name}</span><span class="to">${on}${same.length > 1 ? '<br>' : '. '}<a href="${page.url}">${same.length > 3 ? 'See the rest at ' : ''}${page.publisher}</a></span></div></li>`;
   };
   return `<h2>${title}</h2><ul class="list plain">${[...new Set(list.map(({ title: name }) => name))].map(line).join('')}</ul>`;
 }

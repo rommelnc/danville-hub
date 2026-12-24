@@ -47,10 +47,14 @@ const json = JSON.stringify(data).replaceAll('<', '\\u003c');
   #hits {
     scroll-margin-top: 20px;
   }
+  #hits + .receipt {
+    margin-top: 24px;
+  }
   #hits:focus {
     outline: 0;
   }
-  #hits .hit {
+  #hits .hit,
+  #hits .loud {
     max-width: 46rem;
   }
   #hits > :first-child {
@@ -62,8 +66,8 @@ const json = JSON.stringify(data).replaceAll('<', '\\u003c');
   #hits .calls {
     margin-top: 0;
   }
-  /* The menu would cover the card's buttons on a small phone. The page ends with the same menu. */
-  body:has(#hits > [role='alert']) .dock {
+  /* The menu would cover the numbers to call on a small phone. The page ends with the same menu. */
+  body:has(#hits > [role='alert'], #hits > .loud) .dock {
     display: none;
   }
   .for-town {
@@ -121,10 +125,7 @@ const json = JSON.stringify(data).replaceAll('<', '\\u003c');
         <p>We last checked some of this on {shortDay(data.checked)}, {data.checked.slice(0, 4)}, so it may have changed. Open the official page before you count on it.</p>
       </div>
       <div id="hits" tabindex="-1" set:html={start} />
-      <p class="receipt from">
-        <Icon name="source" />
-        <span>What you type stays on this device. We don’t see it or keep it.</span>
-      </p>
+      <p class="receipt">What you type stays on this device. We don’t see it or keep it.</p>
     </div>
   </section>
   <script is:inline type="application/json" id="search-data" data-root={root} data-report={report} data-icons={icons} data-tiles={tiles} set:html={json} />

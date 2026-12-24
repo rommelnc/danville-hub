@@ -30,7 +30,7 @@ export function searchOn(today: string, town: Town = 'danville') {
   return (words: string, options: Partial<Options<Town>> = {}) => {
     const found = search(words, catalog, { town, today, hour: 12, ...options });
     const html = resultsHtml(found, around);
-    const text = html.replace(/<\/(strong|p|h2|li)>/g, '\n').replace(/<[^>]+>/g, '').replaceAll('&#38;', '&').replaceAll('&amp;', '&');
+    const text = html.replace(/<\/(strong|p|h2|li)>|<br>/g, '\n').replace(/<[^>]+>/g, '').replaceAll('&#38;', '&').replaceAll('&amp;', '&');
     return { found, html, lines: text.split('\n').map((line) => line.trim().replaceAll('\u00a0', ' ')).filter(Boolean) };
   };
 }

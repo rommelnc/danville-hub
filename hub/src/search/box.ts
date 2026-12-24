@@ -51,11 +51,19 @@ function draw(html: string) {
   } else hits.replaceChildren(next.content);
 }
 
+/** How long someone has to stop typing before the page says it doesn't have something: "jan" is on the way to "jan 15". */
+const PAUSE = 500;
+let waiting: ReturnType<typeof setTimeout> | undefined;
 let shown = '';
 /** Searches for what is in the box, and says where the Enter key leads. */
 function look(typing = false): string | undefined {
   setDay();
-  const found = search(box.value, around.catalog, { town: around.town, today: around.today, hour: hourHere(), typing });
+  const found = search(box.value, around.catalog, { town: around.town, today: around.today, hour: hourHere(), typing: typing && /[\p{L}\p{N}]$/u.test(box.value) });
+  clearTimeout(waiting);
+  if (typing && !found.danger && (found.found === 'none' || found.found === 'closest')) {
+    waiting = setTimeout(look, PAUSE);
+    return undefined;
+  }
   const html = resultsHtml(found, around);
   if (html !== shown) draw(html);
   shown = html;
@@ -73,7 +81,7 @@ function setTown(town: Town) {
 const town = remembered();
 if (isTown(town)) picker.value = town;
 look(); // some browsers bring the page back with its words
-box.addEventListener('input', () => look(/[\p{L}\p{N}]$/u.test(box.value)));
+box.addEventListener('input', () => look(true));
 box.addEventListener('keydown', (event) => {
   if (event.key !== 'Enter' || event.isComposing || !box.value.trim()) return;
   event.preventDefault();

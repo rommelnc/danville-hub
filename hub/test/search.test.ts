@@ -45,6 +45,11 @@ describe('danger', () => {
     expect(dangerIn('shooting range')).toBeUndefined();
   });
 
+  test('911 comes right after the first lines of every card', () => {
+    for (const words of help) expect(look(words).html.split('<p class="do">')[0]!.match(/<p/g)!.length, words).toBeLessThan(3);
+    expect(look('power line down').lines.at(-1)).toMatch(/^From /);
+  });
+
   test('every card has a line in Spanish, marked as Spanish', () => {
     for (const words of help) expect(look(words).html, words).toMatch(/<p lang="es">.*llame al 911/);
   });
@@ -118,6 +123,12 @@ describe('what people look for', () => {
     expect(first('spring break 2031')).toBe('We don’t know about spring break 2031.');
     expect(first('summer break')).toBe('Summer starts after Thursday, June 3, the last day of school.');
     expect(searchOn('2027-06-20')('summer').lines[0]).toContain('June 3');
+  });
+
+  test('a long list of closings shows the next three, and where the rest are', () => {
+    const { lines } = look('library');
+    const at = lines.indexOf('Library closing daysDecember 24 to December 25');
+    expect(lines.slice(at + 1, at + 4)).toEqual(['Friday, January 1', 'January 17 to January 18', 'See the rest at Contra Costa County Library']);
   });
 
   test('a late pickup shows for its holiday, not only for the day it comes', () => {
