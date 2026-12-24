@@ -19,7 +19,7 @@ import displayFont from '@danville-hub/design/fonts/familjen-grotesk.woff2?url&n
 import Icon from '@danville-hub/design/astro/Icon.astro';
 import { lightAt, seasonOf } from '@danville-hub/design/astro/light.ts';
 import { towns, type Town } from '@danville-hub/design/astro/towns.ts';
-import { mainPages, to, type MainPageId } from '../site.ts';
+import { mainPages, report, searchPath, to, type MainPageId } from '../site.ts';
 
 interface Props {
   /** What the page is about. " · Danville Hub" is added. */
@@ -50,7 +50,6 @@ const setLight = `{
   set();
   dark.addEventListener('change', set);
 }`;
-const report = 'https://github.com/rommelnc/danville-hub/issues/new/choose';
 ---
 
 <!doctype html>
@@ -88,6 +87,7 @@ const report = 'https://github.com/rommelnc/danville-hub/issues/new/choose';
               </nav>
             )
           }
+          {current !== 'search' && <a class="chip search" href={to(searchPath)}><Icon name="search" />Search</a>}
         </div>
         <div class="wrap hello"><slot name="sky" /></div>
         <div class="view" style={`--px:${px};--py:${py}`}>
@@ -100,7 +100,7 @@ const report = 'https://github.com/rommelnc/danville-hub/issues/new/choose';
 
     <footer class="foot">
       <div class="wrap cols">
-        <div>
+        <div id="about">
           <h2>Made by neighbors, not by the town</h2>
           <p>
             Danville Hub is an unofficial volunteer site. AI reads the official pages and puts them in plain
@@ -123,6 +123,7 @@ const report = 'https://github.com/rommelnc/danville-hub/issues/new/choose';
           <ul>
             <li><a href={to('/')}>Front page</a></li>
             {mainPages.map(({ name, path }) => <li><a href={to(path)}>{name}</a></li>)}
+            <li><a href={to(searchPath)}>Search</a></li>
             <li><a href="https://github.com/rommelnc/danville-hub">How this site is made</a></li>
           </ul>
           <p class="small soft">
@@ -132,7 +133,8 @@ const report = 'https://github.com/rommelnc/danville-hub/issues/new/choose';
       </div>
     </footer>
 
-    <nav class="dock" aria-label="Menu">
+    <nav class="dock" aria-label="Search and menu">
+      {current !== 'search' && <a href={to(searchPath)}><Icon name="search" />Search</a>}
       <a href="#menu"><Icon name="menu" />Menu</a>
     </nav>
   </body>

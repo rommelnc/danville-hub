@@ -38,7 +38,7 @@ export function whoToCall(town: Town, content: Content, today: string): TownList
   return {
     groups: areas.map((area) => ({
       area,
-      rows: ours.filter((office) => office.area === area).map((office) => row(office, content, today)),
+      rows: ours.filter((office) => office.area === area).map((office) => rowFor(office, content, today)),
     })),
     sources: [...pages].map((name) => find(content.sources, name)),
     checked,
@@ -46,7 +46,7 @@ export function whoToCall(town: Town, content: Content, today: string): TownList
   };
 }
 
-function row(office: Office, { facts, sources }: Content, today: string): Row {
+export function rowFor(office: Office, { facts, sources }: Content, today: string): Row {
   const { need, who, tile, emergency, link, note, unsure } = office;
   const text = (name: string | undefined) => (name ? factText(find(facts, name)) : undefined);
   const page = office.source ?? (office.phone && find(facts, office.phone).source);

@@ -389,7 +389,7 @@ line-steps:
   kind: rule
   text: "Don’t touch the line, or anyone or anything touching it. If you’re in a car or at home, stay inside. Call 911, then PG&E."
   source: pge-electric-safety
-  section: "Top of the page"
+  section: "Top of the page, and What to do if you see a downed powerline"
   checked: 2026-12-24
 line-car-fire-steps:
   kind: rule
