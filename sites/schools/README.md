@@ -159,7 +159,8 @@ These hold things the district's own pages only link to. We listed them and did 
 - Google's [rules for automated readers](https://calendar.google.com/robots.txt) close its calendars, so we left the
   events unread (rules read 2026-12-23).
 - One page did not open after several tries: Alumni 30 Under 30, 2023.
-- Documents are listed by their link text and were not opened. The year is the latest one in
+- Documents are listed by their link text and were not opened, except the district's two 2026-27 calendars and
+  Alamo's events PDF. The year is the latest one in
   the link text or file name. A school year counts as the year it ends, so 2026-27 shows as 2027.
 - A link with no text, or only a word like "here", is marked that way. Open it to see what it is.
 - Left out of `documents.csv`: agendas, minutes and member lists; committees' meeting slides, invitations

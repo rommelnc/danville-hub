@@ -275,5 +275,6 @@ and a wrong profile link on the board page.
 ## How we read it
 
 We read 45 district pages and the home page of all 36 schools, one page every 5 seconds, once. The district publishes no robots
-rules ([details](README.md#how-we-read-it-and-what-we-left-out)). We opened the district's 2026-27 calendars, and no other PDFs, Google files or other companies'
+rules ([details](README.md#how-we-read-it-and-what-we-left-out)). We opened the district's 2026-27
+calendars and Alamo's events PDF, and no other PDFs, Google files or other companies'
 sites, except the two lists of what people look for elsewhere. Nothing here comes from behind a login.
