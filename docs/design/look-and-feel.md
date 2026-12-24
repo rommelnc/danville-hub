@@ -236,7 +236,7 @@ L", one number each. Never print the names of the people who answer.
 
 | Page | What changes |
 |---|---|
-| **A calendar** (the school year) | The sentence answers for the day you pick. Arrows, a date box and the year below all change it. The day picked is orange, today has a ring, finals have a bar under the number, on a short day too |
+| **A calendar** (the school year) | The sentence answers for the day you pick. Arrows, a date box and the year below all change it. The day in the answer is orange. The key calls it that, because the page opens on today, before anyone picks. Today has a ring. Finals have a bar under the number, on a short day too |
 | **An answer** (`/ask/…`) | The question is small, the answer is the big sentence. Below: one paragraph, what we're not sure of, one button, "Where this comes from", then other questions |
 | **About** | Who makes it, where answers come from, what it isn't, and what this device remembers |
 
@@ -489,8 +489,8 @@ next, a new thing pops into the kitchen drawing. With "reduce motion" on, nothin
 - **Rows that open** are the browser's own `details`. Enter and Space open them, a screen reader reads the name,
   the short answer and "collapsed", and in most browsers a search in the page finds what is inside.
 - **At 200% text or 320 pixels,** everything wraps into one column and nothing scrolls sideways.
-- **High contrast:** blue becomes solid, short days are filled below their number, the day picked takes the
-  device's own highlight color, buttons get borders.
+- **High contrast:** blue becomes solid, short days are filled below their number, the day in the answer takes
+  the device's own highlight color, buttons get borders.
 - **On paper** it's always light, even from a dark phone. The sky and the other big fills go, and the small marks
   keep their colors. Rows with a short answer are open. What only works on a screen stays off the paper, and so do
   the months and the next school year that are folded away. No month, office, doubt or shaded box is cut in two,

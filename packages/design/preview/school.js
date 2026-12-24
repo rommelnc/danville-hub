@@ -54,7 +54,7 @@ export function pageSchool(day) {
       ${sources(["calendar"])}`, "pack") + `
     <section class="band" id="whole-year"><div class="wrap withside">
       <div><h2>The school year for ${state.level === "high" ? "high school" : LOWER}</h2>
-        <ul class="key"><li><span class="d off l r"></span>No school</li><li><span class="d half"></span>Short day</li>${state.level === "high" ? '<li><span class="d test"></span>Finals</li>' : ""}<li><span class="d now"></span>Today</li><li><span class="d you"></span>The day you picked</li></ul>
+        <ul class="key"><li><span class="d off l r"></span>No school</li><li><span class="d half"></span>Short day</li>${state.level === "high" ? '<li><span class="d test"></span>Finals</li>' : ""}<li><span class="d now"></span>Today</li><li><span class="d you"></span>The day in the answer</li></ul>
         <p class="small soft">The district calls a short day a “minimum day.”</p>
         <div id="year">${yearGrid(d)}</div>
         <p class="do">${out("calendar", `Open the district’s own calendar (PDF)${icon("out")}`, "btn quiet")}</p></div>
