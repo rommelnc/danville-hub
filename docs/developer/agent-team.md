@@ -102,13 +102,18 @@ the issue. A visible change waits up to two hours for the designer's review.
 
 Every pull request has one gate label and one project label.
 
+**Merge once reviewed.** The owner's standing rule since 2026-12-23, for this repository only: a change merges
+without asking them, once a fresh reviewer has approved that exact commit and every check is green. That includes
+new public pages, which go live on merge. The owner can end the rule at any time.
+
 | Gate | For | Who lets it merge |
 |---|---|---|
-| `gate:auto` | Work inside one team's folder: pages, tests, contained fixes | The team's reviewer, with checks green |
-| `gate:tl` | Shared design, data shape, dependencies, workflows, a new kind of source, anything across teams | Uber TL |
-| `gate:rommel` | Releases, which sites to do, the public name, spending, contact with any organization, roadmap order | Owner, in their own words |
+| `gate:auto` | Work inside one team's folder: pages, tests, contained fixes | The team's reviewer |
+| `gate:tl` | Shared design, data shape, dependencies, workflows, a new kind of source, a site's first pages, anything across teams | Uber TL |
+| `gate:rommel` | The public name, anything that costs money, contact with anyone outside, a change to the look the owner picked, which sites to do and in what order, and any change to this list | Owner, in their own words |
 
-Never automatic, whatever the gate: weakening a test, publishing a release, contacting anyone.
+Never automatic, whatever the gate: weakening a test, spending money, contacting anyone. If you can't tell whether
+a change is the owner's to decide, ask.
 
 ## How work flows
 
@@ -116,8 +121,8 @@ Never automatic, whatever the gate: weakening a test, publishing a release, cont
 2. The Chief of Staff keeps its issues clear and labels ready ones `agent-ready`.
 3. An implementer claims one (`status:claimed`), then opens one pull request for it.
 4. The team's reviewer reviews that exact commit and merges it, or sends it to the Uber TL.
-5. **First version:** when its pages are ready and checked, the owner gives the go to publish. After that, small
-   changes to it publish on merge.
+5. **First version:** its pages are `gate:tl` and go live when they merge. The Uber TL first checks that every rule on them has its
+   source and check date, and that a fresh reviewer compared it with the original.
 6. **Done:** the Uber TL checks the "done when", people included. The owner closes the release.
 
 **Questions for the owner** live on an issue labelled `gate:rommel`, with a recommendation.
@@ -130,8 +135,7 @@ Learned while running the same model on UnBBayes.
 - **The Chief of Staff delegates.** When the coordinator does staff work, coordination stops.
 - **One active release per team.** Many half-finished ones help nobody.
 - **Merge exactly what was reviewed,** with every check green. A later commit can slip in.
-- **An answer passed along is not a go.** Release and outreach decisions are quoted in the owner's own
-  words.
+- **An answer passed along is not a go.** What waits for the owner needs the owner's own words, quoted.
 - **Check before saying something waits on the owner.** A status mark can be out of date.
 - **Test the first five minutes** as a brand-new visitor, on a clean phone, before each release.
 - **Compare the live site with what we claim,** privacy included, not only the code.

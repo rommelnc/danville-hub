@@ -25,6 +25,8 @@ Roles and gates: [docs/developer/agent-team.md](docs/developer/agent-team.md).
 12. **Everything gets a fresh reviewer:** code, design, text and plans. At least one person or agent who did not
     make or plan it and has no background on it. Specialist reviews (designer, content editor, Uber TL) come
     on top and may have context. Never review your own work. Merge only the commit that was reviewed.
+13. **Merge once reviewed.** When a fresh reviewer has approved that commit and every check is green, whoever its
+    [gate](docs/developer/agent-team.md#gates) names merges it, without asking the owner. Only `gate:rommel` waits.
 
 ## Build and test
 
