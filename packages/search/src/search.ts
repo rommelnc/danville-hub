@@ -13,6 +13,8 @@ export type { School } from './places.ts';
 export interface Page extends Item {
   /** Where the Enter key leads when this is the one sure answer. */
   href?: string;
+  /** Covers many things, so it only answers when every word fits. It is never "the closest". */
+  whole?: boolean;
 }
 export interface Office extends Item {
   phone?: string;
@@ -216,10 +218,13 @@ export function search<Town extends string>(text: string, catalog: Catalog<Town>
     };
   }
 
+  const loose = ranked
+    .map((one) => ({ ...one, match: { ...one.match, items: one.match.items.filter((item) => !(item as Page).whole) } }))
+    .filter(({ match }) => match.items.length > 0);
   const near = (from: Hit[], most: number) => from.slice(0, most).map(({ kind, match }) => ({ kind, items: match.items.slice(0, 2) }) as Group);
   // Beside a danger, a wild guess is only in the way.
-  if (danger) return { ...so, found: 'sure', groups: [...groups, ...near(ranked.filter(({ match }) => match.near), 1)] };
-  if (ranked.length > 0) return { ...so, found: 'closest', groups: [...groups, ...near(ranked, 2)] };
+  if (danger) return { ...so, found: 'sure', groups: [...groups, ...near(loose.filter(({ match }) => match.near), 1)] };
+  if (loose.length > 0) return { ...so, found: 'closest', groups: [...groups, ...near(loose, 2)] };
   if (place || groups.length > 0) return { ...so, found: 'sure', groups };
   return { ...so, found: 'none', groups: [{ kind: 'offices', items: offices.filter(({ fallback }) => fallback) }] };
 }

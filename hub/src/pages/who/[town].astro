@@ -52,8 +52,8 @@ const checkedOn = `${shortDay(checked)}, ${checked.slice(0, 4)}`;
           <section class="area" id={anchor(area)}>
             <h2>{area}</h2>
             <ul class="calls">
-              {rows.map(({ need, who, tile, emergency, phone, link, page, where, hours, closed, note, unsure }) => (
-                <li>
+              {rows.map(({ id, need, who, tile, emergency, phone, link, page, where, hours, closed, note, unsure }) => (
+                <li id={id}>
                   <Tile name={tile} />
                   <div class="who">
                     <p class="org">{need}</p>

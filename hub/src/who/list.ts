@@ -4,6 +4,8 @@ import { areas, offices, type Area, type Office } from './offices.ts';
 
 /** An office with its facts filled in, ready to show. */
 export interface Row extends Pick<Office, 'need' | 'who' | 'tile' | 'emergency' | 'link' | 'note' | 'unsure'> {
+  /** Its place on the town's page. */
+  id: string;
   phone?: string;
   /** The official page the row links to. */
   page: Source;
@@ -46,12 +48,16 @@ export function whoToCall(town: Town, content: Content, today: string): TownList
   };
 }
 
+/** "anything-else-at-the-town": a link to a town's page can lead to one row. */
+export const rowId = ({ need }: Office) => need.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 export function rowFor(office: Office, { facts, sources }: Content, today: string): Row {
   const { need, who, tile, emergency, link, note, unsure } = office;
   const text = (name: string | undefined) => (name ? factText(find(facts, name)) : undefined);
   const page = office.source ?? (office.phone && find(facts, office.phone).source);
   if (!page || Boolean(office.phone) === Boolean(link)) throw new Error(`"${need}, ${who}" needs a phone, or a link and its source`);
   return {
+    id: rowId(office),
     need, who, tile, emergency, link, note, unsure,
     phone: text(office.phone),
     page: find(sources, page),
