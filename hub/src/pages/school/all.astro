@@ -89,18 +89,18 @@ const groups = [
     for (const group of groups) group.hidden = !group.querySelector('li:not([hidden])');
     get('none').hidden = fits.length > 0;
     get('more').hidden = fits.length === 0; // it offers the same button
-    get('found').textContent = !typed ? '' : fits.length === 1 ? `1 school: ${fits[0]!.name}` : `${fits.length || 'No'} schools`;
+    get('found').textContent = !typed ? '' : fits.length === 0 ? 'No school fits. You can look up your address.' : fits.length === 1 ? `1 school: ${fits[0]!.name}` : `${fits.length} schools`;
   }
 
   look(); // some browsers bring the page back with its words
   box.addEventListener('input', look);
   // A phone's keyboard hides half the screen: the box goes to the top, and the schools show right under it.
   box.addEventListener('focus', () => {
-    if (matchMedia('(max-width: 50em)').matches) get('find').scrollIntoView({ block: 'start' });
+    if (matchMedia('(max-width: 50em), (max-height: 30em)').matches) get('find').scrollIntoView({ block: 'start' });
   });
   // Enter puts the keyboard away, so the whole screen shows the schools that are left.
   box.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' && !event.isComposing) box.blur();
+    if (event.key === 'Enter' && !event.isComposing && matchMedia('(pointer: coarse)').matches) box.blur();
   });
   // A link to a group works while the list is narrowed too.
   document.querySelector('.jumps')!.addEventListener('click', () => {
@@ -110,7 +110,7 @@ const groups = [
 </script>
 <style is:global>
   /* While someone types on a phone, the keyboard takes half the screen. The schools have to show in the other half. */
-  @media (max-width: 50em) {
+  @media (max-width: 50em), (max-height: 30em) {
     .scene .view {
       display: none;
     }

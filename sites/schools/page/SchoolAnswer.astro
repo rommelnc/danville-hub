@@ -36,6 +36,8 @@ const { years, today } = view;
     }
   }
 </script>
+{/* Before the day picker: a long answer would push it off a phone's first screen. */}
+<a class="field as" id="find" href="all/"><Icon name="search" /><span>Find your school</span></a>
 <div class="pick" id="pick">
   <div class="date">
     <button type="button" class="round" data-move="-1" aria-label="The day before"><Icon name="back" /></button>
@@ -56,7 +58,6 @@ const { years, today } = view;
   </fieldset>
 </div>
 <div id="stale" set:html={staleHtml(view)} />
-<a class="field as" id="find" href="all/"><Icon name="search" /><span>Find your school</span></a>
 <nav class="jumps" aria-label="More about school"><a href="all/">Report a sick day</a><a href="find/">Grades, menus, forms</a></nav>
 <details class="sources">
   <summary>

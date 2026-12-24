@@ -27,6 +27,17 @@ test('finds a school by any word, a town, the kind of school, or how people writ
   expect(pick('cwms')).toEqual(['Charlotte Wood Middle']);
 });
 
+test('reads a town with its state, and short words for the kind of school', () => {
+  expect(pick('san ramon ca')).toEqual(pick('san ramon'));
+  expect(pick('Danville, CA')).toEqual(pick('danville'));
+  expect(pick('hs')).toEqual(pick('high'));
+  expect(pick('danville ms')).toEqual(pick('danville middle'));
+  expect(pick('junior high')).toEqual(pick('middle'));
+  expect(pick('monte vista hs')).toEqual(['Monte Vista High']);
+  expect(pick('srv high')).toEqual(['San Ramon Valley High']);
+  expect(pick('dv high')).toEqual(['Dougherty Valley High']);
+});
+
 test('forgives one wrong letter, only when nothing fits', () => {
   expect(pick('windermere')).toEqual(['Windemere Ranch Middle']);
   expect(pick('montivideo')).toEqual(['Montevideo Elementary']);

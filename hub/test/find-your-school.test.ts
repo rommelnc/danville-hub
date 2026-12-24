@@ -1,5 +1,5 @@
 // From the school year page to one school's page, in a browser, on a phone.
-import { chromium, type Browser, type Page } from 'playwright';
+import { chromium, type Browser, type BrowserContextOptions, type Page } from 'playwright';
 import { afterAll, beforeAll, expect, inject, onTestFinished, test } from 'vitest';
 import { serve } from '../../packages/site-checks/src/serve.ts';
 
@@ -16,23 +16,28 @@ afterAll(async () => {
   site?.close();
 });
 
-async function visit(path: string, javaScriptEnabled = true): Promise<Page> {
-  const page = await browser.newPage({ viewport: { width: 390, height: 664 }, javaScriptEnabled });
+async function visit(path: string, options: BrowserContextOptions & { on?: string } = {}): Promise<Page> {
+  const { on, ...rest } = options;
+  const page = await browser.newPage({ viewport: { width: 390, height: 664 }, hasTouch: true, ...rest });
   onTestFinished(() => page.close());
+  if (on) await page.clock.setFixedTime(new Date(`${on}T12:00:00-08:00`));
   await page.goto(`${site.origin}${BASE}${path}`);
   return page;
 }
 const listed = (page: Page) => page.locator('li[data-name]:visible .need').allInnerTexts();
 
-test('the school year page offers "Find your school" before the first scroll', async () => {
-  const page = await visit('school/');
-  const link = page.getByRole('link', { name: 'Find your school' }).first();
-  const { y, height } = (await link.boundingBox())!;
-  const bar = (await page.locator('.dock').boundingBox())!;
-  expect(y + height).toBeLessThan(bar.y);
-  await link.click();
-  expect(await page.innerText('h1')).toBe('Find your school.');
-});
+// An ordinary day, a break, and the two longest answers.
+for (const on of ['2027-01-05', '2026-12-24', '2027-03-17', '2027-06-03'])
+  for (const viewport of [{ width: 390, height: 664 }, { width: 360, height: 640 }])
+    test(`on ${on} the school year page offers "Find your school" before the first scroll, ${viewport.width} wide`, async () => {
+      const page = await visit('school/', { on, viewport });
+      const link = page.getByRole('link', { name: 'Find your school' }).first();
+      const { y, height } = (await link.boundingBox())!;
+      const bar = (await page.locator('.dock').boundingBox())!;
+      expect(y + height).toBeLessThan(bar.y);
+      await link.click();
+      expect(await page.innerText('h1')).toBe('Find your school.');
+    });
 
 test('typing narrows the list in the half of the screen above the keyboard, and Enter keeps it', async () => {
   const page = await visit('school/all/');
@@ -55,12 +60,27 @@ test('a name we don’t have says what the list covers and where to look up an a
   const page = await visit('school/all/');
   await page.getByRole('searchbox').fill('lincoln');
   expect(await listed(page)).toEqual([]);
+  expect(await page.getByRole('status').innerText()).toBe('No school fits. You can look up your address.');
   const none = page.locator('#none');
   expect(await none.innerText()).toContain('This list has the district’s 36 public schools.');
   expect(await none.getByRole('link', { name: 'Look up your address' }).isVisible()).toBe(true);
   await page.getByRole('searchbox').fill('');
   expect(await listed(page)).toHaveLength(36);
   expect(await none.isVisible()).toBe(false);
+});
+
+test('on a phone held sideways, the first school shows on the screen', async () => {
+  const page = await visit('school/all/', { viewport: { width: 844, height: 390 } });
+  await page.getByRole('searchbox').fill('danville mid');
+  const { y, height } = (await page.locator('li[data-name]:visible').first().boundingBox())!;
+  expect(y + height).toBeLessThan(390);
+});
+
+test('with a keyboard on a desk, Enter leaves you in the box', async () => {
+  const page = await visit('school/all/', { hasTouch: false });
+  await page.getByRole('searchbox').fill('mid');
+  await page.keyboard.press('Enter');
+  expect(await page.getByRole('searchbox').evaluate((box) => box === document.activeElement)).toBe(true);
 });
 
 test('a link to a group brings back the whole list', async () => {
@@ -77,7 +97,7 @@ test('the note about extra short days leads to the list', async () => {
 });
 
 test('with scripts off, the whole list is there and there is no box to type in', async () => {
-  const page = await visit('school/all/', false);
+  const page = await visit('school/all/', { javaScriptEnabled: false });
   expect(await listed(page)).toHaveLength(36);
   expect(await page.locator('#find').isVisible()).toBe(false);
 });
