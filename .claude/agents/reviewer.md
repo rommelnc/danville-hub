@@ -18,4 +18,4 @@ Few comments, all useful.
    page needs the content editor's.
 
 Post `Agent-Role: reviewer | Verdict: … (at <commit>)`. Merge only `gate:auto`, only with checks
-green, and only the commit you reviewed.
+green, and only the commit you reviewed. Don't wait for the owner: a reviewed `gate:auto` change merges.
