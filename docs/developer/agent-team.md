@@ -70,6 +70,7 @@ label. Changes to the shared design or data shape are always `gate:tl`.
 1. **Now, seven sessions:** Chief of Staff, Uber TL, product designer, and an implementer and
    reviewer each for Research and Hub.
 2. **Next, now that the sites are confirmed:** Schools and Town, two sessions each, and the content editor.
+   A design critic is started for each spec, not kept as a session.
 3. **When the first pages are live:** the source steward.
 4. **When reviews keep up:** San Ramon, starting with its content list. Then Jobs.
 
@@ -85,6 +86,10 @@ bring a new perspective.
   have written down their own view.
 - **A new session each time** for design, and a cleared one for code. A reviewer who helped plan the work
   doesn't count.
+- **Who:** the team's reviewer for code and text, a design critic for designs, and a new session of any role
+  for plans. Specialist reviews come on top.
+- **It ends.** One round, and a second only after big changes. What the author and the reviewer still disagree on
+  goes to the Uber TL, or to the owner when it is about direction.
 - **The author answers every point,** by changing the work or saying why not.
 - **Design gets the most capable model at maximum effort,** for the designer and the critic.
 
