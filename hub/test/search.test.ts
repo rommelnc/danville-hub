@@ -69,6 +69,7 @@ describe('danger', () => {
 
 describe('what people look for', () => {
   test.each([
+    ['broken water main', 'Water'],
     ['trash', 'Garbage pickup'],
     ['basura', 'Garbage pickup'],
     ['do i need a permit to move my sink', 'Building permit'],
