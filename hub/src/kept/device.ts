@@ -1,6 +1,6 @@
 /**
  * Everything the site keeps on a reader's own device. Nothing else in hub/src may keep or read anything there: the page
- * that shows it, and forgets it, knows only what is here. None of it is ever sent.
+ * that shows it, and forgets it (/device/), knows only what is here. None of it is ever sent.
  *
  *   town     the town they picked last: "alamo"
  *   bin      their garbage day: "1" is Monday. "0" is a day they took back
@@ -12,6 +12,10 @@
  * Some browsers refuse to keep anything, for example in a private window. Then nothing is kept, and nothing breaks.
  */
 
+/** The name of each thing. The page that shows them has to know every one. */
+export const KEPT = ['town', 'bin', 'schools'] as const;
+export type Kept = (typeof KEPT)[number];
+
 /** Copied into pages as text, to run before they are drawn. So it can't use anything outside itself. */
 export function townKept(): string | undefined {
   try {
@@ -21,7 +25,7 @@ export function townKept(): string | undefined {
   }
 }
 
-/** Copied into pages as text too. */
+/** Copied too. */
 export function schoolsKept(): string[] {
   try {
     const list: unknown = JSON.parse(localStorage.getItem('schools') ?? '[]');
@@ -31,6 +35,7 @@ export function schoolsKept(): string[] {
   }
 }
 
+/** Copied too. */
 export function garbageDayKept(): string | undefined {
   try {
     return localStorage.getItem('bin') ?? undefined;
@@ -40,7 +45,7 @@ export function garbageDayKept(): string | undefined {
 }
 
 /** Whether the browser really kept it. */
-function keep(name: 'town' | 'bin' | 'schools', value: string): boolean {
+function keep(name: Kept, value: string): boolean {
   try {
     localStorage.setItem(name, value);
     return true;
@@ -56,14 +61,17 @@ export const keepSchool = (id: string) => keep('schools', JSON.stringify([...new
 
 export function forgetSchool(id: string): boolean {
   const left = schoolsKept().filter((other) => other !== id);
-  if (left.length > 0) return keep('schools', JSON.stringify(left));
+  return left.length > 0 ? keep('schools', JSON.stringify(left)) : forget('schools');
+}
+export function forget(name: Kept): boolean {
   try {
-    localStorage.removeItem('schools');
+    localStorage.removeItem(name);
     return true;
   } catch {
     return false;
   }
 }
+export const forgetAll = () => KEPT.forEach(forget);
 
 /** Whether this browser keeps anything at all. Ask before offering it. */
 export function canKeep(): boolean {

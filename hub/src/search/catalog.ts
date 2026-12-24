@@ -56,8 +56,12 @@ const danvilleAt = (root: string): Guide[] => {
     { title: 'Get a permit, step by step', names: 'inspection inspections', more: 'Danville: apply, pay and book an inspection', tile: 'tower', href: at('apply-and-inspections'), also: 'apply application schedule book inspector plan review status permits' },
   ];
 };
-const siteAt = (report: string): Guide[] => [
+const siteAt = (root: string, report: string): Guide[] => [
   { title: 'About this site', more: 'Made by neighbors, not by the town', href: '#about', also: 'privacy private data cookies tracking runs made makes owner official unofficial volunteer trust real ai site website hub' },
+  {
+    title: 'What this device remembers', names: 'privacy private cookies cookie forget remember', more: 'Your town, garbage day and schools. See them, and forget them', tile: 'device', href: `${root}device/`,
+    also: 'data tracking track store stored storage save saved keep kept delete clear remove reset picks my town garbage day school',
+  },
   { title: 'Report a mistake', names: 'feedback', more: 'On GitHub, with a free account', href: report, also: 'wrong error mistake incorrect outdated broken phone number contact fix correction suggest suggestion site website' },
 ];
 
@@ -116,7 +120,7 @@ export function catalogFor(data: SearchData, today: Day, { root, report }: { roo
   return {
     inTown: (town) => made.get(town) ?? made.set(town, inTown(town)).get(town)!, // the search remembers each item's words
     guides: guidesAt(root),
-    site: siteAt(report),
+    site: siteAt(root, report),
     places: PLACES,
     schools: schools.map((one) => ({ ...one, href: `${school}${one.id}/` })),
     schoolStarts: (years.find(({ last }) => today <= last) ?? years.at(-1)!).first,

@@ -219,6 +219,21 @@ blackhawk-police:
   publisher: "Contra Costa County Office of the Sheriff"
   url: https://www.cocosheriff.org/bureaus/field-operations/patrol-division/blackhawk-police
   official: true
+webkit-tracking:
+  title: "Tracking prevention"
+  publisher: "WebKit, the engine of Safari"
+  url: https://webkit.org/tracking-prevention/
+  official: true
+apple-webviews:
+  title: "Discover WKWebView enhancements, a talk from 2020"
+  publisher: "Apple"
+  url: https://developer.apple.com/videos/play/wwdc2020/10188/
+  official: true
+github-pages:
+  title: "What is GitHub Pages?"
+  publisher: "GitHub"
+  url: https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages
+  official: true
 library-holidays:
   title: "Holidays and closures"
   publisher: "Contra Costa County Library"
