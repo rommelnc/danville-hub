@@ -267,10 +267,11 @@ test('a forgotten row stays where it is, and is gone the next time', async () =>
 test('one button forgets all of it, also what we can’t name', async () => {
   const context = await withAll();
   const page = await open(context, 'device/');
-  await page.evaluate(() => localStorage.setItem('schools', '["no-such-school","alamo-elementary"]'));
+  await page.evaluate(() => localStorage.setItem('schools', '["alamo-elementary"]'));
+  await page.evaluate(() => localStorage.setItem('town', 'no-such-town'));
   await page.reload();
   await page.getByRole('button', { name: 'Forget all of it' }).click();
-  expect(await rowsOf(page)).toEqual(['Danville Your town Forgotten: Danville', 'Tuesday Your garbage day Forgotten: Tuesday', 'Alamo Elementary Your school Forgotten: Alamo Elementary']);
+  expect(await rowsOf(page)).toEqual(['Tuesday Your garbage day Forgotten: Tuesday', 'Alamo Elementary Your school Forgotten: Alamo Elementary']);
   expect(await title(page)).toBe('This device remembers nothing you picked in this browser.');
   expect(await page.evaluate(() => document.activeElement?.textContent)).toBe('All forgotten');
   expect(await page.evaluate(() => localStorage.length)).toBe(0);
@@ -335,6 +336,22 @@ test('a school that no longer exists is dropped, so it doesn’t count as one', 
   const page = await open(await visitor(FRIDAY_AFTERNOON, '["no-such-school"]'), 'device/');
   await page.goto(`${site.origin}${BASE}school/${ALAMO}/`);
   expect(await page.innerText('#keep summary')).toContain('Your school? Keep it one tap away');
+});
+
+test('it follows what is picked in another tab, and otherwise leaves what someone did here', async () => {
+  const context = await visitor(FRIDAY_AFTERNOON, JSON.stringify([ALAMO, STONE]));
+  const page = await open(context, 'device/');
+  const comeBack = () => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await page.getByRole('button', { name: 'Forget Alamo Elementary, your school', exact: true }).click();
+  await comeBack();
+  expect(await rowsOf(page)).toEqual(['Alamo Elementary Your school Forgotten: Alamo Elementary', 'Stone Valley Middle Your school Forget']);
+  expect(await page.evaluate(() => document.activeElement?.textContent)).toBe('Forgotten: Alamo Elementary');
+  const front = await open(context);
+  await front.getByRole('button', { name: 'Fri', exact: true }).click();
+  await comeBack();
+  expect(await title(page)).toBe('This device remembers your garbage day and your school.');
+  expect(await rowsOf(page)).toEqual(['Friday Your garbage day Forget', 'Stone Valley Middle Your school Forget']);
+  expect(await page.evaluate(() => document.activeElement?.id)).toBe('answer');
 });
 
 test('its buttons don’t print', async () => {
