@@ -22,8 +22,23 @@ Roles and gates: [docs/developer/agent-team.md](docs/developer/agent-team.md).
     claim wins.
 11. **Pull request body:** what and why, how it was tested, a `## Revisit` list of judgement calls,
     and `Agent-Role: <role>`.
-12. **Never review your own work.** Merge only the commit that was reviewed.
+12. **Everything gets a fresh reviewer:** code, design, text and plans. At least one person or agent who did not
+    make or plan it and has no background on it. Specialist reviews (designer, content editor, Uber TL) come
+    on top and may have context. Never review your own work. Merge only the commit that was reviewed.
 
 ## Build and test
 
-Nothing to build yet. The Hub 0.1 issue that adds the site also adds the commands here.
+Needs the Node version in `.nvmrc`. First time: `npm ci`, then `npx playwright install chromium`.
+
+| Command | Does |
+|---|---|
+| `npm run dev` | Opens the hub on your computer, updating as you edit |
+| `npm run check` | Everything a pull request must pass: the five below, in order |
+| `npm run types` | Types |
+| `npm test` | Tests. One file: `npm test -- links` |
+| `npm run build` | Builds the hub into `hub/dist` |
+| `npm run check:links` | Links between our own pages. Needs a build |
+| `npm run check:accessibility` | Every page in a browser, light and dark, on a phone and a wide screen. Needs a build |
+
+**Where things are:** `hub/` is the site, `packages/site-checks/` the link and accessibility checks.
+**Styling is a placeholder** until the shared design ([#9](https://github.com/rommelnc/danville-hub/issues/9)) is ready.

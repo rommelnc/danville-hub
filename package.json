@@ -1,0 +1,28 @@
+{
+  "name": "danville-hub",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "workspaces": [
+    "hub",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w hub",
+    "build": "npm run build -w hub",
+    "types": "npm run types --workspaces --if-present",
+    "test": "vitest run",
+    "check:links": "site-checks links hub/dist --base /danville-hub/ --origin https://rommelnc.github.io",
+    "check:accessibility": "site-checks accessibility hub/dist --base /danville-hub/",
+    "check": "npm run types && npm test && npm run build && npm run check:links && npm run check:accessibility"
+  },
+  "devDependencies": {
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
+  }
+}

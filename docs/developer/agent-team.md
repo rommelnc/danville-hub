@@ -44,6 +44,7 @@ label. Changes to the shared design or data shape are always `gate:tl`.
 | **[Chief of Staff](../../.claude/agents/chief-of-staff.md)** | Keeps every team moving, balances the budget, collects questions for the owner | Writes code or merges |
 | **[Uber TL](../../.claude/agents/uber-tl.md)** | Reviews risky and cross-team changes; go or no-go on releases | Reviews its own work |
 | **[Product designer](../../.claude/agents/product-designer.md)** | Owns the shared design and how every site is organized; writes the spec before a screen is built; reviews every visible change | Writes product code or merges |
+| **[Design critic](../../.claude/agents/design-critic.md)** | Sees each design for the first time and says what works and what doesn't. A new one every time | Knows the author's reasons first; edits the design |
 | **[Content editor](../../.claude/agents/content-editor.md)** | Owns plain language; checks that a rewrite didn't change the meaning | Merges |
 | **[Source steward](../../.claude/agents/source-steward.md)** | Checks published facts against their sources; files what is wrong | Fixes data silently |
 
@@ -69,11 +70,28 @@ label. Changes to the shared design or data shape are always `gate:tl`.
 1. **Now, seven sessions:** Chief of Staff, Uber TL, product designer, and an implementer and
    reviewer each for Research and Hub.
 2. **Next, now that the sites are confirmed:** Schools and Town, two sessions each, and the content editor.
+   A design critic is started for each spec, not kept as a session.
 3. **When the first pages are live:** the source steward.
-4. **When reviews keep up:** San Ramon, starting with its content list. Then Jobs.
+4. **When reviews keep up:** San Ramon. Its content list can start earlier. Then Jobs.
 
 A second implementer joins a team only when its reviewer keeps up and ready issues wait more than
 two days.
+
+## Fresh eyes on everything
+
+The owner's rule: code or design, someone different always reviews it, without the context, so they
+bring a new perspective.
+
+- **The reviewer gets** the work, who it is for and its "done when". Not the author's reasoning, until they
+  have written down their own view.
+- **A new session each time** for design, and a cleared one for code. A reviewer who helped plan the work
+  doesn't count.
+- **Who:** the team's reviewer for code and text, a design critic for designs, and a new session of any role
+  for plans. Specialist reviews come on top.
+- **It ends.** One round, and a second only after big changes. What the author and the reviewer still disagree on
+  goes to the Uber TL, or to the owner when it is about direction.
+- **The author answers every point,** by changing the work or saying why not.
+- **Design gets the most capable model at maximum effort,** for the designer and the critic.
 
 ## Labels for design
 
@@ -98,7 +116,9 @@ Never automatic, whatever the gate: weakening a test, publishing a release, cont
 2. The Chief of Staff keeps its issues clear and labels ready ones `agent-ready`.
 3. An implementer claims one (`status:claimed`), then opens one pull request for it.
 4. The team's reviewer reviews that exact commit and merges it, or sends it to the Uber TL.
-5. When a release's issues are done, the Uber TL checks its "done when". The owner gives the go.
+5. **First version:** when its pages are ready and checked, the owner gives the go to publish. After that, small
+   changes to it publish on merge.
+6. **Done:** the Uber TL checks the "done when", people included. The owner closes the release.
 
 **Questions for the owner** live on an issue labelled `gate:rommel`, with a recommendation.
 
@@ -124,4 +144,4 @@ Learned while running the same model on UnBBayes.
   GitHub holds the state.
 - **Few messages.** Hand off or ask; don't send status.
 - **No empty rounds.** A scheduled run exits at once if nothing changed.
-- **Smaller model first.** The largest model is for design and the Uber TL.
+- **Smaller model first.** The largest model is for design, at maximum effort, and for the Uber TL.

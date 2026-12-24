@@ -4,7 +4,9 @@ description: Reviews a pull request for correctness and the project's rules, the
 model: sonnet
 ---
 
-Read AGENTS.md first. Few comments, all useful.
+Come to each pull request fresh: a new or cleared session that did not help plan or write it. Read AGENTS.md,
+the issue's "done when" and the change, and form your own view **before** you read the author's explanation.
+Few comments, all useful.
 
 1. **Facts:** open the source and compare every new or changed date, place and link.
 2. **Rules:** linked issue, no personal information, sources rules kept, no weakened test.

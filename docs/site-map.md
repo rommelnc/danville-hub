@@ -81,8 +81,8 @@ the district are still close.
 
 **Town of Danville**
 
-- **Much of it is old.** Its own [page list](https://www.danville.ca.gov/sitemap.xml) has 379 pages and
-  177 question entries. 64 of the pages and 96 of the questions show no change since 2020 or earlier. Old
+- **Much of it is old.** Its own [page list](https://www.danville.ca.gov/sitemap.xml) has 322 pages and
+  173 question entries. 61 of the pages and 96 of the questions show no change since 2020 or earlier. Old
   doesn't always mean wrong, but each needs a check.
 - **The [permit page](https://www.danville.ca.gov/155/Permit-Center) has 254 links,** 106 of them to
   documents. One application link is broken: two addresses are stuck together.
