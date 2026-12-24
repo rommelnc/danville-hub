@@ -28,8 +28,9 @@ python3 -m http.server 8123 -d packages/design
    23, 2026.
 3. **Need another block?** Find it below, open that page of the preview, and copy its markup from the
    browser. Every class is in `design.css`.
-4. **Print it.** Menus and buttons that only lead to another page stay off the paper by themselves. Give the class
-   `no-print` to any other line or part of the page that is nothing but links.
+4. **Print it,** then once more at 125%, for people who can't read small print. Menus and buttons that only lead to
+   another page stay off the paper by themselves. Give the class `no-print` to any other line or part of the page that
+   is nothing but links.
 5. **Go through the list** at the end of Look and feel, then ask the designer for a review.
 
 **Rows that open** work with no script. This one opens the row that an address such as `#fence` points to, also when
@@ -43,8 +44,8 @@ openRow();
 ```
 
 **The sheet that picks a town** is on the front page: copy its markup from `hub/src/front/FrontPage.astro` and its
-script from `live.ts`, beside it. Links to `#towns` open it. Back, Escape and a tap beside it close it, and it works
-without scripts too.
+script from `live.ts`, beside it. Links to `#towns` open it. Back and its X close it, with or without scripts. Escape
+and a tap beside it need the script.
 
 | Block | Classes | See it in the preview |
 |---|---|---|

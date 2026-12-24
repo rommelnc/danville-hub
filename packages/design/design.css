@@ -25,7 +25,6 @@ svg { display: block; }
 .soft { color: var(--ink-soft); }
 .small { font-size: var(--small); line-height: 1.45; }
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-a.num { white-space: normal; display: inline-block; max-width: 100%; }   /* so a phone number stays on the screen in very large text */
 .skip { position: absolute; left: 12px; top: -80px; background: var(--ink); color: var(--paper); padding: 12px 16px; z-index: 50; }
 .skip:focus { top: 12px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -348,7 +347,6 @@ h2 + p:not([class]) { margin-top: 10px; }
 .state.shut::before { background: none; border: 3px solid currentColor; box-shadow: none; }
 .hours { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 18px; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
 .hours dt { color: var(--ink-soft); }
-.hours .num { white-space: normal; }
 .elsewhere .tel { font: 700 min(2.125rem, 9vw)/1.1 var(--display); letter-spacing: -.04em; margin: 8px 0; }
 
 /* When school lets out: one row for each kind of day. Today's is marked */
@@ -556,8 +554,9 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
 @media (min-width: 62.5em) and (max-width: 70em) { .brand .by { display: none; } }
 @media (max-width: 23em) { .bells dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 18em) {   /* large text on a phone */
+  a.num { white-space: normal; display: inline-block; max-width: 100%; }   /* so a phone number stays on the screen */
   .calls .reach { margin-left: 0; }
-  .calls .reach .num, .offs .num, .route .num { white-space: normal; }
+  .calls .reach .num, .offs .num, .route .num, .hours .num { white-space: normal; }
   .hours { grid-template-columns: minmax(0, 1fr); gap: 0; } .hours dd { margin-bottom: 10px; }
   .offs button { flex-wrap: wrap; padding-block: 8px; gap: 0 14px; }
   .btn { padding-inline: 14px; } .btn:has(.num) .icon { display: none; }
@@ -567,7 +566,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .route > li { grid-template-columns: minmax(0, 1fr); gap: 6px; } .route > li::before { display: none; }   /* a step's number goes over its words, which get the whole line */
   .call, .elsewhere { padding-inline: 12px; } .places h2 { font-size: 1.5rem; }
   .mine > span { display: flex; flex-wrap: wrap; } .mine button { flex: 1 0 auto; padding-inline: 12px; }
-  .dock .icon, .posters a > .icon { display: none; }
+  .dock .icon, .posters a > .icon, .list .act .icon { display: none; }
   .posters a { gap: 12px; }
   .pick .date { flex-wrap: wrap; } .pick .date input { order: -1; flex: 1 1 100%; }   /* the day gets a line of its own, over its two arrows */
 }
@@ -648,8 +647,8 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .d.off[aria-pressed="true"]::before { border-color: Canvas; }
   .weeks i.half { background: repeating-linear-gradient(-45deg, transparent 0 4px, CanvasText 4px 5px); box-shadow: inset 0 0 0 2px CanvasText; }
   .weeks i.yours, .weeks i.later { background: Highlight; }
-  .weeks i { background: GrayText; } .weeks i.rest, .weeks i.none { background: none; }
-  .btn, .chip, .dock, .live > *, .hit, .sos.loud, .notice, .big, .mine button, dialog { border: 2px solid; }
+  .weeks i { background: GrayText; } .weeks i.rest, .weeks i.none { background: none; } .bullets li::before, .speech::after { background: CanvasText; }
+  .btn, .chip, .dock, .live > *, .hit, .sos.loud, .notice, .big, .mine button, dialog, .call, .speech, .elsewhere { border: 2px solid; }
   .weeks .days .is-today { outline: 2px solid; outline-offset: -2px; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {   /* a row opens softly, in browsers that can */
@@ -662,42 +661,49 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
 }
 @media print {   /* white paper: the big fills go, their light words turn to ink, and the small marks print as drawn */
   @page { margin: .5in; }
-  :root { --say: 1.625rem; --h2: 1.5rem; --lead: 1.125rem; --body: 1rem; --small: .875rem; --gutter: 0px; --s6: 20px; --s7: 20px; --s8: 24px; --s9: 32px; }   /* fewer sheets: December to June on the first, and most schools on one */
+  :root { --say: 1.625rem; --h2: 1.5rem; --lead: 1.125rem; --body: 1rem; --small: .875rem; --gutter: 0px; --s6: 20px; --s7: 20px; --s8: 24px; --s9: 32px; }   /* fewer sheets: December to June on the first */
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   /* What only works on a screen stays off the paper: buttons that lead to a page, and what is folded away and isn't an answer */
-  .dock, .live, .top nav, .foot nav ul, .foot .cols > div + div, .btn:not([href^="tel:"], [href^="mailto:"]), .do:not(:has([href^="tel:"], [href^="mailto:"])), .big:not([href^="tel:"]), .no-print, .crumb, .jumps, .chip, .view, .street, .pick, dialog, .skip, .turn, .say .line .icon, .answers summary .icon, .gone:not([open]), .ground:has(.posters), .mine, .under .textlink { display: none !important; }
+  .dock, .live, .top nav, .foot nav ul, .foot .cols > div + div, .btn:not([href^="tel:"], [href^="sms:"], [href^="mailto:"]), .do:not(:has([href^="tel:"], [href^="sms:"], [href^="mailto:"])), .big:not([href^="tel:"]), .weeks button, .no-print, .crumb, .jumps, .chip, .view, .street, .pick, dialog, .skip, .turn, .say .line .icon, .answers summary .icon, .gone:not([open]), .ground:has(.posters), .mine, .under .textlink { display: none !important; }
   .scene, .serves, .ground, .foot, .print { background: none; color: var(--ink); --on-sky: var(--ink); --on-sky-soft: var(--ink-soft); --ground: var(--paper); --on-ground: var(--ink); --on-ground-soft: var(--ink-soft); --ground-line: var(--line); --print: var(--paper); --on-print: var(--ink); --on-print-soft: var(--ink-soft); --print-line: var(--line-strong); }
   .btn, .stop, .big { background: none; color: inherit; }
+  /* Nobody taps paper, so nothing needs the height of a fingertip */
+  .btn, .list .act, .say a.line, .offs button, details.sources summary, .under > p, .calls .reach a, .call .hours a { min-height: 0 !important; }
+  .btn { padding: 5px 14px; } .list .row, .answers .row { min-height: 0; padding-block: 8px; } .answers .more { padding-bottom: 14px; } .calls .reach a { padding-block: 2px; }
   .big, .big.second { padding: 0; font-size: 1.75rem; box-shadow: none; } .ring { margin-top: 10px; }
-  h2, h3, h4, .route h3 + p { break-after: avoid; break-inside: avoid; }
+  h2, h3, h4, .route h3 + p, .serves .lead { break-after: avoid; break-inside: avoid; }
   .top { padding-block: 0 4px; } .brand { min-height: 0; } .home .hello, .low .hello { padding-block: 8px 0; } .say { max-width: none; }
   .poster ~ .say { padding-right: 60px; }   /* with the link back gone, the first line is beside the poster */
-  .say a.line, .offs button, details.sources summary, .under > p { min-height: 0; } details.sources, .under { margin-top: 10px; }
+  details.sources, .under { margin-top: 10px; }
   .year { gap: 14px; margin-top: 14px; }
   .d { height: 2rem; }
   .d.now::before, .d[aria-pressed="true"]::before { width: 1.875rem; height: 1.875rem; }
-  /* The front page: the two weeks as on a wide screen, and the next dates side by side */
-  .weeks { margin-top: 10px; } .weeks .days { margin-left: 372px; }
-  .weeks li { display: grid; grid-template-columns: 112px 232px minmax(0, 1fr); column-gap: 14px; align-items: center; padding: 8px 0; } .weeks .bar { margin-top: 0; }
-  .dates { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 12px; } .dates li { grid-template-columns: 50px 1fr; } .then { margin-top: 18px; }
+  .weeks { margin-top: 10px; } .weeks li { padding: 8px 0; }
+  .dates { gap: 14px 20px; margin-top: 12px; } .then { margin-top: 18px; }
   .serves > .wrap { padding-top: 0; } .serves .ground { padding-block: 0; } .serves h2, .serves .lead { max-width: none; }
-  /* Two columns: offices, the shaded box, and when school lets out */
-  .calls:has(> li + li) { grid-template-columns: 1fr 1fr; gap: 0 40px; } .serves .calls li:nth-child(2) { border-top: 0; }
   .calls { margin-top: 12px; } .calls li { align-items: flex-start; align-content: flex-start; padding: 9px 0; }
-  .calls .reach { flex: 1 0 calc(100% - 58px); margin-left: 58px; text-align: left; } .calls .reach a { min-height: 0; padding-block: 2px; }
-  .call { columns: 2; column-gap: 32px; padding: 14px 20px 16px; }
-  .call h2 { font-size: var(--h2); margin-bottom: 8px; }
-  .call .bullets { font-size: 1rem; margin-bottom: 10px; } .call .bullets li { margin-top: 3px; } .call .hours { margin-top: 12px; padding-top: 12px; } .call .hours a { min-height: 0 !important; }
-  .bells { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin-top: 10px; }
-  .bells section, .bells section:last-child { border-bottom: 0; margin: 0; padding: 6px 0; }
+  .call, .elsewhere { padding: 14px 20px 16px; } .call h2 { font-size: var(--h2); margin-bottom: 8px; } .elsewhere p { margin: 8px 0; }
+  .call .bullets { font-size: 1rem; margin-bottom: 10px; } .call .bullets li { margin-top: 3px; } .call .hours { margin-top: 12px; padding-top: 12px; }
+  p a[href^="mailto:"]:not(.btn) { display: inline-block; max-width: 100%; }   /* people copy it by hand, so it never breaks at its hyphen */
+  .bells { margin-top: 10px; } .bells section, .bells section:last-child { border-bottom: 0; margin: 0; padding: 6px 0; }
   .bells dl { margin-top: 4px; } .bells dd { font-size: 1.25rem; }
-  .split .unknown { max-width: none; }
+  .split .unknown, .from { max-width: none; } .from { margin-top: 12px; }
   /* The end of the page is a few small lines, so it seldom takes a sheet of its own */
-  main > .band:last-child, main > .band:has(+ .no-print:last-child) { padding-bottom: 0; }
-  .foot { margin-top: 12px; padding-block: 6px 0; border-top: 1px solid var(--line); font-size: .8125rem; line-height: 1.4; }
+  main > .band:nth-last-child(1 of section:not(.no-print)) { padding-bottom: 0; }
+  .foot { break-before: avoid; break-inside: avoid; margin-top: 12px; padding-block: 6px 0; border-top: 1px solid var(--line); font-size: .8125rem; line-height: 1.4; }
   .foot .cols, .foot .cols > div, .foot nav, .foot h2, .foot p { display: inline; margin: 0; }
   .foot h2, .foot .small { font-size: inherit; } .foot h2 { letter-spacing: -.01em; } .foot h2::after { content: ". "; } .foot nav::before { content: " "; }
-  .month, .weeks, .serves, .unknown, .notice, .speech, .elsewhere, .hours, .bells, .bullets, li { break-inside: avoid; }
-  .route > li { break-inside: auto; }   /* a step can be longer than a sheet */
+  .month, .weeks, .unknown, .notice, .speech, .elsewhere, .hours, .bells, .bullets, li { break-inside: avoid; }
+  .route > li, .answers > li { break-inside: auto; }   /* a step or an answer can run on to the next sheet, but never away from its name, the number to call or its source */
+  .answers .row { break-inside: avoid; } .answers summary, .unknown { break-after: avoid; } .receipt { break-before: avoid; }
   .answers details::details-content { content-visibility: visible; }   /* on paper, every row is open */
+}
+@media print and (min-width: 43em) {   /* side by side, while the sheet has room for the reader's letters: printed at 125%, or in large text, everything stands in one column */
+  .weeks .days { margin-left: 51%; }
+  .weeks li { display: grid; grid-template-columns: 16% 31% minmax(0, 1fr); column-gap: 2%; align-items: center; } .weeks .bar { margin-top: 0; }
+  .dates { grid-template-columns: repeat(3, minmax(0, 1fr)); } .dates li { grid-template-columns: 50px 1fr; }
+  .calls:has(> li + li) { grid-template-columns: 1fr 1fr; gap: 0 40px; } .serves .calls li:nth-child(2) { border-top: 0; } .serves { break-inside: avoid; }
+  .calls .reach { flex: 1 0 calc(100% - 58px); margin-left: 58px; text-align: left; }
+  .call { columns: 2; column-gap: 32px; } .call .hours { border-top: 0; padding-top: 0; }   /* it can start a column, where a line on top has nothing over it */
+  .bells { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
 }

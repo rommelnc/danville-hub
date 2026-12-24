@@ -130,7 +130,7 @@ describe('the finished pages in examples/', () => {
     const rows = page('lookup.html').split('class="row"').slice(1).map((row) => row.split('</details>')[0] ?? '');
     expect(rows.length).toBeGreaterThan(8);   // fewer don't need a page to look them up in
     for (const row of rows) {
-      const name = /<span class="need">([^<]+)/.exec(row)?.[1];
+      const name = /class="need">([^<]+)/.exec(row)?.[1];
       expect(row, name).toMatch(/<span class="fact(?: unsure)?">[^<]{2,20}<\/span>/);
       if (row.includes('class="more"')) expect(row, name).toContain('class="receipt"');
     }
@@ -234,8 +234,12 @@ describe('the finished pages in examples/', () => {
 
   test('place.html says what the preview works out for that day', () => {
     expect(differ('place.html', pageOneSchool().body)).toEqual({
-      onlyHere: ['All schools', 'Another school?', 'See all 36', 'This page is new. Something wrong or missing?', 'Tell us'],
-      onlyInPreview: ['Another school? This preview has one sample page. The plan is a page like this for each of the district’s 36 schools.'],
+      onlyHere: ['All schools', 'Weekdays 7:30 to 4', 'Another school?', 'See all 36', 'This page is new. Something wrong or missing?', 'Tell us'],
+      onlyInPreview: [
+        'Danville',   // the town in the top bar: a school's page doesn't change with it
+        ', weekdays 7:30 to 4',   // on the site, and here, the hours have a line of their own
+        'Another school? This preview has one sample page. The plan is a page like this for each of the district’s 36 schools.',
+      ],
     });
   });
 });

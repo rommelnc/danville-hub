@@ -102,7 +102,8 @@ sources, never from here.
 9. **Footer.** Who makes the site, how to report a mistake, how the view was drawn, and every page.
 
 **Each town has a front page** with its own address, such as `/danville/`, so a shared link always shows the same town.
-The site's own address opens the town that the reader picked, or Danville.
+The site's own address opens the town that the reader picked, or Danville. Only this page has the town's name at the
+top, because only this page changes with it.
 
 On phones, **Search or ask** and **Menu** stay at the bottom. They step aside while you read down and return
 when you scroll up.
@@ -500,15 +501,20 @@ next, a new thing pops into the kitchen drawing. With "reduce motion" on, nothin
   step's number and a row's short answer go over or under the words, so the words get the whole line, and from 360
   pixels a phone number stays in one piece.
 - **High contrast:** blue becomes solid, short days are filled below their number, the day in the answer takes
-  the device's own highlight color, buttons, sheets and boxes get borders.
+  the device's own highlight color. Buttons, sheets and shaded boxes get borders.
 - **On paper** it's always light, even from a dark phone. The sky and the other big fills go, and the small marks
   keep their colors. Rows with a short answer are open, and the folded list of sources prints as one line with its
   date. What only works on a screen stays off: menus, arrows that open things, anything that floats, buttons that only
-  lead to another page, folded months and the next school year. A line or a part of a page that is nothing but links
-  gets `no-print`.
-- **Paper is short.** Offices, the shaded box and the times when school lets out stand in two columns, and the end of
-  the page is a few small lines. The front page takes two sheets, a school's page usually one, and December to June
-  fit on the calendar's first. No month, office or doubt is cut in two.
+  lead to another page or change this one, folded months and the next school year. A line or a part of a page that is
+  nothing but links gets `no-print`.
+- **Paper is short.** Offices, the shaded box and the times when school lets out stand in two columns, nothing keeps the
+  height of a fingertip, and the end of the page is a few small lines. The front page takes two sheets, and December to
+  June fit on the calendar's first. A school's page can fit on one, once what only leads elsewhere has `no-print`.
+- **Printed larger, it still reads.** People who can't read small print at 125% or more, or have large text set. Then
+  everything stands in one column. A date, a phone number or an email address never breaks: nobody can tap paper, so
+  they copy it by hand.
+- **What belongs together stays on one sheet:** a month, an office, a doubt and the number to call. A long answer or a
+  step can run on to the next sheet, but never away from its name or its source.
 
 ![Three printed sheets side by side: the front page on two, and a school's page on one](look-and-feel/paper.webp)
 
@@ -525,7 +531,7 @@ next, a new thing pops into the kitchen drawing. With "reduce motion" on, nothin
 - [ ] Its title and description make sense to someone who sees only those.
 - [ ] It reads right with scripts off.
 - [ ] `npm run check` passes, and someone has looked at it on a phone and a wide screen, in light and dark,
-      with 200% text, by keyboard only and on paper.
+      with 200% text, by keyboard only and on paper, once at 125%.
 - [ ] No official seal, logo, photo or copied text.
 - [ ] The designer has reviewed it.
 
@@ -572,13 +578,14 @@ next, a new thing pops into the kitchen drawing. With "reduce motion" on, nothin
   says that it needs an account.
 - **Question, for the content editor:** is the AI note clear, and is "by neighbors" the right way to say who
   we are?
-- **Question, for research:** do people understand half blue and dashed without the key?
+- **Question, for research:** do people understand blue, half blue and dashed without the key? Someone new asked if
+  blue means open.
 
 ## Plan
 
 | Phase | Builds | Done when |
 |---|---|---|
-| 1. Shared look | Tokens, styles, fonts, drawings, four finished pages, preview, tests: this change | Someone new has reviewed it, and the owner has picked the look |
+| 1. Shared look | Tokens, styles, fonts, drawings, five finished pages, preview, tests: this change | Someone new has reviewed it, and the owner has picked the look |
 | 2. Shared blocks | The blocks above as Astro components in `packages/design`, with their states; the search rules in TypeScript | A page made only of blocks passes `npm run check`; search passes `phrases.json` |
 | 3. Front door | The front page for each town, who to call, search, About, wrong address (Hub 0.2) | It works on a real phone, and the owner gives the go |
 | 4. First pages | The kitchen guide (Town); the school year and a page for each school (Schools) | Every fact comes from that site's own files, with its source |
