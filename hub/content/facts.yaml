@@ -370,19 +370,18 @@ crisis-spanish:
   checked: 2026-12-24
 violence-steps:
   kind: rule
-  text: "The National Domestic Violence Hotline answers day and night."
+  text: "The National Domestic Violence Hotline answers day and night. If a child is being hurt, you can call the Childhelp National Child Abuse Hotline."
   source: federal-hotlines
-  section: "Support for domestic violence survivors"
   checked: 2026-12-24
 gas-steps:
   kind: rule
-  text: "Don’t use your phone, a light switch or your car until you’re a safe distance away. Then call 911, and after that PG&E."
+  text: "Tell everyone nearby and get away, into the wind if you can. Until you’re far away, don’t use anything that could spark, like a phone, light switch, flashlight, match, lighter or car. Then call 911, and after that PG&E."
   source: pge-gas-safety
   section: "What to do if you suspect a gas leak"
   checked: 2026-12-24
 carbon-monoxide-steps:
   kind: rule
-  text: "Get everyone into fresh air, then call 911. Don’t go back in until the emergency crew says you can."
+  text: "Don’t stop to find the cause. Get everyone into fresh air, then call 911. Don’t go back in until the emergency crew says you can."
   source: carbon-monoxide
   section: "What should you do when the CO alarm sounds?"
   checked: 2026-12-24
@@ -392,15 +391,27 @@ line-steps:
   source: pge-electric-safety
   section: "Top of the page"
   checked: 2026-12-24
+line-car-fire-steps:
+  kind: rule
+  text: "If a line is touching your car and a fire starts, jump clear with your hands at your sides. Don’t touch the car once your feet are on the ground. Keep your feet close together and shuffle away without lifting them."
+  source: pge-electric-safety
+  section: "Downed powerline video, transcript"
+  checked: 2026-12-24
+line-home-fire-steps:
+  kind: rule
+  text: "If your home is on fire, get out, and stay away from the line."
+  source: home-fires
+  section: "During a fire"
+  checked: 2026-12-24
 fire-steps:
   kind: rule
-  text: "Get out, then call 911. If you can’t get out, close the door, call 911 and say where you are."
+  text: "Crawl low under the smoke and get out, then call 911. If you can’t get to someone, get out anyway and tell 911 where they are. If you can’t get out yourself, close the door, cover the gaps with cloth, call 911 and say where you are."
   source: home-fires
   section: "During a fire"
   checked: 2026-12-24
 poison-steps:
   kind: rule
-  text: "If they collapsed, have a seizure, have trouble breathing or won’t wake up, call 911. If not, call Poison Help right away, even if they seem fine."
+  text: "Call 911 if someone has collapsed, has a seizure, has trouble breathing or won’t wake up. If not, call Poison Help right away, even if there are no signs yet."
   source: poison-help
   section: "For a poison emergency"
   checked: 2026-12-24

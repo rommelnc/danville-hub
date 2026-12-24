@@ -28,8 +28,15 @@ test('a card has the number of every hotline its words send people to', () => {
 test('the cards that show alone are the quiet ones, and they say when to call 911', () => {
   for (const kind of kinds) {
     expect(Boolean(cards[kind].care), kind).toBe(showsAlone(kind));
-    if (cards[kind].care) expect(cards[kind].text[0]).toBe('If you’re in danger, call 911.');
   }
+  // Each one's first words go with its first button.
+  expect(cards.crisis.text.indexOf('If you’re in danger, call 911.')).toBe(1);
+  expect(cards.hurting.text.indexOf('If you’re in danger, call 911.')).toBe(0);
+});
+
+test('"stay inside" near a fallen line says what to do when something burns', () => {
+  const words = cards.line.text.join(' ');
+  expect(words).toMatch(/stay inside.*car and a fire starts, jump clear.*home is on fire, get out/);
 });
 
 test('every card that says what to do links to the page that says so', () => {
