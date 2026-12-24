@@ -1,13 +1,16 @@
 ---
 import { loadContent, todayHere } from '@danville-hub/content';
+import icons from '@danville-hub/design/art/icons.svg?url&no-inline';
+import tiles from '@danville-hub/design/art/tiles.svg?url&no-inline';
 import Icon from '@danville-hub/design/astro/Icon.astro';
 import Tile from '@danville-hub/design/astro/Tile.astro';
 import { towns } from '@danville-hub/design/astro/towns.ts';
 import type { InferGetStaticPropsType } from 'astro';
 import Page from '../../layouts/Page.astro';
-import { dial, phoneText } from '../../phone.ts';
 import { to } from '../../site.ts';
 import { shortDay, townIds, whoToCall } from '../../who/list.ts';
+import { areaLinks } from '../../who/offices.ts';
+import { officeRow } from '../../who/row.ts';
 
 export function getStaticPaths() {
   const content = loadContent(import.meta.env.HUB_CONTENT);
@@ -19,6 +22,7 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { town, content } = Astro.props;
 const { name } = towns[town];
 const today = todayHere();
+const art = { icons, tiles };
 const { groups, sources, checked, oldFrom } = whoToCall(town, content, today);
 const anchor = (area: string) => area.toLowerCase().replaceAll(' ', '-');
 const checkedOn = `${shortDay(checked)}, ${checked.slice(0, 4)}`;
@@ -41,7 +45,7 @@ const checkedOn = `${shortDay(checked)}, ${checked.slice(0, 4)}`;
       <p>We last checked this on {checkedOn}, so it may have changed. Open the official page before you count on it.</p>
     </div>
     <nav class="jumps" aria-label="On this page">
-      {groups.map(({ area }) => <a href={`#${anchor(area)}`}>{area}</a>)}
+      {groups.map(({ area }) => <a href={`#${anchor(area)}`}>{areaLinks[area]}</a>)}
     </nav>
   </Fragment>
 
@@ -51,28 +55,7 @@ const checkedOn = `${shortDay(checked)}, ${checked.slice(0, 4)}`;
         groups.map(({ area, rows }) => (
           <section class="area" id={anchor(area)}>
             <h2>{area}</h2>
-            <ul class="calls">
-              {rows.map(({ id, need, who, tile, emergency, phone, link, page, where, hours, closed, note, unsure }) => (
-                <li id={id}>
-                  <Tile name={tile} />
-                  <div class="who">
-                    <p class="org">{need}</p>
-                    <p class="soft"><a href={page.url}>{who}</a></p>
-                    {closed.map(({ text, until }) => <p class="state shut" data-until={until}>{text}</p>)}
-                    {[where, hours, note].map((words) => words && <p class="soft">{words}</p>)}
-                    {unsure && <p class="maybe small"><Icon name="ask" /><span>{unsure}</span></p>}
-                  </div>
-                  <p class="reach">
-                    {emergency && <a class="now" href="tel:911" aria-label="Call 911 first">911</a>}
-                    {phone ? (
-                      <a class={phone === '911' ? 'now' : 'num'} href={dial(phone)} aria-label={`${need}, ${phoneText(phone)}`}>{phoneText(phone)}</a>
-                    ) : (
-                      <a href={page.url} aria-label={`${link}: ${need}`}>{link}<Icon name="out" /></a>
-                    )}
-                  </p>
-                </li>
-              ))}
-            </ul>
+            <ul class="calls" set:html={rows.map((row) => officeRow(row, today, art, true)).join('')} />
           </section>
         ))
       }
@@ -95,8 +78,8 @@ const checkedOn = `${shortDay(checked)}, ${checked.slice(0, 4)}`;
 </Page>
 
 <script>
+  import { tidy } from '../../guide/after.ts';
+
   // An old copy of the page drops closings that are over, and says when its facts are old.
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
-  for (const words of document.querySelectorAll<HTMLElement>('[data-until]')) if (words.dataset.until! < today) words.remove();
-  for (const box of document.querySelectorAll<HTMLElement>('[data-from]')) if (box.dataset.from! <= today) box.hidden = false;
+  tidy(document, new Date());
 </script>

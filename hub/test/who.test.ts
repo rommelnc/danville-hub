@@ -52,17 +52,23 @@ test('a closing shows until its last day, then goes away', () => {
   expect(closed('2027-01-04')).toEqual([]);
 });
 
-test('the libraries show every closing still ahead, and the day they close early', () => {
+test('the libraries show the next closings, and the day they close early', () => {
   const closed = (today: string) => rows('san-ramon', today).find(({ need }) => need === 'San Ramon Library')?.closed.map(({ text }) => text);
-  expect(closed('2026-12-25')).toEqual(['Closed December 24 to December 25', 'Closes at 5 p.m. on December 31', 'Closed January 1']);
-  expect(closed('2026-12-31')).toEqual(['Closes at 5 p.m. on December 31', 'Closed January 1']);
-  expect(closed('2027-01-02')).toEqual([]);
+  expect(closed('2026-12-25')).toEqual(['Closed December 24 and 25', 'Closes at 5 p.m. on December 31', 'Closed January 1']);
+  expect(closed('2026-12-31')).toEqual(['Closes at 5 p.m. on December 31', 'Closed January 1', 'Closed January 17 and 18']);
+  expect(closed('2027-01-02')).toEqual(['Closed January 17 and 18']);
+  expect(closed('2027-01-19')).toEqual([]);
 });
 
 test('no number, date or time is typed into the list', () => {
   for (const { need, who, note = '', unsure = '' } of offices) {
     expect(looseFacts([need, who, note, unsure].join(' | '), ['Call 911', 'call 911', '988 Suicide'])).toEqual([]);
   }
+});
+
+test('what to do in an emergency is a fact with a source, not a note', () => {
+  for (const office of offices.filter(({ area, note }) => area === 'Safety' && note)) expect(office.note, office.need).toBe('Call or text.');
+  expect(rows('danville').find(({ need }) => need === 'You smell gas')?.note).toBe('Leave the area now. Then call 911.');
 });
 
 test('every fact is on a list or on a danger card', () => {
