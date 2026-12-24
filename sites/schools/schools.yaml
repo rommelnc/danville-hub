@@ -264,7 +264,7 @@ del-amigo-high:
   bells: https://drive.google.com/file/d/1kZSPm_WM13VUJhCl0_N2QiAH_-KXvm-V/view
   calendar: https://dahs.srvusd.net/School-Info/Calendar/
   bellsNote: The file shows no school year, so it may be old.
-  gap: The school's home page gives the office's number instead.
+  gap: The attendance button on the school's home page gives the office's number instead.
 venture-independent-study:
   name: Venture Independent Study
   level: independent-study
@@ -272,4 +272,4 @@ venture-independent-study:
   bells: https://drive.google.com/file/d/1kZSPm_WM13VUJhCl0_N2QiAH_-KXvm-V/view
   calendar: https://veis.srvusd.net/Calendar/
   bellsNote: The file shows no school year, so it may be old.
-  gap: This number is from an old file. The school's home page gives the office's number instead.
+  gap: This number is from an old file. The attendance button on the school's home page gives the office's number instead.
