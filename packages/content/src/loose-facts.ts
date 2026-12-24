@@ -13,7 +13,7 @@ const NAMES = new RegExp(
   [
     String.raw`\b(?:Mon|Tues?|Wed|Thu(?:rs?)?|Fri|Sat|Sun)\b`,
     String.raw`\b(?:January|February|March|April|June|July|August|September|October|November|December)\b`,
-    String.raw`\b(?:in|until|by|since|from|before|after|through|during|early|late|mid)[ -]May\b`,
+    String.raw`\b(?:in|until|by|since|from|before|after|through|during|early|late|mid|the|this|every|each|next|last)[ -]May\b`,
     String.raw`\b(?:${HOLIDAYS})\b`,
   ].join('|'),
   'g',

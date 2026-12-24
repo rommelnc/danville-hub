@@ -3,7 +3,13 @@ import { z } from 'zod';
 /** Lower-case words joined by dashes. A colon is kept free, to point at another site's facts later. */
 export const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'use lower-case words joined by dashes');
 
-const text = z.string('put it in quotes if it is only a number').trim().min(1);
+const text = z
+  .string({
+    error: ({ input }) => (input === undefined ? 'missing' : 'should be text. Put it in quotes if it is only a number'),
+  })
+  .trim()
+  .min(1, 'missing');
+const noFactInside = (words: string) => !/[{}]/.test(words);
 
 /** A public page or document that we read. */
 export const source = z.strictObject({
@@ -23,7 +29,7 @@ const everyFact = {
   /** The day someone last opened the source itself and saw this. A search result doesn't count. */
   checked: z.iso.date(),
   /** Anything the reader should know, without new facts: "Call first, the town's pages disagree." */
-  note: text.optional(),
+  note: text.refine(noFactInside, "can't point to another fact").optional(),
 };
 
 /** One thing that could be wrong or change. */
@@ -31,7 +37,7 @@ export const fact = z.discriminatedUnion('kind', [
   z.strictObject({
     kind: z.enum(['rule', 'fee', 'hours', 'duration', 'place', 'number']),
     /** In our own words, ready to read inside a sentence. Can't point to another fact. */
-    text: text.refine((words) => !/[{}]/.test(words), "can't point to another fact: use both on the page"),
+    text: text.refine(noFactInside, "can't point to another fact: use both on the page"),
     ...everyFact,
   }),
   z
@@ -48,7 +54,7 @@ export const fact = z.discriminatedUnion('kind', [
     kind: z.literal('phone'),
     /** A bare 911 reaches us as a number, so numbers are accepted here. */
     phone: z
-      .union([z.string(), z.int()])
+      .union([z.string(), z.int()], 'missing, or not a phone number')
       .transform(String)
       .pipe(
         z.string().regex(
