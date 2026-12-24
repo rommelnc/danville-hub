@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { loadCalendar } from '../src/calendar.ts';
+import { SUMMER } from '../src/summer.ts';
 import { readPdf } from './read-pdf.ts';
 
 /**
@@ -54,19 +55,22 @@ export async function read(url: string, pause = 5000): Promise<Uint8Array | null
 
 async function main(): Promise<number> {
   const years = loadCalendar();
-  const ours = years.map(({ year, source }) => ({ year, url: source.url, dates: readFileSync(new URL(`../test/district/${year}.txt`, import.meta.url), 'utf8') }));
+  const ours = [
+    ...years.map(({ year, source }) => ({ year, url: source.url, days: 180, file: `${year}.txt` })),
+    { ...SUMMER, year: `${SUMMER.year} S.I.T.E.S.`, file: `${SUMMER.year}-sites.txt` },
+  ].map((calendar) => ({ ...calendar, dates: readFileSync(new URL(`../test/district/${calendar.file}`, import.meta.url), 'utf8') }));
   const page = await read(years[0]!.source.page);
   if (!page) throw new Error("The district's calendar page is gone, has moved or is closed to us");
   const now = new Map<string, string | null>();
   const folder = mkdtempSync(join(tmpdir(), 'calendar-'));
   try {
-    for (const { year, url } of ours) {
+    for (const { year, url, days } of ours) {
       const pdf = await read(url);
       if (!pdf) continue;
       const file = join(folder, `${year}.pdf`);
       writeFileSync(file, pdf);
       try {
-        now.set(url, readPdf(file));
+        now.set(url, readPdf(file, days));
       } catch {
         now.set(url, null);
       }
@@ -75,7 +79,7 @@ async function main(): Promise<number> {
     rmSync(folder, { recursive: true });
   }
   const found = differences(ours, new TextDecoder().decode(page), now);
-  console.log(found.length ? found.map((line) => `- ${line}`).join('\n') : `The district's calendars for ${ours.map(({ year }) => year).join(' and ')} haven't changed.`);
+  console.log(found.length ? found.map((line) => `- ${line}`).join('\n') : `The district's calendars for ${ours.map(({ year }) => year).join(', ')} haven't changed.`);
   return found.length ? 3 : 0;
 }
 

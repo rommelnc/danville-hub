@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { afterEach, expect, test, vi } from 'vitest';
+import { SUMMER } from '../src/summer.ts';
 import { differences, read } from '../tools/check-source.ts';
 
 const url = 'https://files.example/26-27%20Calendar.pdf';
@@ -29,6 +31,13 @@ test('says when a date moved to another month', () => {
   const two = '## 2027-01, 18 students\n4 Work Day\n## 2027-02, 18 students\n';
   const moved = '## 2027-01, 18 students\n## 2027-02, 18 students\n4 Work Day\n';
   expect(differences([{ year: '2026-27', url, dates: two }], page, new Map([[url, moved]]))).toEqual([expect.stringContaining('ours: 2027-01: 4 Work Day. Only in theirs: 2027-02: 4 Work Day')]);
+});
+
+// What the school year page says about the program: "with school days in June and July".
+test('the S.I.T.E.S. program has school in June and July', () => {
+  const months = readFileSync(new URL(`district/${SUMMER.year}-sites.txt`, import.meta.url), 'utf8').split('\n## ').slice(1);
+  expect(months.reduce((sum, month) => sum + Number(/, (\d+) students/.exec(month)![1]), 0)).toBe(SUMMER.days);
+  expect(months.filter((month) => month.includes('S.I.T.E.S. In Session')).map((month) => month.slice(0, 7))).toEqual(['2026-07', '2027-06']);
 });
 
 afterEach(() => vi.unstubAllGlobals());
