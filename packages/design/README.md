@@ -29,9 +29,9 @@ python3 -m http.server 8123 -d packages/design
    23, 2026.
 3. **Need another block?** Find it below, open that page of the preview, and copy its markup from the
    browser. Every class is in `design.css`.
-4. **Print it,** then once more at 125%, for people who can't read small print. Menus and buttons that only lead to
-   another page stay off the paper by themselves. Give the class `no-print` to any other line or part of the page that
-   is nothing but links.
+4. **Print it,** then once more at 125%, for people who can't read small print. Look at where each sheet ends. Menus and
+   buttons that only lead to another page stay off the paper by themselves. Give the class `no-print` to any other line or
+   part of the page that is nothing but links.
 5. **Go through the list** at the end of Look and feel, then ask the designer for a review.
 
 **Rows that open** work with no script. This one opens the row that an address such as `#fence` points to, also when
