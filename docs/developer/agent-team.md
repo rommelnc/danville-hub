@@ -70,7 +70,7 @@ label. Changes to the shared design or data shape are always `gate:tl`.
    reviewer each for Research and Hub.
 2. **Next, now that the sites are confirmed:** Schools and Town, two sessions each, and the content editor.
 3. **When the first pages are live:** the source steward.
-4. **When reviews keep up:** San Ramon, starting with its content list. Then Jobs.
+4. **When reviews keep up:** San Ramon. Its content list can start earlier. Then Jobs.
 
 A second implementer joins a team only when its reviewer keeps up and ready issues wait more than
 two days.
@@ -98,7 +98,9 @@ Never automatic, whatever the gate: weakening a test, publishing a release, cont
 2. The Chief of Staff keeps its issues clear and labels ready ones `agent-ready`.
 3. An implementer claims one (`status:claimed`), then opens one pull request for it.
 4. The team's reviewer reviews that exact commit and merges it, or sends it to the Uber TL.
-5. When a release's issues are done, the Uber TL checks its "done when". The owner gives the go.
+5. **First version:** when its pages are ready and checked, the owner gives the go to publish. After that, small
+   changes to it publish on merge.
+6. **Done:** the Uber TL checks the "done when", people included. The owner closes the release.
 
 **Questions for the owner** live on an issue labelled `gate:rommel`, with a recommendation.
 
