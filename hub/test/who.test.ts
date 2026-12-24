@@ -72,5 +72,6 @@ test('every fact is on a list or on a danger card', () => {
 
 test('phone numbers dial and read the way people here write them', () => {
   expect([dial('925-555-0100'), dial('1-800-555-0100'), dial('911')]).toEqual(['tel:+19255550100', 'tel:+18005550100', 'tel:911']);
+  expect([dial('925-555-0100 ext. 12'), phoneText('925-555-0100 ext. 12')]).toEqual(['tel:+19255550100', '(925) 555-0100 ext. 12']);
   expect([phoneText('925-555-0100'), phoneText('1-800-555-0100'), phoneText('911')]).toEqual(['(925) 555-0100', '1-800-555-0100', '911']);
 });

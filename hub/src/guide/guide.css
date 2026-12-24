@@ -1,0 +1,11 @@
+/* What a guide adds to the shared design: longer sections of plain words, beside their title on a wide screen. */
+.prose { display: grid; gap: var(--s6); }
+.prose p, .prose .unknown { max-width: var(--measure); }
+.prose h3 { margin-bottom: 10px; }
+.prose .part > * + * { margin-top: 14px; }
+.prose .part > h3 + * { margin-top: 0; }
+.prose .bullets li + li { margin-top: 10px; }
+.unknown p + p { margin-top: 8px; }
+.crumb { margin-right: 60px; }   /* room for the poster, however large the text is */
+.route .do + p:not(.receipt) { margin-top: 18px; }
+@media (max-width: 62.4375em) { .split:has(> .prose) { gap: var(--s4); } }

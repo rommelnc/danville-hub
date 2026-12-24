@@ -1,70 +1,137 @@
 ---
-title: Apply for a permit, wait, and get inspected in Danville
+title: Get a permit in Danville, step by step
 summary: Apply online or at the counter. The town aims to look at your papers in {{first-look}}, and a plan review takes {{review-time}}.
+answer:
+  - "**Apply for a permit online or at the counter** in Danville."
+  - "**The town aims for a first look in {{first-look}}**, and **a review of plans takes {{review-most}}**."
+  - "**Don't start until the permit says \"Issued\"**."
+  - "The permit office is **closed from {{holiday-closing}}**, and **opens again {{holiday-reopen}}**."
+tile: tower
 originals: [permit-center, permit-status, online-permits, schedule-inspection, inspection-guide, fee-schedule]
 ---
 
-The steps every project shares. This is for homes inside the town limits. Not sure if yours is? Call
-{{building-phone}}. You can also look on the town's
-[property map](https://www.danvillepioneer.org/).
+## Your steps, in order
 
-## Before you apply
+1. ### Decide who applies
 
-- **Decide who applies,** you or your contractor. If the permit is in your name as the builder, the town calls you an
-  "owner-builder", and you are legally responsible for the work. Its form warns that {{owner-hurt}}. It also
-  says that {{owner-employer}}. But {{owner-risk}}. You can
-  [check a contractor's license](https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx) with the state.
-- **Get other approvals that go first.** Ask your HOA, if you have one. Some projects need the sewer district's stamp before
-  you apply: additions, decks, covered patios, and sinks or toilets that are added, moved or taken out are on the Permit Center's list, among others.
-- **Ask about the fire district.** One town page says {{fire-all}}. Other pages ask for it only on some projects.
-- **Fill in the [building permit application](https://www.danville.ca.gov/DocumentCenter/View/747/Building-Permit-Application-PDF).** Online,
-  uploading it is {{form-upload}}.
+   *You, or your contractor*
 
-## Apply
+   If the permit is in your name as the builder, the town calls you an "owner-builder", and you are legally responsible for the work.
 
-**Online:** register, then apply in the [town's permit service](https://danvilleca-energovpub.tylerhost.net/Apps/SelfService#/home). You'll see
-it called Online Permit Center, Online Permit Portal, Citizen Access Portal and Citizen Self Service. They are the same thing. For plans and letters,
-{{pdf-only}}.
+   The [town's form](source:owner-builder) for owner-builders says that:
 
-**In person:** {{permit-office}}, {{counter-hours}}. It closes {{counter-early}}. The Permit Center also lists "plan check hours", {{plan-check-hours}},
-without saying what they are for. If you need someone to look at plans, call first.
+   - {{owner-hurt}}
+   - {{owner-employer}}
+   - {{owner-risk}}
 
-**Over the holidays:** the office is closed from {{holiday-closing}}, and opens again {{holiday-reopen}}. A few inspections are offered from
-{{holiday-inspections}}.
+   Before you hire anyone, [check a contractor's license](https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx).
 
-## Wait
+2. ### Get the approvals that go first
 
-What the status online means, and who has to act:
+   *You*
+
+   Check these before you apply:
+
+   - **Your HOA,** if you have one.
+   - **The sewer district,** for some projects. Its name is Central Contra Costa Sanitary District. Additions, decks, covered patios, and plumbing fixtures, such as sinks or toilets, that are added, moved or taken out are on the [Permit Center's list](source:permit-center), among others.
+
+   > **It isn't clear if you need the fire district's approval.** One town page says {{fire-all}}. Other pages ask for it only on some projects. Ask the permit desk.
+
+3. ### Fill in the application
+
+   *Whoever applies*
+
+   If you apply online {{form-upload}}. For plans and letters, {{pdf-only}}.
+
+   [Open the application](https://www.danville.ca.gov/DocumentCenter/View/747/Building-Permit-Application-PDF)
+
+4. ### Hand it in
+
+   *Whoever applies*
+
+   **Online:** register, then apply in the town's permit service. It goes by several names. You'll see {{portal-names}}, and also {{portal-names-more}}. They are all the same thing.
+
+   [Apply online](https://danvilleca-energovpub.tylerhost.net/Apps/SelfService#/home)
+
+   **In person:** {{permit-office}}, {{counter-hours}}. It closes {{counter-early}}.
+
+   > The Permit Center also lists "plan check hours", {{plan-check-hours}}, without saying what they are for. If you need someone to look at plans, call first.
+
+5. ### If there's a bill, pay it
+
+   *Whoever applied*
+
+   - First look: the town aims for {{first-look}}
+   - Then the review: {{review-time}}
+
+   The town looks your papers over first. After that, the status online changes to "Invoiced" or "Approved". "Invoiced" means there is a bill, and {{pay-first}}. [See what each status means](#what-the-status-means).
+
+6. ### Sign it, and wait for "Issued"
+
+   *You*
+
+   Once the [status](source:permit-status) says "Approved", sign the permit in every spot and pay what is left. The work can start when it says "Issued", and not before.
+
+7. ### Book the inspection
+
+   *Town of Danville, Building*
+
+   Book {{inspection-cutoff}}. You can book {{inspection-ahead}}. Do it online or by phone. To call, have two things ready: the PIN from the top right corner of your inspection card, and the [code for the inspection](source:schedule-inspection), at the bottom of the town's page.
+
+   While the office is closed for the holidays, a few inspections are offered from {{holiday-inspections}}.
+
+   {{inspection-phone}}
+
+   > Not sure which inspections your project needs? Ask the permit desk.
+
+8. ### Check when the inspector is coming
+
+   *You, or your contractor*
+
+   Look up your {{inspection-window}} that morning on the town's list.
+
+   > It may be there sooner. One town page says it appears {{window-page}}, another {{window-guide}}, and a third {{window-center}}.
+
+   [See today's inspections](https://danvilleca-energovpub.tylerhost.net/Apps/SelfService#/inspection/todaysinspections)
+
+   To change or cancel, call {{building-phone}} or write to {{building-email}} before the inspection. You can't do that online. Coming back for another inspection can cost {{reinspection-fee}}.
+
+   Your permit is done when the status says "Finalized".
+
+## What the status means
+
+The words you see online, who has to act, and what to do. They are explained on the [town's page](source:permit-status).
 
 - **Received in CAP: the town.** It aims to look within {{first-look}}.
-- **Incomplete submittal: you.** Something is missing. They'll contact you.
+- **Incomplete submittal: you.** Something is missing. The town has written or called to say what.
 - **Invoiced: you.** Pay, or nothing else happens.
-- **Applied: the town.** The plans are being reviewed. That can take {{review-time}}.
+- **Applied: the town.** The plans are being reviewed.
 - **Requires resubmit: you.** Answer every comment, and send the complete set of plans again with a letter that lists your answers.
 - **Approved: you.** Sign the permit in every spot, pay what is left and meet any last conditions. You can't start yet.
 - **Issued: you.** Now the work can start.
 
-**Don't miss these deadlines.** If you go {{lapse}} without answering comments, or without getting an approved permit issued, it's dropped and
-you lose the fees. From the day it's issued, you have {{finish-by}}. After that, {{reinstate}}.
+## Don't miss these deadlines
 
-After the first review and one check of your changes, more rounds cost {{extra-review-fee}}. If you change the
-plans yourself, that review costs {{change-review-fee}}.
+- **While you wait:** if you go {{lapse}} without answering comments, or without getting an approved permit issued, it's dropped and you lose the fees.
+- **Once it's issued:** you have {{finish-by}}. After that, {{reinstate}}.
 
-## Get inspected
+## What more rounds cost
 
-1. **Book it** {{inspection-cutoff}}, or {{inspection-ahead}}. Do it online, or call {{inspection-phone}}.
-2. **To call, have two things ready:** the PIN from the top right corner of your inspection card, and the code for the inspection. The
-   [codes](https://www.danville.ca.gov/815/Schedule-an-Inspection) are at the bottom of the town's page. Not sure
-   which ones your project needs? Ask the permit desk.
-3. **Look up your {{inspection-window}}** that morning, on the town's
-   [inspection list](https://danvilleca-energovpub.tylerhost.net/Apps/SelfService#/inspection/todaysinspections). It
-   may be there sooner: one town page says it appears {{window-page}}, another {{window-guide}}, and a third {{window-center}}.
-4. **To change or cancel,** call {{building-phone}} or write to {{building-email}} before the inspection. You can't do that online.
-
-Coming back for another inspection can cost {{reinspection-fee}}.
-
-Your permit is done when the status says "Finalized".
+After the first review and one check of your changes, more rounds cost {{extra-review-fee}}. If you decide to change your plans, that review costs {{change-review-fee}}.
 
 ## Who to ask
 
-The permit desk: {{building-phone}} or {{building-email}}.
+The permit desk answers questions about building permits.
+
+{{building-phone}} {{building-email}}
+
+## Not inside the town?
+
+Some homes with a Danville address are on county land, and the county gives their permits. The town's permit desk can look yours up. Or check its
+[property map](https://www.danvillepioneer.org/).
+
+{{building-phone}}
+
+Everyone else asks the county or, in San Ramon, the city. This guide doesn't cover their rules.
+
+[County permit center](https://www.contracosta.ca.gov/4712/Contact-Location-Hours) [San Ramon Permit Center](https://www.sanramon.ca.gov/our_city/permit_center)

@@ -25,6 +25,7 @@ svg { display: block; }
 .soft { color: var(--ink-soft); }
 .small { font-size: var(--small); line-height: 1.45; }
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+a.num { white-space: normal; display: inline-block; max-width: 100%; }   /* so a phone number stays on the screen in very large text */
 .skip { position: absolute; left: 12px; top: -80px; background: var(--ink); color: var(--paper); padding: 12px 16px; z-index: 50; }
 .skip:focus { top: 12px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -552,6 +553,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .top nav { display: flex; }
   .dock > * + * { display: none; }
 }
+.home .say:last-child { margin-bottom: 1.25rem; }   /* with nothing under the words, the mountain's name needs the room */
 @media (min-width: 62.5em) {
   .top { padding-block: 20px; gap: 18px; }
   .chip.search { display: inline-flex; min-width: 170px; justify-content: flex-start; }
@@ -565,7 +567,9 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .band { padding-block: var(--s9); }
   .ground { padding-block: var(--s8) var(--s9); }
   .dates { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 30px 36px; }
+  .home .say:last-child { margin-bottom: 40px; }
   .posters { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin-top: var(--s6); }
+  .posters:not(:has(> :nth-child(5))) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .posters a { display: block; padding: 0; font-size: 1.5rem; }
   .posters .tile { width: 100%; height: auto; border-radius: 24px; margin-bottom: 16px; }
   .posters a > .icon { display: none; }

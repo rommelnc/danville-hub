@@ -72,6 +72,10 @@ export const pageHeader = z.strictObject({
   title: text,
   /** The short answer, in one or two sentences. */
   summary: text,
+  /** The answer in large type at the top: one to four short lines, with the words that matter in **bold**. */
+  answer: z.array(text).min(1).max(4).optional(),
+  /** The small poster for the subject, from packages/design/art/tiles.svg: "kitchen". */
+  tile: id.optional(),
   /** The ids of the official pages this one explains. Every page links to them. */
   originals: z.array(id).min(1),
   /** Words that look like a fact but aren't, such as "K-12" or "Step 1". The reviewer checks each one. */

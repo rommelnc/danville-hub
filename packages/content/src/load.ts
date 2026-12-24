@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, posix } from 'node:path';
 import type { Nodes, Root } from 'mdast';
 import { fromMarkdown } from 'mdast-util-from-markdown';
 import { parse } from 'yaml';
@@ -12,8 +12,14 @@ export interface Page extends PageHeader {
   /** The address inside the site: "permits/decks". */
   path: string;
   body: Root;
+  /** The lines of the large answer, ready to show. Empty when the page has none. */
+  lines: Root[];
   /** The ids of the facts it uses, in order. */
   uses: string[];
+  /** The ids of the sources it links to, as [the checklist](source:its-name). */
+  cites: string[];
+  /** The other pages it links to, by path. */
+  links: string[];
 }
 
 export interface Content {
@@ -58,6 +64,14 @@ export function loadContent(dir: string, today = todayHere()): Content {
     }
     for (const name of new Set(page.uses)) {
       if (!facts.has(name)) problems.push(`pages/${file}: no fact is called "${name}"`);
+    }
+    for (const name of new Set(page.cites)) {
+      if (!sources.has(name)) problems.push(`pages/${file}: no source is called "${name}"`);
+    }
+  }
+  for (const page of pages) {
+    for (const link of new Set(page.links)) {
+      if (!pages.some(({ path }) => path === link)) problems.push(`pages/${page.path}.md: there is no page at ${link}.md`);
     }
   }
   return { sources, facts, pages, problems };
@@ -104,8 +118,10 @@ function readPage(file: string, path: string, report: (message: string) => void)
     return undefined;
   }
 
-  const { title, summary, notFacts } = parsed.data;
+  const { title, summary, notFacts, answer = [] } = parsed.data;
   const uses: string[] = [];
+  const cites: string[] = [];
+  const links: string[] = [];
   const read = (where: string, text: string) => {
     for (const [, name] of text.matchAll(FACT)) uses.push(name!);
     const rest = text.replaceAll(FACT, ' ');
@@ -119,8 +135,7 @@ function readPage(file: string, path: string, report: (message: string) => void)
 
   const body = fromMarkdown(markdown);
   const linesBefore = header.split('\n').length + 2;
-  visit(body, (node) => {
-    const where = `:${linesBefore + (node.position?.start.line ?? 0)}`;
+  const check = (where: string, node: Nodes) => {
     if (node.type === 'html') {
       if (!/^<!--(?:(?!-->).)*-->$/s.test(node.value.trim())) report(`${where}: write Markdown, not HTML`);
       return;
@@ -128,12 +143,23 @@ function readPage(file: string, path: string, report: (message: string) => void)
     if ('url' in node) {
       if (/^(?:tel|sms|mailto):/i.test(node.url)) report(`${where}: write {{its-name}} instead of a phone or email link`);
       if (/\{\{|%7B%7B/i.test(node.url)) report(`${where}: a fact can't be part of a web address`);
+      if (node.url.startsWith('source:')) cites.push(node.url.slice('source:'.length));
+      else if (node.url.startsWith('/')) report(`${where}: write "${node.url}" from this page, such as other-page.md`);
+      else if (!/^(?:[a-z][a-z0-9+.-]*:|#)/i.test(node.url)) links.push(pageAt(path, node.url));
     }
     if ('value' in node) read(where, node.value);
     if ('alt' in node && node.alt) read(where, node.alt);
     if ('title' in node && node.title) read(where, node.title);
-  });
-  return { ...parsed.data, path, body, uses };
+  };
+  const lines = answer.map((line) => fromMarkdown(line));
+  for (const line of lines) visit(line, (node) => check(': answer', node));
+  visit(body, (node) => check(`:${linesBefore + (node.position?.start.line ?? 0)}`, node));
+  return { ...parsed.data, path, body, lines, uses, cites, links };
+}
+
+/** The path of the page that a link such as "decks.md" or "../trees.md#fees" points to, seen from another page. */
+export function pageAt(from: string, link: string): string {
+  return posix.join(posix.dirname(from), link.replace(/#.*$/, '')).replace(/\.md$/, '');
 }
 
 function readYaml(text: string, report: (message: string) => void): unknown {

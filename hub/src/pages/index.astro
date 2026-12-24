@@ -1,27 +1,57 @@
 ---
 import Icon from '@danville-hub/design/astro/Icon.astro';
-import { towns } from '@danville-hub/design/astro/towns.ts';
+import Tile from '@danville-hub/design/astro/Tile.astro';
 import Page from '../layouts/Page.astro';
 import { to } from '../site.ts';
-import { townIds } from '../who/list.ts';
+
+const questions = [
+  { name: 'Is there school today?', path: '/school/', tile: 'pack' },
+  { name: 'Who do I call?', path: '/who/', tile: 'phone' },
+  { name: 'Do I need a permit?', path: '/danville/permits/do-i-need-one/', tile: 'hammer' },
+] as const;
+
+const guides = [
+  { name: 'Redo a kitchen or bathroom', path: 'kitchen-or-bathroom', tile: 'kitchen' },
+  { name: 'Replace a water heater, furnace or AC', path: 'water-heater-furnace-ac', tile: 'heater' },
+  { name: 'Get a permit, step by step', path: 'apply-and-inspections', tile: 'tower' },
+] as const;
 ---
 
 <Page
   title="Local information that is easier to find"
-  description="An unofficial guide to public information in the San Ramon Valley. You can look up who to call in each town, and the days with no school."
+  description="An unofficial guide to public information in the San Ramon Valley: the days with no school, who to call in each town, and permits for home projects in Danville."
   view="home"
 >
   <Fragment slot="sky">
     <div class="say" id="answer" tabindex="-1">
-      <h1>We’re making local information <b>easier to find</b>.</h1>
-      <p>You can now look up <a href={to('/who/')}>who to call</a>, and the <a href={to('/school/')}>days with no school</a>.</p>
+      <h1>What do you <b>need to know</b>?</h1>
+      {
+        questions.map(({ name, path, tile }) => (
+          <p>
+            <a class="line" href={to(path)}>
+              <Tile name={tile} />
+              <span><b>{name}</b> <Icon name="go" /></span>
+            </a>
+          </p>
+        ))
+      }
     </div>
   </Fragment>
-  <section class="band">
+  <section class="ground">
     <div class="wrap">
-      <h2>Who to call in…</h2>
-      <ul class="jobs small-jobs">
-        {townIds.map((town) => <li><a href={to(`/who/${town}/`)}>{towns[town].name}<Icon name="go" /></a></li>)}
+      <h2>Home projects in Danville</h2>
+      <ul class="posters">
+        {
+          guides.map(({ name, path, tile }) => (
+            <li>
+              <a href={to(`/danville/permits/${path}/`)}>
+                <Tile name={tile} />
+                <span><b>{name}</b></span>
+                <Icon name="go" />
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </div>
   </section>
@@ -29,8 +59,7 @@ import { townIds } from '../who/list.ts';
     <div class="wrap">
       <h2>What’s coming</h2>
       <p class="lead">
-        Plain answers from the public sites that serve Danville and nearby: permits and home
-        projects, and more about school. Each one will link to the official page it comes from.
+        More home projects, and a page for each school. Each answer links to the official page it comes from.
       </p>
       <p class="do">
         <a href="https://github.com/rommelnc/danville-hub/blob/main/docs/roadmap.md">See what we plan to build and when</a>
