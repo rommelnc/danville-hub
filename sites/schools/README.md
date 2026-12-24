@@ -7,6 +7,7 @@ calendar and bell schedule pages of the district's 36 schools. This is a list of
 |---|---|
 | [pages.csv](pages.csv) | 307 district pages, sorted by the question they answer |
 | [documents.csv](documents.csv) | 458 documents linked from the pages families use and the site menu |
+| [top-tasks.md](top-tasks.md) | The 20 things families need most, and what gets in the way today |
 | [schools.csv](schools.csv) | Each school's bell schedule, calendar page, and any minimum days its pages state |
 
 ## What we learned
