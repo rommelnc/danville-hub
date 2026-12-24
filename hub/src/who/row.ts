@@ -11,15 +11,20 @@ export interface Art {
 export const icon = ({ icons }: Pick<Art, 'icons'>, name: string) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="${icons}#icon-${name}"/></svg>`;
 export const tile = ({ tiles }: Pick<Art, 'tiles'>, name: string) => `<svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="${tiles}#tile-${name}"/></svg>`;
 
+const safe = (words: string) => words.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+
 /** With `anchor`, a link can lead to this row. Only for the town's own list, where each row is there once. */
 export function officeRow(row: Row, today: Day, art: Art, anchor = false): string {
-  const { need, who, page, closed, where, hours, note, unsure, emergency, phone, link } = row;
-  const soft = (words: string | undefined) => (words ? `<p class="soft">${words}</p>` : '');
+  const { page, closed, emergency, phone, doubt } = row;
+  const [need, who, url] = [row.need, row.who, page.url].map(safe) as [string, string, string];
+  const soft = (words = '') => words && `<p class="soft">${safe(words)}</p>`;
+  const ask = (words = '', until = '') => words && `<p class="maybe small"${until && ` data-until="${until}"`}>${icon(art, 'ask')}<span>${safe(words)}</span></p>`;
   const reach = phone
     ? `<a class="${phone === '911' ? 'now' : 'num'}" href="${dial(phone)}" aria-label="${need}, ${phoneText(phone)}">${phoneText(phone)}</a>`
-    : `<a href="${page.url}" aria-label="${link}: ${need}">${link}${icon(art, 'out')}</a>`;
-  return `<li${anchor ? ` id="${row.id}"` : ''}>${tile(art, row.tile)}<div class="who"><p class="org">${need}</p><p class="soft"><a href="${page.url}">${who.replace('&', '&amp;')}</a></p>
-    ${closed.filter(({ until }) => until >= today).map(({ text, until }) => `<p class="state shut" data-until="${until}">${text}</p>`).join('')}
-    ${soft(where)}${soft(hours)}${soft(note)}${unsure ? `<p class="maybe small">${icon(art, 'ask')}<span>${unsure}</span></p>` : ''}</div>
+    : `<a href="${url}" aria-label="${row.link}: ${need}">${row.link}${icon(art, 'out')}</a>`;
+  return `<li${anchor ? ` id="${row.id}"` : ''}>${tile(art, row.tile)}<div class="who"><p class="org">${need}</p><p class="soft"><a href="${url}">${who}</a></p>
+    ${closed.filter(({ until }) => until >= today).map(({ text, until }) => `<p class="state shut" data-until="${until}">${safe(text)}</p>`).join('')}
+    ${doubt && doubt.until >= today ? ask(doubt.text, doubt.until) : ''}
+    ${soft(row.where)}${soft(row.hours)}${soft(row.note)}${ask(row.unsure)}</div>
     <p class="reach">${emergency ? '<a class="now" href="tel:911" aria-label="Call 911 first">911</a>' : ''}${reach}</p></li>`;
 }

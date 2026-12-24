@@ -1,12 +1,16 @@
 ---
-import { factText, loadContent, STALE_AFTER_DAYS } from '@danville-hub/content';
+import { loadContent, STALE_AFTER_DAYS, todayHere } from '@danville-hub/content';
+import icons from '@danville-hub/design/art/icons.svg?url&no-inline';
+import tiles from '@danville-hub/design/art/tiles.svg?url&no-inline';
 import Icon from '@danville-hub/design/astro/Icon.astro';
 import Tile from '@danville-hub/design/astro/Tile.astro';
 import { towns, type Town } from '@danville-hub/design/astro/towns.ts';
 import Page from '../../layouts/Page.astro';
-import { dial, phoneText } from '../../phone.ts';
 import { to } from '../../site.ts';
-import { addDays, find, shortDay, townIds } from '../../who/list.ts';
+import { loadServices } from '../../today/services.ts';
+import { addDays, find, rowFor, shortDay, townIds } from '../../who/list.ts';
+import { offices } from '../../who/offices.ts';
+import { officeRow } from '../../who/row.ts';
 
 const about: Record<Town, string> = {
   danville: 'Inside the town limits',
@@ -16,12 +20,15 @@ const about: Record<Town, string> = {
   diablo: 'Run by the county',
 };
 
-const { facts, sources } = loadContent(import.meta.env.HUB_CONTENT);
-const permits = factText(find(facts, 'county-permit-phone'));
-const sheriff = factText(find(facts, 'sheriff-phone'));
-const sheriffPage = find(sources, find(facts, 'sheriff-phone').source).url;
-const countyPage = find(sources, find(facts, 'county-permit-phone').source).url;
-const checked = ['county-permit-phone', 'sheriff-phone'].map((name) => find(facts, name).checked).sort()[0]!;
+const content = loadContent(import.meta.env.HUB_CONTENT);
+const { facts, sources } = content;
+const today = todayHere();
+const art = { icons, tiles };
+const { closings } = loadServices(import.meta.env.HUB_CONTENT, sources, today).offices;
+const phones = ['county-permit-phone', 'sheriff-phone'];
+const county = phones.map((phone) => rowFor(offices.find((office) => office.phone === phone)!, content, today, closings));
+const checked = phones.map((phone) => find(facts, phone).checked).sort()[0]!;
+const oldFrom = addDays(checked, STALE_AFTER_DAYS + 1);
 const countyLand = find(sources, 'recyclesmart-area').url;
 const townOrCounty = find(sources, 'danville-permits').url;
 ---
@@ -57,15 +64,19 @@ const townOrCounty = find(sources, 'danville-permits').url;
           }
         </ul>
       </section>
-      <div class="unknown">
-        <Icon name="ask" />
+      <section class="area">
+        <h2>Near Danville, but not sure you’re in it?</h2>
         <p>
-          <b>Near Danville, but not sure you’re in it?</b> Some homes around the town are on <a href={countyLand}>county
-          land</a>, outside the town limits. The town’s <a href={townOrCounty}>permit page</a> answers “Is my Address under the Town of Danville
-          or the County of Contra Costa?” If it’s the county, call the <a href={countyPage}>county’s permit center</a> at <a class="num" href={dial(permits)}>{phoneText(permits)}</a>, and the <a href={sheriffPage}>sheriff</a> at <a class="num" href={dial(sheriff)}>{phoneText(sheriff)}</a> when it’s not an
-          emergency.{' '}<span data-from={addDays(checked, STALE_AFTER_DAYS + 1)} hidden>We last checked these numbers on {shortDay(checked)}, {checked.slice(0, 4)}, so they may have changed.</span>
+          Some homes around the town are on <a href={countyLand}>county land</a>, outside the town limits. The town’s{' '}
+          <a href={townOrCounty}>permit page</a> answers “Is my Address under the Town of Danville or the County of Contra Costa?”
+          If it’s the county, call these:
         </p>
-      </div>
+        <ul class="calls" set:html={county.map((row) => officeRow(row, today, art)).join('')} />
+        <div class="unknown" data-from={oldFrom} hidden={today < oldFrom}>
+          <Icon name="ask" />
+          <p>We last checked these numbers on {shortDay(checked)}, {checked.slice(0, 4)}, so they may have changed.</p>
+        </div>
+      </section>
     </div>
   </section>
 </Page>
