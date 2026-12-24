@@ -9,6 +9,7 @@ import { guide } from '../src/guide/render.ts';
 const FACTS = `
 deck-fee: { kind: fee, text: "$10 & up", source: fees, section: "Page 18", checked: 2026-12-01 }
 late-fee: { kind: fee, text: "$20", source: fees, section: "Page 4", checked: 2026-11-30 }
+area-fee: { kind: fee, text: "$5 a square foot", source: fees, checked: 2026-12-01 }
 line: { kind: phone, phone: 925-555-0101, office: Desk & door, source: desk-page, checked: 2026-12-01 }
 desk: { kind: phone, phone: 925-555-0100, source: desk-page, checked: 2026-12-01 }
 write: { kind: email, email: a@example.org, source: desk-page, checked: 2026-12-01 }
@@ -215,13 +216,28 @@ test('rows show the short answer, open for the rest, and have an address', () =>
   const { html, rows } = section!;
   expect(rows).toBe(5);
   expect(html).toContain(
-    '<li id="deck"><div class="row"><span class="need">Deck<small>With <b>stairs</b>, 8 a.m. to 4 p.m.</small></span><span class="sum">$20</span></div></li>',
+    '<li id="deck"><div class="row"><h3 class="need">Deck<small>With <b>stairs</b>, 8 a.m. to 4 p.m.</small></h3><span class="sum">$20</span></div></li>',
   );
-  expect(html).toMatch(/<li id="fence"><details><summary class="row"><span class="need">Fence<\/span><span class="fact unsure">Ask first<\/span><svg.*?#icon-down/);
+  expect(html).toMatch(/<li id="fence"><details><summary class="row"><h3 class="need">Fence<\/h3><span class="fact unsure">Ask first<\/span><svg.*?#icon-down/);
   expect(html).toContain('<span>Desk &amp; door <span class="num">(925) 555-0101</span></span></a>');
   expect(html).toMatch(/<li id="roof">.*?<span class="fact yours">Your turn<\/span>.*?<div class="more"><p>Ask twice, or/);
   expect(html).toMatch(/<li id="other-work"><a class="row" href="\/x\/permits\/other\/">.*?<span class="fact">Yes, \$20<\/span><svg.*?#icon-go/);
-  expect(html).toContain('<li id="in-all" class="total"><div class="row"><span class="need">In all</span><span class="sum">about $20</span>');
+  expect(html).toContain('<li id="in-all" class="total"><div class="row"><h3 class="need">In all</h3><span class="sum">about $20</span>');
+});
+
+test('the name of a row is a heading, one level below the title above it', () => {
+  const list = '- ### Fence\n\n  *Yes*\n';
+  const name = (body: string, step = false) => {
+    const [first] = read(body).sections;
+    return /<(h\d) class="need">/.exec(step ? first!.steps[0]!.html : first!.html)?.[1];
+  };
+  expect(name(`## Yard\n\n${list}`)).toBe('h3');
+  expect(name(`## Yard\n\n### In front\n\n${list}`)).toBe('h4');
+  expect(name(`## Yard\n\n1. ### Ask\n\n${list.replace(/^(?=.)/gm, '   ')}`, true)).toBe('h4');
+});
+
+test('a price for each square foot is as large as any other', () => {
+  expect(read('## Costs\n\n- ### School fee\n\n  *{{area-fee}}*\n').sections[0]!.html).toContain('<span class="sum">$5 a square foot</span>');
 });
 
 test('a row that opens has its own receipt, and the list names only what the others need', () => {
