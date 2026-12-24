@@ -176,7 +176,15 @@ These hold things the district's own pages only link to. We listed them and did 
 school on a day, for TK to 8th grade or for high school. For a day outside the calendars we have read it says `unknown`,
 and the page must say so too. `calendarFeed(years)` makes a file that a phone's calendar can subscribe to.
 
+**The page** is at `/school/`. `src/words.ts` says what a day's answer is, `src/page.ts` turns it into the parts that change,
+and `page/` holds the Astro parts and the script. The build and the browser use the same code, so the page reads right
+with scripts off.
+
 **To add a year:** type its dates into `calendar.yaml` from the PDF. Then let
 `node sites/schools/tools/read-pdf.ts calendar.pdf > sites/schools/test/district/2028-29.txt` take the dates out of the
 same PDF (it needs `pdftotext`, from poppler), and don't edit what it writes. The tests fail until the two agree: every
-day, the reason for each day off, and the number of school days each month. The two years here were also compared with the colors on the PDFs by eye.
+day, the reason for each day off and short day, and the number of school days each month. The two years here were also compared with the colors on the PDFs by eye.
+
+**When the district changes a PDF:** every Monday `tools/check-source.ts` compares its calendar page and PDFs with ours
+(`.github/workflows/school-calendar.yml`). If something is different it opens an issue, or adds to the one it opened. It never changes a date. If it
+can't read the page, its run fails and says nothing about the dates. After two failures in a row it opens an issue about that.

@@ -1,0 +1,11 @@
+---
+import SchoolAnswer from '@danville-hub/schools/SchoolAnswer.astro';
+import SchoolYear from '@danville-hub/schools/SchoolYear.astro';
+import { description } from '@danville-hub/schools/view.ts';
+import Page from '../../layouts/Page.astro';
+---
+
+<Page title="Is there school today? San Ramon Valley" description={description} current="school">
+  <SchoolAnswer slot="sky" />
+  <SchoolYear />
+</Page>

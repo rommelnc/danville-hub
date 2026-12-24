@@ -1,0 +1,75 @@
+import { join } from 'node:path';
+import { loadContent } from '@danville-hub/content';
+import { expect, test } from 'vitest';
+import { looseFacts } from '../../packages/content/src/loose-facts.ts';
+import { dial, phoneText } from '../src/phone.ts';
+import { townIds, uses, whoToCall } from '../src/who/list.ts';
+import { offices } from '../src/who/offices.ts';
+
+const content = loadContent(join(import.meta.dirname, '../content'));
+const TODAY = '2026-12-24';
+const rows = (town: (typeof townIds)[number], today = TODAY) =>
+  whoToCall(town, content, today).groups.flatMap((group) => group.rows);
+const whoDoes = (town: (typeof townIds)[number], need: string) =>
+  rows(town).filter((row) => row.need.startsWith(need)).map((row) => row.who);
+
+test.each(townIds)('%s has an office for every basic need', (town) => {
+  for (const need of ['Police', 'Fire', 'Building permit', 'Water', 'Sewer', 'Garbage', 'Power', 'Public schools', 'Pothole']) {
+    expect(whoDoes(town, need), need).not.toEqual([]);
+  }
+});
+
+test('the town decides who answers', () => {
+  expect(whoDoes('danville', 'Building permit')).toEqual(['Town of Danville, Permit Center']);
+  expect(whoDoes('alamo', 'Building permit')).toEqual(['Contra Costa County, Permit Center']);
+  expect(whoDoes('blackhawk', 'Police')).toEqual(['County Sheriff, dispatch']);
+  expect(whoDoes('san-ramon', 'Garbage')).toEqual(['ACI of San Ramon']);
+});
+
+test('San Ramon shows both water agencies and both sewer agencies', () => {
+  expect(whoDoes('san-ramon', 'Water, in')).toEqual(['Dublin San Ramon Services District', 'EBMUD']);
+  expect(whoDoes('san-ramon', 'Sewer, in')).toEqual(['Dublin San Ramon Services District', 'Central San']);
+});
+
+test('says so where nobody has confirmed the sewer agency', () => {
+  for (const town of ['blackhawk', 'diablo'] as const) {
+    const sewer = rows(town).filter(({ need }) => need.startsWith('Sewer'));
+    expect(sewer).toHaveLength(2);
+    expect(sewer.every(({ unsure }) => unsure)).toBe(true);
+  }
+});
+
+test('a list counts as old when its oldest fact is more than 90 days old', () => {
+  const facts = new Map([...content.facts].map(([name, fact]) => [name, { ...fact, checked: '2026-12-23' }]));
+  facts.set('fire-phone', { ...facts.get('fire-phone')!, checked: '2026-12-01' });
+  expect(whoToCall('alamo', { ...content, facts }, TODAY)).toMatchObject({ checked: '2026-12-01', oldFrom: '2027-03-02' });
+});
+
+test('a closing shows until its last day, then goes away', () => {
+  const closed = (today: string) => rows('danville', today).find(({ need }) => need === 'Building permit')?.closed.map(({ text }) => text);
+  expect(closed('2027-01-03')).toEqual(['Closed December 25 to January 3']);
+  expect(closed('2027-01-04')).toEqual([]);
+});
+
+test('the libraries show every closing still ahead, and the day they close early', () => {
+  const closed = (today: string) => rows('san-ramon', today).find(({ need }) => need === 'San Ramon Library')?.closed.map(({ text }) => text);
+  expect(closed('2026-12-25')).toEqual(['Closed December 24 to December 25', 'Closes at 5 p.m. on December 31', 'Closed January 1']);
+  expect(closed('2026-12-31')).toEqual(['Closes at 5 p.m. on December 31', 'Closed January 1']);
+  expect(closed('2027-01-02')).toEqual([]);
+});
+
+test('no number, date or time is typed into the list', () => {
+  for (const { need, who, note = '', unsure = '' } of offices) {
+    expect(looseFacts([need, who, note, unsure].join(' | '), ['Call 911', 'call 911', '988 Suicide'])).toEqual([]);
+  }
+});
+
+test('every fact is on a list', () => {
+  const used = new Set(offices.flatMap(uses));
+  expect([...content.facts.keys()].filter((name) => !used.has(name))).toEqual([]);
+});
+
+test('phone numbers dial and read the way people here write them', () => {
+  expect([dial('925-555-0100'), dial('1-800-555-0100'), dial('911')]).toEqual(['tel:+19255550100', 'tel:+18005550100', 'tel:911']);
+  expect([phoneText('925-555-0100'), phoneText('1-800-555-0100'), phoneText('911')]).toEqual(['(925) 555-0100', '1-800-555-0100', '911']);
+});
