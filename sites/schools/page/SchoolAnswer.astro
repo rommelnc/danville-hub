@@ -11,6 +11,10 @@ const { years, today } = view;
 ---
 
 <style is:global>
+  /* It says what to do, so it has the full ink, not the softer one of an example. */
+  #find {
+    color: var(--ink);
+  }
   @media (scripting: none) {
     #pick {
       display: none;
@@ -32,6 +36,8 @@ const { years, today } = view;
     }
   }
 </script>
+{/* Before the day picker: a long answer would push it off a phone's first screen. */}
+<a class="field as" id="find" href="all/"><Icon name="search" /><span>Find your school</span></a>
 <div class="pick" id="pick">
   <div class="date">
     <button type="button" class="round" data-move="-1" aria-label="The day before"><Icon name="back" /></button>
