@@ -1,5 +1,6 @@
 ---
 /** The front page for one town: what is different today, the things people come for, two weeks, and who serves a home. */
+import { join } from 'node:path';
 import { loadContent, todayHere } from '@danville-hub/content';
 import home from '@danville-hub/design/art/home.svg?url&no-inline';
 import icons from '@danville-hub/design/art/icons.svg?url&no-inline';
@@ -7,8 +8,11 @@ import tiles from '@danville-hub/design/art/tiles.svg?url&no-inline';
 import Icon from '@danville-hub/design/astro/Icon.astro';
 import Tile from '@danville-hub/design/astro/Tile.astro';
 import { towns, type Town } from '@danville-hub/design/astro/towns.ts';
+import { loadSchools } from '@danville-hub/schools';
 import { view } from '@danville-hub/schools/view.ts';
 import { long } from '@danville-hub/schools/words.ts';
+import { townKept } from '../kept/device.ts';
+import KeptLine from '../kept/KeptLine.astro';
 import Page from '../layouts/Page.astro';
 import { to } from '../site.ts';
 import { loadServices } from '../today/services.ts';
@@ -30,6 +34,7 @@ const today = todayHere();
 const content = loadContent(import.meta.env.HUB_CONTENT);
 if (content.problems.length > 0) throw new Error(`hub/content:\n${content.problems.join('\n')}`);
 const services = loadServices(import.meta.env.HUB_CONTENT, content.sources, today);
+const { schools } = loadSchools(join(import.meta.env.HUB_CONTENT, '../../sites/schools'));
 const art = { icons, tiles };
 const data = frontData({ content, services, years: view.years, town, to, ...art });
 // The build doesn't know the hour a page is read, so it says what is true all day: "opens at 10".
@@ -57,7 +62,7 @@ const notes: Record<Town, string> = {
   diablo: 'Run by the county',
 };
 const others = Object.fromEntries(townIds.filter((id) => id !== town).map((id) => [id, to(`/${id}/`)]));
-const goHome = `try { const at = ${JSON.stringify(others)}[localStorage.getItem('town')]; if (at) location.replace(at + location.hash); } catch {}`;
+const goHome = `try { const at = ${JSON.stringify(others)}[(${townKept})()]; if (at) location.replace(at + location.hash); } catch {}`;
 ---
 
 <Page title={`What’s open and closed in ${name} today`} description={summary(data, now)} town={town} view="home">
@@ -67,14 +72,18 @@ const goHome = `try { const at = ${JSON.stringify(others)}[localStorage.getItem(
   <Fragment slot="sky">
     <p class="when" id="when">{long(today)}</p>
     <div class="say" id="answer" tabindex="-1" data-built={today} set:html={linesHtml(data, now)} />
+    <KeptLine schools={schools} years={view.years} today={today} />
     <script is:inline>
       // A page built on another day opens with that day's lines. Hide them until the script below has today's, and show
       // them anyway if it never comes: the date is above them.
       {
         const answer = document.getElementById('answer');
+        const show = (visibility) => {
+          for (const part of [answer, answer.parentElement.querySelector('.kept')]) if (part) part.style.visibility = visibility;
+        };
         if (answer.dataset.built !== new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format()) {
-          answer.style.visibility = 'hidden';
-          setTimeout(() => (answer.style.visibility = ''), 4000);
+          show('hidden');
+          setTimeout(show, 4000, '');
         }
       }
     </script>

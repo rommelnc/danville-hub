@@ -2,6 +2,7 @@
 import type { Town } from '@danville-hub/design/astro/towns.ts';
 import { pacificToday } from '@danville-hub/schools/days.ts';
 import { search } from '@danville-hub/search';
+import { keepTown, townKept } from '../kept/device.ts';
 import { catalogFor } from './catalog.ts';
 import type { SearchData } from './data.ts';
 import { resultsHtml, statusOf, type Around } from './draw.ts';
@@ -12,23 +13,7 @@ const store = get('search-data');
 const data = JSON.parse(store.textContent!) as SearchData;
 const { root, report, icons, tiles } = store.dataset as { root: string; report: string; icons: string; tiles: string };
 
-const isTown = (name: string | null): name is Town => name !== null && name in data.towns;
-/** Private windows can refuse to remember. The search works all the same. */
-function remembered(): string | null {
-  try {
-    return localStorage.getItem('town');
-  } catch {
-    return null;
-  }
-}
-function remember(town: Town) {
-  try {
-    localStorage.setItem('town', town);
-  } catch {
-    // Only this visit, then.
-  }
-}
-
+const isTown = (name: string | undefined): name is Town => name !== undefined && name in data.towns;
 let around: Around;
 /** A tab left open overnight wakes up on another day. */
 function setDay() {
@@ -74,11 +59,11 @@ function look(typing = false): string | undefined {
 function setTown(town: Town) {
   picker.value = town;
   around.town = town;
-  remember(town);
+  keepTown(town);
   look();
 }
 
-const town = remembered();
+const town = townKept();
 if (isTown(town)) picker.value = town;
 look(); // some browsers bring the page back with its words
 box.addEventListener('input', () => look(true));
