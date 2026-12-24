@@ -21,11 +21,12 @@ function clearSky() {
     range.selectNodeContents(texts.currentNode);
     words.push(...range.getClientRects());
   }
+  const edge = scene.getBoundingClientRect();
   for (const orb of orbs.children) {
     orb.removeAttribute('hidden');
     const { left, right, top, bottom } = orb.getBoundingClientRect();
     const behind = words.some((word) => word.left < right + NEAR && word.right > left - NEAR && word.top < bottom + NEAR && word.bottom > top - NEAR);
-    orb.toggleAttribute('hidden', left < 0 || right > document.documentElement.clientWidth || behind);
+    orb.toggleAttribute('hidden', left < edge.left || right > edge.right || top < edge.top || behind);
   }
 }
 // A turned phone, or the list of sources opening.

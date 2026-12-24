@@ -15,7 +15,7 @@ const LON = -122 * R;
 /** How many rows a drawing has. */
 const ROWS = 420;
 
-/** To about a degree. Low-precision formulas from Meeus, "Astronomical Algorithms". */
+/** The sun to a tenth of a degree or so, the moon to about one. Low-precision formulas from Meeus, "Astronomical Algorithms". */
 export function sunAndMoon(now: Date): { sun: Place; moon: Place & { /** 0 to 1 */ lit: number; growing: boolean } } {
   const days = now.getTime() / 864e5 + 2440587.5 - 2451545;
   /** From a place among the stars to a place over the valley. */
@@ -30,10 +30,14 @@ export function sunAndMoon(now: Date): { sun: Place; moon: Place & { /** 0 to 1 
   const sunAt = R * (357.5291 + 0.98560028 * days);
   const sunLon = sunAt + R * (1.9148 * Math.sin(sunAt) + 0.02 * Math.sin(2 * sunAt)) + R * 282.9372;
   const moonAt = R * (134.963 + 13.064993 * days);
-  const moonLon = R * (218.316 + 13.176396 * days) + R * 6.289 * Math.sin(moonAt);
+  /** How far the moon has moved from the sun, on average. */
+  const apart = R * (297.85 + 12.190749 * days);
+  const moonLon = R * (218.316 + 13.176396 * days) + R * (6.289 * Math.sin(moonAt) + 1.274 * Math.sin(2 * apart - moonAt) + 0.658 * Math.sin(2 * apart));
   const moonLat = R * 5.128 * Math.sin(R * (93.272 + 13.22935 * days));
   const ahead = ((((moonLon - sunLon) / R) % 360) + 360) % 360;
-  return { sun: over(sunLon, 0), moon: { ...over(moonLon, moonLat), lit: (1 - Math.cos(ahead * R)) / 2, growing: ahead < 180 } };
+  const moon = over(moonLon, moonLat);
+  moon.alt -= 0.95 * Math.cos(moon.alt * R); // it is so near that it stands lower from the ground than from the middle of the Earth
+  return { sun: over(sunLon, 0), moon: { ...moon, lit: (1 - Math.cos(ahead * R)) / 2, growing: ahead < 180 } };
 }
 
 /** Drawn only when they are really in this view. High ones show on wide screens, beside the words. */

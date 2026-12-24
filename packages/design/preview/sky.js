@@ -15,7 +15,10 @@ export function sunAndMoon(date) {
   const m = R * (357.5291 + 0.98560028 * t);
   const sunLon = m + R * (1.9148 * Math.sin(m) + 0.02 * Math.sin(2 * m)) + R * 282.9372;
   const mm = R * (134.963 + 13.064993 * t), f = R * (93.272 + 13.22935 * t);
-  const moonLon = R * (218.316 + 13.176396 * t) + R * 6.289 * Math.sin(mm), moonLat = R * 5.128 * Math.sin(f);
+  const apart = R * (297.85 + 12.190749 * t);
+  const moonLon = R * (218.316 + 13.176396 * t) + R * (6.289 * Math.sin(mm) + 1.274 * Math.sin(2 * apart - mm) + 0.658 * Math.sin(2 * apart)), moonLat = R * 5.128 * Math.sin(f);
   const ahead = (((moonLon - sunLon) / R) % 360 + 360) % 360;
-  return { sun: toSky(...place(sunLon, 0), t), moon: { ...toSky(...place(moonLon, moonLat), t), lit: (1 - Math.cos(ahead * R)) / 2, growing: ahead < 180 } };
+  const moon = toSky(...place(moonLon, moonLat), t);
+  moon.alt -= 0.95 * Math.cos(moon.alt * R); // it is so near that it stands lower from the ground than from the middle of the Earth
+  return { sun: toSky(...place(sunLon, 0), t), moon: { ...moon, lit: (1 - Math.cos(ahead * R)) / 2, growing: ahead < 180 } };
 }

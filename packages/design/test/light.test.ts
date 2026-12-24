@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { lightAt, seasonOf, skyOf } from '../astro/light.ts';
-import { orbsHtml } from '../astro/orbs.ts';
+import { orbsHtml, sunAndMoon } from '../astro/orbs.ts';
 import { TOWNS } from '../preview/data.js';
 import { scene } from '../preview/parts.js';
 import { state } from '../preview/state.js';
@@ -45,4 +45,15 @@ test('the sun and the moon stand where the preview draws them, in every town', (
   }
   Object.assign(state, before);
   expect([...seen].sort()).toEqual(['moon', 'sun']);
+});
+
+/** Height and direction from the ground, from the open-source library astronomy-engine 2, which isn't installed here. */
+test.each([
+  ['2026-12-24T18:00:00-08:00', 1.1, 59.5],
+  ['2027-08-16T21:00:00-07:00', 12.6, 118.7],
+  ['2027-10-15T18:30:00-07:00', 1.1, 71.9],
+])('the moon is where it really is, to about a degree, at %s', (time, alt, az) => {
+  const { moon } = sunAndMoon(new Date(time));
+  expect(Math.abs(moon.alt - alt)).toBeLessThan(1.1);
+  expect(Math.abs(moon.az - az)).toBeLessThan(1.1);
 });
