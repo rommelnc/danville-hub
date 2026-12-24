@@ -1,0 +1,139 @@
+---
+/**
+ * The page around every page: head, top bar, sky, footer and phone bar. Look: docs/design/look-and-feel.md.
+ *
+ *   <Page title="Replace a water heater in Danville" description="Yes, it needs a permit…" current="home-projects">
+ *     <Fragment slot="sky"> <div class="say" id="answer" tabindex="-1"><h1>…</h1></div> </Fragment>
+ *     <section class="band">…</section>
+ *   </Page>
+ *
+ * The sky needs one element with id="answer": the skip link goes there. A component can't fill a slot from
+ * inside, so what goes in the sky and what goes below are two components.
+ */
+import '@danville-hub/design/tokens.css';
+import '@danville-hub/design/design.css';
+import favicon from '@danville-hub/design/art/favicon.svg?url&no-inline';
+import icons from '@danville-hub/design/art/icons.svg?url&no-inline';
+import share from '@danville-hub/design/art/share.png?url&no-inline';
+import displayFont from '@danville-hub/design/fonts/familjen-grotesk.woff2?url&no-inline';
+import Icon from '@danville-hub/design/astro/Icon.astro';
+import { lightAt, seasonOf } from '@danville-hub/design/astro/light.ts';
+import { towns, type Town } from '@danville-hub/design/astro/towns.ts';
+import { mainPages, to, type MainPageId } from '../site.ts';
+
+interface Props {
+  /** What the page is about. " · Danville Hub" is added. */
+  title: string;
+  /** The answer itself, in one or two sentences. Many people read only this. */
+  description: string;
+  /** The id, in site.ts, of the main page this one belongs to. */
+  current?: MainPageId;
+  /** Whose view of the mountain. */
+  town?: Town;
+  /** How much of the view shows: all of it on the front page, less above a guide, least above a list. */
+  view?: 'home' | 'low' | 'short';
+}
+
+const { title, description, current, town = 'danville', view = 'low' } = Astro.props;
+const { name: townName, drawing, px, py } = towns[town];
+const published = new Date();
+const publishedHere = new Intl.DateTimeFormat('en-US', {
+  dateStyle: 'long',
+  timeStyle: 'short',
+  timeZone: 'America/Los_Angeles',
+}).format(published);
+// Runs in the head, before anything is drawn. A normal script waits for the whole page, so the sky would change color
+// in front of the reader.
+const setLight = `{
+  const dark = matchMedia('(prefers-color-scheme: dark)');
+  const set = () => Object.assign(document.documentElement.dataset, (${lightAt})(new Date(), dark.matches));
+  set();
+  dark.addEventListener('change', set);
+}`;
+const report = 'https://github.com/rommelnc/danville-hub/issues/new/choose';
+---
+
+<!doctype html>
+<html lang="en" data-season={seasonOf(published)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Danville Hub</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(share, Astro.site)} />
+    <link rel="icon" href={favicon} type="image/svg+xml" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <script is:inline set:html={setLight} />
+  </head>
+  <body>
+    <a class="skip" href="#answer">Skip to the answer</a>
+
+    <main>
+      <header class:list={['scene', view]}>
+        <div class="wrap top">
+          <a class="brand" href={to('/')}>
+            <svg class="mark" viewBox="0 0 38 38" aria-hidden="true"><use href={`${icons}#mark`}></use></svg>
+            <span><b>Danville Hub</b><small>Unofficial<span class="by">, by neighbors</span></small></span>
+          </a>
+          {
+            mainPages.length > 0 && (
+              <nav aria-label="Main">
+                {mainPages.map(({ id, name, path }) => (
+                  <a href={to(path)} aria-current={id === current ? 'true' : undefined}>
+                    {name}
+                  </a>
+                ))}
+              </nav>
+            )
+          }
+        </div>
+        <div class="wrap hello"><slot name="sky" /></div>
+        <div class="view" style={`--px:${px};--py:${py}`}>
+          <div class="hills" aria-hidden="true"><svg viewBox="0 0 1600 420"><use href={drawing}></use></svg></div>
+          {view === 'home' && <span class="peak">Mount Diablo</span>}
+        </div>
+      </header>
+      <slot />
+    </main>
+
+    <footer class="foot">
+      <div class="wrap cols">
+        <div>
+          <h2>Made by neighbors, not by the town</h2>
+          <p>
+            Danville Hub is an unofficial volunteer site. AI reads the official pages and puts them in plain
+            words. It can be wrong, so every answer links to its page. Open it before you count on it.
+          </p>
+          <p><a class="btn quiet" href={report}>Report a mistake</a></p>
+        </div>
+        <div>
+          <h2>That’s your real view</h2>
+          <p>
+            The hills are Mount Diablo as you see it from {townName}, worked out from public elevation maps and
+            drawn about twice as tall, so they show on a phone. They turn green after the rains and gold in
+            summer. The sky follows the sun.
+          </p>
+          <p class="small soft">
+            Terrain: 3DEP data courtesy of the U.S. Geological Survey, by way of Terrain Tiles.
+          </p>
+        </div>
+        <nav id="menu" aria-label="All pages">
+          <ul>
+            <li><a href={to('/')}>Front page</a></li>
+            {mainPages.map(({ name, path }) => <li><a href={to(path)}>{name}</a></li>)}
+            <li><a href="https://github.com/rommelnc/danville-hub">How this site is made</a></li>
+          </ul>
+          <p class="small soft">
+            Last published <time datetime={published.toISOString()}>{publishedHere}</time>
+          </p>
+        </nav>
+      </div>
+    </footer>
+
+    <nav class="dock" aria-label="Menu">
+      <a href="#menu"><Icon name="menu" />Menu</a>
+    </nav>
+  </body>
+</html>

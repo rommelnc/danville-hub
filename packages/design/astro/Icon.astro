@@ -1,0 +1,13 @@
+---
+/** A line drawing from art/icons.svg, by its name there without "icon-": <Icon name="phone" /> */
+import icons from '../art/icons.svg?url&no-inline';
+import drawings from '../art/icons.svg?raw';
+
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+if (!drawings.includes(`id="icon-${name}"`)) throw new Error(`art/icons.svg has no "icon-${name}"`);
+---
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href={`${icons}#icon-${name}`}></use></svg>
