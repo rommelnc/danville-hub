@@ -238,8 +238,8 @@ describe('the finished pages in examples/', () => {
       onlyHere: [
         'All schools',
         // the preview doesn't keep a school
-        'Your school? Keep it one tap away', 'Put it on this site’s front page', 'Only on this device. Anyone who uses it can see your school. This browser forgets it after a week without a visit.',
-        'To keep it for good,', 'put this page on your Home Screen: find Share in your browser, then tap Add to Home Screen.',
+        'Your school? Keep it one tap away', 'For an icon that stays,', 'find', 'Share', 'in your browser, then tap Add to Home Screen.', 'Put it on your front page',
+        'Only people who use this device can see it there. This browser may forget it after a week without a tap on this site.',
         'Weekdays 7:30 to 4', 'Another school?', 'See all 36', 'This page is new. Something wrong or missing?', 'Tell us',
       ],
       onlyInPreview: [

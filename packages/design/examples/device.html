@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- The page about what the reader's own device keeps, to copy from. Plain HTML, no scripts. As someone sees it who picked a
      town, a garbage day and two schools. The numbers in the comments are the ones in "What this device remembers",
-     docs/design/look-and-feel.md. The two official pages were read on December 23, 2026. -->
+     docs/design/look-and-feel.md. The three official pages were read on December 24, 2026. -->
 <html lang="en" data-season="green">
 <head>
   <meta charset="utf-8">
@@ -42,13 +42,14 @@
       <svg class="tile poster" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-device"/></svg>
       <a class="crumb" href="front.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-back"/></svg>Front page</a>
 
-      <!-- 2. What it remembers, as one sentence. A script writes it before the page is drawn. With nothing kept:
-           <h1>This device remembers <b>nothing you picked</b>.</h1> and in place of the list:
+      <!-- 2. What it remembers, as one sentence. A script writes it before the page is drawn, and again after every tap on "Forget"
+           and after going back. With nothing kept, or nothing left:
+           <h1>This device remembers <b>nothing you picked</b> in this browser.</h1> and, if it opens like that, in place of the list:
            <p>When you keep a school, or pick your garbage day on the front page, it shows here.</p>
            Without scripts nothing is ever kept, so the page is built with: <h1><b>What you pick here stays on your device.</b></h1> -->
       <div class="say" id="answer" tabindex="-1">
         <h1>This device remembers <b>your town, your garbage day and 2 schools</b>.</h1>
-        <p><b>Nothing is sent to us.</b></p>
+        <p><b>We never see what you pick.</b></p>
       </div>
     </div>
     <div class="view" style="--px:.655;--py:.233"><div class="hills" aria-hidden="true"><svg viewBox="0 0 1600 420"><use href="../skylines/danville.svg#skyline-danville"/></svg></div></div>
@@ -56,17 +57,18 @@
 
   <section class="band"><div class="wrap split even">
     <!-- 3. One row for each thing, with its own "Forget". A row stays where it is after a tap, so that a second tap can't forget
-         the next one: <li class="forgotten"> … <span class="act soft">Forgotten</span>. It is gone the next time the page opens -->
+         the next one: <li class="forgotten"> … <span class="act soft" tabindex="-1">Forgotten<span class="sr">: Danville</span></span>.
+         The focus goes there, which also says it aloud. After "Forget all of it" every row says so, and in the button's place stands
+         <b class="soft" tabindex="-1">All forgotten</b>, with the focus. The rows are gone the next time the page opens -->
     <div class="flow">
       <h2>What you picked</h2>
       <ul class="list">
-        <li><div class="row"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-house"/></svg><span class="need">Danville</span><span class="to">Your town</span><button type="button" class="act textlink" aria-label="Forget Danville">Forget</button></div></li>
-        <li><div class="row"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-bin"/></svg><span class="need">Tuesday</span><span class="to">Your garbage day</span><button type="button" class="act textlink" aria-label="Forget Tuesday">Forget</button></div></li>
+        <li><div class="row"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-house"/></svg><span class="need">Danville</span><span class="to">Your town</span><button type="button" class="act textlink" aria-label="Forget Danville, your town">Forget</button></div></li>
+        <li><div class="row"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-bin"/></svg><span class="need">Tuesday</span><span class="to">Your garbage day</span><button type="button" class="act textlink" aria-label="Forget Tuesday, your garbage day">Forget</button></div></li>
         <li><div class="row"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-school"/></svg><span class="need">Alamo Elementary</span><span class="to">Your school</span><button type="button" class="act textlink" aria-label="Forget Alamo Elementary">Forget</button></div></li>
         <li><div class="row"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-school"/></svg><span class="need">Stone Valley Middle</span><span class="to">Your school</span><button type="button" class="act textlink" aria-label="Forget Stone Valley Middle">Forget</button></div></li>
       </ul>
       <p class="do"><button type="button" class="btn quiet">Forget all of it</button></p>
-      <p class="sr" role="status"></p><!-- "Forgotten: Alamo Elementary" -->
     </div>
 
     <!-- 4. What people ask next -->
@@ -74,11 +76,11 @@
       <h2>Good to know</h2>
       <ul class="bullets">
         <li><b>Who can see it?</b> Anyone who uses this device. We can’t: there’s no account, and nothing you pick is sent to us.</li>
-        <li><b>How long does it last?</b> Until you forget it here. Safari on a Mac, and any browser on an iPhone or iPad, forget it by themselves after a week without a visit.</li>
-        <li><b>An icon on your Home Screen</b> stays until you delete it there.</li>
-        <li><b>What do others see?</b> GitHub keeps this site online. It writes down the internet address of everyone who opens a page, for security.</li>
+        <li><b>How long does it last?</b> Until you tap Forget. Safari also forgets it after a week without a tap or a click on this site, and other browsers on an iPhone or iPad usually do too. Just looking doesn’t count.</li>
+        <li><b>What does Forget leave behind?</b> The pages in your browser’s history, an icon on your Home Screen, and what you picked in another browser. Delete those yourself, where they are.</li>
+        <li><b>Who sees that you were here?</b> GitHub keeps this site online. It writes down the internet address of everyone who opens a page, for security.</li>
       </ul>
-      <p class="receipt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span><a href="https://webkit.org/tracking-prevention/">WebKit, tracking prevention</a>, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub, about GitHub Pages</a>. Checked Dec 23</span></p>
+      <p class="receipt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span><a href="https://webkit.org/tracking-prevention/">WebKit, tracking prevention</a>, <a href="https://developer.apple.com/videos/play/wwdc2020/10188/">Apple, web views in apps (2020)</a>, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub, about GitHub Pages</a>. Checked Dec 24</span></p>
     </div>
   </div></section>
 </main>

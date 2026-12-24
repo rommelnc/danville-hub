@@ -69,18 +69,20 @@
         </ul>
       </details>
       <!-- Only on a school's page, and only with scripts: families come back to the same one or two schools. The row opens, and says
-           what will happen before anyone taps. The last sentence of the first paragraph, and the second paragraph, are only for
-           Safari and for browsers on an iPhone or iPad, which forget. When the row opens, a script scrolls just enough to show all
-           of it above the bar at the bottom. On a second school's page it says "Your school too?".
-           Once it's kept, the star is full (class="icon full"), the row says "On this site’s front page", the button becomes
-           <a class="btn quiet" href="front.html">See it there</a>, and after the words comes
-           <button type="button" class="textlink">Remove</button>, where a second tap can't hit it by mistake -->
+           what will happen before anyone taps. Here it is as on an iPhone or iPad, whose browsers may forget after a week, so what
+           stays comes first. The guide has the words for Safari on a Mac. All other browsers get only the button and the first
+           sentence under it. On a second school's page the row says "Your school too?".
+           When it opens, a script moves the page just enough to show it above the bar at the bottom.
+           Once the school is kept, the star is full (class="icon full"), the row says "On your front page", the button becomes
+           <a class="btn quiet" href="front.html">See it there</a>, and last comes
+           <button type="button" class="textlink" aria-label="Remove Alamo Elementary">Remove</button>, where a second tap can't hit
+           it by mistake. After either tap the focus goes to the row's title, which says what happened, also aloud -->
       <details class="sources keep">
         <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-star"/></svg><span>Your school? Keep it one tap away</span><span class="turn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-down"/></svg></span></summary>
         <div>
-          <p class="do"><button type="button" class="btn" aria-label="Put it on this site’s front page: Alamo Elementary">Put it on this site’s front page</button></p>
-          <p>Only on this device. Anyone who uses it can see your school. This browser forgets it after a week without a visit.</p>
-          <p><b>To keep it for good,</b> put this page on your Home Screen: find Share in your browser, then tap Add to Home Screen.</p>
+          <p><b>For an icon that stays,</b> find <span class="num">Share <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-share"/></svg></span> in your browser, then tap Add to Home Screen.</p>
+          <p class="do"><button type="button" class="btn" aria-label="Put it on your front page: Alamo Elementary" aria-describedby="who-sees">Put it on your front page</button></p>
+          <p id="who-sees">Only people who use this device can see it there. This browser may forget it after a week without a tap on this site.</p>
         </div>
       </details>
     </div>

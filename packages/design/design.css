@@ -128,9 +128,10 @@ details.sources ul { padding: 2px 0 12px 1.9em; display: grid; gap: 8px; }
 details.sources + .keep { margin-top: 0; }
 .keep > div { padding: 4px 0 14px 1.9em; display: grid; gap: 12px; justify-items: start; }
 .keep > div > p { margin: 0; max-width: 34ch; }
-.keep .btn.quiet { color: var(--on-sky); border-color: var(--on-sky-soft); }
+.keep .btn.quiet { border-color: var(--on-sky-soft); }   /* the usual gray is too weak on the sky */
 .keep .textlink { min-height: 44px; font-weight: 600; }
 .keep .icon.full { fill: currentColor; }
+.keep p .icon { display: inline-block; vertical-align: -.22em; }
 .kept { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 12px; font-weight: 600; }
 .kept .textlink { min-height: 44px; display: inline-flex; align-items: center; }
 .kept + .pick { margin-top: 20px; }
@@ -697,7 +698,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   :root { --say: 1.625rem; --h2: 1.5rem; --lead: 1.125rem; --body: 1rem; --small: .875rem; --gutter: 0px; --s6: 20px; --s7: 20px; --s8: 24px; --s9: 32px; }   /* fewer sheets: December to June on the first */
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   /* What only works on a screen stays off the paper: buttons that lead to a page, and what is folded away and isn't an answer */
-  .dock, .live, .top nav, .foot nav ul, .foot .cols > div + div, .btn:not([href^="tel:"], [href^="sms:"], [href^="mailto:"]), .do:not(:has([href^="tel:"], [href^="sms:"], [href^="mailto:"])), .big:not([href^="tel:"]), .weeks button, .no-print, .crumb, .jumps, .chip, .view, .street, .pick, dialog, .field, .skip, .turn, .say .line .icon, .answers summary .icon, .gone:not([open]), .ground:has(.posters), .calls .more, .mine, .under .textlink, .keep, .kept { display: none !important; }
+  .dock, .live, .top nav, .foot nav ul, .foot .cols > div + div, .btn:not([href^="tel:"], [href^="sms:"], [href^="mailto:"]), .do:not(:has([href^="tel:"], [href^="sms:"], [href^="mailto:"])), .big:not([href^="tel:"]), .weeks button, .no-print, .crumb, .jumps, .chip, .view, .street, .pick, dialog, .field, .skip, .turn, .say .line .icon, .answers summary .icon, .gone:not([open]), .ground:has(.posters), .calls .more, .mine, .under .textlink, .list button.act, .keep, .kept { display: none !important; }
   .scene, .serves, .ground, .foot, .print { background: none; color: var(--ink); --on-sky: var(--ink); --on-sky-soft: var(--ink-soft); --ground: var(--paper); --on-ground: var(--ink); --on-ground-soft: var(--ink-soft); --ground-line: var(--line); --print: var(--paper); --on-print: var(--ink); --on-print-soft: var(--ink-soft); --print-line: var(--line-strong); }
   .btn, .stop, .big { background: none; color: inherit; }
   /* Nobody taps paper, so nothing needs the height of a fingertip */

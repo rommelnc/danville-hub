@@ -76,8 +76,8 @@ pages are samples, read on December 23, 2026: take yours from the official sourc
    thing.
 7. **Back works.** It closes a sheet, or returns to the same spot on the page before. Official pages open in
    the same tab, so Back leads home from there too.
-8. **What people pick stays on their device.** Town, garbage day, their schools, finished steps. Every footer leads
-   to [what this device remembers](#what-this-device-remembers), where they can forget any of it.
+8. **What people pick stays on their device.** Town, garbage day, their schools. Every footer leads to
+   [what this device remembers](#what-this-device-remembers), where they can forget any of it.
 9. **A picture always has words beside it,** and never replaces them.
 
 ### Front page
@@ -250,32 +250,50 @@ people look one up only once, and other people may use the same phone.
 
 **On the school's page,** a row under the sources (`keep`), closed until people tap it:
 
-- It says what will happen before anyone does it: where the school goes, who can see it, and for how long. Safari on a Mac,
-  and any browser on an iPhone or iPad, [forget what a site keeps after a week without a
-  visit](https://webkit.org/tracking-prevention/), so only there the row says so, and how to keep it for good.
-- When it opens, the page moves up just enough to show all of it above the bar at the bottom.
+- It says what will happen before anyone does it: where the school goes, who can see it, and for how long. "Your front
+  page", never "this site's": people read that as "everyone will see where my kid goes".
+- Some browsers forget. Safari does after [a week without a tap, a click or
+  typing](https://webkit.org/tracking-prevention/) on the site, and scrolling doesn't count. Other browsers on an iPhone or
+  iPad [do the same, unless people turn it off](https://developer.apple.com/videos/play/wwdc2020/10188/). Sick days come
+  months apart, so there the row begins with what stays:
+
+  | Where | What the open row says |
+  |---|---|
+  | Any browser on an iPhone or iPad | **For an icon that stays,** find Share in your browser, then tap Add to Home Screen. *Then the button.* Only people who use this device can see it there. This browser may forget it after a week without a tap on this site. |
+  | Safari on a Mac | **For a shortcut that stays,** bookmark this page. *Then the button and the same words, with* "a click" |
+  | Any other browser | *The button.* Only people who use this device can see it there. |
+
+- When it opens, the page moves up just enough to show all of it above the bar at the bottom. In large text it may not fit:
+  then its title stops at the top.
 - Afterwards the star is full, and "See it there" takes the place of the button. "Remove" comes last, after the words. A
   second tap within half a second does nothing, so a double tap can't undo the choice.
+- After a tap the focus goes to the row's title, which now says "On your front page". That confirms it aloud, too.
+- On a page opened from an icon on the Home Screen there is no row. It's one tap away already, and what an icon keeps is
+  separate from what the browser keeps.
 
 **On the front page and the school calendar,** one line right under the big sentence (`kept`), with the schools in the order
-they were kept. The two words in front follow the line about school above them, not the date: "Kid sick?" when it says
-there's school today or tomorrow, and "Your school" when it says anything else. On the calendar, "Another school" at the end
-takes the place of the box "Find your school", and the grades start with that school's.
+they were kept. It begins with "Kid sick?" when there's school today or, after 3 p.m., tomorrow, and when the line above it
+says that school is back tomorrow. On other days it begins with "Your school", so "Kid sick?" never stands under "No school
+until". On the calendar, "Another school" at the end takes the place of the box "Find your school", and the grades start with
+that school's.
 
 **For whoever builds it:** keep only the school's id, and skip an id you don't know. The line is there from the first moment,
 also after going back. Without scripts, or when a browser won't keep anything, neither part shows. What a button says aloud
-starts with the words on it, and a tap is confirmed aloud.
+starts with the words on it.
 
 ### What this device remembers
 
 ![The page with a town, a garbage day and two schools, and the same page after one is forgotten](look-and-feel/device.webp)
 
 1. **The way back and the poster.**
-2. **What it remembers,** as one sentence: "This device remembers your town, your garbage day and 2 schools. Nothing is
-   sent to us."
+2. **What it remembers,** as one sentence: "This device remembers your town, your garbage day and 2 schools. We never see
+   what you pick." It changes with every tap below, down to "This device remembers nothing you picked in this browser".
 3. **One row for each thing,** with "Forget" at its end, then "Forget all of it". A row stays where it is after a tap and
-   says "Forgotten", so a second tap can't forget the next one. It is gone the next time the page opens.
-4. **Good to know:** who can see it, how long it lasts, and what others see. These are facts, with their source.
+   says "Forgotten", so a second tap can't forget the next one, and the focus goes to that word. After "Forget all of it"
+   every row says so, and "All forgotten" stands in the button's place. The rows are gone the next time the page opens, also
+   after going back.
+4. **Good to know:** who can see it, how long it lasts, what Forget leaves behind, and who sees that you were here. These are
+   facts, with their source.
 
 One file in the site knows everything it keeps, so that this page can't miss a thing.
 
@@ -317,10 +335,11 @@ A page with nothing for the second column doesn't get one. Its text stays on the
   water heater needs a permit in Danville. It costs $122, plus small fees."
 - **Picture:** the view, with no words on it (`art/share.png`), until there is a name.
 - **Browser tab:** the small mountain (`art/favicon.svg`).
-- **Home Screen:** the mountain and its sun (`art/touch-icon.png`) on every page, so nobody takes it for an app of the
-  school or the town. Under it a short name: "Danville Hub" on the front page, and the school's own on its page, with
-  "Elem." for "Elementary". A phone cuts long names at the end. Don't add a web app manifest with a start page: the icon would
-  open that page, and not the one people put there.
+- **Home Screen:** the same mountain, larger (`art/touch-icon.png`), on every page, so nobody takes it for an app of the
+  school or the town. Under it a short name: "Danville Hub" on the front page, and the school's own on its page. A phone cuts
+  a name after about 12 letters, so "Elementary" becomes "Elem.", and "Middle" or "High" goes where the rest still says which
+  school: "Alamo Elem.", "Stone Valley". Don't add a web app manifest with a start page: the icon would open that page, and
+  not the one people put there.
 
 ## Blocks
 
@@ -412,9 +431,9 @@ to get wrong.
 | Offices, on a phone button | Permit desk · Planning · Development Services · Inspections |
 | Under the search box, always | Emergency: 911 · In crisis: 988. *Above a guess, in a box:* In danger? Call 911 · In crisis? Call or text 988 |
 | Report | Report a mistake. *Then:* What's wrong here? · Tell us in your own words · Your email, if you'd like an answer · Please leave out names and anything private. · Send |
-| Keep a school | Your school? Keep it one tap away. *On a second one:* Your school too? Keep it one tap away. *Inside:* Put it on this site's front page · Only on this device. Anyone who uses it can see your school. *Where browsers forget:* This browser forgets it after a week without a visit. · To keep it for good, put this page on your Home Screen: find Share in your browser, then tap Add to Home Screen. *On a Mac:* To keep it for good, bookmark this page |
-| A kept school | On this site's front page · See it there · Remove. *On the front page:* Kid sick? · Your school · Your schools. *On the calendar, at the end:* Another school |
-| Forget | Forget · Forgotten · Forget all of it |
+| Keep a school | Your school? Keep it one tap away. *On a second one:* Your school too? Keep it one tap away. *The button:* Put it on your front page. *The words around it:* [by browser](#a-school-that-a-family-keeps) |
+| A kept school | On your front page · See it there · Remove. *On the front page:* Kid sick? · Your school · Your schools. *On the calendar, at the end:* Another school |
+| Forget | Forget · Forgotten · Forget all of it · All forgotten |
 
 Buttons start with a verb and say what happens: "Open the town's checklist", not "More". Phone buttons say
 whose number it is, then the number: "Planning (925) 314-3310". Two offices' numbers can differ by one

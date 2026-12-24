@@ -236,19 +236,24 @@ describe('a school that a family keeps, and what this device remembers', () => {
     expect(lines[1]!.top - lines[0]!.bottom).toBeGreaterThanOrEqual(8);
   });
 
-  test('once a school is kept, its star is full', async () => {
+  test('once a school is kept, its star is full, and the edge of “See it there” shows on the sky', async () => {
     const page = await open('place.html');
-    const fill = () => page.$eval('.keep summary > .icon', (star) => getComputedStyle(star).fill);
-    expect(await fill()).toBe('none');
-    await page.$eval('.keep summary > .icon', (star) => star.classList.add('full'));
-    expect(await fill()).not.toBe('none');
+    const color = (part: string, of: 'color' | 'borderTopColor' | 'fill') => page.$eval(part, (element, of) => getComputedStyle(element)[of], of);
+    expect(await color('.keep summary > .icon', 'fill')).toBe('none');
+    await page.evaluate(() => {
+      document.querySelector('.keep summary > .icon')!.classList.add('full');
+      document.querySelector('.keep .do')!.innerHTML = '<a class="btn quiet" href="front.html">See it there</a>';
+    });
+    expect(await color('.keep summary > .icon', 'fill')).not.toBe('none');
+    expect(await color('.keep .btn', 'borderTopColor')).toBe(await color('.say', 'color'));   // the usual gray is too weak there
   });
 
-  test.each([['front.html', '.kept'], ['place.html', '.keep']])('%s doesn’t print it', async (name, part) => {
+  test.each([['front.html', '.kept'], ['place.html', '.keep'], ['device.html', '.list button']])('%s doesn’t print %s', async (name, part) => {
     const page = await open(name);
-    expect(await page.locator(part).isVisible()).toBe(true);
+    const shown = page.locator(part).filter({ visible: true });
+    expect(await shown.count()).toBeGreaterThan(0);
     await page.emulateMedia({ media: 'print' });
-    expect(await page.locator(part).isVisible()).toBe(false);
+    expect(await shown.count()).toBe(0);
   });
 });
 
