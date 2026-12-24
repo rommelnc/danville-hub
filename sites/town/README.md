@@ -7,6 +7,7 @@ list of what exists, not permit advice.
 |---|---|
 | [pages.csv](pages.csv) | 56 pages on permits, home projects, zoning, landscape and energy |
 | [documents.csv](documents.csv) | 157 documents those pages link to, with upload dates where the site gives one |
+| [top-tasks.md](top-tasks.md) | The 20 things people need most, and what gets in their way today |
 
 ## What we learned
 
