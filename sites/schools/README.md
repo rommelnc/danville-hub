@@ -7,6 +7,7 @@ calendar and bell schedule pages of the district's 36 schools. This is a list of
 |---|---|
 | [pages.csv](pages.csv) | 307 district pages, sorted by the question they answer |
 | [documents.csv](documents.csv) | 458 documents linked from the pages families use and the site menu |
+| [calendar.yaml](calendar.yaml) | The district's days off, short days and finals, 2026-27 and 2027-28. Typed by hand, and tested against its PDFs |
 | [top-tasks.md](top-tasks.md) | The 20 things families need most, and what gets in the way today |
 | [schools.csv](schools.csv) | Each school's bell schedule, calendar page, and any minimum days its pages state |
 
@@ -168,3 +169,14 @@ These hold things the district's own pages only link to. We listed them and did 
   them for each page. Presentations made for families are listed.
 - ParentSquare, where schools post messages, asks robots to stay out. We did not read it.
 - "What it is about" is blank where the title already says it, on pages families rarely need.
+
+## The school year, for whoever builds a page
+
+`calendar.yaml` holds the dates. [`src/`](src/) answers questions about them: `schoolOn(years, day, level)` says if there is
+school on a day, for TK to 8th grade or for high school. For a day outside the calendars we have read it says `unknown`,
+and the page must say so too. `calendarFeed(years)` makes a file that a phone's calendar can subscribe to.
+
+**To add a year:** type its dates into `calendar.yaml` from the PDF. Then let
+`node sites/schools/tools/read-pdf.ts calendar.pdf > sites/schools/test/district/2028-29.txt` take the dates out of the
+same PDF (it needs `pdftotext`, from poppler), and don't edit what it writes. The tests fail until the two agree: every
+day, the reason for each day off, and the number of school days each month. The two years here were also compared with the colors on the PDFs by eye.

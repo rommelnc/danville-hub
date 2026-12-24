@@ -1,0 +1,54 @@
+# The dates printed in the district's 2027-28 calendar, taken out of the PDF by tools/read-pdf.ts.
+# Leaves out what has no date ("TBD AP Exam Window") and the counts of teachers. A month with no count has 0 students.
+## 2027-07, 0 students
+5 Independence Day Holiday
+## 2027-08, 14 students
+3-6 Floating Work Day
+6 New Teacher Inservice /
+9-10 TK-12 Staff Development Days
+11 Floating Work Day
+12 First Day of School (Min. Day)
+## 2027-09, 21 students
+6 Labor Day Holiday
+## 2027-10, 20 students
+8 End of First Quarter
+15 Floating Work Day (No Students)
+18-22 TK-8 Conferences (Min. Days)
+## 2027-11, 15 students
+11 Veterans Day Holiday
+12 School Recess
+22-26 Fall Break
+25 Thanksgiving Holiday
+24/26 Classified Holidays
+## 2027-12, 13 students
+14-17 Semester Finals
+17 End of First Semester
+20-31 Winter Break
+24 Christmas Holiday Observed
+23/27 Classified Holidays
+31 New Year's Holiday Observed
+## 2028-01, 19 students
+3 Floating Work Day (No Students)
+4 Second Semester Begins
+17 Martin Luther King Jr. Holiday
+## 2028-02, 19 students
+21 President's Day Holiday
+22 TK-12 Staff Development Day
+## 2028-03, 22 students
+10 Floating Work Day (No Students)
+15-17 TK-8 Conferences (Min. Days)
+17 End of Third Quarter
+## 2028-04, 15 students
+3-7 Spring Break
+7 Classified Holiday
+## 2028-05, 21 students
+25 Final Exams Begin
+26 School Recess
+29 Memorial Day Holiday
+30-31 Final Exams Continued
+## 2028-06, 1 students
+1 Final Exams Continued
+1 End of Second Semester
+1 Last Day of School (Min. Day)
+2 Floating Work Day
+19 Juneteenth Holiday

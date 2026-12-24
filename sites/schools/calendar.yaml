@@ -1,0 +1,73 @@
+# The district's school year, typed by hand from its PDFs. test/calendar.test.ts compares it with what the PDFs say.
+# Days are whole days. "through" is the last day of a range. Weekends are never listed.
+# covers: outside these days we say "we don't know". first and last are the first and last day of school.
+# short: the district's "minimum days". Schools add more of their own, which are not here.
+
+- year: 2026-27
+  covers: { from: 2026-07-01, through: 2027-06-30 }
+  first: 2026-08-13
+  last: 2027-06-03
+  source:
+    title: 2026-27 Instructional Calendar
+    page: https://www.srvusd.net/District/Instructional-Calendar/index.html
+    url: https://d16k74nzx9emoe.cloudfront.net/ed185d5e-e523-4646-bdff-a57c299fb094/2026-27%20Instructional%20Calendar%20Board%20Approved%203-5-24.pdf
+    approved: 2024-03-05
+    checked: 2026-12-23
+  off:
+    - { from: 2026-09-07, why: Labor Day }
+    - { from: 2026-10-02, why: Teacher work day }
+    - { from: 2026-11-11, why: Veterans Day }
+    - { from: 2026-11-23, through: 2026-11-27, why: Thanksgiving break }
+    - { from: 2026-12-21, through: 2027-01-01, why: Winter break }
+    - { from: 2027-01-04, why: Teacher work day }
+    - { from: 2027-01-18, why: Martin Luther King Jr. Day }
+    - { from: 2027-02-15, why: Presidents’ Day }
+    - { from: 2027-02-16, why: Teacher training day }
+    - { from: 2027-03-12, why: Teacher work day }
+    - { from: 2027-04-02, through: 2027-04-09, why: Spring break }
+    - { from: 2027-05-28, why: School recess }
+    - { from: 2027-05-31, why: Memorial Day }
+  short:
+    - { from: 2026-08-13, why: First day of school, grades: all }
+    - { from: 2026-10-05, through: 2026-10-09, why: Parent conferences, grades: tk8 }
+    - { from: 2027-03-17, through: 2027-03-19, why: Parent conferences, grades: tk8 }
+    - { from: 2027-06-03, why: Last day of school, grades: all }
+  finals:
+    - { from: 2026-12-15, through: 2026-12-18 }
+    - { from: 2027-05-27 }
+    - { from: 2027-06-01, through: 2027-06-03 }
+
+- year: 2027-28
+  covers: { from: 2027-07-01, through: 2028-06-30 }
+  first: 2027-08-12
+  last: 2028-06-01
+  source:
+    title: 2027-28 Instructional Calendar
+    page: https://www.srvusd.net/District/Instructional-Calendar/index.html
+    url: https://d16k74nzx9emoe.cloudfront.net/1ce567e3-2d7e-44fd-9678-84fa8fd2ec0e/27-28%20Instructional%20Calendar%20-%20For%20Board%203-10-26.pdf
+    approved: 2026-03-10
+    checked: 2026-12-23
+  off:
+    - { from: 2027-09-06, why: Labor Day }
+    - { from: 2027-10-15, why: Teacher work day }
+    - { from: 2027-11-11, why: Veterans Day }
+    - { from: 2027-11-12, why: School recess }
+    - { from: 2027-11-22, through: 2027-11-26, why: Fall break }
+    - { from: 2027-12-20, through: 2027-12-31, why: Winter break }
+    - { from: 2028-01-03, why: Teacher work day }
+    - { from: 2028-01-17, why: Martin Luther King Jr. Day }
+    - { from: 2028-02-21, why: Presidents’ Day }
+    - { from: 2028-02-22, why: Teacher training day }
+    - { from: 2028-03-10, why: Teacher work day }
+    - { from: 2028-04-03, through: 2028-04-07, why: Spring break }
+    - { from: 2028-05-26, why: School recess }
+    - { from: 2028-05-29, why: Memorial Day }
+  short:
+    - { from: 2027-08-12, why: First day of school, grades: all }
+    - { from: 2027-10-18, through: 2027-10-22, why: Parent conferences, grades: tk8 }
+    - { from: 2028-03-15, through: 2028-03-17, why: Parent conferences, grades: tk8 }
+    - { from: 2028-06-01, why: Last day of school, grades: all }
+  finals:
+    - { from: 2027-12-14, through: 2027-12-17 }
+    - { from: 2028-05-25 }
+    - { from: 2028-05-30, through: 2028-06-01 }
