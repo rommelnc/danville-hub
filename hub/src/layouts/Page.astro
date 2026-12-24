@@ -15,6 +15,7 @@ import '@danville-hub/design/design.css';
 import favicon from '@danville-hub/design/art/favicon.svg?url&no-inline';
 import icons from '@danville-hub/design/art/icons.svg?url&no-inline';
 import share from '@danville-hub/design/art/share.png?url&no-inline';
+import textFont from '@danville-hub/design/fonts/atkinson-hyperlegible-next.woff2?url&no-inline';
 import displayFont from '@danville-hub/design/fonts/familjen-grotesk.woff2?url&no-inline';
 import Icon from '@danville-hub/design/astro/Icon.astro';
 import { lightAt, seasonOf } from '@danville-hub/design/astro/light.ts';
@@ -66,7 +67,7 @@ const setLight = `{
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(share, Astro.site)} />
     <link rel="icon" href={favicon} type="image/svg+xml" />
-    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    {[displayFont, textFont].map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
     <script is:inline set:html={setLight} />
     <slot name="head" />
   </head>

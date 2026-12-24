@@ -92,8 +92,30 @@ test('the line is there before the page’s own script runs, together with the b
   }
 });
 
-test('nothing moves in front of the reader', async () => {
+test('its first words fit the hour of the day the page was built', async () => {
+  for (const [hour, words] of [['07', 'Kid sick?'], ['16', 'Your school']] as const) {
+    const context = await visitor(`2027-02-12T${hour}:00:00-08:00`, JSON.stringify([ALAMO]));
+    await context.route('**/*.js', () => {}); // it never comes
+    // As if it was built that Friday, before a day off.
+    await context.route(`${site.origin}${BASE}`, async (route) => {
+      const response = await route.fetch();
+      const html = (await response.text()).replace(/"built":"[^"]+","soon":\[[^\]]+\]/, '"built":"2027-02-12","soon":[true,false]');
+      await route.fulfill({ response, body: html });
+    });
+    const page = await context.newPage();
+    await page.goto(`${site.origin}${BASE}`, { waitUntil: 'commit' });
+    await page.locator('.kept a').waitFor({ state: 'attached' });
+    expect((await page.locator('.kept').textContent())!.trim(), hour).toMatch(words);
+  }
+});
+
+test.each(['at once', 'late'])('nothing moves in front of the reader when the font for small words comes %s', async (when) => {
   const context = await visitor(new Date().toISOString(), JSON.stringify([ALAMO, STONE]));
+  if (when === 'late')
+    await context.route('**/atkinson*.woff2', async (route) => {
+      await new Promise((done) => setTimeout(done, 400));
+      await route.continue();
+    });
   await context.addInitScript(() => {
     Object.assign(window, { moved: [] });
     // Up or down. When the font arrives, words get a little narrower on every page.
@@ -106,6 +128,7 @@ test('nothing moves in front of the reader', async () => {
   const page = await open(context);
   const before = await page.evaluate(() => document.querySelector('.kept')!.outerHTML);
   await page.reload();
+  await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(200);
   expect(await page.evaluate(() => (window as unknown as { moved: string[] }).moved)).toEqual([]);
   expect(await page.evaluate(() => document.querySelector('.kept')!.outerHTML)).toBe(before);

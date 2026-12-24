@@ -12,9 +12,10 @@
 :root {
   color-scheme: light;
 
-  /* Type. Familjen Grotesk speaks; Atkinson Hyperlegible Next, drawn so that letters never look alike, carries the details. */
+  /* Type. Familjen Grotesk speaks; Atkinson Hyperlegible Next, drawn so that letters never look alike, carries the details.
+     Until it arrives, Arial stands in: its words are almost as wide (Verdana's are a seventh wider), so lines break in the same places and nothing jumps. */
   --display: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --text: "Atkinson Hyperlegible Next", Verdana, system-ui, sans-serif;
+  --text: "Atkinson Hyperlegible Next", Arial, system-ui, sans-serif;
   --say: min(11.8vw, clamp(2.0625rem, 1.5rem + 2.2vw, 3.625rem), max(2.0625rem, 6.6vh));   /* the answer at the top of a page; smaller in a short window, so the hills still show */
   --h2: clamp(1.75rem, 1.4rem + 1.5vw, 2.625rem);
   --h3: 1.3125rem;
