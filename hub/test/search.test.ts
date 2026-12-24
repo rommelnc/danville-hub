@@ -165,6 +165,13 @@ describe('what people look for', () => {
     expect(first('alamo creek')).not.toBe('Alamo'); // it isn't in Alamo
   });
 
+  test('what school families look for leads to the page that has it', () => {
+    for (const words of ['school lunch menu', 'grades', 'school bus', 'school forms', 'enroll my kid', 'infinite campus', 'bullying', 'volunteer at school', 'almuerzo escolar', 'inscribir a mi hijo']) {
+      expect(look(words).html, words).toContain('/school/find/"');
+    }
+    expect(look('school').html).not.toContain('/school/find/"');
+  });
+
   test('a closing leaves once it is over', () => {
     const closed = 'Closed December 25 to January 3';
     expect(look('building permit').lines).toContain(closed);
