@@ -131,7 +131,7 @@ details.sources ul { padding: 2px 0 12px 1.9em; display: grid; gap: 8px; }
 .calls .who { flex: 1 1 11rem; }
 .calls .org { font-weight: 700; font-size: 1.125rem; line-height: 1.25; }
 .calls .soft { line-height: 1.4; }
-.calls .state { font-size: var(--small); margin-top: 4px; }
+.calls .state { display: flex; font-size: var(--small); margin-top: 4px; }   /* one to a line: an office can have several closings */
 .calls .soft a { text-decoration-color: currentColor; text-decoration-thickness: 1px; }
 .calls .soft a:hover { text-decoration-color: var(--poppy-line); text-decoration-thickness: 2px; }
 .calls .reach { flex: 1 0 calc(100% - 58px); margin-left: 58px; font: 700 1.3125rem/1.1 var(--display); letter-spacing: -.02em; }
@@ -652,6 +652,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .big { box-shadow: inset 0 0 0 2px; }
   h2, h3, .route h3 + p { break-after: avoid; }
   .top { padding-top: 0; }
+  .poster ~ .say { padding-right: 60px; }   /* with the link back gone, the first line is beside the poster */
   .offs button, details.sources summary { min-height: 0; }
   .year { gap: 14px; margin-top: 14px; }
   .foot { padding-block: var(--s6) 0; } .foot .cols { gap: var(--s4); }
