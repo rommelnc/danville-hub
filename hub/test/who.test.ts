@@ -94,6 +94,7 @@ test('San Ramon’s offices are closed from Christmas to January 3', () => {
   expect(street('2027-01-04')).toMatchObject({ note: `After hours, for a blocked storm drain, a fallen tree or flooding, call dispatch: ${dispatch}.`, meanwhile: undefined });
   const drawn = (day: string) => officeRow(street(TODAY), day, { icons: '', tiles: '' });
   expect(drawn('2027-01-03')).toContain('While they’re closed');
+  expect(drawn('2027-01-03')).toContain('(925)\u00a0973-2779.');
   expect(drawn('2027-01-04')).not.toContain('While they’re closed');
   // The front page reads the same days from services.yaml.
   const fact = find(content.facts, 'san-ramon-closed') as { on: string; until: string };

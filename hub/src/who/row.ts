@@ -11,7 +11,8 @@ export interface Art {
 export const icon = ({ icons }: Pick<Art, 'icons'>, name: string) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="${icons}#icon-${name}"/></svg>`;
 export const tile = ({ tiles }: Pick<Art, 'tiles'>, name: string) => `<svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="${tiles}#tile-${name}"/></svg>`;
 
-const safe = (words: string) => words.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+/** Safe as HTML, with a phone number kept on one line. */
+const safe = (words: string) => words.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;').replace(/(\(\d{3}\)) (?=\d{3}-)/g, '$1\u00a0');
 
 /** With `anchor`, a link can lead to this row. Only for the town's own list, where each row is there once. */
 export function officeRow(row: Row, today: Day, art: Art, anchor = false): string {
