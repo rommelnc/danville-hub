@@ -91,7 +91,7 @@ originals: [permit-center, accessory-sheet, retaining-drawing, fence-sheet, tree
 
   {{street-phone}} {{street-email}}
 
-  Before you dig there, the form also says to phone Underground Service Alert, {{dig-phone}}.
+  Before you dig in the public right of way, the form also says to phone Underground Service Alert, {{dig-phone}}.
 
 ## Walls and roof
 
