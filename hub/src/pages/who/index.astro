@@ -1,0 +1,59 @@
+---
+import Icon from '@danville-hub/design/astro/Icon.astro';
+import Tile from '@danville-hub/design/astro/Tile.astro';
+import { towns, type Town } from '@danville-hub/design/astro/towns.ts';
+import Page from '../../layouts/Page.astro';
+import { to } from '../../site.ts';
+import { townIds } from '../../who/list.ts';
+
+const about: Record<Town, string> = {
+  danville: 'Inside the town limits',
+  'san-ramon': 'The whole city',
+  alamo: 'Run by the county',
+  blackhawk: 'Run by the county',
+  diablo: 'Run by the county',
+};
+---
+
+<Page
+  title="Who to call where you live"
+  description="Pick Danville, San Ramon, Alamo, Blackhawk or Diablo to see who handles permits, water, sewer, garbage, police and more."
+  current="who"
+  view="short"
+>
+  <Fragment slot="sky">
+    <Tile name="phone" poster />
+    <a class="crumb" href={to('/')}><Icon name="back" />Front page</a>
+    <div class="say" id="answer" tabindex="-1"><h1><b>Who to call</b> depends on where you live.</h1></div>
+    <div class="ring"><a class="big" href="tel:911"><Icon name="phone" /><span>Emergency: 911</span></a></div>
+  </Fragment>
+
+  <section class="band">
+    <div class="wrap">
+      <section class="area">
+        <h2>Pick your town</h2>
+        <ul class="list">
+          {
+            townIds.map((town) => (
+              <li>
+                <a class="row" href={to(`/who/${town}/`)}>
+                  <span class="need">{towns[town].name}</span>
+                  <span class="to">{about[town]}</span>
+                  <span class="act">Open<Icon name="go" /></span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+      <div class="unknown from">
+        <Icon name="ask" />
+        <p>
+          <b>A Danville address can be outside the town.</b> Some neighborhoods near Danville are on county land. There
+          the county, not the town, gives building permits, and the sheriff comes instead of the town’s police. If
+          that’s you, use the list for Blackhawk.
+        </p>
+      </div>
+    </div>
+  </section>
+</Page>

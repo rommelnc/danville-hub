@@ -1,0 +1,89 @@
+import type { Town } from '@danville-hub/design/astro/towns.ts';
+
+/** One row of "Who to call". Numbers, addresses, hours and dates are names of facts in hub/content/facts.yaml. */
+export interface Office {
+  /** What the reader needs, in their words. */
+  need: string;
+  who: string;
+  area: Area;
+  /** A poster in packages/design/art/tiles.svg. */
+  tile: string;
+  /** Leave out when everyone here calls the same office. */
+  towns?: readonly Town[];
+  phone?: string;
+  /** Shown first, as a button: call 911 before the office. */
+  emergency?: boolean;
+  /** For an office we only link to: the button's words. */
+  link?: string;
+  /** The page `who` links to. Left out, it is the page the phone number came from. */
+  source?: string;
+  /** Why this office is on these towns' lists, when its own page says so. */
+  covers?: string;
+  where?: string;
+  hours?: string;
+  /** Days it is shut on top of its usual hours. */
+  closed?: string;
+  note?: string;
+  /** What we couldn't confirm. */
+  unsure?: string;
+}
+
+export const areas = ['Safety', 'Your home', 'School and library', 'Around town'] as const;
+export type Area = (typeof areas)[number];
+
+const COUNTY = ['alamo', 'blackhawk', 'diablo'] as const;
+const NOT_SAN_RAMON = ['danville', ...COUNTY] as const;
+
+export const offices: readonly Office[] = [
+  { area: 'Safety', tile: 'beacon', need: 'Police, when it’s not an emergency', who: 'Danville Police', phone: 'danville-police-phone', towns: ['danville'] },
+  { area: 'Safety', tile: 'beacon', need: 'Police, when it’s not an emergency', who: 'San Ramon Police, any hour', phone: 'san-ramon-police-phone', towns: ['san-ramon'] },
+  { area: 'Safety', tile: 'beacon', need: 'Police, when it’s not an emergency', who: 'County Sheriff, dispatch', phone: 'sheriff-phone', towns: COUNTY },
+  { area: 'Safety', tile: 'beacon', need: 'The sheriff’s station in Alamo', who: 'County Sheriff, Valley Station', phone: 'valley-station-phone', towns: COUNTY },
+  { area: 'Safety', tile: 'hydrant', need: 'Fire district, when it’s not an emergency', who: 'San Ramon Valley Fire', phone: 'fire-phone', covers: 'fire-covers' },
+  { area: 'Safety', tile: 'beacon', need: 'You smell gas', who: 'PG&E says to call 911', phone: 'gas-smell-phone', note: 'Leave first. Call from outside.' },
+  { area: 'Safety', tile: 'line', need: 'Power line on the ground', who: 'Call 911 first, then PG&E', phone: 'line-down-phone', emergency: true, note: 'Stay away from it. If you’re in a car or at home, stay inside.' },
+  { area: 'Safety', tile: 'care', need: 'Someone in crisis', who: '988 Suicide and Crisis Lifeline, any hour', phone: 'crisis-phone', note: 'Call or text.' },
+  { area: 'Safety', tile: 'care', need: 'Someone is hurting you or your kids', who: 'National Domestic Violence Hotline, any hour', phone: 'violence-phone' },
+  { area: 'Safety', tile: 'care', need: 'You think a child is being hurt', who: 'Childhelp, National Child Abuse Hotline', phone: 'child-phone' },
+  { area: 'Safety', tile: 'beacon', need: 'Poison, or too much medicine', who: 'Poison Help', phone: 'poison-phone', note: 'If they collapsed, had a seizure, can’t breathe or won’t wake up, call 911 instead.' },
+  { area: 'Safety', tile: 'phone', need: 'Emergency alerts on your phone', who: 'County Community Warning System', link: 'Sign up', source: 'county-alerts' },
+
+  { area: 'Your home', tile: 'house', need: 'Building permit', who: 'Town of Danville, Permit Center', phone: 'danville-permit-phone', closed: 'danville-closed', towns: ['danville'] },
+  { area: 'Your home', tile: 'house', need: 'Building permit', who: 'City of San Ramon, Building', phone: 'san-ramon-permit-phone', towns: ['san-ramon'] },
+  { area: 'Your home', tile: 'house', need: 'Building permit', who: 'Contra Costa County, Permit Center', phone: 'county-permit-phone', towns: COUNTY },
+  { area: 'Your home', tile: 'fence', need: 'What you can build, and where', who: 'Town of Danville, Planning', phone: 'danville-planning-phone', closed: 'danville-closed', towns: ['danville'] },
+  { area: 'Your home', tile: 'fence', need: 'What you can build, and where', who: 'City of San Ramon, Planning', phone: 'san-ramon-planning-phone', towns: ['san-ramon'] },
+  { area: 'Your home', tile: 'water', need: 'Water', who: 'EBMUD', phone: 'ebmud-phone', covers: 'ebmud-covers', note: 'For a broken main, call at any hour.', towns: NOT_SAN_RAMON },
+  { area: 'Your home', tile: 'water', need: 'Water, in most of San Ramon', who: 'EBMUD', phone: 'ebmud-phone', covers: 'ebmud-covers', note: 'For a broken main, call at any hour.', towns: ['san-ramon'] },
+  { area: 'Your home', tile: 'water', need: 'Water, in Dougherty Valley', who: 'Dublin San Ramon Services District', phone: 'dsrsd-phone', covers: 'dsrsd-water-covers', towns: ['san-ramon'] },
+  { area: 'Your home', tile: 'pipe', need: 'Sewer', who: 'Central San', phone: 'central-san-phone', covers: 'central-san-covers', towns: ['danville', 'alamo'] },
+  { area: 'Your home', tile: 'pipe', need: 'Sewer', who: 'Central San, we think', phone: 'central-san-phone', covers: 'central-san-covers', unsure: 'Central San covers county land in this part of the county, but its page doesn’t name your community. Ask if they serve your address.', towns: ['blackhawk', 'diablo'] },
+  { area: 'Your home', tile: 'pipe', need: 'Sewer, in south San Ramon', who: 'Dublin San Ramon Services District', phone: 'dsrsd-phone', covers: 'dsrsd-sewer-covers', unsure: 'We don’t know which street divides the two sewer agencies. This one has an address search on its map.', source: 'dsrsd-map', towns: ['san-ramon'] },
+  { area: 'Your home', tile: 'pipe', need: 'Sewer, in the rest of San Ramon', who: 'Central San', phone: 'central-san-phone', covers: 'central-san-covers', towns: ['san-ramon'] },
+  { area: 'Your home', tile: 'pipe', need: 'Sewer spilling or backing up', who: 'Central San', phone: 'central-san-spill-phone', covers: 'central-san-covers', towns: NOT_SAN_RAMON },
+  { area: 'Your home', tile: 'pipe', need: 'Sewer spilling or backing up', who: 'Central San', phone: 'central-san-spill-phone', covers: 'central-san-covers', note: 'For homes this agency serves.', towns: ['san-ramon'] },
+  { area: 'Your home', tile: 'pipe', need: 'Water or sewer emergency, after hours', who: 'Dublin San Ramon Services District', phone: 'dsrsd-night-phone', note: 'For homes this agency serves.', towns: ['san-ramon'] },
+  { area: 'Your home', tile: 'pipe', need: 'Water or sewer emergency, in office hours', who: 'Dublin San Ramon Services District', phone: 'dsrsd-day-phone', note: 'For homes this agency serves.', towns: ['san-ramon'] },
+  { area: 'Your home', tile: 'bin', need: 'Garbage pickup', who: 'Republic Services', phone: 'republic-phone', covers: 'republic-covers', towns: NOT_SAN_RAMON },
+  { area: 'Your home', tile: 'bin', need: 'Garbage pickup', who: 'ACI of San Ramon', phone: 'aci-phone', covers: 'aci-covers', towns: ['san-ramon'] },
+  { area: 'Your home', tile: 'carts', need: 'What goes in which cart', who: 'RecycleSmart', phone: 'recyclesmart-phone', covers: 'recyclesmart-covers', towns: NOT_SAN_RAMON },
+  { area: 'Your home', tile: 'carts', need: 'Paint, chemicals and other hazardous waste', who: 'Central San drop-off', phone: 'hazardous-phone', source: 'hazardous-waste', covers: 'hazardous-covers', where: 'hazardous-place', hours: 'hazardous-hours', closed: 'hazardous-closed', towns: ['danville', 'san-ramon', 'alamo', 'blackhawk'] },
+  { area: 'Your home', tile: 'carts', need: 'Paint, chemicals and other hazardous waste', who: 'Central San drop-off', phone: 'hazardous-phone', source: 'hazardous-waste', covers: 'hazardous-covers', where: 'hazardous-place', hours: 'hazardous-hours', closed: 'hazardous-closed', unsure: 'Their list doesn’t name Diablo, so call before you drive there.', towns: ['diablo'] },
+  { area: 'Your home', tile: 'bulb', need: 'Power and gas', who: 'PG&E, any hour', phone: 'power-phone' },
+  { area: 'Your home', tile: 'bulb', need: 'Power is out', who: 'PG&E outage line, any hour', phone: 'outage-phone' },
+
+  { area: 'School and library', tile: 'pack', need: 'Public schools', who: 'San Ramon Valley Unified', phone: 'schools-phone' },
+  { area: 'School and library', tile: 'pin', need: 'Which school goes with my address?', who: 'School district', link: 'Look it up', source: 'find-your-school' },
+  { area: 'School and library', tile: 'book', need: 'Danville Library', who: 'Contra Costa County Library', phone: 'danville-library-phone', where: 'danville-library-place', towns: NOT_SAN_RAMON },
+  { area: 'School and library', tile: 'book', need: 'San Ramon Library', who: 'Contra Costa County Library', phone: 'san-ramon-library-phone', where: 'san-ramon-library-place', towns: ['san-ramon'] },
+  { area: 'School and library', tile: 'book', need: 'Dougherty Station Library', who: 'Contra Costa County Library', phone: 'dougherty-library-phone', where: 'dougherty-library-place', towns: ['san-ramon'] },
+
+  { area: 'Around town', tile: 'cone', need: 'Pothole or broken streetlight', who: 'Town of Danville, Maintenance', phone: 'danville-streets-phone', closed: 'danville-closed', towns: ['danville'] },
+  { area: 'Around town', tile: 'cone', need: 'Pothole, broken light or graffiti', who: 'City of San Ramon, Public Works', phone: 'san-ramon-streets-phone', towns: ['san-ramon'] },
+  { area: 'Around town', tile: 'cone', need: 'Pothole on a county road', who: 'Contra Costa County, Public Works', phone: 'county-roads-phone', towns: COUNTY },
+  { area: 'Around town', tile: 'paw', need: 'Lost or stray animal', who: 'County Animal Services', link: 'What to do', source: 'county-animals', covers: 'animals-covers' },
+  { area: 'Around town', tile: 'bug', need: 'Mosquitoes, rats and ticks', who: 'Mosquito and Vector Control', phone: 'mosquito-phone', note: 'No extra charge for people who live in the county.' },
+  { area: 'Around town', tile: 'pool', need: 'Classes, camps and renting a room', who: 'Town of Danville, Recreation', phone: 'danville-recreation-phone', closed: 'danville-closed', towns: ['danville'] },
+  { area: 'Around town', tile: 'tower', need: 'Anything else at the town', who: 'Town of Danville, main office', phone: 'danville-office-phone', where: 'danville-office-place', closed: 'danville-closed', towns: ['danville'] },
+  { area: 'Around town', tile: 'tower', need: 'Anything else at the city', who: 'City of San Ramon', phone: 'san-ramon-city-phone', towns: ['san-ramon'] },
+];

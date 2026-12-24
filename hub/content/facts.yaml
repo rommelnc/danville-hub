@@ -1,0 +1,315 @@
+# Everything on "Who to call" that could be wrong or change. Checked: the day someone opened the source.
+# The facts called "covers" say why an office is on a town's list.
+danville-police-phone:
+  kind: phone
+  phone: "925-820-2144"
+  source: danville-police
+  section: "Non-emergency line"
+  checked: 2026-12-23
+san-ramon-police-phone:
+  kind: phone
+  phone: "925-973-2779"
+  source: san-ramon-police
+  section: "24hr dispatch"
+  checked: 2026-12-23
+sheriff-phone:
+  kind: phone
+  phone: "925-646-2441"
+  source: sheriff-directory
+  section: "Dispatch"
+  checked: 2026-12-23
+valley-station-phone:
+  kind: phone
+  phone: "925-837-2902"
+  source: valley-station
+  section: "Public"
+  checked: 2026-12-23
+fire-phone:
+  kind: phone
+  phone: "925-838-6600"
+  source: fire-district
+  section: "Bottom of the page"
+  checked: 2026-12-23
+fire-covers:
+  kind: rule
+  text: "the fire district covers Alamo, Blackhawk, Danville, Diablo and San Ramon"
+  source: fire-district
+  checked: 2026-12-23
+gas-smell-phone:
+  kind: phone
+  phone: "911"
+  source: pge-contact
+  section: "Top of the page"
+  checked: 2026-12-23
+line-down-phone:
+  kind: phone
+  phone: "1-800-743-5000"
+  source: pge-electric-safety
+  section: "Top of the page"
+  checked: 2026-12-23
+power-phone:
+  kind: phone
+  phone: "1-877-660-6789"
+  source: pge-electric-safety
+  section: "24-hour customer service line"
+  checked: 2026-12-23
+outage-phone:
+  kind: phone
+  phone: "1-800-743-5002"
+  source: pge-electric-safety
+  section: "24-hour outage information line"
+  checked: 2026-12-23
+crisis-phone:
+  kind: phone
+  phone: "988"
+  source: crisis-line
+  checked: 2026-12-23
+violence-phone:
+  kind: phone
+  phone: "1-800-799-7233"
+  source: federal-hotlines
+  section: "Support for domestic violence survivors"
+  checked: 2026-12-23
+child-phone:
+  kind: phone
+  phone: "1-800-422-4453"
+  source: federal-hotlines
+  section: "Childhelp"
+  checked: 2026-12-23
+poison-phone:
+  kind: phone
+  phone: "1-800-222-1222"
+  source: poison-help
+  checked: 2026-12-23
+danville-permit-phone:
+  kind: phone
+  phone: "925-314-3330"
+  source: danville-permits
+  checked: 2026-12-23
+danville-planning-phone:
+  kind: phone
+  phone: "925-314-3310"
+  source: danville-permits
+  checked: 2026-12-23
+danville-closed:
+  kind: date
+  on: 2026-12-25
+  until: 2027-01-03
+  source: danville-holidays
+  section: "Opens again Monday, January 4"
+  checked: 2026-12-23
+danville-office-phone:
+  kind: phone
+  phone: "925-314-3388"
+  source: danville-office
+  checked: 2026-12-23
+danville-office-place:
+  kind: place
+  text: "500 La Gonda Way, Danville"
+  source: danville-office
+  checked: 2026-12-23
+danville-recreation-phone:
+  kind: phone
+  phone: "925-314-3400"
+  source: danville-recreation
+  checked: 2026-12-23
+danville-streets-phone:
+  kind: phone
+  phone: "925-314-3450"
+  source: danville-maintenance
+  section: "Streets & Street Lights"
+  checked: 2026-12-23
+san-ramon-permit-phone:
+  kind: phone
+  phone: "925-973-2580"
+  source: san-ramon-permits
+  section: "Building Permit/Plan Check"
+  checked: 2026-12-23
+san-ramon-planning-phone:
+  kind: phone
+  phone: "925-973-2560"
+  source: san-ramon-permits
+  section: "Planning & Zoning"
+  checked: 2026-12-23
+san-ramon-city-phone:
+  kind: phone
+  phone: "925-973-2500"
+  source: san-ramon-permits
+  section: "Contact us"
+  checked: 2026-12-23
+san-ramon-streets-phone:
+  kind: phone
+  phone: "925-973-2800"
+  source: san-ramon-streets
+  checked: 2026-12-23
+county-permit-phone:
+  kind: phone
+  phone: "925-655-2700"
+  source: county-permits
+  section: "Application and Permit Center"
+  checked: 2026-12-23
+county-roads-phone:
+  kind: phone
+  phone: "925-313-7000"
+  source: county-potholes
+  checked: 2026-12-23
+republic-phone:
+  kind: phone
+  phone: "925-685-4711"
+  source: republic
+  section: "Customer service"
+  checked: 2026-12-23
+republic-covers:
+  kind: rule
+  text: "Republic Services picks up in Alamo, Blackhawk, Danville and Diablo"
+  source: republic
+  checked: 2026-12-23
+recyclesmart-phone:
+  kind: phone
+  phone: "925-906-1801"
+  source: recyclesmart-area
+  section: "Bottom of the page"
+  checked: 2026-12-23
+recyclesmart-covers:
+  kind: rule
+  text: "RecycleSmart covers Danville, Alamo, Blackhawk, Diablo and the county land around them"
+  source: recyclesmart-area
+  checked: 2026-12-23
+aci-phone:
+  kind: phone
+  phone: "925-380-9480"
+  source: aci
+  checked: 2026-12-23
+aci-covers:
+  kind: rule
+  text: "ACI is the garbage company for the City of San Ramon"
+  source: aci
+  checked: 2026-12-23
+ebmud-phone:
+  kind: phone
+  phone: "1-866-403-2683"
+  source: ebmud-contact
+  checked: 2026-12-23
+ebmud-covers:
+  kind: rule
+  text: "EBMUD lists Alamo, Blackhawk, Danville, Diablo and San Ramon among the places it serves"
+  source: ebmud-contact
+  section: "City, in the contact form"
+  checked: 2026-12-23
+central-san-phone:
+  kind: phone
+  phone: "925-228-9500"
+  source: central-san-contact
+  section: "Main line"
+  checked: 2026-12-23
+central-san-spill-phone:
+  kind: phone
+  phone: "925-933-0990"
+  source: central-san-contact
+  section: "Emergencies"
+  checked: 2026-12-23
+central-san-covers:
+  kind: rule
+  text: "Central San serves Alamo, Danville, parts of San Ramon, and communities on county land in central Contra Costa"
+  source: central-san-about
+  checked: 2026-12-23
+hazardous-place:
+  kind: place
+  text: "4797 Imhoff Place, Martinez"
+  source: central-san-contact
+  checked: 2026-12-23
+hazardous-hours:
+  kind: hours
+  text: "Monday to Saturday, 7 a.m. to 2 p.m."
+  source: hazardous-waste
+  section: "Opening days and hours"
+  checked: 2026-12-23
+hazardous-closed:
+  kind: date
+  on: 2026-12-24
+  until: 2027-01-03
+  source: hazardous-waste
+  section: "Top of the page"
+  checked: 2026-12-23
+hazardous-phone:
+  kind: phone
+  phone: "1-800-646-1431"
+  source: central-san-contact
+  checked: 2026-12-23
+hazardous-covers:
+  kind: rule
+  text: "the drop-off takes waste from Alamo, Blackhawk, Danville, San Ramon and other county land in the Central San area"
+  source: hazardous-waste
+  checked: 2026-12-23
+dsrsd-phone:
+  kind: phone
+  phone: "925-828-0515"
+  source: dsrsd-contact
+  checked: 2026-12-23
+dsrsd-day-phone:
+  kind: phone
+  phone: "925-828-8524"
+  source: dsrsd-contact
+  section: "Report an emergency, business hours"
+  checked: 2026-12-23
+dsrsd-night-phone:
+  kind: phone
+  phone: "925-462-1212"
+  source: dsrsd-contact
+  section: "After-hours emergencies"
+  checked: 2026-12-23
+dsrsd-water-covers:
+  kind: rule
+  text: "DSRSD brings water to the Dougherty Valley area of San Ramon"
+  source: dsrsd-about
+  checked: 2026-12-23
+dsrsd-sewer-covers:
+  kind: rule
+  text: "DSRSD runs the sewers in south San Ramon"
+  source: dsrsd-about
+  checked: 2026-12-23
+schools-phone:
+  kind: phone
+  phone: "925-552-5500"
+  source: school-district
+  checked: 2026-12-23
+danville-library-phone:
+  kind: phone
+  phone: "925-314-3750"
+  source: danville-library
+  checked: 2026-12-23
+danville-library-place:
+  kind: place
+  text: "400 Front Street, Danville"
+  source: danville-library
+  checked: 2026-12-23
+san-ramon-library-phone:
+  kind: phone
+  phone: "925-973-2850"
+  source: san-ramon-library
+  checked: 2026-12-23
+san-ramon-library-place:
+  kind: place
+  text: "100 Montgomery Street, San Ramon"
+  source: san-ramon-library
+  checked: 2026-12-23
+dougherty-library-phone:
+  kind: phone
+  phone: "925-973-3380"
+  source: dougherty-library
+  checked: 2026-12-23
+dougherty-library-place:
+  kind: place
+  text: "17017 Bollinger Canyon Road, San Ramon"
+  source: dougherty-library
+  checked: 2026-12-23
+mosquito-phone:
+  kind: phone
+  phone: "925-685-9301"
+  source: mosquito-control
+  checked: 2026-12-23
+animals-covers:
+  kind: rule
+  text: "county Animal Services covers every town here, and county land"
+  source: county-animals
+  checked: 2026-12-23

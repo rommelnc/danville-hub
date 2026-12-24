@@ -1,0 +1,54 @@
+import { join } from 'node:path';
+import { loadContent } from '@danville-hub/content';
+import { expect, test } from 'vitest';
+import { looseFacts } from '../../packages/content/src/loose-facts.ts';
+import { dial, phoneText } from '../src/phone.ts';
+import { townIds, whoToCall } from '../src/who/list.ts';
+import { offices } from '../src/who/offices.ts';
+
+const content = loadContent(join(import.meta.dirname, '../content'));
+const TODAY = '2026-12-24';
+const rows = (town: (typeof townIds)[number], today = TODAY) =>
+  whoToCall(town, content, today).groups.flatMap((group) => group.rows);
+const whoDoes = (town: (typeof townIds)[number], need: string) =>
+  rows(town).filter((row) => row.need.startsWith(need)).map((row) => row.who);
+
+test.each(townIds)('%s has an office for every basic need', (town) => {
+  for (const need of ['Police', 'Fire', 'Building permit', 'Water', 'Sewer', 'Garbage', 'Power', 'Public schools', 'Pothole']) {
+    expect(whoDoes(town, need), need).not.toEqual([]);
+  }
+});
+
+test('the town decides who answers', () => {
+  expect(whoDoes('danville', 'Building permit')).toEqual(['Town of Danville, Permit Center']);
+  expect(whoDoes('alamo', 'Building permit')).toEqual(['Contra Costa County, Permit Center']);
+  expect(whoDoes('blackhawk', 'Police')).toEqual(['County Sheriff, dispatch']);
+  expect(whoDoes('san-ramon', 'Garbage')).toEqual(['ACI of San Ramon']);
+});
+
+test('San Ramon shows both water agencies and both sewer agencies', () => {
+  expect(whoDoes('san-ramon', 'Water, in')).toEqual(['EBMUD', 'Dublin San Ramon Services District']);
+  expect(whoDoes('san-ramon', 'Sewer, in')).toEqual(['Dublin San Ramon Services District', 'Central San']);
+});
+
+test('a closing shows until its last day, then goes away', () => {
+  const closed = (today: string) => rows('danville', today).find(({ need }) => need === 'Building permit')?.closed?.text;
+  expect(closed('2027-01-03')).toBe('Closed December 25 to January 3');
+  expect(closed('2027-01-04')).toBeUndefined();
+});
+
+test('no number, date or time is typed into the list', () => {
+  for (const { need, who, note = '', unsure = '' } of offices) {
+    expect(looseFacts([need, who, note, unsure].join(' | '), ['Call 911', 'call 911', '988 Suicide'])).toEqual([]);
+  }
+});
+
+test('every fact is on a list', () => {
+  const used = new Set(offices.flatMap(({ phone, covers, where, hours, closed }) => [phone, covers, where, hours, closed]));
+  expect([...content.facts.keys()].filter((name) => !used.has(name))).toEqual([]);
+});
+
+test('phone numbers dial and read the way people here write them', () => {
+  expect([dial('925-555-0100'), dial('1-800-555-0100'), dial('911')]).toEqual(['tel:+19255550100', 'tel:+18005550100', 'tel:911']);
+  expect([phoneText('925-555-0100'), phoneText('1-800-555-0100'), phoneText('911')]).toEqual(['(925) 555-0100', '1-800-555-0100', '911']);
+});

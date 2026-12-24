@@ -1,0 +1,186 @@
+# The official pages behind "Who to call". Each was opened in a browser on the day its facts say.
+danville-police:
+  title: "Danville Police"
+  publisher: "Town of Danville"
+  url: https://www.danville.ca.gov/162/Police-Services
+  official: true
+san-ramon-police:
+  title: "San Ramon Police"
+  publisher: "City of San Ramon"
+  url: https://www.sanramon.ca.gov/our_city/departments_and_divisions/police
+  official: true
+sheriff-directory:
+  title: "Sheriff phone directory"
+  publisher: "Contra Costa County Office of the Sheriff"
+  url: https://www.cocosheriff.org/how-do-i/contact-us/office-of-the-sheriff-directory
+  official: true
+valley-station:
+  title: "Valley Station"
+  publisher: "Contra Costa County Office of the Sheriff"
+  url: https://www.cocosheriff.org/bureaus/field-operations/patrol-division/valley-station
+  official: true
+fire-district:
+  title: "Our District"
+  publisher: "San Ramon Valley Fire Protection District"
+  url: https://www.firedepartment.org/our-district
+  official: true
+pge-contact:
+  title: "Contact us"
+  publisher: "PG&E"
+  url: https://www.pge.com/en/contact-us.html
+  official: true
+pge-electric-safety:
+  title: "Electric safety"
+  publisher: "PG&E"
+  url: https://www.pge.com/en/outages-and-safety/safety/electric-safety.html
+  official: true
+crisis-line:
+  title: "988 Suicide and Crisis Lifeline"
+  publisher: "U.S. Substance Abuse and Mental Health Services Administration"
+  url: https://www.samhsa.gov/mental-health/988
+  official: true
+federal-hotlines:
+  title: "Hotlines and helplines"
+  publisher: "U.S. Administration for Children and Families"
+  url: https://acf.gov/programs-services/acf-hotlines-helplines
+  official: true
+poison-help:
+  title: "Poison Help"
+  publisher: "U.S. Health Resources and Services Administration"
+  url: https://www.poisonhelp.org/
+  official: true
+county-alerts:
+  title: "Community Warning System"
+  publisher: "Contra Costa County"
+  url: https://cwsalerts.com/
+  official: true
+danville-permits:
+  title: "Permit Center"
+  publisher: "Town of Danville"
+  url: https://www.danville.ca.gov/155/Permit-Center
+  official: true
+danville-holidays:
+  title: "Holiday schedule"
+  publisher: "Town of Danville"
+  url: https://www.danville.ca.gov/DocumentCenter/View/11234/Permit-Center-Holiday-Schedule-PDF
+  official: true
+danville-office:
+  title: "Danville Town Office"
+  publisher: "Town of Danville"
+  url: https://www.danville.ca.gov/m/directory/department?did=5
+  official: true
+danville-recreation:
+  title: "Recreation, Arts and Community Services"
+  publisher: "Town of Danville"
+  url: https://www.danville.ca.gov/m/directory/department?did=21
+  official: true
+danville-maintenance:
+  title: "Maintenance Services"
+  publisher: "Town of Danville"
+  url: https://www.danville.ca.gov/187/Maintenance-Services
+  official: true
+san-ramon-permits:
+  title: "Permit Center"
+  publisher: "City of San Ramon"
+  url: https://www.sanramon.ca.gov/our_city/permit_center
+  official: true
+san-ramon-streets:
+  title: "Public Works questions"
+  publisher: "City of San Ramon"
+  url: https://sanramon.ca.gov/our_city/departments_and_divisions/public_works/frequently_asked_questions
+  official: true
+county-permits:
+  title: "Contact, location and hours"
+  publisher: "Contra Costa County Conservation and Development"
+  url: https://www.contracosta.ca.gov/4712/Contact-Location-Hours
+  official: true
+county-potholes:
+  title: "Pothole"
+  publisher: "Contra Costa County Public Works"
+  url: https://www.contracosta.ca.gov/8591/Pothole
+  official: true
+county-animals:
+  title: "I found an animal"
+  publisher: "Contra Costa Animal Services"
+  url: https://www.contracosta.ca.gov/819/I-Found-an-Animal
+  official: true
+republic:
+  title: "RecycleSmart, CA"
+  publisher: "Republic Services"
+  url: https://www.republicservices.com/municipality/recyclesmart-ca
+  official: true
+recyclesmart-area:
+  title: "Our service area"
+  publisher: "RecycleSmart"
+  url: https://www.recyclesmart.org/service-area
+  official: true
+aci:
+  title: "ACI of San Ramon"
+  publisher: "ACI"
+  url: https://sanramonrecycles.com/
+  official: true
+ebmud-contact:
+  title: "Contact us"
+  publisher: "East Bay Municipal Utility District"
+  url: https://www.ebmud.com/contact-us
+  official: true
+central-san-about:
+  title: "Who we are"
+  publisher: "Central San"
+  url: https://www.centralsan.org/who-we-are
+  official: true
+central-san-contact:
+  title: "Contact us"
+  publisher: "Central San"
+  url: https://www.centralsan.org/contact-us
+  official: true
+hazardous-waste:
+  title: "Household Hazardous Waste Collection Facility"
+  publisher: "Central San"
+  url: https://www.centralsan.org/household-hazardous-waste-collection-facility
+  official: true
+dsrsd-about:
+  title: "About us"
+  publisher: "Dublin San Ramon Services District"
+  url: https://www.dsrsd.com/About-Us
+  official: true
+dsrsd-contact:
+  title: "Contact us"
+  publisher: "Dublin San Ramon Services District"
+  url: https://www.dsrsd.com/About-Us/Contact-Us
+  official: true
+dsrsd-map:
+  title: "Service area map"
+  publisher: "Dublin San Ramon Services District"
+  url: https://www.dsrsd.com/About-Us/About-the-District/Service-Area
+  official: true
+school-district:
+  title: "School district"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/
+  official: true
+find-your-school:
+  title: "Find your school"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/Departments/Facilities/Find-Your-School/index.html
+  official: true
+danville-library:
+  title: "Danville Library"
+  publisher: "Contra Costa County Library"
+  url: https://ccclib.org/locations/9/
+  official: true
+san-ramon-library:
+  title: "San Ramon Library"
+  publisher: "Contra Costa County Library"
+  url: https://ccclib.org/locations/25/
+  official: true
+dougherty-library:
+  title: "Dougherty Station Library"
+  publisher: "Contra Costa County Library"
+  url: https://ccclib.org/locations/60/
+  official: true
+mosquito-control:
+  title: "Request services"
+  publisher: "Contra Costa Mosquito and Vector Control District"
+  url: https://www.contracostamosquito.gov/request-services
+  official: true

@@ -1,0 +1,102 @@
+---
+import { loadContent, todayHere } from '@danville-hub/content';
+import Icon from '@danville-hub/design/astro/Icon.astro';
+import Tile from '@danville-hub/design/astro/Tile.astro';
+import { towns } from '@danville-hub/design/astro/towns.ts';
+import type { InferGetStaticPropsType } from 'astro';
+import Page from '../../layouts/Page.astro';
+import { dial, phoneText } from '../../phone.ts';
+import { to } from '../../site.ts';
+import { shortDay, townIds, whoToCall } from '../../who/list.ts';
+
+export function getStaticPaths() {
+  const content = loadContent(import.meta.env.HUB_CONTENT);
+  if (content.problems.length > 0) throw new Error(`hub/content:\n${content.problems.join('\n')}`);
+  return townIds.map((town) => ({ params: { town }, props: { town, content } }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { town, content } = Astro.props;
+const { name } = towns[town];
+const today = todayHere();
+const { groups, sources, checked, oldFrom } = whoToCall(town, content, today);
+const anchor = (area: string) => area.toLowerCase().replaceAll(' ', '-');
+const checkedOn = `${shortDay(checked)}, ${checked.slice(0, 4)}`;
+---
+
+<Page
+  title={`Who to call in ${name}`}
+  description={`The office that handles permits, water, sewer, garbage, police and more in ${name}, with its phone number and official page.`}
+  current="who"
+  town={town}
+  view="short"
+>
+  <Fragment slot="sky">
+    <Tile name="phone" poster />
+    <a class="crumb" href={to('/who/')}><Icon name="back" />Change town</a>
+    <div class="say" id="answer" tabindex="-1"><h1><b>Who to call</b> in {name}.</h1></div>
+    <div class="ring"><a class="big" href="tel:911"><Icon name="phone" /><span>Emergency: 911</span></a></div>
+    <div class="unknown" data-from={oldFrom} hidden={today < oldFrom}>
+      <Icon name="ask" />
+      <p>We last checked this on {checkedOn}, so it may have changed. Open the official page before you count on it.</p>
+    </div>
+    <nav class="jumps" aria-label="On this page">
+      {groups.map(({ area }) => <a href={`#${anchor(area)}`}>{area}</a>)}
+    </nav>
+  </Fragment>
+
+  <section class="band">
+    <div class="wrap">
+      {
+        groups.map(({ area, rows }) => (
+          <section class="area" id={anchor(area)}>
+            <h2>{area}</h2>
+            <ul class="calls">
+              {rows.map(({ need, who, tile, emergency, phone, link, page, where, hours, closed, note, unsure }) => (
+                <li>
+                  <Tile name={tile} />
+                  <div class="who">
+                    <p class="org">{need}</p>
+                    <p class="soft"><a href={page.url}>{who}</a></p>
+                    {closed && <p class="state shut" data-until={closed.until}>{closed.text}</p>}
+                    {[where, hours, note].map((words) => words && <p class="soft">{words}</p>)}
+                    {unsure && <p class="maybe small"><Icon name="ask" /><span>{unsure}</span></p>}
+                  </div>
+                  <p class="reach">
+                    {emergency && <a class="now" href="tel:911" aria-label="Call 911 first">911</a>}
+                    {phone ? (
+                      <a class={phone === '911' ? 'now' : 'num'} href={dial(phone)} aria-label={`${need}, ${phoneText(phone)}`}>{phoneText(phone)}</a>
+                    ) : (
+                      <a href={page.url} aria-label={`${link}: ${need}`}>{link}<Icon name="out" /></a>
+                    )}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+      <p class="receipt from">
+        <Icon name="source" />
+        <span>
+          We read each number on the office’s own page. The oldest check was on {checkedOn}. Tap an office’s name to see
+          the page. Know one we’re missing? <a href="https://github.com/rommelnc/danville-hub/issues/new/choose">Tell
+          us</a>. The form is on GitHub and needs a free account.
+        </span>
+      </p>
+      <details class="sources">
+        <summary>
+          <Icon name="source" /><span>{sources.length} official pages</span><span class="turn"><Icon name="down" /></span>
+        </summary>
+        <ul>{sources.map(({ title, publisher, url }) => <li><a href={url}>{publisher}: {title}</a></li>)}</ul>
+      </details>
+    </div>
+  </section>
+</Page>
+
+<script>
+  // An old copy of the page drops closings that are over, and says when its facts are old.
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
+  for (const words of document.querySelectorAll<HTMLElement>('[data-until]')) if (words.dataset.until! < today) words.remove();
+  for (const box of document.querySelectorAll<HTMLElement>('[data-from]')) if (box.dataset.from! <= today) box.hidden = false;
+</script>
