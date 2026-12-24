@@ -33,7 +33,8 @@ there is agreed with the Uber TL first and added here.
 
 **A new site team is a copy:** a folder, a label, a milestone and a thread. Nothing else changes.
 
-**The shared menu,** `hub/src/site.ts`: each team adds its own line, always `gate:tl`.
+**A site team's changes under `hub/`,** its pages and its line in the shared menu (`hub/src/site.ts`), are always
+`gate:tl`. Its words and facts in `sites/<name>/` are not under `hub/`, so most later edits stay `gate:auto`.
 
 **Between teams:** a team asks for a change in someone else's folder with an issue on that team's
 label. Changes to the shared design or data shape are always `gate:tl`.
@@ -141,8 +142,8 @@ new public pages, which go live on merge. The owner can end the rule at any time
 
 | Gate | For | Who lets it merge |
 |---|---|---|
-| `gate:auto` | Work inside [what one team owns](#teams): pages, tests, contained fixes | The team's reviewer, by approving it. The thread that asked merges |
-| `gate:tl` | Shared design, the shared menu, data shape, dependencies, workflows, a new kind of source, every page of a site's or a job's first version, anything across teams | Uber TL |
+| `gate:auto` | Work inside one team's folder: pages, tests, contained fixes | The team's reviewer, by approving it. The thread that asked merges |
+| `gate:tl` | Shared design, a site team's changes under `hub/`, data shape, dependencies, workflows, a new kind of source, every page of a site's or a job's first version, anything across teams | Uber TL |
 | `gate:rommel` | The public name, anything that costs money, contact with anyone outside, a change to the look the owner picked, which sites to do and in what order, and anything that loosens the gates, the merge rule, the fresh-reviewer rule or the required checks, wherever it is written | Owner, in their own words |
 
 If more than one gate fits, the strictest applies. After the owner's yes, quoted on the pull request, the Uber TL
