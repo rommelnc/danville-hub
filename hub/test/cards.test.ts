@@ -20,6 +20,8 @@ test('911 is the first button, except for someone in crisis, who sees 988 first'
 
 test('a card has the number of every hotline its words send people to', () => {
   expect(numbers('hurting')).toEqual(['911', '1-800-799-7233', '1-800-422-4453']);
+  expect(numbers('assault')).toEqual(['911', '1-800-656-4673', '1-800-422-4453', '1-800-799-7233']);
+  expect(numbers('trafficking')).toEqual(['911', '1-888-373-7888']);
   expect(numbers('gas')).toEqual(['911', '1-800-743-5000']);
   expect(numbers('line')).toEqual(['911', '1-800-743-5000']);
   expect(numbers('poison')).toEqual(['911', '1-800-222-1222']);
@@ -32,7 +34,7 @@ test('the cards that show alone are the quiet ones, and they say when to call 91
   // Each one's first words go with its first button.
   expect(cards.crisis.text).toEqual([expect.stringMatching(/^Call or text 988.* If you’re in danger, call 911\.$/)]);
   expect(cards.line.text[0]).toContain('stay inside unless there’s a fire. Call 911'); // the first lines have to be right alone
-  expect(cards.hurting.text.indexOf('If you’re in danger, call 911.')).toBe(0);
+  for (const kind of ['assault', 'trafficking', 'hurting'] as const) expect(cards[kind].text[0], kind).toBe('If you’re in danger, call 911.');
 });
 
 test('"stay inside" near a fallen line says what to do when something burns', () => {

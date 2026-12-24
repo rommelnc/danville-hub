@@ -40,8 +40,8 @@ export const guidesAt = (root: string): Guide[] => [
     also: 'school schools breakfast infinite campus parentsquare nutrislice portal report medicine childcare after before enroll enrollment kindergarten transfer volunteer calificaciones almuerzo escolar escuela inscribir hijo hija hijos autobus',
   },
   {
-    title: 'Report bullying or a threat', names: 'bully bullied', more: 'At a public school: where the district takes reports', tile: 'pack', href: `${root}school/find/#report-bullying-or-a-threat`, whole: true,
-    also: 'being school schools student kid child threaten threatened acoso escolar escuela sufre hijo hija',
+    title: 'Report bullying or a threat', names: 'bully bullied bullies', more: 'At a public school: where the district takes reports', tile: 'pack', href: `${root}school/find/#report-bullying-or-a-threat`,
+    also: 'cyberbullying threats discrimination hate acoso amenaza sufre school schools class escuela',
   },
   { title: 'Find who to call', names: 'phone numbers contacts', more: 'Every office and its number', tile: 'phone', href: `${root}who/`, also: 'office offices list telefono' },
 ];

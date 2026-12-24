@@ -4,7 +4,7 @@ import { typo } from './words.ts';
  * When someone types a danger, help comes before any answer, on the reader's own device. When in doubt, it shows.
  * No list of words catches everything, so 911 and 988 stay in view whatever people type (docs/design/look-and-feel.md).
  */
-export type Danger = 'crisis' | 'hurting' | 'gas' | 'co' | 'line' | 'fire' | 'poison' | 'danger';
+export type Danger = 'crisis' | 'assault' | 'trafficking' | 'hurting' | 'gas' | 'co' | 'line' | 'fire' | 'poison' | 'danger';
 
 const NOT = '(not|no|isnt|arent|cant|cannot|couldnt|wont|doesnt|didnt|stopped|barely|hardly)';
 const KID = 'child|children|kids?|baby|toddler|son|daughter|boy|girl|infant|teen';
@@ -52,10 +52,15 @@ export const dangers: Record<Danger, readonly string[]> = {
     'no quiero estar aqui', 'me estoy cortando', 'feel\\w* like ending it', 'quitar(me|se)? la vida',
     'no quier[oe] vivir', 'hacer(me|se) dano', 'deprimid\\w+', 'ataques? de panico',
   ],
-  // Someone being hurt by another person
+  // Someone hurt by another person. These two come before the rest, because each has a hotline of its own.
+  assault: [
+    'rap(e|ed|es|ing|ist)', 'molest\\w*', '(sex|sexual|sexually) (assault|harass|abus|attack)\\w*',
+    'me viol(o|aron)', 'violacion(es)?(?! (de|del|al) (\\w+ )?(codigo|transito|trafico|estacionamiento|reglas?|normas?))', 'abus(o|aron|ada|ado) sexual(mente)?',
+  ],
+  trafficking: ['(?<!\\bdrug )traffick(ed|er|ers|ing)', 'tra(ta|fico) de (personas|mujeres|ninas|ninos)'],
   hurting: [
-    'abus(e|es|ed|er|ing|ive|o)', 'domestic (violence|dispute)', 'rap(e|ed|ist)', 'molest\\w*',
-    'sexual(ly)? (assault|harass)\\w*', 'stalk(ed|er|ers|ing)', 'traffick(ed|ing)', 'strangl\\w*',
+    'abus(e|es|ed|er|ing|ive|o)', 'domestic (violence|dispute)',
+    'stalk(ed|er|ers|ing)', 'strangl\\w*',
     'chok(ed|es|ing) me', 'drugged',
     `${THEM} (\\w+ ){0,4}${HIT} (${MINE})`,
     `${HIT} (his|her|their) (kids?|child|children|son|daughter|baby|wife|husband|girlfriend|boyfriend|mom|mother|dad|father)`,
@@ -65,7 +70,7 @@ export const dangers: Record<Danger, readonly string[]> = {
     '(restraining|protective) orders?', '(womens|family) shelters?', 'battered', 'cps', 'child protective services',
     '(child|elder) neglect',
     'me (pega|pego|golpea|golpeo|maltrata)', 'maltrato', 'violencia (domestica|familiar)',
-    'me viol(o|aron)', 'me (amenaza|amenazo)', 'me quiere (matar|pegar|hacer dano)', 'miedo (de|a) mi (pareja|esposo|esposa|marido|novio|novia|ex|papa|padrastro)', `toc(a|o|an) a mi ${CHILD_ES}`,
+    'me (amenaza|amenazo)', 'me quiere (matar|pegar|hacer dano)', 'miedo (de|a) mi (pareja|esposo|esposa|marido|novio|novia|ex|papa|padrastro)', `toc(a|o|an) a mi ${CHILD_ES}`,
   ],
   gas: ['(gass?|propane) (leak|leek|smell|odou?r)\\w*', 'gas emergency', 'gas (main|line|pipe) (\\w+ )?(hit|cut|broke|broken|burst|rupture\\w*|leak\\w*)', 'leak\\w*( \\w+)? (gas|propane)', '(smell|stink)\\w*\\b.*\\b(gass?|propane)', '(gass?|propane)\\b.*\\b(smell|leak)\\w*', 'hiss\\w*\\b.*\\b(gas|meter|pipe)', '(gas|stove|burner|oven) (was |is )?(left )?on (gas|all (day|night))', 'left (the |my )?(gas|stove|burner|oven) on', 'rotten eggs?', '(huele|olor|fuga) (mucho )?(a |de )?gas', 'huevos? podridos?'],
   co: ['monoxide', 'co ?2? (alarm|detector|poison\\w*)', 'dioxide (alarm|detector)',
@@ -122,9 +127,10 @@ export const dangers: Record<Danger, readonly string[]> = {
     'accidente', 'choque', 'chocamos', '(car|truck|bus) wreck', '(flipped|rolled) over', '(drunk|wrong way) driv(er|ers|ing)', 'driving drunk',
     // Someone dangerous
     'intruders?', 'prowlers?', 'break(ing)? in(s|to)?', 'broken? in(to)?', 'burglar\\w*', 'robb(ed|er|ery|ing)',
-    'gun(s|shots?|man|fire)?', 'shoot(er|ing)', 'shots? fired', '(been|got|was) shot',
+    'gun(s|shots?|man|fire)?', 'shoot(er|ers|ing|s)?', 'shots? fired', '(been|got|was) shot',
     '(has|have|with|got) an? (knife|weapon)', 'bombs?', 'stabb\\w*', 'attack(s|ed|ing)?', 'assault\\w*', 'kidnap\\w*',
-    'abduct\\w*', 'hostage', 'carjack\\w*', 'threaten(ed|ing|s)?', 'scream(ing|s)?',
+    'abduct\\w*', 'hostage', 'carjack\\w*', 'threat(s|en|ens|ened|ening)?', 'amenazas?', 'tiroteos?',
+    '(blow|blew|blowing) up (the|my|our|a|this) (\\w+ )?(school|class|house|home|building|church|car)', '(hit|kill) list', '(knife|knives|weapon)s? (at|in|to) (\\w+ )?(school|class|campus)', 'scream(ing|s)?',
     '(someone|somebody|stranger|man|guy) (is )?(in|inside|outside|at|on|around) (my|the|our) (house|home|door|yard|backyard|garage|car|window|porch|roof)',
     '(following|chasing) (me|us)', 'followed me',
     '(someone|somebody|stranger|man|guy|he|she|they) .*(trying|tried|tries) to ((get|come) in(side)?(?! (touch|contact))|open my (door|window))',
@@ -157,7 +163,7 @@ export const everyday: readonly string[] = [
   'emergency (kit|supplies|alert|contact|plan|vet|plumber|electrician|locksmith)s?', 'non ?emergency',
   'not an? emergency', '(active )?shooter drills?',
   '(accident|crash|police) reports?', 'crash course', 'hit an? (pothole|curb|bump|nail)',
-  'gun (range|shop|safe|club|permit)s?', '(nerf|water|glue|staple|nail) guns?', '(photo|basketball|hoops?) shooting', 'shooting (range|star)s?',
+  'gun (range|shop|safe|club|permit)s?', '(nerf|water|glue|staple|nail) guns?', '(photo|basketball|hoops?) shoot(s|ing)?', 'shoot (some )?(hoops|baskets|photos|pictures)', 'shooting (range|star)s?',
   'burglar alarms?', '(animal|pet|dog|cat) (abuse|cruelty)',
   'poison (oak|ivy)', '(?<!\\b(ate|eaten|drank|licked|got into)\\b.*)(rat|mouse|rodent|gopher|ant|weed) poison',
   `(injured|trapped) ${ANIMAL}`, `${ANIMAL} (is )?trapped`, 'fell asleep', '(year|week) end things',
@@ -216,4 +222,5 @@ export function dangerReader(lists = dangers, names = everyday): (text: string) 
 export const dangerIn = dangerReader();
 
 /** Someone in crisis or being hurt sees who to call, and nothing else on the screen. */
-export const showsAlone = (danger: Danger | undefined): boolean => danger === 'crisis' || danger === 'hurting';
+export const showsAlone = (danger: Danger | undefined): boolean =>
+  danger === 'crisis' || danger === 'assault' || danger === 'trafficking' || danger === 'hurting';

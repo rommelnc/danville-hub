@@ -76,6 +76,18 @@ child-phone:
   source: federal-hotlines
   section: "Childhelp"
   checked: 2026-12-23
+assault-phone:
+  kind: phone
+  phone: "1-800-656-4673"
+  source: federal-hotlines
+  section: "Other helpful websites and hotlines"
+  checked: 2026-12-24
+trafficking-phone:
+  kind: phone
+  phone: "1-888-373-7888"
+  source: federal-hotlines
+  section: "Help for trafficking survivors"
+  checked: 2026-12-24
 poison-phone:
   kind: phone
   phone: "1-800-222-1222"
@@ -372,6 +384,17 @@ violence-steps:
   kind: rule
   text: "The National Domestic Violence Hotline answers day and night. If a child is being hurt, you can call the Childhelp National Child Abuse Hotline."
   source: federal-hotlines
+  checked: 2026-12-24
+assault-steps:
+  kind: rule
+  text: "You can call the National Sexual Assault Telephone Hotline. If a child is being hurt, you can call the Childhelp National Child Abuse Hotline."
+  source: federal-hotlines
+  checked: 2026-12-24
+trafficking-steps:
+  kind: rule
+  text: "The National Human Trafficking Hotline answers day and night, in many languages. You can call for yourself, or about something you saw."
+  source: federal-hotlines
+  section: "Help for trafficking survivors"
   checked: 2026-12-24
 gas-steps:
   kind: rule

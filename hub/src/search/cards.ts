@@ -42,6 +42,18 @@ const plans: Record<Danger, Plan> = {
     spanish: 'crisis-spanish',
     buttons: [{ says: 'Call', phone: 'crisis-phone' }, { says: 'Text', phone: 'crisis-phone', text: true }, NOW],
   },
+  assault: {
+    title: 'Is someone hurting you, or a child?',
+    care: true,
+    text: [IN_DANGER, 'assault-steps'],
+    buttons: [NOW, { says: 'Sexual assault', phone: 'assault-phone' }, { says: 'Child abuse', phone: 'child-phone' }, { says: 'Domestic violence', phone: 'violence-phone' }],
+  },
+  trafficking: {
+    title: 'Is someone hurting you, or a child?',
+    care: true,
+    text: [IN_DANGER, 'trafficking-steps'],
+    buttons: [NOW, { says: 'Human trafficking', phone: 'trafficking-phone' }],
+  },
   hurting: {
     title: 'Is someone hurting you, or a child?',
     care: true,

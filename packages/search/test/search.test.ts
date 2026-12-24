@@ -15,6 +15,8 @@ const look = (text: string, options: Partial<Options<Town>> = {}) => search(text
 // The design's phrases give the words a reader sees first, so say here what a page would say.
 const CARD: Record<Danger, string> = {
   crisis: 'You don’t have to handle this alone.',
+  assault: 'Is someone hurting you, or a child?',
+  trafficking: 'Is someone hurting you, or a child?',
   hurting: 'Is someone hurting you, or a child?',
   gas: 'Smell gas? Leave now.',
   co: 'Carbon monoxide? Get outside now.',

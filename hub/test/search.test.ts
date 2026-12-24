@@ -169,10 +169,11 @@ describe('what people look for', () => {
     for (const words of ['school lunch menu', 'grades', 'school bus', 'school forms', 'enroll my kid', 'infinite campus', 'volunteer at school', 'almuerzo escolar', 'inscribir a mi hijo']) {
       expect(look(words).html, words).toContain('/school/find/"');
     }
-    for (const words of ['bullying', 'my kid is being bullied', 'mi hijo sufre bullying']) expect(look(words).html, words).toContain('/school/find/#report-bullying-or-a-threat"');
+    for (const words of ['bullying', 'my kid is being bullied', 'mi hijo sufre bullying', 'bullied at school by older kids', 'bully hit my kid', 'cyberbullying', 'school threat']) expect(look(words).html, words).toContain('/school/find/#report-bullying-or-a-threat"');
     // It covers many things, so it stays out of the way unless every word fits.
     for (const words of ['school', 'grading permit', 'permit form', 'boundary fence', 'kid didnt get off the bus', 'trip and fall', 'meals for seniors', 'expired medication', 'medication', 'urgent care', 'elder care', 'food bank', 'register to vote', 'matricula del carro'])
       expect(look(words).html, words).not.toContain('/school/find/');
+    for (const words of ['student', 'mi hijo']) expect(look(words).html, words).not.toContain('bullying');
     expect(look('grading permit').html).toContain('Building permit');
     expect(look('boundary fence').html).toContain('What you can build');
     for (const words of ['counselor', 'i need a counselor', 'need a counselor for my kid']) expect(look(words).html, words).not.toContain('/school/find/');
