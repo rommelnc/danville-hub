@@ -39,7 +39,7 @@ const SMALL = new Set(
     'thanks that the their them there these they thing things this those to today tomorrow tonight up us want ' +
     'was we were what whats when where wheres which who whom whos why will with would yes yesterday you your ' +
     // Spanish
-    'cuando de del donde el en es hay hoy la las los mi para pasa por que se tiro un una'
+    'cuando de del donde el en es hay hoy la las los manana mi para pasa por que se tiro un una'
   ).split(' '),
 );
 /** Words that only help to choose between two good matches. */

@@ -32,6 +32,8 @@ describe('danger', () => {
     for (const words of ['fire station', 'trash', 'library', 'my power is out', 'jan 15']) expect(look(words).html, words).not.toContain('sos loud');
     expect(first('hay clases hoy')).toBe('No school on Thursday, December 24.');
     expect(first('clases mañana')).toBe('No school on Friday, December 25.');
+    for (const words of ['clases hoy en la mañana', '¿hay clases esta mañana?']) expect(searchOn('2027-01-08')(words).found.asked, words).toMatchObject({ about: 'school', day: '2027-01-08' });
+    expect(look('mi hijo está enfermo').html).toContain('/school/all/');
     expect(look('prison').found.danger).toBeUndefined();
     expect(look('gas is leeking').html).toMatch(/^<div class="hit urgent"/);
   });

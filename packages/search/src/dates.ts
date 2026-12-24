@@ -90,9 +90,9 @@ const RULES: readonly [RegExp, Make][] = [
     (m, today, starts) => (Number(m[2]) >= 1 && Number(m[2]) <= 12 ? real(Number(m[3]), Number(m[2]), m[1], today, starts) : undefined),
   ],
   [/\bday after tomorrow\b/, (_, today) => ({ day: addDays(today, 2) })],
-  [/\btomorrow\b| ma[ñn]ana /, (_, today) => ({ day: addDays(today, 1) })],
+  [/\btomorrow\b|(?<!\b(?:la|esta) )\bma[ñn]ana\b/, (_, today) => ({ day: addDays(today, 1) })],
   [/\byesterday\b/, (_, today) => ({ day: addDays(today, -1) })],
-  [/\bto(?:day|night)\b|\bhoy\b|\bright now\b/, (_, today) => ({ day: today })],
+  [/\bto(?:day|night)\b|\bhoy\b|\besta ma[ñn]ana\b|\bright now\b/, (_, today) => ({ day: today })],
   [/\b(this|next) week\b/, (m, today) => ({ week: addDays(today, -((weekday(today) + 6) % 7) + (m[1] === 'next' ? 7 : 0)) })],
   named('(?:winter|christmas|holiday) (?:break|vacation|recess)', pause('Winter break')),
   named('thanksgiving (?:break|vacation|week)', pause('Thanksgiving break')),
@@ -133,7 +133,7 @@ function dated(name: string, date: number, today: string): Found | undefined {
 
 /** `schoolStarts`: the first day of this school year, which decides the year of a date typed without one. */
 export function typedDate(text: string, today: string, schoolStarts: string): TypedDate | undefined {
-  const words = ` ${text.toLowerCase().replace(/[’'?!]/g, '').replace(/\s+/g, ' ')} `;
+  const words = ` ${text.toLowerCase().normalize('NFC').replace(/[¿¡’'?!]/g, '').replace(/\s+/g, ' ')} `;
   for (const [pattern, make] of RULES) {
     const match = pattern.exec(words);
     const found = match && make(match, today, schoolStarts);

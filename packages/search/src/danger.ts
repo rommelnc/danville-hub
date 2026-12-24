@@ -15,7 +15,7 @@ const THEM = `(${SOMEONE}|spouse|fiancee?|boyfriend|girlfriend|partner|ex|step ?
 const MINE = `me|us|my (${FAMILY}|friend)`;
 const SELF = '(my|him|her|them) ?sel(f|ves)';
 const CHILD_ES = '(bebe|nin[oa]|hij[oa])s?';
-const PERSON_ES = `(${CHILD_ES}|abuel[oa]|mama|papa|madre|padre|espos[oa]|marido|mujer|hombre|herman[oa]|amig[oa]|vecin[oa]|senora?)`;
+const THING_ES = 'luz|agua|internet|wifi|celular|telefono|servicio|sistema|calentador|calefaccion|paquete|correo|bicicleta';
 const HIT = '(hit|hits|hitting|beat|beats|beating|hurt|hurts|hurting|punch\\w*|slap\\w*|kick\\w*|shov(e|ed|es|ing)|threaten\\w*|touch\\w*|grab\\w*|kill|rape)';
 
 /**
@@ -69,7 +69,7 @@ export const dangers: Record<Danger, readonly string[]> = {
   ],
   gas: ['(gass?|propane) (leak|leek|smell|odou?r)\\w*', 'gas emergency', 'gas (main|line|pipe) (\\w+ )?(hit|cut|broke|broken|burst|rupture\\w*|leak\\w*)', 'leak\\w*( \\w+)? (gas|propane)', '(smell|stink)\\w*\\b.*\\b(gass?|propane)', '(gass?|propane)\\b.*\\b(smell|leak)\\w*', 'hiss\\w*\\b.*\\b(gas|meter|pipe)', '(gas|stove|burner|oven) (was |is )?(left )?on (gas|all (day|night))', 'left (the |my )?(gas|stove|burner|oven) on', 'rotten eggs?', '(huele|olor|fuga) (mucho )?(a |de )?gas', 'huevos? podridos?'],
   co: ['monoxide', 'co ?2? (alarm|detector|poison\\w*)', 'dioxide (alarm|detector)',
-    '(everyone|everybody|we|we all|all of us) (is|are|has|have|feels?|got) (\\w+ ){0,2}(dizzy|headaches?)', 'todos\\b.*\\b(mareo|maread[oa]s|dolor(es)? de cabeza)'],
+    '(everyone|everybody|we|weve|all of us) (\\w+ ){0,5}(is|are|has|have|feels?|got) (\\w+ ){0,2}(dizzy|headaches?)', 'todos\\b.*\\b(mareo|maread[oa]s|dolor(es)? de cabeza)'],
   line: [
     '(tree|branch|limb|car|truck)\\b.*\\b(power|electric\\w*|utility) ?(line|wire|pole|cable)s?',
     '(tree|branch|limb|kite)\\b.*\\b(on|in|hit|touching)\\b.*\\bwires?',
@@ -87,7 +87,7 @@ export const dangers: Record<Danger, readonly string[]> = {
     `(i|${SOMEONE}) (just |have |has )?(took|taken|swallowed) (too (many|much)|(all|a (whole )?(bunch|lot|handful)) of (them|it))$`,
     `(i|${SOMEONE}) (just )?(od|odd|oded)`, 'swallow(ed|ing)', 'narcan', 'fentanyl', 'envenen\\w+', 'sobredosis',
     'tom[eo] (muchas|demasiadas|todas) (las )?(pastilla|medicina)s',
-    `${CHILD_ES}\\b.*\\b(trago|tomo|comio|bebio)\\b.*\\b(pila|cloro|pastilla|medicina|jabon|detergente|moneda|iman)(s|es)?`, 'tomo veneno',
+    `${CHILD_ES}\\b.*\\b(trago|tomo|comio|bebio)\\b.*\\b(pila|cloro|pastilla|medicina|jabon|detergente|moneda|iman|veneno)(s|es)?`, 'tomo (el )?veneno',
     `(${KID}) (\\w+ )?(ate|eaten|eating|chewed)\\b.*\\bplants?`,
     '(ate|eaten|eating|drank|drinking|licked|chewed|got into)\\b.*\\b(poison|bleach|pods?|detergent|soap|cleaner|antifreeze|gasoline|batter(y|ies)|magnets?|pills?|medicine|medication|meds|tylenol|advil|motrin|ibuprofen|aspirin|benadryl|melatonin|vitamins?|edibles?|gumm(y|ies)|mushrooms?|berr(y|ies)|sanitizer|mouthwash|nicotine|vapes?|coins?|(\\w+ )?(fluid|remover)|pesticide|weed ?killer|chemicals?)',
   ],
@@ -109,9 +109,9 @@ export const dangers: Record<Danger, readonly string[]> = {
     'heat exhaustion', 'hypothermia', 'low blood sugar', 'water (just )?broke', 'in labor', 'contractions',
     'giving birth', 'no respira', 'infarto', 'herid[oa]s?',
     'no (puede|puedo|esta|estaba) (respirar|respirando)', '(se|me) (esta |estoy )?ahog(a|o|ando)', 'se atraganto', '(dolor|duele)\\b.*\\bpecho',
-    'ataque (al corazon|cardiaco)', 'derrame cerebral', 'se desmayo', 'inconsciente', '^(ya )?no (se )?(despierta|reacciona|responde)$', `${PERSON_ES} (ya )?no (se )?(despierta|reacciona|responde)`,
-    'mucha sangre', '(de)?sangrando', 'me cai', `${PERSON_ES} se cayo`, 'se cayo (de|en|por) (el|la|las|los|un|una)',  '(quebr|romp|fractur)(e|o|io) (el|la|un|una) (brazo|pierna|mano|pie|cadera|hueso)',
-    `(^|${PERSON_ES} )(se )?esta muriendo`, 'me muero$', 'mordio (un|una)', 'mucha fiebre', '(esta|se puso|poniendo) (morad|azul)\\w*', 'rompio la fuente',
+    'ataque (al corazon|cardiaco)', 'derrame cerebral', 'se desmayo', 'inconsciente', 'no (se |me )?(despierta|reacciona|responde)',
+    'mucha sangre', '(de)?sangrando', 'me cai', '(se|me|nos) cayo', '(quebr|romp|fractur)(e|o|io) (el|la|un|una) (brazo|pierna|mano|pie|cadera|hueso)',
+    'muriendo', 'me muero$', 'mordio (un|una)', 'mucha fiebre', '(esta|se puso|poniendo) (morad|azul)\\w*', 'rompio la fuente',
     `(i|${SOMEONE}) (\\w+ ){0,2}(fell|fallen)`, 'fell (off|from|down) (a|the|my) \\w+',
     '(fell|fallen)\\b.*\\b(cant|cannot) (get up|move)', `^(a |my )?(${KID}) (is )?in (the |a )?(pool|water|creek)`,
     '((rattle)?snake|dog|coyote|raccoon|bat|animal|spider) ?(just )?bit(e|es|ten)?', 'bit(ten)? by', 'mountain lions?',
@@ -134,7 +134,7 @@ export const dangers: Record<Danger, readonly string[]> = {
     'flood(s|ed|ing)?', 'earthquakes?', 'evacuat\\w*', '(mud|land)slides?', 'hill(side)? (is )?slid(ing)?', 'trapped',
     'chemical (\\w+ )?(spill|smell|leak)', 'fumes', 'elevator\\b.*\\bstuck', 'stuck\\b.*\\belevator', 'dead body',
     'found a body', 'inundacion', 'terremoto', 'temblor',
-    `${CHILD_ES} (se )?(desaparecio|perdio|no aparece)`, `(perdio|desaparecio|encuentro a) mi ${PERSON_ES}`,
+    `${CHILD_ES} (se )?(desaparecio|perdio|no aparece)`, `(perdio|desaparecio|encuentro a) mi`,
     `(lost|missing) (my |a |an )?(${PERSON})`,
     `(${SOMEONE}) ((is|are|has been|went|got) (missing|gone|lost)|(missing|lost)( (in|on|at|near|from|since) .*)?$)`,
     `cant find my (${PERSON})`, 'cant find my (\\w+ )+(year|yr|month)s? old', `(${SOMEONE}) (\\w+ )?(didnt|hasnt|never|not) (come|came|coming) home`,
@@ -168,7 +168,10 @@ export const everyday: readonly string[] = [
   '(swim|swimming|back|golf|brush) strokes?', 'strokes? (class|lesson|technique)\\w*',
   '(smoke|co|carbon monoxide) (detector|alarm)s? (batter|install|replac|requir|rule|law|permit)\\w*',
   '(install|replace|buy|new) (an? |my |the )?(smoke|co|carbon monoxide) (detector|alarm)s?', 'no smoking',
-  'smoking (ban|rule|law|area|section)s?', 'seguro (de|contra) (incendio|inundacion)(e?s)?', 'pistola de agua',
+  'smoking (ban|rule|law|area|section)s?', // Things that break, fall or get lost. Anything else that falls may be a person.
+  `se (me |nos )?cayo (el|la|mi) (${THING_ES})`, `(perdio|desaparecio|encuentro a) mi (${THING_ES}|perr[oa]|gat[oa]|mascota)`, `no (reacciona|responde) (el|la|mi) (${THING_ES})`,
+  `(${THING_ES}) no (reacciona|responde)`, 'arbol se esta muriendo',
+  'seguro (de|contra) (incendio|inundacion)(e?s)?', 'pistola de agua',
 ];
 
 // People in a panic mistype. These words are long enough that one wrong letter still can't mean anything else,
