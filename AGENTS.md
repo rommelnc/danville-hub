@@ -50,7 +50,7 @@ Needs the Node version in `.nvmrc`. First time: `npm ci`, then `npx playwright i
 | `npm run check:accessibility` | Every page in a browser, light and dark, on a phone and a wide screen, and the shared design's example pages. Needs a build |
 
 **Publishing:** every merge to `main` that passes the checks goes live at
-<https://rommelnc.github.io/danville-hub/>. The bottom of each page says when.
+<https://rommelnc.github.io/danville-hub/>. It is also built again every night, for the new day's lines. The bottom of each page says when.
 To publish again, use **Run workflow** on `main`. Never re-run an old run: it would put the old site back.
 
 **Where things are:** `hub/` is the site, `packages/design/` the shared look, `packages/content/` the shape of
