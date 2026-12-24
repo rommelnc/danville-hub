@@ -172,7 +172,7 @@ h2 + p:not([class]) { margin-top: 10px; }
 .reply .lead { margin-top: 0; font-size: 1.375rem; }
 .behind { display: grid; gap: 12px; align-content: start; }
 .behind h2 { font-size: var(--h3); letter-spacing: -.018em; }
-.receipt.from { margin-top: var(--s6); max-width: 62ch; }
+.from { margin-top: var(--s6); max-width: 62ch; }
 .split .unknown { margin-top: 20px; max-width: 420px; }
 .jobs { margin-top: var(--s5); }
 .jobs a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 0; border-top: 2px solid var(--ink); font: 700 clamp(1.375rem, 1.1rem + 1.4vw, 2.125rem)/1.12 var(--display); letter-spacing: -.03em; text-decoration: none; }
@@ -201,7 +201,7 @@ h2 + p:not([class]) { margin-top: 10px; }
 .weeks i.unknown { display: block; padding: 0; height: 26px; border-radius: 13px; background: none; }
 .weeks i.none { background: none; }
 .weeks i.later { height: 26px; background: var(--poppy); clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%); }   /* yours, just after these two weeks */
-.weeks + .receipt { margin-top: 16px; }
+.weeks + .receipt, .hours + .receipt { margin-top: 16px; }
 .mine > span { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; max-width: 20.5rem; margin: 7px 0 3px; }
 .mine button { min-height: 44px; border-radius: 10px; font-weight: 600; text-align: center; box-shadow: inset 0 0 0 2px var(--line-strong); }
 .mine button:hover { background: var(--poppy); color: #0f2018; box-shadow: inset 0 0 0 2px var(--ink); }

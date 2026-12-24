@@ -60,7 +60,7 @@ export const DANGERS = {
     "(someone|somebody|stranger|man|guy) (is )?(in|inside|outside|at|on|around) (my|the|our) (house|home|door|yard|backyard|garage|car|window|porch|roof)", "(following|chasing) (me|us)", "followed me", "(trying|going|wants) to (kill|hurt) (me|us|him|her|them|my \\w+)", "ladron(es)?",
     // Everyone at once, or someone missing
     "flood(s|ed|ing)?", "earthquakes?", "evacuat\\w*", "(mud|land)slides?", "trapped", "chemical (\\w+ )?(spill|smell|leak)", "fumes", "elevator\\b.*\\bstuck", "stuck\\b.*\\belevator", "dead body", "found a body",
-    `(lost|missing) (my |a |an )?(${PERSON})`, `(${SOMEONE}) ((is|are|has been|went|got) (missing|gone|lost)|(missing|lost)( (in|on|at|near|since) .*)?$)`, `cant find my (${PERSON})`, `(${SOMEONE}) (\\w+ )?(didnt|hasnt|never|not) (come|came|coming) home`, "wander(ed|ing) (off|away)", `(${SOMEONE}) (\\w+ )?ran away`, "(amber|silver) alert", "(locked|stuck|left) in (a |the |my )?car", "in (a |the |my )?hot car",
+    `(lost|missing) (my |a |an )?(${PERSON})`, `(${SOMEONE}) ((is|are|has been|went|got) (missing|gone|lost)|(missing|lost)( (in|on|at|near|from|since) .*)?$)`, `cant find my (${PERSON})`, `(${SOMEONE}) (\\w+ )?(didnt|hasnt|never|not) (come|came|coming) home`, "wander(ed|ing) (off|away)", `(${SOMEONE}) (\\w+ )?ran away`, "(amber|silver) alert", "(locked|stuck|left) in (a |the |my )?car", "in (a |the |my )?hot car",
   ],
 };
 const HELP = /^(please )?(hurt|help|help me|i need help|sos|ayuda|ayudame|socorro|auxilio)( please| now)?$/;
@@ -69,8 +69,8 @@ const HELP = /^(please )?(hurt|help|help me|i need help|sos|ayuda|ayudame|socorr
 // The test takes these out one by one too.
 const ANIMAL = "(animal|bird|deer|coyote|raccoon|squirrel|skunk|possum|opossum|owl|hawk|cat|dog)s?";
 export const EVERYDAY = [
-  "fire (station|district|permit|code|pit|hydrant|marshal|extinguisher|safety|sprinkler|escape|drill|insurance|season|hazard)s?", "fire alarm (inspection|permit|test)s?", "burning (permit|day|rule)s?",
-  "(flood|earthquake) (insurance|zone|map|kit|safety|drill|control|retrofit\\w*)s?", "emergency (kit|supplies|alert|contact|plan|vet|plumber|electrician|locksmith)s?", "non ?emergency", "not an? emergency", "(active )?shooter drills?",
+  "fire (station|district|inspection|permit|code|pit|hydrant|marshal|extinguisher|safety|sprinkler|escape|drill|insurance|season|hazard)s?", "fire alarm (inspection|permit|test)s?", "burning (permit|day|rule)s?", "wood burning( (stove|fireplace|ban|rule|law|permit|day)s?|$)",
+  "(flood|earthquake) (insurance|zone|map|kit|safety|drill|control|retrofit\\w*)s?", "evacuation (zone|map|route)s?", "emergency (kit|supplies|alert|contact|plan|vet|plumber|electrician|locksmith)s?", "non ?emergency", "not an? emergency", "(active )?shooter drills?",
   "(accident|crash|police) reports?", "crash course", "hit an? (pothole|curb|bump|nail)", "gun (range|shop|safe|club|permit)s?", "(nerf|water|glue|staple|nail) guns?", "(photo|basketball|hoops?) shooting", "burglar alarms?", "(animal|pet|dog|cat) (abuse|cruelty)",
   "poison (oak|ivy)", "(?<!\\b(ate|eaten|drank|licked|got into)\\b.*)(rat|mouse|rodent|gopher|ant|weed) poison", `(injured|trapped) ${ANIMAL}`, `${ANIMAL} (is )?trapped`, "fell asleep", "keys? (are |is )?(locked|stuck|left) in",
   "depression (in|on) (the|my|our) (road|street|sidewalk|lawn|yard|driveway)", "(swim|swimming|back|golf|brush) strokes?", "strokes? (class|lesson|technique)\\w*",

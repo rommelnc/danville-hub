@@ -91,7 +91,7 @@ describe('someone who told us their garbage day', () => {
 
   test('hears when a holiday moves it', () => {
     expect(read('2026-12-24', 9, 'danville', 5)).toContain('Your garbage is picked up Saturday, not Friday.');
-    expect(pickup('2026-12-24', 5)).toEqual({ day: '2026-12-26', moved: true, unsure: '', lost: false });
+    expect(pickup('2026-12-24', 5)).toEqual({ day: '2026-12-26', moved: true, unsure: '', same: false, lost: false });
   });
 
   test('puts the holiday tree out in the week they collect trees, not a pickup too early', () => {
@@ -106,6 +106,8 @@ describe('someone who told us their garbage day', () => {
   test.each([
     ['Danville: a holiday their page doesn’t mention, the evening before', '2027-02-14', 19, 'danville', 1, 'Garbage should go out tonight, even with Presidents’ Day tomorrow.'],
     ['Danville: that same holiday', '2027-02-15', 9, 'danville', 1, 'Garbage day should be today, even on Presidents’ Day.'],
+    ['Danville: later that week', '2027-02-18', 9, 'danville', 4, 'Garbage day should be today, even in the week of Presidents’ Day.'],
+    ['Danville: later that week, the evening before', '2027-02-17', 19, 'danville', 4, 'Garbage should go out tonight, even in the week of Presidents’ Day.'],
     ['San Ramon: their page says it changes nothing', '2027-02-15', 9, 'san-ramon', 1, 'Garbage day is today.'],
     ['San Ramon: Thanksgiving moves it', '2027-11-24', 19, 'san-ramon', 4, 'Your garbage is picked up Friday, not Thursday.'],
     ['San Ramon: on Thanksgiving', '2027-11-25', 9, 'san-ramon', 4, 'Your garbage is picked up tomorrow, not today.'],

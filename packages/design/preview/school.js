@@ -142,7 +142,7 @@ export function pageOneSchool() {
         <ul class="bullets"><li>Your kid’s name, and their teacher’s</li><li>The day they’re out, and why${away ? ". Without a reason it counts as unexcused" : ""}</li><li>Your name, how you’re related, and your phone number</li></ul>
         <p>Rather write? Email the same things to <a href="mailto:${MAIL}">${MAIL}</a>.</p>
         ${unknown("The school’s page doesn’t say by what time. If it’s late in the morning, call the office too.")}
-        <dl class="hours"><dt>Office</dt><dd>${phone(TEL.alamo)}, weekdays 7:30 to 4${away ? `<span class="maybe small">${icon("ask")}The school’s page doesn’t say if anyone answers during the break.</span>` : ""}</dd><dt>Address</dt><dd>100 Wilson Road, Alamo 94507</dd></dl></div>
+        <dl class="hours"><dt>Office</dt><dd>${phone(TEL.alamo)}, weekdays 7:30 to 4${away ? `<span class="maybe small">${icon("ask")}The school’s page doesn’t say if anyone answers during the break.</span>` : ""}</dd><dt>Address</dt><dd>100 Wilson Road, Alamo 94507</dd></dl>${receipt("alamo")}</div>
       <div class="flow"><h2>When school lets out</h2>${bells()}
         <p class="small soft">Two times? In kindergarten and 1st grade, half the class starts early and half starts late, and the teacher says which half is yours. In TK, noon is for the afternoon class. The school calls a short day a “minimum day.”</p>${receipt("alamobells")}</div>
     </div></section>

@@ -16,7 +16,7 @@
     "types": "npm run types --workspaces --if-present",
     "test": "vitest run",
     "check:links": "site-checks links hub/dist --base /danville-hub/ --origin https://rommelnc.github.io",
-    "check:accessibility": "site-checks accessibility hub/dist --base /danville-hub/",
+    "check:accessibility": "site-checks accessibility hub/dist --base /danville-hub/ && site-checks accessibility packages/design --base /",
     "check": "npm run types && npm test && npm run build && npm run check:links && npm run check:accessibility"
   },
   "devDependencies": {

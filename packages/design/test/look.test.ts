@@ -173,7 +173,7 @@ describe('the finished pages in examples/', () => {
 
   test('place.html says what the preview works out for that day', () => {
     expect(differ('place.html', pageOneSchool().body)).toEqual({
-      onlyHere: ['All schools', 'Another school?', 'See all 36'],
+      onlyHere: ['All schools', 'Another school?', 'See all 36', 'This page is new. Something wrong or missing?', 'Tell us'],
       onlyInPreview: ['Another school? This preview has one sample page. The plan is a page like this for each of the district’s 36 schools.'],
     });
   });

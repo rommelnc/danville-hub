@@ -1,7 +1,7 @@
 # Look and feel
 
-**Status:** In review. The owner picks between this look and [two others](#key-decisions). — **Issue:**
-[#9](https://github.com/rommelnc/danville-hub/issues/9) — **Updated:** 2026-12-24
+**Status:** Approved. The owner picked this look over [two others](#key-decisions) on 2026-12-23. —
+**Issue:** [#9](https://github.com/rommelnc/danville-hub/issues/9) — **Updated:** 2026-12-24
 
 ## Problem
 
@@ -161,7 +161,11 @@ town, and, on a page's first versions, "This page is new".
 6. **Times.** For a school, when each grade gets out (`bells`). For a library or an office, the week
    (`hours`), then its next closings (`dates`).
 7. **Where do I look for…** What else people ask this place about, and who has it. Its own site is always
-   one of them.
+   one of them. On a page's first versions, "This page is new" comes last.
+
+**Several numbers for one job?** Some high schools have an attendance line for each part of the alphabet.
+The large button then says "Find your line" and leads to the shaded box, which lists them: "A to F", "G to
+L", one number each. Never print the names of the people who answer.
 
 ### Pages made from the same parts
 
@@ -260,10 +264,10 @@ In the two weeks, a day we don't know is dashed. Hours can also change by the mo
 counter closes early on the second Thursday. Whoever keeps a list adds the next year before it runs out.
 
 **Garbage follows the same rule,** with a list for each company, because they differ: Thanksgiving moves the
-trucks in San Ramon, and Danville's company doesn't say. On a holiday its page doesn't mention, the line
-says "should": "Garbage day should be today, even on Presidents' Day." The two weeks say why. Once the list
-has ended, a week with a public holiday says "We don't know about garbage this week, because of Christmas
-Day."
+trucks in San Ramon, and Danville's company doesn't say. On a holiday its page doesn't mention, and for the
+rest of that week, the line says "should": "Garbage day should be today, even on Presidents' Day." The two
+weeks say why. Once the list has ended, a week with a public holiday says "We don't know about garbage this
+week, because of Christmas Day."
 
 [`today.test.ts`](../../packages/design/test/today.test.ts) holds the exact lines for the days that are easy
 to get wrong.
@@ -338,7 +342,7 @@ One box for a word, a date, a place or a whole question. The rules, in order:
    shows the list.
 8. **Everyday words count:** trash, basura, "christmas tree", "my kid is sick", "3/18".
 
-[`phrases.json`](../../packages/design/test/phrases.json) has 551 phrases from testing, with what each must
+[`phrases.json`](../../packages/design/test/phrases.json) has 556 phrases from testing, with what each must
 show first, and the site's search has to pass it. Every line on the lists of dangers and everyday names has
 a phrase that fails without it. Every phrase that fails a real person gets added.
 
@@ -442,7 +446,7 @@ next, a new thing pops into the kitchen drawing. With "reduce motion" on, nothin
   hand to a town.
 - **D7. Two other looks were drawn and set aside:** *road signs*, quick to read but easy to mistake for an
   official agency, and *plain words on white*, calm and cheap to build but it could be any town's site. The
-  owner chooses among the three.
+  owner chose this one on December 23, 2026.
 
 ![Three phone screens side by side: the sky over Mount Diablo, road signs, and plain words on white](look-and-feel/three-looks.webp)
 
@@ -458,8 +462,7 @@ next, a new thing pops into the kitchen drawing. With "reduce motion" on, nothin
   A person enters those, and checks them again every 90 days.
 - **Risk:** the preview links two state laws on private sites, and says so, because we couldn't open the
   state's own copies from here. The Town team replaces those links before its guide goes live.
-- **Question, for the owner:** which of the three looks, and the public name
-  ([#8](https://github.com/rommelnc/danville-hub/issues/8)).
+- **Question, for the owner:** the public name ([#8](https://github.com/rommelnc/danville-hub/issues/8)).
 - **Question, for the owner:** who the About page names, and where a report goes from someone without a
   GitHub account. The sheet is designed; it needs an address. Until then it opens the repository's form, and
   says that it needs an account.

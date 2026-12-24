@@ -80,15 +80,15 @@ export function nextOff({ day }) {
 /** Who picks up the garbage. */
 export const hauler = (town) => (town === "san-ramon" ? "aci" : "republic");
 /** The next pickup for someone with this garbage day (1 Monday to 5 Friday), on or after a day. moved: a holiday makes it
-    a day late. unsure: the holiday it falls on, when the company's page doesn't say what happens then. lost: the company's
-    list has ended, so unsure is any holiday that week up to that day, because one on Monday can move Friday's pickup. */
+    a day late. unsure: a holiday that day or earlier in the week, because one on Monday can move Friday's pickup, when the
+    company's page doesn't say what happens then. same: it's on that very day. lost: the company's list has ended. */
 export function pickup(day, bin, town = "danville") {
   const { moved, unsure, through } = GARBAGE[hauler(town)];
   for (let i = -1; ; i++) {
     const usual = add(day, i), late = moved.includes(usual), comes = late ? add(usual, 1) : usual, lost = usual > through;
     if (weekday(usual) !== bin || comes < day) continue;
-    const doubtful = lost ? Array.from({ length: bin }, (_, back) => add(usual, -back)).filter(holiday) : unsure.filter((d) => d === usual);
-    return { day: comes, moved: late, unsure: doubtful.length ? holiday(doubtful[0]) : "", lost: lost && doubtful.length > 0 };
+    const doubt = Array.from({ length: bin }, (_, back) => add(usual, -back)).find((d) => (lost ? holiday(d) : unsure.includes(d)));
+    return { day: comes, moved: late, unsure: doubt ? holiday(doubt) : "", same: doubt === usual, lost: lost && !!doubt };
   }
 }
 
@@ -237,13 +237,13 @@ function garbageLines(day, hour, town, bin) {
   const src = hauler(town), line = (html, news = true, tile = "bin") => ({ html, news, src, tile, to: tile === "tree" ? "#ask-holiday-tree" : news ? "#ask-holiday-garbage" : "#two-weeks" }), lines = [];
   const [first, last] = TREES, trees = day >= add(first, -2) && day <= last;
   if (bin) {
-    const today = pickup(day, bin, town).day === day, next = pickup(today && hour >= 12 ? add(day, 1) : day, bin, town), n = daysTo(day, next.day), tree = trees && next.day >= first && next.day <= last;   // the pickup before that week doesn’t take trees
+    const today = pickup(day, bin, town).day === day, next = pickup(today && hour >= 12 ? add(day, 1) : day, bin, town), n = daysTo(day, next.day), even = `even ${next.same ? "on" : "in the week of"} ${next.unsure}`, tree = trees && next.day >= first && next.day <= last;   // the pickup before that week doesn’t take trees
     if (next.lost) return [line(`${b(`We don’t know ${n === 1 && hour >= 15 ? "if garbage goes out tonight" : `about garbage ${weekday(day) && weekday(day) + n < 6 ? "this" : "next"} week`}`)}, because of ${next.unsure}.`)];
-    if (n === 1 && hour >= 15) return [{ ...line(next.unsure ? `${b("Garbage should go out tonight")}, even with ${next.unsure} tomorrow.` : `${b(`Garbage${tree ? " and the holiday tree go" : " goes"} out tonight`)}.`), first: true }];
-    if (n === 0) return [line(next.unsure ? `${b("Garbage day should be today")}, even on ${next.unsure}.` : `${b("Garbage day is today")}${next.moved ? ", a day late" : tree ? ", and the holiday tree can go too" : ""}.`)];
+    if (n === 1 && hour >= 15) return [{ ...line(next.unsure ? `${b("Garbage should go out tonight")}, ${next.same ? `even with ${next.unsure} tomorrow` : even}.` : `${b(`Garbage${tree ? " and the holiday tree go" : " goes"} out tonight`)}.`), first: true }];
+    if (n === 0) return [line(next.unsure ? `${b("Garbage day should be today")}, ${even}.` : `${b("Garbage day is today")}${next.moved ? ", a day late" : tree ? ", and the holiday tree can go too" : ""}.`)];
     if (next.moved && n < 6) return [line(`${b("Your garbage")} is picked up ${b(when(next.day, day))}, not ${add(next.day, -1) === day ? "today" : say(add(next.day, -1), { weekday: "long" })}.`)];
     if (tree) return [line(`${b("Your holiday tree")} goes out ${b(when(next.day, day))}, with the garbage.`, true, "tree")];
-    return [line(next.unsure ? `Your ${b(`next garbage day should be ${when(next.day, day)}`)}, even on ${next.unsure}.` : `Your ${b(`next garbage day is ${when(next.day, day)}`)}.`, false)];
+    return [line(next.unsure ? `Your ${b(`next garbage day should be ${when(next.day, day)}`)}, ${even}.` : `Your ${b(`next garbage day is ${when(next.day, day)}`)}.`, false)];
   }
   const moved = GARBAGE[src].moved.filter((d) => daysTo(day, add(d, 1)) >= 0 && daysTo(day, add(d, 1)) < 6), names = and(moved.map((d) => `${say(d, { weekday: "long" })}’s`));
   if (moved.length) lines.push(line(`${b(`${names} garbage`)} ${moved.length > 1 ? `comes ${b("a day late")}` : `is picked up ${b(when(add(moved[0], 1), day))}`}.`));

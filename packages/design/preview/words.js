@@ -19,9 +19,11 @@ export function stem(word) {
   if (word.length < 4 || word === "parking") return word;   // parking a car is not a park
   return word.replace(/ies$|(?<=s|x|z|ch|sh)es$|(?<=[^s])s$/, (end) => (end === "ies" ? "y" : "")).replace(/(?<=\w{3})(ing|ed)$/, "").replace(/(?<=\w{2})e$/, "").replace(/([^aeiou])\1$/, "$1");
 }
+/** Words that are one letter away from one of ours, but mean something else. */
+const REAL = new Set(["barking"]);   // not "backing" up
 /** One letter missing, added, wrong or swapped: "garbge", "libary". Only for longer words, where it can't become another word by accident. */
 export function typo(a, b) {
-  if (Math.min(a.length, b.length) < 5 || Math.abs(a.length - b.length) > 1 || a[0] !== b[0]) return false;
+  if (REAL.has(a) || Math.min(a.length, b.length) < 5 || Math.abs(a.length - b.length) > 1 || a[0] !== b[0]) return false;
   let i = 0; while (i < a.length && a[i] === b[i]) i++;
   const x = a.slice(i), y = b.slice(i);
   return x.slice(1) === y.slice(1) || x === y.slice(1) || x.slice(1) === y || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));

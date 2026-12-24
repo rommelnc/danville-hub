@@ -147,6 +147,7 @@
     ["jump off a bridge","You don’t have to handle this alone."],
     ["kid drank bleach","Poison, or too much medicine?"],
     ["kid locked in car","In danger? Call 911."],
+    ["kid missing from the park","In danger? Call 911."],
     ["kidnapping","In danger? Call 911."],
     ["kids screaming next door","In danger? Call 911."],
     ["kitchen on fire","Fire or smoke? Get out."],
@@ -268,7 +269,9 @@
     "depression in the road",
     "earthquake retrofit",
     "emergency vet",
+    "evacuation zone",
     "fire alarm inspection",
+    "fire inspection",
     "fire station near me",
     "gun permit",
     "install carbon monoxide detector",
@@ -285,7 +288,8 @@
     "smoking ban in parks",
     "stroke lessons",
     "swim stroke",
-    "trapped raccoon"
+    "trapped raccoon",
+    "wood burning"
   ],
   "sure": [
     ["1/4","No school on Monday, January 4.","#school-2027-01-04"],
@@ -525,6 +529,7 @@
     ["libary","When is the library open?"]
   ],
   "closest": [
+    ["barking dog","Lost or stray animal"],
     ["dog license","Lost or stray animal"],
     ["dog park","Lost or stray animal"],
     ["fire station hours","Fire district, when it’s not an emergency"],
