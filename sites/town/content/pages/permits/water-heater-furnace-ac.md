@@ -1,10 +1,10 @@
 ---
 title: New water heater, furnace or AC in Danville
-summary: Yes, each one needs a permit, even when it goes where the old one was. The price is {{single-fee}}, plus small fees.
+summary: Yes, each one needs a permit, even when it goes where the old one was. The permit costs {{single-fee}}, plus small fees.
 answer:
   - "Yes, **a new water heater, furnace or air conditioner needs a permit** in Danville."
-  - "It costs **{{single-fee}}**, plus small fees."
-  - "If the town reviews plans, **the review takes {{review-most}}**."
+  - "**The permit costs {{single-fee}}**, plus small fees."
+  - "**If the town reviews plans, that takes {{review-most}}**."
   - "The permit office is **closed from {{holiday-closing}}**, and **opens again {{holiday-reopen}}**."
 tile: heater
 originals: [permit-center, fee-schedule, water-heater, tankless, furnace-ac, schedule-inspection]
@@ -16,13 +16,9 @@ originals: [permit-center, fee-schedule, water-heater, tankless, furnace-ac, sch
 
    *You, or your contractor*
 
-   The town doesn't say who usually applies. If the permit is in your name as the builder, the town calls you an "owner-builder", and you are legally responsible for the work.
+   > **Is the old one broken, and it can't wait?** The town's pages don't say what to do then. Call before the work starts: {{building-phone}}.
 
-   The [town's form](source:owner-builder) for owner-builders says that:
-
-   - {{owner-hurt}}
-   - {{owner-employer}}
-   - {{owner-risk}}
+   The town doesn't say who usually applies. The [town's form](source:owner-builder) says that {{owner-risk}}. If the permit is in your name, [read what you take on](apply-and-inspections.md#step-1) first.
 
    Before you hire anyone, [check a contractor's license](https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx).
 
@@ -33,9 +29,7 @@ originals: [permit-center, fee-schedule, water-heater, tankless, furnace-ac, sch
    > - Does the fire district have to approve it?
    > - Which inspections do I book once it's in?
 
-   {{building-phone}}
-
-   > Is the old one broken, and it can't wait? The town's pages don't say what to do then. Call before the work starts.
+   {{building-phone}} {{building-email}}
 
 2. ### Apply
 
@@ -44,9 +38,11 @@ originals: [permit-center, fee-schedule, water-heater, tankless, furnace-ac, sch
    - First look: the town aims for {{first-look}}
    - A review, if there is one: {{review-time}}
 
-   Apply online or at the counter. The town doesn't say whether a simple swap needs a review of plans.
+   Apply online or at the counter. After the first look the town sends a bill, and {{pay-first}}.
 
-   [How to apply, wait and get inspected](apply-and-inspections.md)
+   > The town doesn't say whether a simple swap needs a review of plans.
+
+   [See how to apply, wait and get inspected](apply-and-inspections.md)
 
 3. ### Put it in, with the town's list beside you
 
@@ -81,7 +77,7 @@ The town warns that the old gas line may be too small: {{tankless-gas}}. The hea
 
 ## Check these before the inspector comes
 
-The town lists the problems it sees most. Check that each of these is true.
+The town lists the problems it sees most. Check that each of these is true. This is a summary, so open the town's full list too.
 
 ### Water heater
 
@@ -110,7 +106,7 @@ The town lists the problems it sees most. Check that each of these is true.
 
 ## How much
 
-- **One of them:** {{single-fee}}.
+- **A water heater, a furnace or an air conditioner:** {{single-fee}}.
 - **Small fees on every permit:** {{small-fees}}. Paying by card adds {{card-fee}}.
 
 > **A furnace and an air conditioner:** the fee schedule also has a line for both names, {{furnace-ac-fee}}. It seems to be for the two together, but it doesn't say so. Ask.
@@ -128,5 +124,6 @@ Some homes with a Danville address are on county land, and the county gives thei
 
 {{building-phone}}
 
-If it's county land, the town points you to the [county's map](https://gis.cccounty.us/Html5/index.html?viewer=CCMAP). We haven't
-read the county's permit pages yet, so this guide may not fit your home.
+Everyone else asks the county or, in San Ramon, the city. We haven't read their pages yet, so this guide may not fit your home.
+
+[County permit center](https://www.contracosta.ca.gov/4712/Contact-Location-Hours) [San Ramon Permit Center](https://www.sanramon.ca.gov/our_city/permit_center)

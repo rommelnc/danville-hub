@@ -2,8 +2,8 @@
 title: Get a permit in Danville, step by step
 summary: Apply online or at the counter. The town aims to look at your papers in {{first-look}}, and a plan review takes {{review-time}}.
 answer:
-  - "**Apply online or at the counter** in Danville."
-  - "The town aims to **look at your papers in {{first-look}}**. **A review of plans takes {{review-most}}**."
+  - "**Apply for a permit online or at the counter** in Danville."
+  - "**The town aims for a first look in {{first-look}}**, and **a review of plans takes {{review-most}}**."
   - "**Don't start until the permit says \"Issued\"**."
   - "The permit office is **closed from {{holiday-closing}}**, and **opens again {{holiday-reopen}}**."
 tile: tower
@@ -49,7 +49,7 @@ originals: [permit-center, permit-status, online-permits, schedule-inspection, i
 
    *Whoever applies*
 
-   **Online:** register, then apply in the town's permit service. It goes by several names: {{portal-names}}.
+   **Online:** register, then apply in the town's permit service. It goes by several names. You'll see {{portal-names}}, and also {{portal-names-more}}. They are all the same thing.
 
    [Apply online](https://danvilleca-energovpub.tylerhost.net/Apps/SelfService#/home)
 
@@ -57,34 +57,42 @@ originals: [permit-center, permit-status, online-permits, schedule-inspection, i
 
    > The Permit Center also lists "plan check hours", {{plan-check-hours}}, without saying what they are for. If you need someone to look at plans, call first.
 
-5. ### Watch the status
+5. ### Pay the bill, so the review can start
 
-   *You and the town, in turns*
+   *Whoever applied*
 
    - First look: the town aims for {{first-look}}
-   - Review of plans: {{review-time}}
+   - Then the review: {{review-time}}
 
-   The status online says [whose turn it is](#what-the-status-means).
+   The town looks your papers over first. Then it sends a bill, and {{pay-first}}. The status online says [whose turn it is](#what-the-status-means).
 
-6. ### Get inspected
+6. ### Sign it, and wait for "Issued"
+
+   *You*
+
+   Once the [status](source:permit-status) says "Approved", sign the permit in every spot and pay what is left. The work can start when it says "Issued", and not before.
+
+7. ### Book the inspection
 
    *Town of Danville, Building*
 
    Book {{inspection-cutoff}}, or {{inspection-ahead}}. Do it online or by phone. To call, have two things ready: the PIN from the top right corner of your inspection card, and the [code for the inspection](source:schedule-inspection), at the bottom of the town's page.
 
-   A few inspections are offered from {{holiday-inspections}}.
+   While the office is closed for the holidays, a few inspections are offered from {{holiday-inspections}}.
 
    {{inspection-phone}}
 
    > Not sure which inspections your project needs? Ask the permit desk.
 
-7. ### Be there
+8. ### Be there
 
    *You, or your contractor*
 
-   Look up your {{inspection-window}} that morning on the town's list. It may be there sooner: one town page says it appears {{window-page}}, another {{window-guide}}, and a third {{window-center}}.
+   Look up your {{inspection-window}} that morning on the town's list.
 
-   [Today's inspections](https://danvilleca-energovpub.tylerhost.net/Apps/SelfService#/inspection/todaysinspections)
+   > It may be there sooner. One town page says it appears {{window-page}}, another {{window-guide}}, and a third {{window-center}}.
+
+   [See today's inspections](https://danvilleca-energovpub.tylerhost.net/Apps/SelfService#/inspection/todaysinspections)
 
    To change or cancel, call {{building-phone}} or write to {{building-email}} before the inspection. You can't do that online. Coming back for another inspection can cost {{reinspection-fee}}.
 
@@ -124,5 +132,6 @@ Some homes with a Danville address are on county land, and the county gives thei
 
 {{building-phone}}
 
-If it's county land, the town points you to the [county's map](https://gis.cccounty.us/Html5/index.html?viewer=CCMAP). We haven't
-read the county's permit pages yet, so this guide may not fit your home.
+Everyone else asks the county or, in San Ramon, the city. We haven't read their pages yet, so this guide may not fit your home.
+
+[County permit center](https://www.contracosta.ca.gov/4712/Contact-Location-Hours) [San Ramon Permit Center](https://www.sanramon.ca.gov/our_city/permit_center)

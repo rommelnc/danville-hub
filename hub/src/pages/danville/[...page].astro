@@ -13,7 +13,6 @@ export function getStaticPaths() {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { page, content } = Astro.props;
-const home = 'permits/do-i-need-one';
 ---
 
 <Guide
@@ -21,7 +20,6 @@ const home = 'permits/do-i-need-one';
   content={content}
   town="danville"
   start={to('/danville/')}
-  back={page.path === home ? { name: 'Front page', address: to('/') } : { name: 'Home projects', address: to(`/danville/${home}/`) }}
   place={{
     question: 'Is your home inside Danville’s town limits?',
     note: 'Some homes with a Danville address are on county land, and the county gives their permits.',

@@ -1,13 +1,14 @@
 ---
 import Icon from '@danville-hub/design/astro/Icon.astro';
+import Tile from '@danville-hub/design/astro/Tile.astro';
 import Page from '../layouts/Page.astro';
 import { to } from '../site.ts';
 
 const guides = [
-  { name: 'Do I need a permit?', path: 'do-i-need-one' },
-  { name: 'Redo a kitchen or bathroom', path: 'kitchen-or-bathroom' },
-  { name: 'Replace a water heater, furnace or air conditioner', path: 'water-heater-furnace-ac' },
-  { name: 'Get a permit, step by step', path: 'apply-and-inspections' },
+  { name: 'Do I need a permit?', path: 'do-i-need-one', tile: 'hammer' },
+  { name: 'Redo a kitchen or bathroom', path: 'kitchen-or-bathroom', tile: 'kitchen' },
+  { name: 'Replace a water heater, furnace or AC', path: 'water-heater-furnace-ac', tile: 'heater' },
+  { name: 'Get a permit, step by step', path: 'apply-and-inspections', tile: 'tower' },
 ] as const;
 ---
 
@@ -18,26 +19,28 @@ const guides = [
 >
   <Fragment slot="sky">
     <div class="say" id="answer" tabindex="-1">
-      <h1>We’re making local information <b>easier to find</b>.</h1>
-      <p>The first guides are for <b>home projects in Danville</b>.</p>
+      <h1>What’s your <b>home project in Danville</b>?</h1>
+      {
+        guides.map(({ name, path, tile }) => (
+          <p>
+            <a class="line" href={to(`/danville/permits/${path}/`)}>
+              <Tile name={tile} />
+              <span><b>{name}</b> <Icon name="go" /></span>
+            </a>
+          </p>
+        ))
+      }
     </div>
   </Fragment>
   <section class="band">
     <div class="wrap">
-      <h2>Home projects in Danville</h2>
-      <ul class="jobs small-jobs">
-        {guides.map(({ name, path }) => <li><a href={to(`/danville/permits/${path}/`)}>{name}<Icon name="go" /></a></li>)}
-      </ul>
-    </div>
-  </section>
-  <section class="band">
-    <div class="wrap">
       <h2>What’s coming</h2>
       <p class="lead">
-        More plain answers from the public sites that serve Danville and nearby: school days, who to call, and
+        We’re making local information easier to find. Next come more plain answers from the public sites that
+        serve Danville and nearby: school days, who to call, and
         more home projects. Each one will link to the official page it comes from.
       </p>
-      <p>
+      <p class="do">
         <a href="https://github.com/rommelnc/danville-hub/blob/main/docs/roadmap.md">See what we plan to build and when</a>
       </p>
     </div>

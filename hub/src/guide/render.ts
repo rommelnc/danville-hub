@@ -1,5 +1,5 @@
 import { factText, pageAt, STALE_AFTER_DAYS, type Content, type Fact, type Page } from '@danville-hub/content';
-import type { ListItem, Nodes, Paragraph, RootContent } from 'mdast';
+import type { List, ListItem, Nodes, Paragraph, RootContent } from 'mdast';
 
 /** Everything the words need from around them. */
 export interface Around {
@@ -94,7 +94,8 @@ function step(item: ListItem, index: number, around: Around): Step {
   }
   const [facts] = rest;
   if (facts?.type === 'list' && !facts.ordered) {
-    html += `<div class="facts">${facts.children.filter((fact) => !isPast(fact, around)).map((fact) => `<span class="fact"${until([fact], around)}><span>${itemWords(fact, around)}</span></span>`).join('')}</div>`;
+    const now = facts.children.filter((fact) => !isPast(fact, around));
+    if (now.length > 0) html += `<div class="facts"${untilAll(now, around)}>${now.map((fact) => `<span class="fact"${until([fact], around)}><span>${itemWords(fact, around)}</span></span>`).join('')}</div>`;
     rest.shift();
   }
   html += blocks(rest, around) + receipt(item.children, around);
@@ -129,13 +130,13 @@ function block(node: Nodes, around: Around): string {
     case 'paragraph':
       return buttons(node, around) ?? `<p${day}>${inline(node.children, around)}</p>`;
     case 'list':
-      return node.ordered
-        ? `<ol class="count">${items(node.children, around)}</ol>`
-        : `<ul class="bullets">${items(node.children, around)}</ul>`;
+      return list(node, node.ordered ? 'count' : 'bullets', around);
     case 'blockquote': {
       const [only] = node.children;
-      if (node.children.length === 1 && only?.type === 'list') return `<ul class="speech">${items(only.children, around)}</ul>`;
-      return `<div class="unknown"${day}>${icon('ask', around)}<div>${blocks(node.children, around)}</div></div>`;
+      if (node.children.length === 1 && only?.type === 'list') return list(only, 'speech', around);
+      const now = node.children.filter((child) => !isPast(child, around));
+      if (now.length === 0) return '';
+      return `<div class="unknown"${untilAll(now, around)}>${icon('ask', around)}<div>${blocks(now, around)}</div></div>`;
     }
     case 'html':
       return '';
@@ -144,11 +145,12 @@ function block(node: Nodes, around: Around): string {
   }
 }
 
-function items(list: ListItem[], around: Around): string {
-  return list
-    .filter((item) => !isPast(item, around))
-    .map((item) => `<li${until([item], around)}>${itemWords(item, around)}</li>`)
-    .join('');
+function list(node: List, look: 'count' | 'bullets' | 'speech', around: Around): string {
+  const now = node.children.filter((item) => !isPast(item, around));
+  if (now.length === 0) return '';
+  const tag = node.ordered ? 'ol' : 'ul';
+  const items = now.map((item) => `<li${until([item], around)}>${itemWords(item, around)}</li>`).join('');
+  return `<${tag} class="${look}"${untilAll(now, around)}>${items}</${tag}>`;
 }
 
 function itemWords(item: ListItem, around: Around): string {
@@ -183,17 +185,21 @@ function buttons(node: Paragraph, around: Around): string | undefined {
 }
 
 function inline(nodes: readonly Nodes[], around: Around): string {
+  return curly(raw(nodes, around));
+}
+
+function raw(nodes: readonly Nodes[], around: Around): string {
   return nodes
     .map((node): string => {
       switch (node.type) {
         case 'text':
           return words(node.value, around);
         case 'strong':
-          return `<b>${inline(node.children, around)}</b>`;
+          return `<b>${raw(node.children, around)}</b>`;
         case 'emphasis':
-          return `<em>${inline(node.children, around)}</em>`;
+          return `<em>${raw(node.children, around)}</em>`;
         case 'link':
-          return `<a href="${escape(linkTo(node.url, around))}">${inline(node.children, around)}</a>`;
+          return `<a href="${escape(linkTo(node.url, around))}">${raw(node.children, around)}</a>`;
         case 'break':
           return '<br>';
         default:
@@ -207,19 +213,16 @@ function words(text: string, around: Around): string {
   let html = '';
   let from = 0;
   for (const found of text.matchAll(FACT)) {
-    html += curly(escape(text.slice(from, found.index)));
-    const fact = factHtml(around.content.facts.get(found[1]!)!, around.today);
+    html += escape(text.slice(from, found.index)) + factHtml(around.content.facts.get(found[1]!)!, around.today);
     from = found.index + found[0].length;
-    // "…to 4 p.m." at the end of a sentence already has its period.
-    html += fact.endsWith('.') && text[from] === '.' ? fact.slice(0, -1) : fact;
   }
-  return html + curly(escape(text.slice(from)));
+  return html + escape(text.slice(from));
 }
 
 function factHtml(fact: Fact, today: string): string {
   if (fact.kind === 'phone') return `<a class="num" href="${dial(fact.phone)}">${phoneText(fact.phone)}</a>`;
   if (fact.kind === 'email') return `<a href="mailto:${escape(fact.email)}">${escape(fact.email)}</a>`;
-  return curly(escape(factWords(fact, today)));
+  return escape(factWords(fact, today));
 }
 
 function factWords(fact: Fact, today: string): string {
@@ -229,7 +232,7 @@ function factWords(fact: Fact, today: string): string {
 }
 
 function plain(text: string, { content, today }: Around): string {
-  return curlyText(text.replaceAll(FACT, (_, name: string) => factWords(content.facts.get(name)!, today)).replaceAll('..', '.'));
+  return curly(text.replaceAll(FACT, (_, name: string) => factWords(content.facts.get(name)!, today)));
 }
 
 /** Who says so, and when we checked: every source behind these words. */
@@ -242,7 +245,7 @@ function receipt(nodes: readonly Nodes[], around: Around): string {
     if (page) pages.add(page);
     pagesOf.set(name, pages);
   };
-  walk(nodes, (node) => {
+  walk(withoutPast(nodes, around), (node) => {
     if (node.type === 'text') {
       for (const [, name] of node.value.matchAll(FACT)) {
         const fact = content.facts.get(name!)!;
@@ -254,8 +257,8 @@ function receipt(nodes: readonly Nodes[], around: Around): string {
   if (pagesOf.size === 0) return '';
   const names = [...pagesOf].map(([name, pages]) => {
     const where = [...pages].sort((a, b) => Number(a) - Number(b));
-    const page = where.length === 0 ? '' : `, page${where.length > 1 ? 's' : ''} ${where.join(' and ')}`;
-    return `<a href="${escape(content.sources.get(name)!.url)}">${curly(escape(sourceTitle(name, content)))}</a>${page}`;
+    const page = where.length === 0 ? '' : `, page${where.length > 1 ? 's' : ''} ${new Intl.ListFormat('en-US').format(where)}`;
+    return `<a href="${escape(content.sources.get(name)!.url)}">${escape(sourceTitle(name, content))}</a>${page}`;
   });
   const checked = [...pagesOf.keys()].map((name) => checkedOn(name, content)).sort()[0]!;
   return `<p class="receipt">${icon('source', around)}<span>${names.join(', ')}. Checked ${shortDate(checked, today)}</span></p>`;
@@ -297,10 +300,23 @@ function until(nodes: readonly Nodes[], { content }: Around): string {
   return day ? ` data-until="${day}"` : '';
 }
 
+/** A box or a list goes away only when everything in it does. */
+function untilAll(nodes: readonly Nodes[], { content }: Around): string {
+  const days = nodes.map((node) => lastDay([node], content));
+  return days.every((day) => day !== undefined) ? ` data-until="${days.sort().at(-1)}"` : '';
+}
+
 function isPast(node: Nodes, { content, today }: Around): boolean {
   if (node.type !== 'paragraph' && node.type !== 'listItem') return false;
   const day = lastDay([node], content);
   return day !== undefined && day < today;
+}
+
+/** The words that show today, so a receipt doesn't name a source for something that is gone. */
+function withoutPast(nodes: readonly Nodes[], around: Around): Nodes[] {
+  return nodes
+    .filter((node) => !isPast(node, around))
+    .map((node) => ('children' in node ? ({ ...node, children: withoutPast(node.children, around) } as Nodes) : node));
 }
 
 function walk(nodes: readonly Nodes[], see: (node: Nodes) => void): void {
@@ -339,6 +355,21 @@ const slug = (html: string) =>
 const ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const escape = (text: string) => text.replace(/[&<>"]/g, (letter) => ESCAPES[letter]!);
 
-const curlyText = (text: string) =>
-  text.replace(/(^|[\s([])"/g, '$1“').replaceAll('"', '”').replace(/(^|[\s([])'/g, '$1‘').replaceAll("'", '’');
-const curly = (html: string) => escape(curlyText(html.replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&')));
+/** Curly quotes, and one period where a fact that ends in "p.m." ends the sentence too. Tags are left alone. */
+function curly(html: string): string {
+  let before = '';
+  return html
+    .split(/(<[^>]*>)/)
+    .map((part) => {
+      if (part.startsWith('<')) return part;
+      let out = '';
+      for (const letter of part.replaceAll('&quot;', '"')) {
+        const opens = before === '' || /[\s([]/.test(before);
+        if (letter === '.' && before === '.') continue;
+        out += letter === '"' ? (opens ? '“' : '”') : letter === "'" ? (opens ? '‘' : '’') : letter;
+        before = letter;
+      }
+      return out;
+    })
+    .join('');
+}

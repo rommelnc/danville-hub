@@ -31,7 +31,7 @@ svg { display: block; }
 [hidden] { display: none !important; }
 
 /* Buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: var(--touch); padding: 10px 20px; border-radius: 12px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; border: 2px solid var(--ink); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: var(--touch); padding: 10px 20px; border-radius: 12px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; border: 2px solid var(--ink); overflow-wrap: anywhere; }   /* an email address in large text breaks, so it stays on the screen */
 .btn:hover { background: color-mix(in oklab, var(--ink), var(--paper) 16%); }
 .btn.quiet { background: transparent; color: var(--ink); border-color: var(--line-strong); }
 .btn.quiet:hover { border-color: var(--ink); }
@@ -487,6 +487,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
 .dock { position: fixed; z-index: 20; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(420px, calc(100% - 32px)); border-radius: 29px; background: var(--ink); color: var(--paper); display: flex; box-shadow: 0 0 0 2px var(--paper), 0 10px 30px rgb(6 16 12 / .28); }
 .dock > * { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 6px 22px; font-weight: 600; font-size: 1.0625rem; border-radius: 29px; text-decoration: none; }
 .dock > :first-child { flex: 1; }
+.dock:has(> :only-child) { width: auto; }
 .dock > * + * { padding-left: 18px; gap: 9px; border-radius: 0 29px 29px 0; box-shadow: -1px 0 0 color-mix(in oklab, var(--ink), var(--paper) 34%); }
 .dock > :hover { text-decoration: underline; text-decoration-color: var(--poppy); text-decoration-thickness: 2px; text-underline-offset: .22em; }
 .dock > :focus-visible { outline-color: var(--paper); outline-offset: -6px; box-shadow: none; }
@@ -532,7 +533,9 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .band { padding-block: var(--s9); }
   .ground { padding-block: var(--s8) var(--s9); }
   .dates { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 30px 36px; }
+  .home .say:last-child { margin-bottom: 40px; }   /* with nothing under the sentence, the mountain's name needs the room */
   .posters { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin-top: var(--s6); }
+  .posters:not(:has(> :nth-child(5))) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .posters a { display: block; padding: 0; font-size: 1.5rem; }
   .posters .tile { width: 100%; height: auto; border-radius: 24px; margin-bottom: 16px; }
   .posters a > .icon { display: none; }

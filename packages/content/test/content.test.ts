@@ -60,6 +60,7 @@ test.each([
   ['an answer that uses an unknown fact', 'pages/decks.md', 'title:', 'answer: ["{{nope}}"]\ntitle:', /no fact is called "nope"/],
   ['a link to an unknown source', 'pages/decks.md', 'https://town.example.org/questions/2026', 'source:nope', /no source is called "nope"/],
   ['a link to a page that is not there', 'pages/decks.md', 'https://town.example.org/questions/2026', 'fences.md', /there is no page at fences.md/],
+  ['a link that skips the page check', 'pages/decks.md', 'https://town.example.org/questions/2026', '/fences.md', /write "\/fences.md" from this page/],
 ])('reports %s', (_name, file, from, to, message) => {
   expect(problemsAfter(file, from, to).join('\n')).toMatch(message);
 });

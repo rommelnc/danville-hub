@@ -111,7 +111,8 @@ originals: [permit-page]
 | `[Trees](trees.md)` | A link to another of our pages. A wrong one fails |
 
 - **Receipts write themselves,** from the facts and the `source:` links in each step, or under each `###` title.
-- **A paragraph, bullet or answer line with a `date` fact goes away** the day after its last date. Give it a line of its own.
+- **A paragraph, bullet or answer line with a `date` fact goes away** the day after its last date. Give it a
+  line of its own. A list or a dashed box goes away once everything in it has.
 - **The last section starts with "Not inside",** for people whose home is somewhere else.
 
 | Kind | Holds |

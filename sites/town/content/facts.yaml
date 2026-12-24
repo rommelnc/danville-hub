@@ -503,7 +503,7 @@ school-steps:
   checked: 2026-12-23
 window-fee:
   kind: fee
-  text: "$122 or $365 each for 1 or 2 windows, or $253 or $483 in all for 3 to 13. The schedule gives two prices without saying why"
+  text: "$122 or $365 each for 1 or 2 windows, or $253 or $483 in all for 3 to 13"
   source: fee-schedule
   section: "Page 18"
   checked: 2026-12-23
@@ -621,11 +621,28 @@ new-plaster:
   checked: 2026-12-23
 portal-names:
   kind: rule
-  text: "the town's pages call it Online Permit Center and Citizen Access Portal. Other pages say Online Permit Portal or Citizen Self Service. They are the same thing"
+  text: "Online Permit Center and Citizen Access Portal"
   source: online-permits
   checked: 2026-12-23
 fence-gap:
   kind: rule
   text: "the town's fence sheet gives heights and distances, but doesn't say if a fence needs a building permit"
   source: fence-sheet
+  checked: 2026-12-23
+portal-names-more:
+  kind: rule
+  text: "Online Permit Portal and Citizen Self Service"
+  source: schedule-inspection
+  checked: 2026-12-23
+no-permit-decision:
+  kind: rule
+  text: "the town's chief building official decides how much"
+  source: fee-schedule
+  section: "Page 18, investigation fee for work without a permit"
+  checked: 2026-12-23
+pay-first:
+  kind: rule
+  text: "the fees have to be paid before anything else happens"
+  source: permit-status
+  section: "Invoiced"
   checked: 2026-12-23

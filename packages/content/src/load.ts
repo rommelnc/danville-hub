@@ -144,7 +144,8 @@ function readPage(file: string, path: string, report: (message: string) => void)
       if (/^(?:tel|sms|mailto):/i.test(node.url)) report(`${where}: write {{its-name}} instead of a phone or email link`);
       if (/\{\{|%7B%7B/i.test(node.url)) report(`${where}: a fact can't be part of a web address`);
       if (node.url.startsWith('source:')) cites.push(node.url.slice('source:'.length));
-      else if (!/^(?:[a-z][a-z0-9+.-]*:|#|\/)/i.test(node.url)) links.push(pageAt(path, node.url));
+      else if (node.url.startsWith('/')) report(`${where}: write "${node.url}" from this page, such as other-page.md`);
+      else if (!/^(?:[a-z][a-z0-9+.-]*:|#)/i.test(node.url)) links.push(pageAt(path, node.url));
     }
     if ('value' in node) read(where, node.value);
     if ('alt' in node && node.alt) read(where, node.alt);

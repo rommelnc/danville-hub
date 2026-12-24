@@ -20,7 +20,9 @@ flowchart TD
 ## Teams
 
 One team per sub-project. Each has its own active release, issues, label and folder, so teams
-rarely touch the same files.
+rarely touch the same files. The hub is one site, so a team's pages are built in `hub/src/pages/`, in the folder that team owns:
+`school/` is the Schools team's, `danville/` the Town team's, and the rest the Hub team's. A new folder
+there is agreed with the Uber TL first and added here.
 
 | Team | Owns | Label | Folder | Starts |
 |---|---|---|---|---|
@@ -30,6 +32,9 @@ rarely touch the same files.
 | **Jobs** | Use cases that combine sites | `project:jobs` | `jobs/` | When the sites it needs are live |
 
 **A new site team is a copy:** a folder, a label, a milestone and a thread. Nothing else changes.
+
+**A site team's changes under `hub/`,** its pages and its line in the shared menu (`hub/src/site.ts`), are always
+`gate:tl`. Its words and facts in `sites/<name>/` are not under `hub/`, so most later edits stay `gate:auto`.
 
 **Between teams:** a team asks for a change in someone else's folder with an issue on that team's
 label. Changes to the shared design or data shape are always `gate:tl`.
@@ -53,7 +58,7 @@ label. Changes to the shared design or data shape are always `gate:tl`.
 | Role | Does | Never |
 |---|---|---|
 | **[Implementer](../../.claude/agents/implementer.md)** | Turns one issue into one small pull request. Takes stock, writes and codes. Also leads the team's release | Reviews its own work; merges beyond [what is allowed](#where-each-role-lives) |
-| **[Reviewer](../../.claude/agents/reviewer.md)** | Reviews the team's pull requests; merges what the gate allows | Reviews its own work |
+| **[Reviewer](../../.claude/agents/reviewer.md)** | Reviews the team's pull requests and names the gate | Reviews its own work |
 
 ### What we changed from UnBBayes, and why
 
@@ -77,7 +82,7 @@ let's see how it goes"). There is one place to look, and work goes on when the o
 | Chief of Staff | The coordinator in the project's chat |
 | Uber TL, and the org's tools | The "Uber TL" thread: plan, rules, metrics, and reviews of `gate:tl` changes |
 | Product designer | The "Product designer" thread, at maximum effort |
-| A team's implementer | The team's own thread: "Hub team", "Town team", "Schools team". Research has none yet: the Uber TL thread hands out its issues |
+| A team's implementer | The team's own thread: "Hub team", "Town team", "Schools team". Research has none yet: the Uber TL thread hands out its issues and acts as its thread |
 | Reviewer, design critic, content editor | A new agent for each change, started by the thread that needs it, with no background |
 | Source steward | A scheduled check, once the first pages are live |
 
@@ -88,10 +93,11 @@ let's see how it goes"). There is one place to look, and work goes on when the o
 - **The reviewer names the gate,** on the line after its verdict. The thread sets that label and never lowers it.
 - **One reviewer per commit.** `REQUEST_CHANGES` blocks that commit. After a fix, the same reviewer checks the new
   one, or a new reviewer who gets the earlier verdict after forming its own view. If they disagree, it goes to the
-  Uber TL, not to another reviewer.
-- **Who presses the merge button:** for `gate:auto`, the team's thread, only on the commit the verdict approves
-  and with every check green. For `gate:tl`, and for `gate:rommel` after the owner's quoted yes, only the Uber TL
-  thread. The design thread never merges.
+  Uber TL, not to another reviewer. When the Uber TL thread wrote the change, a new agent in that role decides.
+- **Who presses the merge button:** for `gate:auto`, the thread that asked for the review, only on the commit the
+  verdict approves, with every check green and no review still asking for changes. For `gate:tl`, and for
+  `gate:rommel` after the owner's quoted yes, only the Uber TL thread. The design thread never merges:
+  the Uber TL thread does it for its changes, whatever the gate.
 - **When the Uber TL thread wrote the change,** a new agent in the Uber TL role approves it as well as the fresh
   reviewer. They are never the same agent.
 - **Between threads,** work is handed over on a GitHub issue or pull request, with a message to say it is there.
@@ -136,8 +142,8 @@ new public pages, which go live on merge. The owner can end the rule at any time
 
 | Gate | For | Who lets it merge |
 |---|---|---|
-| `gate:auto` | Work inside one team's folder: pages, tests, contained fixes | The team's reviewer |
-| `gate:tl` | Shared design, data shape, dependencies, workflows, a new kind of source, every page of a site's or a job's first version, anything across teams | Uber TL |
+| `gate:auto` | Work inside one team's folder: pages, tests, contained fixes | The team's reviewer, by approving it. The thread that asked merges |
+| `gate:tl` | Shared design, a site team's changes under `hub/`, data shape, dependencies, workflows, a new kind of source, every page of a site's or a job's first version, anything across teams | Uber TL |
 | `gate:rommel` | The public name, anything that costs money, contact with anyone outside, a change to the look the owner picked, which sites to do and in what order, and anything that loosens the gates, the merge rule, the fresh-reviewer rule or the required checks, wherever it is written | Owner, in their own words |
 
 If more than one gate fits, the strictest applies. After the owner's yes, quoted on the pull request, the Uber TL
@@ -153,8 +159,8 @@ a change is the owner's to decide, ask.
 3. An implementer claims one (`status:claimed`), then opens one pull request for it.
 4. A fresh reviewer reviews that exact commit and its verdict goes on the pull request. An approved `gate:auto`
    change merges; a `gate:tl` one goes to the Uber TL.
-5. **First version:** its pages are `gate:tl` and go live when they merge. The Uber TL first checks that every rule on them has its
-   source and check date, and that a fresh reviewer compared it with the original.
+5. **First version:** its pages are `gate:tl` and go live when they merge. The Uber TL first checks that every rule
+   on them has its source and check date, and that a fresh reviewer compared it with the original.
 6. **Done:** the Uber TL checks the "done when", people included. The owner closes the release;
    that holds back no merge and no page.
 

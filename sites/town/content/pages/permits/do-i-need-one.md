@@ -3,8 +3,8 @@ title: Do I need a permit in Danville?
 summary: Probably yes. In Danville, {{most-work}}. Small sheds, decks, walls, trees and fences depend on the details.
 answer:
   - "Probably. In Danville, **{{most-work}}**."
-  - "For **sheds, decks, walls and trees, it depends**."
-  - "Work without one can cost you **{{no-permit-fee}}**."
+  - "For **sheds, decks, walls and trees, [it depends](#these-depend)**."
+  - "**Work without one can cost you {{no-permit-fee}}**."
   - "The permit office is **closed from {{holiday-closing}}**, and **opens again {{holiday-reopen}}**."
 tile: hammer
 originals: [permit-center, accessory-sheet, retaining-drawing, fence-sheet, tree-rules, street-work]
@@ -13,11 +13,13 @@ originals: [permit-center, accessory-sheet, retaining-drawing, fence-sheet, tree
 ## These need a permit
 
 - **[Kitchen or bathroom remodel](kitchen-or-bathroom.md).** Here is what it takes.
-- **[Water heater, furnace or air conditioner](water-heater-furnace-ac.md).** Even when it goes where the old one was.
+- **[Water heater, furnace or air conditioner](water-heater-furnace-ac.md):** {{heater-permit}}, even when it goes where the old one was.
 - **Wires, pipes or ducts:** {{trades}}.
 - **Walls or beams that hold the house up:** {{structure-permit}}.
 - **More living space:** {{living-space-permit}}.
 - **Windows:** {{windows-permit}}. It costs {{window-fee}}.
+
+  > The fee schedule gives two prices and doesn't say why. Ask which one is yours.
 - **Doors to the outside:** {{doors-permit}}. It costs {{door-fee}}.
 - **New roof.** A standard one costs {{roof-fee}}, plus small fees, and takes {{roof-inspections}}.
 - **Siding:** {{siding-permit}}.
@@ -74,7 +76,11 @@ You need a separate permit for {{street-permit}}. A dumpster or a storage box th
 
 You or your contractor applies, online or at the counter. The town doesn't say which is more usual. It aims to look at your papers in {{first-look}}, and a review of plans takes {{review-time}}.
 
-[The steps, one by one](apply-and-inspections.md)
+[See the steps, one by one](apply-and-inspections.md)
+
+## If you work without one
+
+The town can charge {{no-permit-fee}}. By its fee schedule, {{no-permit-decision}}.
 
 ## If you have an HOA
 
@@ -99,5 +105,6 @@ Some homes with a Danville address are on county land, and the county gives thei
 
 {{building-phone}}
 
-If it's county land, the town points you to the [county's map](https://gis.cccounty.us/Html5/index.html?viewer=CCMAP). We haven't
-read the county's permit pages yet, so this guide may not fit your home.
+Everyone else asks the county or, in San Ramon, the city. We haven't read their pages yet, so this guide may not fit your home.
+
+[County permit center](https://www.contracosta.ca.gov/4712/Contact-Location-Hours) [San Ramon Permit Center](https://www.sanramon.ca.gov/our_city/permit_center)

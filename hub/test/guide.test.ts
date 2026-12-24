@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { loadContent } from '@danville-hub/content';
@@ -11,12 +11,14 @@ late-fee: { kind: fee, text: "$20", source: fees, section: "Page 4", checked: 20
 desk: { kind: phone, phone: 925-555-0100, source: desk-page, checked: 2026-12-01 }
 write: { kind: email, email: a@example.org, source: desk-page, checked: 2026-12-01 }
 hours: { kind: hours, text: "8 a.m. to 4 p.m.", source: desk-page, checked: 2026-12-01 }
+opinion: { kind: rule, text: "ask twice", source: blog, checked: 2026-12-01 }
 closed: { kind: date, on: 2026-12-24, until: 2027-01-01, source: desk-page, checked: 2026-12-01 }
 opens: { kind: date, on: 2027-01-04, source: desk-page, checked: 2026-12-01 }
 `;
 const SOURCES = `
 fees: { title: Fee list, publisher: Town of Example, url: "https://town.example.org/fees", official: true }
 desk-page: { title: Permit desk, publisher: Town of Example, url: "https://town.example.org/desk?a=1&b=2", official: true }
+blog: { title: Local blog, publisher: A neighbor, url: "https://blog.example.org/", official: false }
 `;
 
 function read(body: string, today = '2026-12-23', header = 'answer: ["Yes, **it does**.", "Closed {{closed}}, open {{opens}}."]') {
@@ -74,6 +76,20 @@ test('a receipt names every source once, with its pages and the oldest check', (
   expect(read('## Ask\n\nAnyone.\n').sections[0]!.html).not.toContain('receipt');
 });
 
+test('a receipt follows the source of each fact, and forgets what is past', () => {
+  const one = (body: string, today?: string) => read(`## A\n\n${body}\n`, today).sections[0]!.html;
+  expect(one('Open {{hours}}.')).toMatch(/>Permit desk<\/a>. Checked Dec 1</);
+  expect(one('Open {{hours}}.')).not.toContain('Fee list');
+  expect(one('Pay {{deck-fee}}.\n\nClosed {{closed}}.', '2027-01-02')).not.toContain('Permit desk');
+});
+
+test('the list of sources holds originals, facts and links, and says if one is not official', () => {
+  expect(read('## A\n').sources.map(({ title }) => title)).toEqual(['Fee list', 'Permit desk']);
+  const linked = read('## A\n\nSee [this](source:blog).\n');
+  expect(linked.sources.map(({ title }) => title)).toContain('Local blog');
+  expect([read('## A\n').official, linked.official]).toEqual([true, false]);
+});
+
 test('every ### title gets its own receipt', () => {
   const [section] = read('## Fees\n\n### Deck\n\n{{deck-fee}}\n\n### Desk\n\n{{hours}}\n').sections;
   expect(section!.html.match(/class="receipt"/g)).toHaveLength(2);
@@ -85,9 +101,40 @@ test('words about a date go away after its last day', () => {
   expect(before.answer[1]).toEqual({ html: 'Closed December 24 to January 1, open Monday, January 4.', until: '2027-01-04' });
   expect(before.sections[0]!.html).toContain('<p data-until="2027-01-01">');
   expect(read(body, '2027-01-04').answer).toHaveLength(2);
+  expect(read(body, '2027-01-01').sections[0]!.html).toContain('Closed');
+  expect(read(body, '2027-01-02').sections[0]!.html).not.toContain('Closed');
   const after = read(body, '2027-01-05');
   expect(after.answer).toHaveLength(1);
   expect(after.sections[0]!.html).not.toContain('Closed');
+});
+
+test('dated bullets, step facts and boxes go away, and leave nothing empty behind', () => {
+  const body = `## Now
+
+- Closed {{closed}}
+- Always
+
+> Closed {{closed}}.
+>
+> Never mind.
+
+> Shut {{closed}}.
+
+1. ### Go
+
+   *You*
+
+   - Shut {{closed}}
+`;
+  const [before, after] = ['2027-01-01', '2027-01-02'].map((today) => read(body, today).sections[0]!);
+  expect(before!.html).toContain('<ul class="bullets"><li data-until="2027-01-01">Closed');
+  expect(before!.html).toMatch(/<div class="unknown"><svg.*?<p data-until="2027-01-01">Closed/);
+  expect(before!.html).toMatch(/<div class="unknown" data-until="2027-01-01"><svg.*?Shut/);
+  expect(before!.steps[0]!.html).toContain('<div class="facts" data-until="2027-01-01"><span class="fact" data-until="2027-01-01">');
+  expect(after!.html).toContain('<ul class="bullets"><li>Always</li></ul>');
+  expect(after!.html).not.toMatch(/Closed|Shut/);
+  expect(after!.html.match(/class="unknown"/g)).toHaveLength(1);
+  expect(after!.steps[0]!.html).toBe('<p class="org">You</p>');
 });
 
 test('facts count as old on the 91st day after the oldest check', () => {
@@ -97,6 +144,7 @@ test('facts count as old on the 91st day after the oldest check', () => {
 test('writes quotes, periods, links and unsafe letters the way a page needs them', () => {
   const html = (body: string) => read(`## A\n\n${body}\n`).sections[0]!.html;
   expect(html('It\'s "so" < {{hours}}. Then')).toContain('It’s “so” &lt; 8 a.m. to 4 p.m. Then');
+  expect(html('Until "**Issued**", the **town**\'s **{{hours}}**.')).toContain('“<b>Issued</b>”, the <b>town</b>’s <b>8 a.m. to 4 p.m.</b><');
   expect(html('See [other](other.md#fees) now.')).toContain('<a href="/x/permits/other/#fees">');
   expect(read('## A\n').description).toBe('It costs $10 & up.');
 });
@@ -104,4 +152,12 @@ test('writes quotes, periods, links and unsafe letters the way a page needs them
 test('stops at something a guide cannot show', () => {
   expect(() => read('## A\n\n```\ncode\n```\n')).toThrow(/no place for "code"/);
   expect(() => read('Words first.\n')).toThrow(/start the text with a ## title/);
+});
+
+test("every guide's poster is in the shared drawings", () => {
+  const root = join(import.meta.dirname, '../..');
+  const tiles = readFileSync(join(root, 'packages/design/art/tiles.svg'), 'utf8');
+  for (const { path, tile } of loadContent(join(root, 'sites/town/content')).pages) {
+    expect(tiles, path).toContain(`id="tile-${tile}"`);
+  }
 });

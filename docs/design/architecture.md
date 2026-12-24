@@ -28,10 +28,10 @@ flowchart LR
 ```
 
 One repository holds every sub-project, each in its own folder: `research/`, `hub/`, `packages/` for the
-shared design and data shapes, `sites/<name>/` and `jobs/`. The hub builds them all
-into one site, from the same parts: a site's facts and words stay in its own folder, and its pages come out under
-its own path, such as `/danville/…`. A wrong fact or a broken page in any of them stops the build, so the last good
-version stays online for all.
+shared design and data shapes, `sites/<name>/` and `jobs/`. A site's facts, words and readers live in its folder. Its pages are
+built in `hub/src/pages/`, because together they are one site with one menu, one search and one link check.
+The cost: a page that breaks the build stops the next publish for everyone. The checks catch it before the merge, and
+the site already online stays up.
 
 A scheduled job runs the readers once a day, checks the results and rebuilds the site.
 

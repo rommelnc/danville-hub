@@ -5,6 +5,7 @@ import Icon from '@danville-hub/design/astro/Icon.astro';
 import Tile from '@danville-hub/design/astro/Tile.astro';
 import type { Town } from '@danville-hub/design/astro/towns.ts';
 import Page from '../layouts/Page.astro';
+import { to } from '../site.ts';
 import { guide } from './render.ts';
 import './guide.css';
 
@@ -15,13 +16,11 @@ interface Props {
   town: Town;
   /** Where the site's pages start, such as "/danville-hub/danville/". */
   start: string;
-  /** The page to go back to. */
-  back: { name: string; address: string };
   /** Who this is for, and where the others go. */
   place: { question: string; note: string };
 }
 
-const { page, content, town, start, back, place } = Astro.props;
+const { page, content, town, start, place } = Astro.props;
 const today = todayHere();
 const { answer, description, sources, official, checked, oldFrom, sections } = guide({
   content,
@@ -35,13 +34,12 @@ const elsewhere = sections.find(({ title }) => title.startsWith('Not inside'));
 if (!first || first.until || !page.tile || !elsewhere) {
   throw new Error(`${page.path}: a guide needs an answer that starts without a date, a tile, and a last section called "Not inside the …?"`);
 }
-const steps = sections.findIndex((section) => section.steps.length > 0);
 ---
 
 <Page title={page.title} description={description} current="home-projects" town={town}>
   <Fragment slot="sky">
     <Tile name={page.tile} poster />
-    <a class="crumb" href={back.address}><Icon name="back" />{back.name}</a>
+    <a class="crumb" href={to('/')}><Icon name="back" />Front page</a>
     <div class="say" id="answer" tabindex="-1">
       <h1 set:html={first.html} />
       {others.map((line) => <p data-until={line.until} set:html={line.html} />)}
@@ -53,7 +51,7 @@ const steps = sections.findIndex((section) => section.steps.length > 0);
     <div class="notice">
       <b>{place.question}</b> {place.note}
       <p class="do">
-        <a class="btn" href={`#${sections[Math.max(steps, 0)]!.id}`}>Yes, inside</a>
+        <a class="btn" href={`#${sections[0]!.id}`}>Yes, inside</a>
         <a class="btn quiet" href="#elsewhere">No, or not sure</a>
       </p>
     </div>
@@ -112,7 +110,8 @@ const steps = sections.findIndex((section) => section.steps.length > 0);
       <div>
         <h2>This page is new</h2>
         <p class="lead">
-          Something wrong or missing? <a href="https://github.com/rommelnc/danville-hub/issues/new/choose">Tell us</a>.
+          Something wrong or missing? <a href="https://github.com/rommelnc/danville-hub/issues/new/choose">Tell us</a>. The form
+          is on GitHub and needs a free account.
         </p>
       </div>
     </div>

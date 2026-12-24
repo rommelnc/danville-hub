@@ -1,9 +1,9 @@
 ---
 title: Redo a kitchen or bathroom in Danville
-summary: Yes, it needs a permit. If the structure doesn't change, a kitchen costs {{kitchen-fee}} and a bathroom {{bathroom-fee}}, plus small fees.
+summary: Yes, it needs a permit. If the structure stays, the permit is {{kitchen-fee}} for a kitchen or {{bathroom-fee}} for a bathroom, plus small fees.
 answer:
   - "Yes, **a kitchen or bathroom remodel needs a permit** in Danville."
-  - "If the structure doesn't change, **a kitchen costs {{kitchen-fee}} and a bathroom {{bathroom-fee}}**, plus small fees."
+  - "**If the structure stays, the permit is {{kitchen-fee}} for a kitchen, {{bathroom-fee}} for a bathroom**, plus small fees."
   - "Once you pay, **the town's review takes {{review-most}}**."
   - "The permit office is **closed from {{holiday-closing}}**, and **opens again {{holiday-reopen}}**."
 tile: kitchen
@@ -14,7 +14,7 @@ originals: [permit-center, like-for-like, full-remodel, fee-schedule, permit-sta
 
 ### The simple kind
 
-The town calls it "like-for-like": {{like-for-like-rule}}. You hand in one drawing, a floor plan.
+The town calls it "like-for-like": {{like-for-like-rule}}. You hand in a floor plan that also shows the outlets, lights and fan.
 
 ### The full kind
 
@@ -38,7 +38,9 @@ You need more plans if you change the layout or the structure. The town's [check
    > - What does the whole bill come to, with the review of my plans and the smaller fees?
    > - Do I need the sewer district's stamp, or the fire district's approval, before I apply?
 
-   {{building-phone}}
+   {{building-phone}} {{building-email}}
+
+   > The town's pages disagree about the sewer and fire districts. [See what each one says](#where-the-towns-pages-disagree).
 
    > The fee schedule doesn't say if the set price includes the review of your plans.
 
@@ -52,13 +54,7 @@ You need more plans if you change the layout or the structure. The town's [check
 
    *You, or your contractor*
 
-   The town doesn't say who usually applies. If the permit is in your name as the builder, the town calls you an "owner-builder", and you are legally responsible for the work.
-
-   The [town's form](source:owner-builder) for owner-builders says that:
-
-   - {{owner-hurt}}
-   - {{owner-employer}}
-   - {{owner-risk}}
+   The town doesn't say who usually applies. The [town's form](source:owner-builder) says that {{owner-risk}}. If the permit is in your name, [read what you take on](apply-and-inspections.md#step-1) first.
 
    Before you hire anyone, [check a contractor's license](https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx).
 
@@ -84,9 +80,9 @@ You need more plans if you change the layout or the structure. The town's [check
    - First look: the town aims for {{first-look}}
    - Then the review: {{review-time}}
 
-   Apply online or at the counter. For the simple kind, choose "Interior Remodels" online. The review starts once you've paid for it. If they ask for changes, there is another round.
+   Apply online or at the counter. For the simple kind, choose "Interior Remodels" online. After the first look the town sends a bill, and {{pay-first}}. If they ask for changes, there is another round. The sewer and fire districts, and an HOA, take their own time.
 
-   [How to apply, wait and get inspected](apply-and-inspections.md)
+   [See how to apply, wait and get inspected](apply-and-inspections.md)
 
 6. ### Start when the permit is issued
 
@@ -147,5 +143,6 @@ Some homes with a Danville address are on county land, and the county gives thei
 
 {{building-phone}}
 
-If it's county land, the town points you to the [county's map](https://gis.cccounty.us/Html5/index.html?viewer=CCMAP). We haven't
-read the county's permit pages yet, so this guide may not fit your home.
+Everyone else asks the county or, in San Ramon, the city. We haven't read their pages yet, so this guide may not fit your home.
+
+[County permit center](https://www.contracosta.ca.gov/4712/Contact-Location-Hours) [San Ramon Permit Center](https://www.sanramon.ca.gov/our_city/permit_center)
