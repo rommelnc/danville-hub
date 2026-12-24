@@ -387,15 +387,15 @@ carbon-monoxide-steps:
   checked: 2026-12-24
 line-steps:
   kind: rule
-  text: "If you’re in a car or at home, stay inside. Call 911, then PG&E."
+  text: "Don’t touch the line, or anyone or anything touching it. If you’re in a car or at home, stay inside. Call 911, then PG&E."
   source: pge-electric-safety
   section: "Top of the page"
   checked: 2026-12-24
 line-car-fire-steps:
   kind: rule
-  text: "If a line is touching your car and a fire starts, jump clear with your hands at your sides. Don’t touch the car once your feet are on the ground. Keep your feet close together and shuffle away without lifting them."
+  text: "If a line is touching your car and a fire starts, take off loose clothing, then jump clear with your hands at your sides. Make sure you’re not touching the car when your feet hit the ground. Keep your feet close together and shuffle away without lifting them."
   source: pge-electric-safety
-  section: "Downed powerline video, transcript"
+  section: "Downed powerline video, the transcript on the page itself. The linked PDF words it differently"
   checked: 2026-12-24
 line-home-fire-steps:
   kind: rule

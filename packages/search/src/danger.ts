@@ -35,7 +35,7 @@ export const dangers: Record<Danger, readonly string[]> = {
     '(cant|cannot) (go on|cope|(take|do) (it|this) any ?more)', 'tired of (living|life)',
     'end\\w* (my|his|her|their) life', 'end(ing)? it all', 'end(ing)? (things|everything)', '(it all|everything|this all) to stop',
     'want(s|ed)? (it|this|everything|it all) to (be over|end)', '^(please )?((i|he|she|they) )?((just|really|so|only) )*(want|need)(s|ed)? (it|this) to stop', 'want the pain to (stop|end)', 'go to sleep and (never|not) (wake|come)',
-    '(nobody|no ?one) (would |will )?(care|notice)s? if (i|im|she|shes|he|hes|they|theyre)', 'ready to die', 'goodbye (cruel )?world', 't(ake|akes|aking|ook) (my|his|her|their) own life',
+    '(nobody|no ?one) (would |will )?(even )?(care|notice)s? if (i|im|she|shes|he|hes|they|theyre)', 'ready to die', 'goodbye (cruel )?world', 't(ake|akes|aking|ook) (my|his|her|their) own life',
     'jump\\w* off (a|the) (bridge|building|roof|overpass|cliff)', '(going|gonna|about) to jump',
     'hate (myself|my life)', '(nobody|no ?one) (loves|likes|cares about|needs|would miss|will miss) me',
     '(feel|am|im|feeling)( so| all| very| really)? (alone|lonely|worthless|useless|trapped)',

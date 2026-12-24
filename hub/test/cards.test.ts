@@ -36,7 +36,7 @@ test('the cards that show alone are the quiet ones, and they say when to call 91
 
 test('"stay inside" near a fallen line says what to do when something burns', () => {
   const words = cards.line.text.join(' ');
-  expect(words).toMatch(/stay inside.*car and a fire starts, jump clear.*home is on fire, get out/);
+  expect(words).toMatch(/stay inside.*car and a fire starts, .*jump clear.*not touching the car when your feet hit.*home is on fire, get out/);
 });
 
 test('every card that says what to do links to the page that says so', () => {
