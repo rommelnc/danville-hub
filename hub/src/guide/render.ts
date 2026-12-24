@@ -326,7 +326,7 @@ function factWords(fact: Fact, today: string): string {
 }
 
 function plain(text: string, { content, today }: Around): string {
-  return curly(text.replaceAll(FACT, (_, name: string) => factWords(content.facts.get(name)!, today)));
+  return curly(text.replaceAll(FACT, (_, name: string) => factWords(content.facts.get(name)!, today))).replaceAll('\u00a0', ' ');
 }
 
 /** Who says so, and when we checked: every source behind these words. */
@@ -439,7 +439,9 @@ function icon(name: string, { icons }: Around): string {
 function dateText(day: string, today: string, format: Intl.DateTimeFormatOptions): string {
   // The year only matters when the day is far away.
   const far = Math.abs(Date.parse(day) - Date.parse(today)) > 183 * 86_400_000;
-  return new Intl.DateTimeFormat('en-US', { ...format, year: far ? 'numeric' : undefined, timeZone: 'UTC' }).format(new Date(day));
+  return new Intl.DateTimeFormat('en-US', { ...format, year: far ? 'numeric' : undefined, timeZone: 'UTC' })
+    .format(new Date(day))
+    .replace(/ (\d+)(?=$|,)/, '\u00a0$1'); // keeps "January 5" on one line
 }
 const longDate = (day: string, today: string, weekday: boolean) =>
   dateText(day, today, { month: 'long', day: 'numeric', weekday: weekday ? 'long' : undefined });

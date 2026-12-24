@@ -41,7 +41,9 @@ const publishedHere = new Intl.DateTimeFormat('en-US', {
   dateStyle: 'long',
   timeStyle: 'short',
   timeZone: 'America/Los_Angeles',
-}).format(published);
+})
+  .format(published)
+  .replace(/ (\d+),/, '\u00a0$1,'); // keeps "December 24" on one line
 // Runs in the head, before anything is drawn. A normal script waits for the whole page, so the sky would change color
 // in front of the reader.
 const setLight = `{

@@ -1,6 +1,6 @@
 import { factText, STALE_AFTER_DAYS, type Content, type Source } from '@danville-hub/content';
 import { towns, type Town } from '@danville-hub/design/astro/towns.ts';
-import { add, weekday, type Day } from '@danville-hub/schools/days.ts';
+import { add, say, weekday, type Day } from '@danville-hub/schools/days.ts';
 import { holiday, holidays, sure } from '../today/days.ts';
 import type { Closings } from '../today/types.ts';
 import { areas, offices, type Area, type Office } from './offices.ts';
@@ -103,8 +103,7 @@ export function find<T>(records: Map<string, T>, name: string): T {
   return found;
 }
 
-const monthAndDay = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
-export const shortDay = (day: string) => monthAndDay.format(new Date(day));
+export const shortDay = (day: string) => say(day, { month: 'long', day: 'numeric' });
 
 export function addDays(day: string, days: number): string {
   return new Date(Date.parse(day) + days * 86_400_000).toISOString().slice(0, 10);
