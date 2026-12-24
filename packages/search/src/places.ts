@@ -9,9 +9,14 @@ export interface NamedPlace<Town extends string> {
   rest: string;
 }
 
+/** Neighborhoods with a town's name in theirs, that are not in that town. */
+const ELSEWHERE = ['alamo creek'];
+
 /** The longest place name in the words, unless it is part of another name: a road, a school, the mountain. */
 export function placeIn<Town extends string>(text: string, places: Readonly<Record<string, Town>>): NamedPlace<Town> | undefined {
-  const words = ` ${split(text).join(' ')} `
+  const typed = ` ${split(text).join(' ')} `;
+  const words = ELSEWHERE.filter((name) => !(name in places))
+    .reduce((rest, name) => rest.replaceAll(` ${name} `, ' '), typed)
     .replace(/ san ramon valley /g, ' valley ')
     .replace(/ (mt|mount) diablo /g, ' mountain ')
     .replace(/ (danville|diablo|alamo|san ramon|dougherty valley) (blvd|boulevard|road|rd|vista|elementary|middle|high) /g, ' ');

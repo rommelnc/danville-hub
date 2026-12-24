@@ -30,7 +30,8 @@ test('the cards that show alone are the quiet ones, and they say when to call 91
     expect(Boolean(cards[kind].care), kind).toBe(showsAlone(kind));
   }
   // Each one's first words go with its first button.
-  expect(cards.crisis.text.indexOf('If you’re in danger, call 911.')).toBe(1);
+  expect(cards.crisis.text).toEqual([expect.stringMatching(/^Call or text 988.* If you’re in danger, call 911\.$/)]);
+  expect(cards.line.text[0]).toContain('stay inside unless there’s a fire. Call 911'); // the first lines have to be right alone
   expect(cards.hurting.text.indexOf('If you’re in danger, call 911.')).toBe(0);
 });
 

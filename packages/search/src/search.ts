@@ -1,4 +1,4 @@
-import { dangerIn, showsAlone, type Danger } from './danger.ts';
+import { dangerIn, isEveryday, showsAlone, type Danger } from './danger.ts';
 import { addDays, typedDate, type Break, type TypedDate } from './dates.ts';
 import { placeIn, schoolIn, type School } from './places.ts';
 import { find, meaning, type Item, type Match } from './words.ts';
@@ -86,6 +86,8 @@ export interface Results<Town extends string> {
   found: 'empty' | 'sure' | 'spelling' | 'closest' | 'none';
   /** Help for this comes before everything else. */
   danger?: Danger;
+  /** An everyday name with a danger word in it, like "fire station". */
+  everyday?: boolean;
   /** A place to say something about, before the rest. */
   place?: Place<Town>;
   /** Whose offices and answers these are. */
@@ -149,7 +151,7 @@ export function search<Town extends string>(text: string, catalog: Catalog<Town>
   }
   const alone = named && meaning(named.rest).words.length === 0;
   const place = named && (moved || alone) ? { name: named.name, town, moved } : undefined;
-  const so = { danger, place, town };
+  const so = { danger, everyday: isEveryday(text) || undefined, place, town };
   if (alone) {
     return { ...so, found: 'sure', groups: [{ kind: 'offices', items: offices.filter(({ front, safety }) => front && !safety).slice(0, 4) }] };
   }
@@ -157,7 +159,7 @@ export function search<Town extends string>(text: string, catalog: Catalog<Town>
   // A date by itself, or with a school word, gets the school answer. Everything else different that day comes with it.
   let query = named ? named.rest : text;
   const groups: Group[] = [];
-  const date = typedDate(query, today, catalog.schoolStarts) ?? schoolNow(query, options);
+  const date = typedDate(query, today, catalog.schoolStarts) ?? schoolNow(query, options) ?? officeNow(query, options);
   if (date?.wrong) return { ...so, found: 'sure', asked: { about: 'no-such-day', says: date.wrong }, groups };
   if (date) {
     const { day, week, off, year } = date;
@@ -192,6 +194,9 @@ export function search<Town extends string>(text: string, catalog: Catalog<Town>
   const exact = ranked.filter(({ match }) => match.sure && !match.fixed);
   const strong = exact.length > 0 ? exact : ranked.filter(({ match }) => match.sure);
   const [first, second] = strong;
+  // "gas is leeking", once we know what was meant, is no ordinary result.
+  const meant = first?.match.fixed && !danger ? dangerIn(first.match.fixed) : undefined;
+  if (meant) return search(first!.match.fixed, catalog, options);
   if (first) {
     // Items that fit half as well as the best one only get in the way.
     const { match } = first;
@@ -206,7 +211,7 @@ export function search<Town extends string>(text: string, catalog: Catalog<Town>
       ...so,
       found: exact.length > 0 ? 'sure' : 'spelling',
       fixed: match.fixed || undefined,
-      groups: [...groups, ...kept.map(({ kind, items, most }) => ({ kind, items: items.slice(0, most) }) as Group)],
+      groups: [...groups, ...kept.map(({ kind, items, most }) => ({ kind, items: upTo(most, items) }) as Group)],
       go: certain ? goTo((match.items[0] as Page).href, place) : undefined,
     };
   }
@@ -226,6 +231,18 @@ interface Hit {
 }
 const hit = (kind: Group['kind'], match: Match<Item>, most = Infinity): Hit => ({ kind, match, most });
 
+/** The first few, where a line that repeats on other days counts once. */
+function upTo(most: number, items: Item[]): Item[] {
+  const titles = [...new Set(items.map(({ title }) => title))].slice(0, most);
+  return items.filter(({ title }) => titles.includes(title));
+}
+
+/** "Is town hall open?" means today. */
+function officeNow(query: string, { today }: Options<string>): TypedDate | undefined {
+  if (!/\bopen\b/i.test(query) || /\bwhen\b/i.test(query)) return undefined; // 'library closed' asks for the list of closings
+  return officeIn(meaning(query.replace(OPEN, '')).words, query) ? { day: today, rest: query } : undefined;
+}
+
 /** "Is school open?" with no date means today, or tomorrow once today's classes are over. */
 function schoolNow(query: string, { today, hour }: Options<string>): TypedDate | undefined {
   if (!new RegExp(SCHOOL, 'i').test(query) || !/\b(open|closed|out)\b/i.test(query) || /\b(year|summer|last|next)\b/i.test(query)) return undefined;
@@ -236,5 +253,5 @@ function schoolNow(query: string, { today, hour }: Options<string>): TypedDate |
 /** Which office's hours were asked for, when the words say nothing else. */
 function officeIn(words: string[], text: string): OfficeHours | undefined {
   if (words.some((word) => TOWN_OFFICE.test(word)) && words.every((word) => TOWN_WORDS.test(word))) return /\b(permit|counter)\b/.test(text) ? 'permits' : 'town';
-  return words.every((word) => LIBRARY_WORDS.test(word)) ? 'library' : undefined;
+  return words.length > 0 && words.every((word) => LIBRARY_WORDS.test(word)) ? 'library' : undefined;
 }

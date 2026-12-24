@@ -158,6 +158,9 @@ The code is in [`packages/content`](../../packages/content/src/schema.ts), and w
 Opening hours, closings and garbage weeks that code has to work with are in
 [`hub/content/services.yaml`](../../hub/content/services.yaml), each with its source and check date too.
 
+**So people can find your page,** add it to `guidesAt` in
+[`hub/src/search/catalog.ts`](../../hub/src/search/catalog.ts), with the everyday words people type for it.
+
 ## Key decisions
 
 - **D1. Facts live outside the page.** The check can then prove each has a source, one correction

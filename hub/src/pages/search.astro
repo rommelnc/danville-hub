@@ -1,0 +1,136 @@
+---
+import { loadContent, todayHere } from '@danville-hub/content';
+import Icon from '@danville-hub/design/astro/Icon.astro';
+import { towns } from '@danville-hub/design/astro/towns.ts';
+import icons from '@danville-hub/design/art/icons.svg?url&no-inline';
+import tiles from '@danville-hub/design/art/tiles.svg?url&no-inline';
+import schoolList from '@danville-hub/schools/schools.yaml?raw';
+import { view } from '@danville-hub/schools/view.ts';
+import Page from '../layouts/Page.astro';
+import { catalogFor } from '../search/catalog.ts';
+import { searchData } from '../search/data.ts';
+import { SOS, startHtml } from '../search/draw.ts';
+import { report, to } from '../site.ts';
+import { loadServices } from '../today/services.ts';
+import { shortDay, townIds } from '../who/list.ts';
+
+const today = todayHere();
+const content = loadContent(import.meta.env.HUB_CONTENT);
+if (content.problems.length > 0) throw new Error(`hub/content:\n${content.problems.join('\n')}`);
+const services = loadServices(import.meta.env.HUB_CONTENT, content.sources, today);
+const data = searchData({ content, services, years: view.years, schoolList, towns, today });
+const root = to('/');
+const start = startHtml({ data, today, town: 'danville', icons, tiles, report, catalog: catalogFor(data, today, { root, report }) });
+// A "<" can't close the script early.
+const json = JSON.stringify(data).replaceAll('<', '\\u003c');
+---
+
+<style is:global>
+  /* While someone types on a phone, the keyboard takes half the screen. A danger card has to fit in the other half. */
+  @media (max-width: 50em) {
+    .scene .view {
+      display: none;
+    }
+    .hello .field {
+      margin-top: 12px;
+    }
+    .scene + .band {
+      padding-top: 20px;
+    }
+  }
+  .hello .sos {
+    color: inherit;
+  }
+  .hello .sos b {
+    color: inherit;
+  }
+  #hits {
+    scroll-margin-top: 20px;
+  }
+  #hits + .receipt {
+    margin-top: 24px;
+  }
+  #hits:focus {
+    outline: 0;
+  }
+  #hits .hit,
+  #hits .loud {
+    max-width: 46rem;
+  }
+  #hits > :first-child {
+    margin-top: 0;
+  }
+  #hits h2 {
+    margin: 32px 0 8px;
+  }
+  #hits .calls {
+    margin-top: 0;
+  }
+  /* The menu would cover the numbers to call on a small phone. The page ends with the same menu. */
+  body:has(#hits > [role='alert'], #hits > .loud) .dock {
+    display: none;
+  }
+  .for-town {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 14px;
+  }
+  .for-town .town {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .for-town select {
+    min-height: var(--touch);
+    padding: 0 12px;
+    border: 2px solid var(--on-sky);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 700;
+  }
+  @media (scripting: none) {
+    .hello .field,
+    .for-town .town {
+      display: none;
+    }
+  }
+</style>
+<Page
+  title="Search"
+  description="Look up an office, a school day or a closing in the San Ramon Valley, in your own words. What you type stays on your device."
+  current="search"
+  view="short"
+>
+  <Fragment slot="sky">
+    <div class="for-town">
+      <div class="say" id="answer" tabindex="-1"><h1><b>Search</b></h1></div>
+      <span class="town"><label for="town">in<span class="sr"> which town</span></label>
+        <select id="town" autocomplete="off">{townIds.map((id) => <option value={id}>{towns[id].name}</option>)}</select></span>
+    </div>
+    <label class="field">
+      <Icon name="search" /><span class="sr">Search</span>
+      <input type="search" id="q" placeholder="Try “trash” or “jan 15”" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" autofocus />
+    </label>
+    <p class="sos" id="sos" set:html={SOS} />
+  </Fragment>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="sr" id="status" role="status"></p>
+      <div class="unknown" id="old" hidden={today < data.oldFrom}>
+        <Icon name="ask" />
+        <p>We last checked some of this on {shortDay(data.checked)}, {data.checked.slice(0, 4)}, so it may have changed. Open the official page before you count on it.</p>
+      </div>
+      <div id="hits" tabindex="-1" set:html={start} />
+      <p class="receipt">What you type stays on this device. We don’t see it or keep it.</p>
+    </div>
+  </section>
+  <script is:inline type="application/json" id="search-data" data-root={root} data-report={report} data-icons={icons} data-tiles={tiles} set:html={json} />
+</Page>
+
+<script>
+  import '../search/box.ts';
+</script>

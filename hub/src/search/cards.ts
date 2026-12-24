@@ -7,8 +7,8 @@ export interface Card {
   title: string;
   /** What to do, in order. */
   text: string[];
-  /** The same help in Spanish. */
-  spanish?: string;
+  /** The least a Spanish reader needs. The danger words are in Spanish too. */
+  spanish: string;
   buttons: Button[];
   /** Quiet colors, for someone in crisis or being hurt. */
   care?: boolean;
@@ -23,8 +23,8 @@ export interface Button {
 
 /** Everything that could be wrong or change is the name of a fact in hub/content/facts.yaml. */
 interface Plan extends Pick<Card, 'title' | 'care'> {
-  /** Names of facts, or IN_DANGER. */
-  text?: readonly string[];
+  /** Names of facts, or IN_DANGER. Each is a paragraph, and so is each list of them. */
+  text?: readonly (string | readonly string[])[];
   spanish?: string;
   buttons: readonly Button[];
 }
@@ -38,7 +38,7 @@ const plans: Record<Danger, Plan> = {
   crisis: {
     title: 'You don’t have to handle this alone.',
     care: true,
-    text: ['crisis-steps', IN_DANGER],
+    text: [['crisis-steps', IN_DANGER]],
     spanish: 'crisis-spanish',
     buttons: [{ says: 'Call', phone: 'crisis-phone' }, { says: 'Text', phone: 'crisis-phone', text: true }, NOW],
   },
@@ -59,7 +59,7 @@ const kinds = Object.keys(plans) as Danger[];
 
 /** The names of every fact on a card. 911 is not one: nobody has to look it up. */
 const factsOn = ({ text = [], spanish, buttons }: Plan) => [
-  ...text.filter((line) => line !== IN_DANGER),
+  ...text.flat().filter((line) => line !== IN_DANGER),
   ...(spanish ? [spanish] : []),
   ...buttons.map(({ phone }) => phone).filter((phone) => phone !== NOW.phone),
 ];
@@ -71,8 +71,8 @@ export function dangerCards({ facts, sources }: Content): Record<Danger, Card> {
   const card = (plan: Plan): Card => ({
     title: plan.title,
     care: plan.care,
-    text: (plan.text ?? []).map((line) => (line === IN_DANGER ? line : words(line))),
-    spanish: plan.spanish && `${words(plan.spanish)} Si está en peligro, llame al 911.`,
+    text: (plan.text ?? []).map((lines) => [lines].flat().map((line) => (line === IN_DANGER ? line : words(line))).join(' ')),
+    spanish: `${plan.spanish ? `${words(plan.spanish)} ` : ''}Si está en peligro, llame al 911.`,
     buttons: plan.buttons.map((button) => ({ ...button, phone: words(button.phone) })),
     sources: [...new Set(factsOn(plan).map((name) => find(facts, name).source))].map((name) => find(sources, name)),
   });
