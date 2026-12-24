@@ -56,7 +56,8 @@ test('a page put on a Home Screen gets our icon, and a name a phone can show', (
   for (const file of ['index.html', 'danville/index.html', 'alamo/index.html']) expect(names.get(file), file).toBe('Danville Hub');
   expect(names.get('school/alamo-elementary/index.html')).toBe('Alamo Elem.');
   expect(names.get('school/stone-valley-middle/index.html')).toBe('Stone Valley');
-  expect(names.get('school/california-high/index.html')).toBe('California High');
+  expect(names.get('school/california-high/index.html')).toBe('Cal High');
+  expect(names.get('school/san-ramon-valley-high/index.html')).toBe('SRV High');
   const schools = [...names].filter(([file]) => /^school\/(?!all|find)[^/]+\/index/.test(file)).map(([, name]) => name);
   expect(schools).toHaveLength(36);
   // Also different once a phone has cut them.
