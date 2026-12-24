@@ -8,6 +8,7 @@ import { towns, type Town } from '@danville-hub/design/astro/towns.ts';
 import Page from '../../layouts/Page.astro';
 import { to } from '../../site.ts';
 import { loadServices } from '../../today/services.ts';
+import LateBuild from '../../who/LateBuild.astro';
 import { addDays, find, rowFor, shortDay, townIds } from '../../who/list.ts';
 import { offices } from '../../who/offices.ts';
 import { officeRow } from '../../who/row.ts';
@@ -72,6 +73,7 @@ const townOrCounty = find(sources, 'danville-permits').url;
           If it’s the county, call these:
         </p>
         <ul class="calls" set:html={county.map((row) => officeRow(row, today, art)).join('')} />
+        <LateBuild />
         <div class="unknown" data-from={oldFrom} hidden={today < oldFrom}>
           <Icon name="ask" />
           <p>We last checked these numbers on {shortDay(checked)}, {checked.slice(0, 4)}, so they may have changed.</p>

@@ -81,7 +81,7 @@ export function rowFor(office: Office, { facts, sources }: Content, today: strin
 function doubtOf({ holidays: kept }: Office, today: Day, townList: Closings): Row['doubt'] {
   if (!kept) return undefined;
   const days = Array.from({ length: 14 }, (_, i) => add(today, i)).filter((day) => weekday(day) % 6 > 0 && (kept === 'listed' ? sure(townList, day) === 'unsure' : holiday(day)));
-  return days.length > 0 ? { text: `We don’t know if they’re open ${holidays(days)}. Call before you go.`, until: days.at(-1)! } : undefined;
+  return days.length > 0 ? { text: `We don’t know if they’re open ${holidays(days, shortDay)}. Call before you go.`, until: days.at(-1)! } : undefined;
 }
 
 function closingText(closing: Closing, facts: Content['facts']): Row['closed'][number] {

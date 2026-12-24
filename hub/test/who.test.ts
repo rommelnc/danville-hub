@@ -65,13 +65,13 @@ test('the libraries show the next closings, and the day they close early', () =>
 
 test('a town, city or county office says when we don’t know if it is open on a holiday', () => {
   const doubt = (town: (typeof townIds)[number], today: string, need = 'Building permit') => rows(town, today).find((row) => row.need === need)?.doubt;
-  const january = { text: 'We don’t know if they’re open Jan\u00a018, a holiday. Call before you go.', until: '2027-01-18' };
+  const january = { text: 'We don’t know if they’re open January 18, a holiday. Call before you go.', until: '2027-01-18' };
   for (const town of townIds) expect(doubt(town, '2027-01-05'), town).toEqual(january);
   expect(doubt('danville', '2027-01-18')).toEqual(january);
   expect(doubt('danville', '2027-01-19')).toBeUndefined();
   // The town's own list covers this year's end. We haven't found one for the city.
   expect(doubt('danville', TODAY)).toBeUndefined();
-  expect(doubt('san-ramon', TODAY)?.text).toMatch(/^We don’t know if they’re open Dec\u00a024, 25/);
+  expect(doubt('san-ramon', TODAY)?.text).toMatch(/^We don’t know if they’re open December 24, 25/);
   // Nobody has to wonder about the police, or a company's phone line.
   expect(doubt('danville', '2027-01-05', 'Power is out')).toBeUndefined();
   const safety = offices.filter(({ area }) => area === 'Safety');

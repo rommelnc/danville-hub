@@ -1,6 +1,6 @@
 // The finished front page in a browser, on days other than the one it was built on.
 import { chromium, type Browser, type Page } from 'playwright';
-import { afterAll, beforeAll, expect, inject, onTestFinished, test } from 'vitest';
+import { afterAll, beforeAll, describe, expect, inject, onTestFinished, test } from 'vitest';
 import { serve } from '../../packages/site-checks/src/serve.ts';
 
 const BASE = '/danville-hub/';
@@ -115,4 +115,33 @@ test('without scripts it still answers, and offers nothing that can’t work', a
   expect(await page.locator('[data-bin]:visible').count()).toBe(0);
   await page.click('.chip[href="#towns"]');
   expect(await page.isVisible('#towns a[data-town="alamo"]')).toBe(true);
+});
+
+describe('when the nightly build has stopped', () => {
+  const note = (page: Page) => page.getByText('so a closing may be missing. Call an office before you visit.').filter({ visible: true }).count();
+  const [built, late] = [0, 4].map((days) => new Date(Date.now() + days * 864e5).toISOString()) as [string, string];
+
+  test('pages with closings say so', async () => {
+    for (const path of ['danville/', 'who/', 'who/danville/']) {
+      expect(await note(await visit(built, path)), path).toBe(0);
+      expect(await note(await visit(late, path)), path).toBe(1);
+    }
+  });
+
+  test('the search says so under offices and closings, and never under a danger card', async () => {
+    const page = await visit(late, 'search/');
+    expect(await note(page)).toBe(0);
+    expect(await page.locator('#hits ~ .receipt').evaluate((line) => line.getBoundingClientRect().top - document.getElementById('hits')!.getBoundingClientRect().bottom)).toBeGreaterThan(20);
+    for (const words of ['library', 'is the library open tomorrow', 'holiday', 'trash']) {
+      await page.fill('#q', words);
+      expect(await note(page), words).toBe(1);
+    }
+    // The last one also lists the police.
+    for (const words of ['i smell gas', 'i want to die', 'harassment']) {
+      await page.fill('#q', words);
+      await page.waitForSelector('#hits [role="alert"]');
+      expect(await note(page), words).toBe(0);
+    }
+    expect(await page.isVisible('#hits .calls')).toBe(true);
+  });
 });
