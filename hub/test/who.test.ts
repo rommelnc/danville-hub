@@ -78,14 +78,14 @@ test('a town, city or county office says when we don’t know if it is open on a
   expect(safety.every(({ holidays }) => !holidays)).toBe(true);
 });
 
-test('San Ramon’s offices say the days the city lists', () => {
+test('San Ramon’s offices are closed from Christmas to January 3', () => {
   const closed = (today: string) => rows('san-ramon', today).filter(({ who }) => who.startsWith('City of San Ramon')).map((row) => row.closed.map(({ text }) => text));
-  const both = ['Closed December\u00a025', 'Closed January\u00a01'];
-  expect(closed(TODAY)).toEqual([both, both, both, both]);
-  expect(closed('2027-01-02').flat()).toEqual([]);
+  const week = ['Closed December\u00a025 to January\u00a03'];
+  for (const day of [TODAY, '2026-12-28', '2027-01-03']) expect(closed(day), day).toEqual([week, week, week, week]);
+  expect(closed('2027-01-04').flat()).toEqual([]);
   // The front page reads the same days from services.yaml.
-  const on = (name: string) => find(content.facts, name);
-  expect(services.cityClosings.closed.map(({ from }) => from)).toEqual(['san-ramon-christmas', 'san-ramon-new-year'].map((name) => (on(name) as { on: string }).on));
+  const fact = find(content.facts, 'san-ramon-closed') as { on: string; until: string };
+  expect(services.cityClosings.closed).toEqual([{ from: fact.on, through: fact.until }]);
 });
 
 test('an office’s words can’t break the page', () => {

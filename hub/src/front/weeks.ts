@@ -103,7 +103,7 @@ function officeRow(name: string, hours: Hours, closings: Closings, days: Day[], 
   return { name, words: words || (vouched ? 'Usual hours' : 'Should keep usual hours'), days: days.map(kind), sources };
 }
 
-/** The town's or city's own list of closings. We haven't found one for the county. */
+/** The town's or city's own closings. We haven't found one for the county. */
 function listFor({ offices, cityClosings }: Services, town: Town): { name: string; hours: Hours; closings: Closings; sources: string[] } | undefined {
   if (town === 'danville') return { name: 'Town offices', hours: offices.hours, closings: offices.closings, sources: [offices.closings.source, offices.source] };
   return town === 'san-ramon' ? { name: 'City offices', hours: WEEKDAYS_ONLY, closings: cityClosings, sources: [cityClosings.source] } : undefined;

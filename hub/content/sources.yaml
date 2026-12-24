@@ -104,10 +104,10 @@ san-ramon-permits:
   publisher: "City of San Ramon"
   url: https://www.sanramon.ca.gov/our_city/permit_center
   official: true
-san-ramon-holidays:
-  title: "Holiday schedule"
+san-ramon-closing:
+  title: "Holiday office closures"
   publisher: "City of San Ramon"
-  url: https://www.sanramon.ca.gov/our_city/holiday
+  url: https://www.sanramon.ca.gov/news/what_s_new/news_info_december_22_2026
   official: true
 san-ramon-streets:
   title: "Public Works questions"
