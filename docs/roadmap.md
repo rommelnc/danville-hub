@@ -36,10 +36,10 @@ flowchart LR
 | **Jobs** | [Build or renovate](#jobs) | Every approval: HOA, agencies, school fee, town | Town | Mid-August 2027 |
 | **Hub** | [0.4 What's on](#hub) | Events, from downtown to Napa | Calendar permissions | End of October 2027 |
 
-**Now:** Research and Hub 0.1. **Next:** Schools and Town start together once the owner confirms
-the sites. San Ramon starts by listing its content, and designs its pages after Danville's permit pages settle, so
+**Now:** Research and Hub 0.1. **Next:** Schools and Town start together, then San Ramon. The owner
+confirmed all three on 2026-12-23. San Ramon starts by listing its content, and designs its pages after Danville's permit pages settle, so
 two teams don't invent the same thing twice. The [site map](site-map.md) covers the whole San Ramon Valley and
-gives the reasons for these three picks, which are provisional.
+gives the reasons for these three picks.
 
 ## Research
 
