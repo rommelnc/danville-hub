@@ -82,7 +82,7 @@ test('a finished step folds to its title, and opens again', async () => {
   const open = await height();
   await step.locator('.stop').click();
   expect(await step.locator('h3').isVisible()).toBe(true);
-  expect(await step.locator('.facts, p:not(.org)').filter({ visible: true }).count()).toBe(0);
+  expect(await step.locator(':scope > div > :not(h3, .org)').filter({ visible: true }).count()).toBe(0);
   expect(await height()).toBeLessThan(open / 2);
   await step.locator('.stop').click();
   expect(await height()).toBe(open);
@@ -99,9 +99,21 @@ test('when the search isn’t sure, 911 and 988 come first and stand out', async
   // The quiet line steps back, so the numbers stand there once.
   expect(await page.locator('#search .sos').filter({ visible: true }).count()).toBe(1);
   const look = await box.evaluate((element) => {
-    const { boxShadow } = getComputedStyle(element);
+    const [, color, width] = getComputedStyle(element).boxShadow.match(/^(rgba?\(.*?\)) 0px 0px 0px (\d)px inset$/) ?? [];
+    const channels = (text = '') => text.match(/[\d.]+/g)!.map(Number);
+    /** The background is the first one with a color, going up from the box. */
+    let back: Element = element;
+    while (channels(getComputedStyle(back).backgroundColor)[3] === 0) back = back.parentElement!;
+    const light = (text?: string) => {
+      const [r, g, b] = channels(text).map((value) => (value / 255 <= 0.04045 ? value / 255 / 12.92 : ((value / 255 + 0.055) / 1.055) ** 2.4)) as [number, number, number];
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05;
+    };
+    const [ring, paper] = [light(color), light(getComputedStyle(back).backgroundColor)];
+    let opacity = 1;
+    for (let at: Element | null = element; at; at = at.parentElement) opacity *= Number(getComputedStyle(at).opacity);
     const above = [...element.parentElement!.children].indexOf(element);
-    return { ring: boxShadow.includes('2px') && !boxShadow.includes('rgba(0, 0, 0, 0)'), above, bottom: element.getBoundingClientRect().bottom <= innerHeight };
+    return { width, contrast: Math.max(ring, paper) / Math.min(ring, paper), opacity, above, bottom: element.getBoundingClientRect().bottom <= innerHeight };
   });
-  expect(look).toEqual({ ring: true, above: 0, bottom: true });
+  expect(look).toMatchObject({ width: '2', opacity: 1, above: 0, bottom: true });
+  expect(look.contrast, 'the ring against the page').toBeGreaterThan(3);
 });
