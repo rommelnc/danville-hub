@@ -10,7 +10,7 @@ import type { SchoolYear } from '@danville-hub/schools';
 import { add, daysBetween, weekday, type Day } from '@danville-hub/schools/days.ts';
 import { nextSchoolDay, schoolOn } from '@danville-hub/schools/school-day.ts';
 import { long, reason } from '@danville-hub/schools/words.ts';
-import { and, clock, hoursOn, inside, nameOf, nextOpen, sure, when } from './days.ts';
+import { and, clock, holiday, hoursOn, inside, nameOf, nextOpen, sure, when } from './days.ts';
 import { pickup, type GarbageDay } from './garbage.ts';
 import type { Hauler, Range, Services } from './types.ts';
 
@@ -87,10 +87,16 @@ function schoolLine(years: SchoolYear[], day: Day, hour: number): Line {
   return line(`${b(`No school until ${long(back)}`)}.`);
 }
 
-/** Only Danville's offices, and only around a closing on their own list. We haven't found a list for the others. */
+/** Only Danville's offices, around a closing on their own list or a public holiday past its end. We haven't found a list for the others. */
 function officesLine({ offices }: Services, { day, hour, town }: Now): Line | undefined {
   if (town !== 'danville') return undefined;
   const { name, hours, closings } = offices;
+  const doubt = [day, add(day, 1)].find((other) => {
+    const open = hoursOn(hours, closings, other);
+    return open && (other > day || hour < open[1]) && sure(closings, other) === 'unsure';
+  });
+  if (doubt)
+    return { about: 'offices', html: `${b(`We don’t know if ${name.replace(/^T/, 't')} are open`)} ${when(doubt, day)}, ${holiday(doubt)}.`, news: true, sources: [closings.source, offices.source] };
   // A list that ends on a Friday doesn't mean the offices open on Saturday.
   const opensAfter = ({ through }: Range) => nextOpen(hours, closings, add(through, 1));
   const closing = closings.closed.find((range) => add(range.from, -5) <= day && day <= opensAfter(range));
@@ -122,7 +128,7 @@ function libraryLine(services: Services, { day, hour, town }: Now): Line {
   // Past the end of the list, only "should".
   const known = (other: Day) => sure(closings, other) === 'known';
   const today = openOn(day);
-  if (today && sure(closings, day) === 'unsure') return usual(`${b(`We don’t know if ${name} is open`)} today`);
+  if (today && sure(closings, day) === 'unsure') return { ...usual(`${b(`We don’t know if ${name} is open`)} today`), news: true };
   if (today && hour < today[0]) return usual(b(`${name} ${known(day) ? 'opens' : 'should open'} at ${clock(today[0])}`));
   if (today && hour < today[1]) return usual(b(`${name} ${known(day) ? 'is' : 'should be'} open until ${clock(today[1])}`));
   const next = nextOpen(hours, closings, add(day, 1));
