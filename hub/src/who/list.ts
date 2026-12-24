@@ -28,8 +28,11 @@ type Closing = NonNullable<Office['closed']>[number];
 
 /** The names of every fact an office's row rests on. */
 export const uses = (office: Office) =>
-  [office.phone, office.covers, office.where, office.hours, ...(office.closed ?? []).flatMap(closingFacts)].filter((name) => name !== undefined);
+  [office.phone, office.steps, office.covers, office.where, office.hours, ...(office.closed ?? []).flatMap(closingFacts)].filter((name) => name !== undefined);
 export const closingFacts = (closing: Closing) => (typeof closing === 'string' ? [closing] : [closing.early, closing.at]);
+
+/** How many closings a row shows at most, so it stays short. The next one moves in when the first is over. */
+const CLOSINGS = 3;
 
 /** Who to call in one town. `today` drops closings that are over. */
 export function whoToCall(town: Town, content: Content, today: string): TownList {
@@ -52,18 +55,19 @@ export function whoToCall(town: Town, content: Content, today: string): TownList
 export const rowId = ({ need }: Office) => need.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export function rowFor(office: Office, { facts, sources }: Content, today: string): Row {
-  const { need, who, tile, emergency, link, note, unsure } = office;
+  const { need, who, tile, emergency, link, unsure } = office;
   const text = (name: string | undefined) => (name ? factText(find(facts, name)) : undefined);
   const page = office.source ?? (office.phone && find(facts, office.phone).source);
   if (!page || Boolean(office.phone) === Boolean(link)) throw new Error(`"${need}, ${who}" needs a phone, or a link and its source`);
   return {
     id: rowId(office),
-    need, who, tile, emergency, link, note, unsure,
+    need, who, tile, emergency, link, unsure,
+    note: office.note ?? text(office.steps),
     phone: text(office.phone),
     page: find(sources, page),
     where: text(office.where),
     hours: text(office.hours),
-    closed: (office.closed ?? []).map((closing) => closingText(closing, facts)).filter(({ until }) => until >= today),
+    closed: (office.closed ?? []).map((closing) => closingText(closing, facts)).filter(({ until }) => until >= today).slice(0, CLOSINGS),
   };
 }
 
@@ -73,7 +77,11 @@ function closingText(closing: Closing, facts: Content['facts']): Row['closed'][n
   if (day.kind !== 'date') throw new Error('"closed" needs a date fact');
   const until = day.until ?? day.on;
   if (early) return { text: `Closes at ${factText(find(facts, closing.at))} on ${shortDay(day.on)}`, until };
-  return { text: `Closed ${shortDay(day.on)}${day.until ? ` to ${shortDay(day.until)}` : ''}`, until };
+  if (!day.until) return { text: `Closed ${shortDay(day.on)}`, until };
+  // Two days are "24 and 25", and more are "25 to January 3".
+  if (day.until !== addDays(day.on, 1)) return { text: `Closed ${shortDay(day.on)} to ${shortDay(day.until)}`, until };
+  const sameMonth = day.on.slice(0, 7) === day.until.slice(0, 7);
+  return { text: `Closed ${shortDay(day.on)} and ${sameMonth ? Number(day.until.slice(8)) : shortDay(day.until)}`, until };
 }
 
 export function find<T>(records: Map<string, T>, name: string): T {
@@ -85,7 +93,7 @@ export function find<T>(records: Map<string, T>, name: string): T {
 const monthAndDay = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
 export const shortDay = (day: string) => monthAndDay.format(new Date(day));
 
-function addDays(day: string, days: number): string {
+export function addDays(day: string, days: number): string {
   return new Date(Date.parse(day) + days * 86_400_000).toISOString().slice(0, 10);
 }
 

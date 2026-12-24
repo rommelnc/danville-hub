@@ -1,12 +1,12 @@
 ---
-import { factText, loadContent } from '@danville-hub/content';
+import { factText, loadContent, STALE_AFTER_DAYS } from '@danville-hub/content';
 import Icon from '@danville-hub/design/astro/Icon.astro';
 import Tile from '@danville-hub/design/astro/Tile.astro';
 import { towns, type Town } from '@danville-hub/design/astro/towns.ts';
 import Page from '../../layouts/Page.astro';
 import { dial, phoneText } from '../../phone.ts';
 import { to } from '../../site.ts';
-import { find, townIds } from '../../who/list.ts';
+import { addDays, find, shortDay, townIds } from '../../who/list.ts';
 
 const about: Record<Town, string> = {
   danville: 'Inside the town limits',
@@ -19,6 +19,9 @@ const about: Record<Town, string> = {
 const { facts, sources } = loadContent(import.meta.env.HUB_CONTENT);
 const permits = factText(find(facts, 'county-permit-phone'));
 const sheriff = factText(find(facts, 'sheriff-phone'));
+const sheriffPage = find(sources, find(facts, 'sheriff-phone').source).url;
+const countyPage = find(sources, find(facts, 'county-permit-phone').source).url;
+const checked = ['county-permit-phone', 'sheriff-phone'].map((name) => find(facts, name).checked).sort()[0]!;
 const countyLand = find(sources, 'recyclesmart-area').url;
 const townOrCounty = find(sources, 'danville-permits').url;
 ---
@@ -59,11 +62,17 @@ const townOrCounty = find(sources, 'danville-permits').url;
         <p>
           <b>Near Danville, but not sure you’re in it?</b> Some homes around the town are on <a href={countyLand}>county
           land</a>, outside the town limits. The town’s <a href={townOrCounty}>permit page</a> answers “Is my Address under the Town of Danville
-          or the County of Contra Costa?” If it’s the county, call <a class="num" href={dial(permits)}>{phoneText(permits)}</a> about
-          building permits, and the sheriff at <a class="num" href={dial(sheriff)}>{phoneText(sheriff)}</a> when it’s not an
-          emergency.
+          or the County of Contra Costa?” If it’s the county, call the <a href={countyPage}>county’s permit center</a> at <a class="num" href={dial(permits)}>{phoneText(permits)}</a>, and the <a href={sheriffPage}>sheriff</a> at <a class="num" href={dial(sheriff)}>{phoneText(sheriff)}</a> when it’s not an
+          emergency.{' '}<span data-from={addDays(checked, STALE_AFTER_DAYS + 1)} hidden>We last checked these numbers on {shortDay(checked)}, {checked.slice(0, 4)}, so they may have changed.</span>
         </p>
       </div>
     </div>
   </section>
 </Page>
+
+<script>
+  import { tidy } from '../../guide/after.ts';
+
+  // An old copy of the page says when its facts are old.
+  tidy(document, new Date());
+</script>

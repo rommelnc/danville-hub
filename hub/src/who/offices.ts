@@ -24,6 +24,8 @@ export interface Office {
   /** Days it is shut on top of its usual hours, or closes early, in order. */
   closed?: readonly (string | { early: string; at: string })[];
   note?: string;
+  /** What to do before or while you call. It has a source, so it is a fact, not a note. */
+  steps?: string;
   /** What we couldn't confirm. */
   unsure?: string;
   /** For the search: other names for what they do, worth as much as `need`. */
@@ -36,10 +38,12 @@ export interface Office {
 
 export const areas = ['Safety', 'Your home', 'School and library', 'Around town'] as const;
 export type Area = (typeof areas)[number];
+/** Short, so the links to all four fit on one line of a phone. */
+export const areaLinks: Record<Area, string> = { Safety: 'Safety', 'Your home': 'Home', 'School and library': 'School', 'Around town': 'Town' };
 
 const COUNTY = ['alamo', 'blackhawk', 'diablo'] as const;
 const NOT_SAN_RAMON = ['danville', ...COUNTY] as const;
-const LIBRARY_CLOSED = ['library-christmas', { early: 'library-early-day', at: 'library-early-time' }, 'library-new-year'];
+const LIBRARY_CLOSED = ['library-christmas', { early: 'library-early-day', at: 'library-early-time' }, 'library-new-year', 'library-january'];
 
 // Everyday words, for the search.
 const POLICE = 'cop cops crime burglary broken broke vandalism noise loud party report stolen theft package porch pirate parking car accident crash neighbor suspicious nonemergency policia ruido';
@@ -60,12 +64,12 @@ export const offices: readonly Office[] = [
   { area: 'Safety', tile: 'beacon', need: 'The sheriff’s station in Alamo, when it’s not an emergency', who: 'County Sheriff, Valley Station', phone: 'valley-station-phone', towns: ['alamo', 'diablo'], also: 'police cop' },
   { area: 'Safety', tile: 'beacon', need: 'Blackhawk’s own police, when it’s not an emergency', who: 'Blackhawk Police, part of the sheriff’s office', phone: 'blackhawk-police-phone', covers: 'blackhawk-police-covers', towns: ['blackhawk'], also: POLICE },
   { area: 'Safety', tile: 'hydrant', need: 'Fire district, when it’s not an emergency', who: 'San Ramon Valley Fire', phone: 'fire-phone', covers: 'fire-covers', also: 'station department smoke alarm burn hydrant', rank: 'main' },
-  { area: 'Safety', tile: 'beacon', need: 'You smell gas', who: 'PG&E says to call 911', phone: 'gas-smell-phone', note: 'Leave the area now. Then call 911.', also: 'leak odor natural pge' },
-  { area: 'Safety', tile: 'line', need: 'Power line on the ground', who: 'Call 911 first, then PG&E', phone: 'line-down-phone', emergency: true, note: 'Stay away from it. If you’re in a car or at home, stay inside unless there’s a fire.', also: 'wire wires down downed fallen electricity pge' },
+  { area: 'Safety', tile: 'gas', need: 'You smell gas', who: 'PG&E says to call 911', phone: 'gas-smell-phone', steps: 'gas-first', also: 'leak odor natural pge' },
+  { area: 'Safety', tile: 'line', need: 'Power line on the ground', who: 'Call 911 first, then PG&E', phone: 'line-down-phone', emergency: true, steps: 'line-first', also: 'wire wires down downed fallen electricity pge' },
   { area: 'Safety', tile: 'care', need: 'Thinking about suicide, or in crisis', who: '988 Suicide and Crisis Lifeline, any hour', phone: 'crisis-phone', note: 'Call or text.', also: 'lifeline hotline counselor therapist' },
   { area: 'Safety', tile: 'care', need: 'A partner or someone at home is hurting you', who: 'National Domestic Violence Hotline, any hour', phone: 'violence-phone', also: 'hotline shelter husband wife abuse' },
   { area: 'Safety', tile: 'care', need: 'You think a child is being hurt', who: 'Childhelp, National Child Abuse Hotline', phone: 'child-phone', also: 'abuse neglect cps hotline report' },
-  { area: 'Safety', tile: 'beacon', need: 'Poison, or too much medicine', who: 'Poison Help', phone: 'poison-phone', note: 'Call right away, even if they seem fine. If they collapse, have a seizure, have trouble breathing or won’t wake up, call 911 instead.', also: 'control center swallowed pills overdose bleach mushroom' },
+  { area: 'Safety', tile: 'poison', need: 'Poison, or too much medicine', who: 'Poison Help', phone: 'poison-phone', steps: 'poison-first', also: 'control center swallowed pills overdose bleach mushroom' },
   { area: 'Safety', tile: 'phone', need: 'Emergency alerts on your phone', who: 'County Community Warning System', link: 'Sign up', source: 'county-alerts', also: 'evacuation evacuate wildfire siren warning alert text' },
 
   { area: 'Your home', tile: 'house', need: 'Building permit', who: 'Town of Danville, Permit Center', phone: 'danville-permit-phone', closed: ['danville-closed'], towns: ['danville'], names: 'roof', also: BUILDING, rank: 'main' },
