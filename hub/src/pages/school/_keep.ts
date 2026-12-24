@@ -41,7 +41,7 @@ export function startKeep(row: HTMLDetailsElement): void {
   /** In place of the words under the button, which stays: they can try again. */
   const refused = () => {
     for (const part of row.querySelectorAll<HTMLElement>('#who-sees > *')) part.hidden = !('refused' in part.dataset);
-    reveal();
+    row.querySelector('[data-refused]')!.scrollIntoView({ block: 'nearest' }); // not the whole row: in large text these words are below the screen
   };
 
   let changed = -Infinity;

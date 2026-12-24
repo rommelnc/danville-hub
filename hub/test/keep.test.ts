@@ -42,6 +42,12 @@ const inside = async (page: Page) => (await page.innerText('#keep > div')).repla
 const focused = (page: Page) => page.evaluate(() => (document.activeElement as HTMLElement).innerText);
 const put = (page: Page) => page.getByRole('button', { name: 'Put it on your front page: Alamo Elementary' });
 const remove = (page: Page) => page.getByRole('button', { name: 'Remove Alamo Elementary' });
+/** The text size people set in their browser, in percent. */
+async function enlarge(page: Page, text: number) {
+  const devtools = await page.context().newCDPSession(page);
+  await devtools.send('Page.enable');
+  await devtools.send('Page.setFontSizes', { fontSizes: { standard: (16 * text) / 100 } });
+}
 const wait = (page: Page) => page.waitForTimeout(550);
 
 const OTHER = 'Your school shows at the top of this site, but only to people who use this browser on this device.';
@@ -139,6 +145,21 @@ test('when the browser won’t keep the school after all, the row says so, and p
   expect(await inside(page)).toBe(`See your front page ${OTHER} Remove`);
 });
 
+test('in large text too, the words of a refused save are on the screen, above the bar', async () => {
+  for (const [width, height] of [[320, 568], [390, 664]] as const) {
+    const context = await reader({ like: 'iPhone', viewport: { width, height } });
+    const page = await open(context);
+    await enlarge(page, 200);
+    await page.click('#keep summary');
+    await page.evaluate(() => (Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); }));
+    await put(page).click();
+    await page.waitForTimeout(100);
+    const words = (await page.locator('[data-refused]').boundingBox())!;
+    expect(words.y, `${width} wide`).toBeGreaterThanOrEqual(0);
+    expect(words.y + words.height, `${width} wide`).toBeLessThanOrEqual((await page.locator('.dock').boundingBox())!.y);
+  }
+});
+
 test('a kept school that we don’t know doesn’t count as one', async () => {
   const context = await reader();
   await context.addInitScript(() => localStorage.setItem('schools', '["no-such-school"]'));
@@ -170,9 +191,7 @@ test('the row is right before the page’s own script runs', async () => {
 test('all of the open row stands above the bar, or its title at the top when it is too tall', async () => {
   for (const [text, width] of [[100, 390], [200, 390], [200, 320]] as const) {
     const page = await open(await reader({ like: 'iPhone', viewport: { width, height: 664 } }));
-    const devtools = await page.context().newCDPSession(page);
-    await devtools.send('Page.enable');
-    await devtools.send('Page.setFontSizes', { fontSizes: { standard: (16 * text) / 100 } });
+    await enlarge(page, text);
     const where = () => page.evaluate(() => {
       const row = document.getElementById('keep')!.getBoundingClientRect();
       const parts = [...document.querySelectorAll<HTMLElement>('#keep :is(summary, button, a)')].filter((part) => part.offsetHeight > 0);
