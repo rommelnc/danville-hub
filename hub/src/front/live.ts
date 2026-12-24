@@ -1,6 +1,6 @@
 // Keeps the front page on today, adds the hour, and marks the reader's garbage day. What they pick stays on this device.
 import { pacificToday } from '@danville-hub/schools/days.ts';
-import { isGarbageDay, laterHtml, linesHtml, sourcesHtml, staleHtml, weeksHtml, type FrontData, type Moment } from './draw.ts';
+import { isGarbageDay, laterHtml, linesHtml, rowWords, sourcesHtml, staleHtml, weeksHtml, type FrontData, type Moment } from './draw.ts';
 
 const get = (id: string) => document.getElementById(id)!;
 const data = JSON.parse(get('front-data').textContent!) as FrontData;
@@ -58,26 +58,47 @@ get('weeks').addEventListener('click', (event) => {
   kept = bin;
   remember('bin', bin);
   draw();
+  // The button they pressed is gone, so say what it did.
+  get('picked').textContent = isGarbageDay(Number(bin)) ? `Garbage: ${rowWords(data, moment(), 'Garbage')}` : 'Pick your garbage day';
   document.querySelector<HTMLElement>('#weeks [data-bin]')?.focus({ preventScroll: true });
 });
 
-// The town in the top bar opens the list of towns.
-const where = get('where') as HTMLDetailsElement;
-const openTowns = () => {
-  where.hidden = false;
-  where.open = true;
-};
-document.querySelector('.chip[href="#where"]')?.addEventListener('click', openTowns);
-if (location.hash === '#where') openTowns();
-else {
-  try {
-    // Someone who picked this town knows it, and the top bar still names it.
-    where.hidden = localStorage.getItem('town') === where.dataset.town;
-  } catch {
-    // Nothing was picked.
-  }
-}
-where.addEventListener('click', (event) => {
-  const town = (event.target as Element).closest<HTMLElement>('a[data-town]')?.dataset.town;
-  if (town) remember('town', town);
+// "Where's home?" has its own place in the history, so Back closes it.
+const towns = get('towns') as HTMLDialogElement;
+let pushed = false;
+const open = () => location.hash === '#towns';
+document.addEventListener('click', (event) => {
+  if (!(event.target as Element).closest('a[href="#towns"]')) return;
+  event.preventDefault();
+  history.pushState(null, '', '#towns');
+  pushed = true;
+  towns.showModal();
 });
+addEventListener('popstate', () => {
+  if (!open()) towns.close();
+  else if (!towns.open) towns.showModal();
+});
+towns.addEventListener('close', () => {
+  if (!open()) return;
+  if (pushed) history.back();
+  else history.replaceState(null, '', location.pathname);
+  pushed = false;
+});
+towns.addEventListener('click', (event) => {
+  const target = event.target as Element;
+  const town = target.closest<HTMLElement>('a[data-town]')?.dataset.town;
+  if (town) remember('town', town);
+  if (target === towns || target.closest('.close')) {
+    event.preventDefault();
+    towns.close();
+  }
+});
+if (open()) towns.showModal();
+
+// Someone who picked this town knows it, and the top bar still names it.
+try {
+  const elsewhere = get('elsewhere');
+  elsewhere.hidden = localStorage.getItem('town') === elsewhere.dataset.town;
+} catch {
+  // Nothing was picked.
+}

@@ -37,7 +37,7 @@ const linesFor = (data: FrontData, now: Moment) => todaysLines(data, { ...now, t
 
 /** Each line starts with the picture of its service, and leads to the page or the part of this page that says more. */
 export function linesHtml(data: FrontData, now: Moment): string {
-  const href: Record<Line['about'], string> = { school: data.school, offices: data.who, library: data.who, garbage: '#two-weeks', trees: '#two-weeks', day: '#two-weeks' };
+  const href: Record<Line['about'], string> = { school: data.school, offices: `${data.who}#your-home`, library: `${data.who}#school-and-library`, garbage: '#two-weeks', trees: '#two-weeks', day: '#two-weeks' };
   return linesFor(data, now)
     .map(({ about, html }, i) => {
       const line = `<a class="line" href="${href[about]}">${tile(data, TILES[about])}<span>${html}\u00a0${icon(data, 'go')}</span></a>`;
@@ -81,6 +81,9 @@ export function sourcesHtml(data: FrontData, now: Moment): string {
 }
 
 const rowsFor = (data: FrontData, now: Moment) => twoWeeks(data, { ...now, town: data.town });
+
+/** What a row of the two weeks says, for someone who can't see it change. */
+export const rowWords = (data: FrontData, now: Moment, name: string) => rowsFor(data, now).find((row) => row.name === name)?.words ?? '';
 
 function bar({ days, name }: WeeksRow): string {
   const parts: { kind: Kind; at: number; long: number }[] = [];

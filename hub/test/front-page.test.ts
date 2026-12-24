@@ -1,28 +1,19 @@
 // The finished front page in a browser, on days other than the one it was built on.
-import { mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { build } from 'astro';
 import { chromium, type Browser, type Page } from 'playwright';
-import { afterAll, beforeAll, expect, onTestFinished, test } from 'vitest';
+import { afterAll, beforeAll, expect, inject, onTestFinished, test } from 'vitest';
 import { serve } from '../../packages/site-checks/src/serve.ts';
 
 const BASE = '/danville-hub/';
-const outDir = mkdtempSync(join(tmpdir(), 'hub-front-'));
 let site: Awaited<ReturnType<typeof serve>>;
 let browser: Browser;
 
 beforeAll(async () => {
-  // The test runner sets this to "/", and the build would believe it.
-  delete process.env.BASE_URL;
-  await build({ root: join(import.meta.dirname, '..'), outDir, logLevel: 'error' });
-  site = await serve(outDir, BASE);
+  site = await serve(inject('built').dir, BASE);
   browser = await chromium.launch();
 }, 60_000);
 afterAll(async () => {
   await browser?.close();
   site?.close();
-  rmSync(outDir, { recursive: true });
 });
 
 /** A new visitor, on a phone, at this moment. */
@@ -53,24 +44,46 @@ test('a garbage day is marked, kept for the next visit, and can be changed', asy
   const page = await visit('2026-12-24T09:00:00-08:00');
   await page.getByRole('button', { name: 'Fri', exact: true }).click();
   expect((await page.innerText('#weeks')).replaceAll('\u00a0', ' ')).toContain('Sat, Dec 26 and Sat, Jan 2');
+  expect((await page.innerText('#picked')).replaceAll('\u00a0', ' ')).toBe('Garbage: Sat, Dec 26 and Sat, Jan 2');
   await page.reload();
   await page.getByRole('button', { name: 'Change my day' }).click();
   expect(await page.getByRole('button', { name: 'Fri', exact: true }).isVisible()).toBe(true);
 });
 
-test('the town someone picks opens the next time, and they can go back to Danville', async () => {
+test('the town someone picks opens the next time, and each town keeps its own address', async () => {
   const page = await visit('2026-12-24T09:00:00-08:00');
-  await page.click('.chip[href="#where"]');
-  await page.click('#where a[data-town="san-ramon"]');
+  await page.click('.chip[href="#towns"]');
+  await page.click('#towns a[data-town="san-ramon"]');
   await page.waitForURL('**/san-ramon/');
   expect(await answer(page)).not.toContain('Town offices');
   await page.goto(`${site.origin}${BASE}`);
   await page.waitForURL('**/san-ramon/');
-  expect(await page.isVisible('#where')).toBe(false);
-  await page.click('.chip[href="#where"]');
-  await page.click('#where a[data-town="danville"]');
-  await page.waitForURL(`**${BASE}`);
+  expect(await page.isVisible('#elsewhere')).toBe(false);
+  await page.goto(`${site.origin}${BASE}danville/`);
   expect(await page.innerText('.serves h2')).toContain('Danville');
+  expect(await page.isVisible('#elsewhere')).toBe(true);
+});
+
+test('Back, Escape and the close button all close "Where’s home?", and stay on the page', async () => {
+  const page = await visit('2026-12-24T09:00:00-08:00');
+  const isOpen = () => page.locator('#towns').isVisible();
+  for (const close of [() => page.goBack(), () => page.keyboard.press('Escape'), () => page.click('#towns .close')]) {
+    await page.click('#elsewhere a');
+    expect(await isOpen()).toBe(true);
+    await close();
+    await page.waitForURL(`${site.origin}${BASE}`);
+    expect(await isOpen()).toBe(false);
+  }
+});
+
+test('a line about an office leads to its number', async () => {
+  const page = await visit('2027-01-18T09:00:00-08:00');
+  for (const [words, number] of [['town offices', '(925) 314-3330'], ['Libraries', '(925) 314-3750']] as const) {
+    await page.goto(`${site.origin}${BASE}danville/`);
+    await page.locator('#answer a', { hasText: words }).click();
+    await page.waitForURL('**/who/danville/#*');
+    await expect.poll(() => page.locator(`.num:text-is("${number}")`).first().evaluate((node) => node.getBoundingClientRect().top < innerHeight && node.getBoundingClientRect().top > 0)).toBe(true);
+  }
 });
 
 test('without scripts it still answers, and offers nothing that can’t work', async () => {
@@ -79,4 +92,6 @@ test('without scripts it still answers, and offers nothing that can’t work', a
   await page.goto(`${site.origin}${BASE}`);
   expect((await answer(page)).length).toBeGreaterThan(20);
   expect(await page.locator('[data-bin]:visible').count()).toBe(0);
+  await page.click('.chip[href="#towns"]');
+  expect(await page.isVisible('#towns a[data-town="alamo"]')).toBe(true);
 });

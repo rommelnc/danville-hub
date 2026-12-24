@@ -20,8 +20,10 @@ import { laterHtml, linesHtml, sourcesHtml, staleHtml, summary, weeksHtml } from
 
 interface Props {
   town: Town;
+  /** The front door, which opens the town the reader picked last. Every town also has an address that always shows it. */
+  door?: boolean;
 }
-const { town } = Astro.props;
+const { town, door } = Astro.props;
 const { name } = towns[town];
 const today = todayHere();
 const content = loadContent(import.meta.env.HUB_CONTENT);
@@ -46,7 +48,6 @@ const rows = offices.filter(({ rank, towns: served }) => rank === 'main' && (!se
 const { checked, oldFrom } = whoToCall(town, content, today);
 const checkedOn = `${shortDay(checked)}, ${checked.slice(0, 4)}`;
 const kind = town === 'danville' ? 'town' : town === 'san-ramon' ? 'city' : undefined;
-const pathOf = (id: Town) => (id === 'danville' ? '/' : `/${id}/`) as `/${string}`;
 const notes: Record<Town, string> = {
   danville: 'Inside the town limits',
   'san-ramon': 'The whole city',
@@ -54,14 +55,14 @@ const notes: Record<Town, string> = {
   blackhawk: 'Run by the county',
   diablo: 'Run by the county',
 };
-// The front page without a town's name opens the one the reader picked.
-const others = Object.fromEntries(townIds.filter((id) => id !== 'danville').map((id) => [id, to(pathOf(id))]));
+const others = Object.fromEntries(townIds.filter((id) => id !== town).map((id) => [id, to(`/${id}/`)]));
 const goHome = `try { const at = ${JSON.stringify(others)}[localStorage.getItem('town')]; if (at) location.replace(at + location.hash); } catch {}`;
 ---
 
 <Page title={`What’s open and closed in ${name} today`} description={summary(data, now)} town={town} view="home">
-  {town === 'danville' && <script is:inline slot="head" set:html={goHome} />}
-  <a class="chip" slot="bar" href="#where" aria-label={`Your town: ${name}. Change it`}>{name}<Icon name="down" /></a>
+  {door && <link slot="head" rel="canonical" href={new URL(to(`/${town}/`), Astro.site)} />}
+  {door && <script is:inline slot="head" set:html={goHome} />}
+  <a class="chip" slot="bar" href="#towns" aria-label={`Your town: ${name}. Change it`}>{name}<Icon name="down" /></a>
   <Fragment slot="sky">
     <p class="when" id="when">{long(today)}</p>
     <div class="say" id="answer" tabindex="-1" data-built={today} set:html={linesHtml(data, now)} />
@@ -79,13 +80,7 @@ const goHome = `try { const at = ${JSON.stringify(others)}[localStorage.getItem(
     <div id="stale" set:html={staleHtml(data, now)} />
     <div class="under">
       <details class="sources" id="sources" set:html={sourcesHtml(data, now)} />
-      <details class="where" id="where" data-town={town}>
-        <summary>This is for {name}. <span class="textlink">Live somewhere else?</span></summary>
-        <ul>
-          {townIds.filter((id) => id !== town).map((id) => <li><a href={to(pathOf(id))} data-town={id}><b>{towns[id].name}</b> <span>{notes[id]}</span></a></li>)}
-        </ul>
-        <p>Some homes with a Danville address are on county land. <a href={to('/who/')}>See who serves those</a></p>
-      </details>
+      <p id="elsewhere" data-town={town}>This is for {name}. <a class="textlink" href="#towns">Live somewhere else?</a></p>
     </div>
   </Fragment>
 
@@ -105,6 +100,7 @@ const goHome = `try { const at = ${JSON.stringify(others)}[localStorage.getItem(
   <section class="band" id="two-weeks">
     <div class="wrap">
       <h2>The next two weeks</h2>
+      <p class="sr" role="status" id="picked"></p>
       <div id="weeks" set:html={weeksHtml(data, now)} />
       <h3 class="then">After that</h3>
       <ul class="dates" id="later" set:html={laterHtml(data, now)} />
@@ -129,33 +125,26 @@ const goHome = `try { const at = ${JSON.stringify(others)}[localStorage.getItem(
       </div>
     </div>
   </section>
+
+  <dialog class="places" id="towns" aria-labelledby="towns-title">
+    <div class="inner">
+      <div class="bar">
+        <h2 id="towns-title">Where’s home?</h2>
+        <a class="close" href="#answer" aria-label="Close"><Icon name="x" /></a>
+      </div>
+      <ul>
+        {townIds.map((id) => (
+          <li>
+            <a href={to(`/${id}/`)} data-town={id} aria-current={id === town ? 'true' : undefined}><span>{towns[id].name}<small>{notes[id]}</small></span>{id === town && <Icon name="check" />}</a>
+          </li>
+        ))}
+      </ul>
+      <p class="small soft">Some homes with a Danville address are on county land. <a href={to('/who/')}>See who serves those</a></p>
+    </div>
+  </dialog>
   <script is:inline type="application/json" id="front-data" set:html={json} />
 </Page>
 
-<style is:global>
-  .where {
-    max-width: 34rem;
-  }
-  .where summary {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 0.35em;
-    min-height: var(--touch);
-    cursor: pointer;
-    list-style: none;
-  }
-  .where summary::-webkit-details-marker {
-    display: none;
-  }
-  .where li a {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 0.6em;
-    min-height: var(--touch);
-  }
-</style>
 <script>
   import './live.ts';
 </script>
