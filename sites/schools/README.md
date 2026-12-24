@@ -9,6 +9,8 @@ calendar and bell schedule pages of the district's 36 schools. This is a list of
 | [documents.csv](documents.csv) | 458 documents linked from the pages families use and the site menu |
 | [calendar.yaml](calendar.yaml) | The district's days off, short days and finals, 2026-27 and 2027-28. Typed by hand, and tested against its PDFs |
 | [top-tasks.md](top-tasks.md) | The 20 things families need most, and what gets in the way today |
+| [content/](content/) | Each school's office, how to report an absence, and bell times where its own page gives them. Every fact has its source and the day we read it |
+| [schools.yaml](schools.yaml) | The 36 schools, each one's bell schedule file and calendar page, and what we could not find |
 | [schools.csv](schools.csv) | Each school's bell schedule, calendar page, and any minimum days its pages state |
 
 ## What we learned
@@ -47,8 +49,19 @@ calendar and bell schedule pages of the district's 36 schools. This is a list of
   YouTube and Non-Discrimination Policy links open "not found" pages. The
   [board page](https://www.srvusd.net/About-Us/Board-of-Education/General-Information/index.html) links
   its president's name to another trustee's profile. The "Board Members" address forwards to the home page.
-- **Schools report absences differently.** Of the home pages where we could see it, some use a web page,
-  some a phone number or email, and some a PDF.
+- **Schools report absences differently.** Read December 24, 2026. 32 of the 36 give a phone number and
+  Coyote Creek takes email only. Eight also take reports in the parent portal. California, Dougherty Valley,
+  Monte Vista and San Ramon Valley high schools split families by last name. Creekside, Greenbrook
+  and Tassajara Hills keep theirs in a Google document or behind a button, so we can't say.
+- **Nine schools give a way to report, but not what to say,** on the pages we could read: Bella Vista, Montair,
+  Vista Grande, Iron Horse, Pine Valley, Dougherty Valley, Monte Vista, Del Amigo and Venture.
+- **Three schools' own pages disagree about office hours.** John Baldwin says 8 a.m. and 7:30 a.m. Monte Vista
+  says 7 a.m. and 7:30 a.m. Dougherty Valley says 7:30 a.m. to 4 p.m. and, on its contact page,
+  7:45 a.m. to 4:15 p.m.
+- **California High gives two ways to call.** Its handbook has one number for every absence, and its attendance page
+  a line for each group of last names.
+- **Two schools' home pages give the office's number for attendance.** Del Amigo's contact page and an old
+  Venture file each give a line of their own.
 - **The site menu offers older course catalogs.** It links the
   [2024-25 high school](https://docs.google.com/document/d/1uoYps1Jwy0_AXxdBxwoMddJcRKpUn5MOouv4TAnuIuo/edit) and
   [2025-26 middle school](https://docs.google.com/document/d/18Uh-dBOyAjJSXWIlrmncgxCzpnv3PCXSRPq8scvHOJI/edit)
