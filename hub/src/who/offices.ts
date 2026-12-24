@@ -31,6 +31,8 @@ export interface Office {
   note?: string;
   /** What to do before or while you call. It has a source, so it is a fact, not a note. */
   steps?: string;
+  /** Said instead of `steps` until the first of `closed` is over. */
+  meanwhile?: string;
   /** What we couldn't confirm. */
   unsure?: string;
   /** For the search: other names for what they do, worth as much as `need`. */
@@ -114,7 +116,7 @@ export const offices: readonly Office[] = [
   { area: 'School and library', tile: 'book', need: 'Dougherty Station Library', who: 'Contra Costa County Library', phone: 'dougherty-library-phone', where: 'dougherty-library-place', closed: LIBRARY_CLOSED, towns: ['san-ramon'], also: BOOKS },
 
   { area: 'Around town', tile: 'cone', need: 'Pothole or broken streetlight', who: 'Town of Danville, Maintenance', phone: 'danville-streets-phone', closed: ['danville-closed'], holidays: 'danville', towns: ['danville'], also: STREETS },
-  { area: 'Around town', tile: 'cone', need: 'Pothole, broken light or graffiti', who: 'City of San Ramon, Public Works', phone: 'san-ramon-streets-phone', closed: ['san-ramon-closed'], holidays: 'san-ramon', towns: ['san-ramon'], also: STREETS },
+  { area: 'Around town', tile: 'cone', need: 'Pothole, broken light or graffiti', who: 'City of San Ramon, Public Works', phone: 'san-ramon-streets-phone', steps: 'san-ramon-streets-after-hours', meanwhile: 'san-ramon-streets-closing', closed: ['san-ramon-closed'], holidays: 'san-ramon', towns: ['san-ramon'], also: STREETS },
   { area: 'Around town', tile: 'cone', need: 'Pothole on a county road', who: 'Contra Costa County, Public Works', phone: 'county-roads-phone', holidays: 'unlisted', towns: COUNTY, also: STREETS },
   { area: 'Around town', tile: 'paw', need: 'Lost or stray animal', who: 'County Animal Services', link: 'What to do', source: 'county-animals', covers: 'animals-covers', also: 'dog cat pet found injured deer bird raccoon dead coyote shelter abuse cruelty perro gato' },
   { area: 'Around town', tile: 'bug', need: 'Mosquitoes, rats and ticks', who: 'Mosquito and Vector Control', phone: 'mosquito-phone', note: 'No extra charge for people who live in the county.', also: 'mouse mice rodent pest bug insect ratas ratones mosquitos' },

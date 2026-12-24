@@ -168,6 +168,18 @@ san-ramon-streets-phone:
   phone: "925-973-2800"
   source: san-ramon-streets
   checked: 2026-12-23
+san-ramon-streets-after-hours:
+  kind: rule
+  text: "After hours, for a blocked storm drain, a fallen tree or flooding, call dispatch: (925) 973-2779."
+  source: san-ramon-closing
+  section: "Storm-Related Maintenance Needs"
+  checked: 2026-12-24
+san-ramon-streets-closing:
+  kind: rule
+  text: "While they’re closed, call dispatch for anything that can’t wait: (925) 973-2779."
+  source: san-ramon-closing
+  section: "City of San Ramon Holiday Office Closures"
+  checked: 2026-12-24
 county-permit-phone:
   kind: phone
   phone: "925-655-2700"
