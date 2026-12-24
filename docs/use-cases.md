@@ -91,9 +91,13 @@ line), other agencies', and the HOA's. A yes from one is not a yes from another.
   [$5.17 per square foot](https://www.srvusd.net/Departments/Facilities/Development-Impact-Fees/index.html),
   by check or cash, by appointment, before the building permit is issued. The town, city or county first fills in its part
   of a certificate. (Checked 2026-12-23.)
-- **Not stated on the pages we read:** who usually applies, how long review takes, and the fee for
-  your project. Those are the questions people ask first.
-- **Other agencies do say how long.** Central San (sewer)
+- **The town does say how long and how much,** but not where people look first. Its
+  [status page](https://www.danville.ca.gov/1128/Permitting-Process-Status-Explained) aims for a first look in
+  3 business days, then a review of up to 5 or 10 working days. Its
+  [fee schedule](https://www.danville.ca.gov/DocumentCenter/View/836/Master-Fee-Schedule-PDF) has set prices for many
+  home projects, such as $797 for a kitchen with no structural work. Smaller fees come on top. (Checked 2026-12-23.)
+- **Not stated on the pages we read:** who usually applies, and if a set price includes the review of plans.
+- **Other agencies also say how long.** Central San (sewer)
   [says](https://www.centralsan.org/permit-information) at least 10 to 25 business days, on paper plans
   only. The fire district [says](https://firedepartment.org/business/submit-plans) about three weeks on average.
 
@@ -117,8 +121,8 @@ their sites.
 
 **Start with one project,** a kitchen or bathroom. Then a deck or patio cover, an addition, a
 second home on the lot (ADU), and exterior changes such as windows, roof, paint and solar, which
-are where HOA rules matter most. **Still open:** the town's own review times, from the town or from residents
-who went through it; whether the town asks for HOA approval before it issues a permit.
+are where HOA rules matter most. **Still open:** how long reviews really take, from residents
+who went through one; whether the town asks for HOA approval before it issues a permit.
 
 ## Later: host a gathering at home
 
