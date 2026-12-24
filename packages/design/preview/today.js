@@ -39,9 +39,10 @@ export function schoolOn(day, level = "tk8") {
   if ([0, 6].includes(weekday(day))) return { state: "weekend" };
   const off = inside(OFF, day);
   if (off) return { state: "off", from: off[0], to: off[1], why: off[2] };
+  const finals = level === "high" && !!inside(FINALS, day);
   const half = inside(SHORT.filter((s) => s[3] === "all" || s[3] === level), day);
-  if (half) return { state: "short", from: half[0], to: half[1], why: half[2] };
-  return { state: "on", finals: level === "high" && !!inside(FINALS, day) };
+  if (half) return { state: "short", from: half[0], to: half[1], why: half[2], finals };
+  return { state: "on", finals };
 }
 export const isSchool = (day, level) => ["on", "short"].includes(schoolOn(day, level).state);
 
