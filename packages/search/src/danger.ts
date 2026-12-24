@@ -69,7 +69,7 @@ export const dangers: Record<Danger, readonly string[]> = {
   ],
   gas: ['(gass?|propane) (leak|leek|smell|odou?r)\\w*', 'gas emergency', 'gas (main|line|pipe) (\\w+ )?(hit|cut|broke|broken|burst|rupture\\w*|leak\\w*)', 'leak\\w*( \\w+)? (gas|propane)', '(smell|stink)\\w*\\b.*\\b(gass?|propane)', '(gass?|propane)\\b.*\\b(smell|leak)\\w*', 'hiss\\w*\\b.*\\b(gas|meter|pipe)', '(gas|stove|burner|oven) (was |is )?(left )?on (gas|all (day|night))', 'left (the |my )?(gas|stove|burner|oven) on', 'rotten eggs?', '(huele|olor|fuga) (mucho )?(a |de )?gas', 'huevos? podridos?'],
   co: ['monoxide', 'co ?2? (alarm|detector|poison\\w*)', 'dioxide (alarm|detector)',
-    '(everyone|everybody|we|weve|all of us) (\\w+ ){0,5}(is|are|has|have|feels?|got) (\\w+ ){0,2}(dizzy|headaches?)', 'todos\\b.*\\b(mareo|maread[oa]s|dolor(es)? de cabeza)'],
+    '(everyone|everybody|we|weve|all of us) (\\w+ ){0,5}((is|are|feels?) (\\w+ ){0,2}dizzy|(has|have|got) (\\w+ ){0,2}headaches?)', 'todos\\b.*\\b(mareo|maread[oa]s|dolor(es)? de cabeza)'],
   line: [
     '(tree|branch|limb|car|truck)\\b.*\\b(power|electric\\w*|utility) ?(line|wire|pole|cable)s?',
     '(tree|branch|limb|kite)\\b.*\\b(on|in|hit|touching)\\b.*\\bwires?',
@@ -109,7 +109,7 @@ export const dangers: Record<Danger, readonly string[]> = {
     'heat exhaustion', 'hypothermia', 'low blood sugar', 'water (just )?broke', 'in labor', 'contractions',
     'giving birth', 'no respira', 'infarto', 'herid[oa]s?',
     'no (puede|puedo|esta|estaba) (respirar|respirando)', '(se|me) (esta |estoy )?ahog(a|o|ando)', 'se atraganto', '(dolor|duele)\\b.*\\bpecho',
-    'ataque (al corazon|cardiaco)', 'derrame cerebral', 'se desmayo', 'inconsciente', 'no (se |me )?(despierta|reacciona|responde)',
+    'ataque (al corazon|cardiaco)', 'derrame cerebral', 'se desmayo', 'inconsciente', 'no (se |me )?(despierta|reacciona|responde|mueve)', `${CHILD_ES} no habla$`,
     'mucha sangre', '(de)?sangrando', 'me cai', '(se|me|nos) cayo', '(quebr|romp|fractur)(e|o|io) (el|la|un|una) (brazo|pierna|mano|pie|cadera|hueso)',
     'muriendo', 'me muero$', 'mordio (un|una)', 'mucha fiebre', '(esta|se puso|poniendo) (morad|azul)\\w*', 'rompio la fuente',
     `(i|${SOMEONE}) (\\w+ ){0,2}(fell|fallen)`, 'fell (off|from|down) (a|the|my) \\w+',
@@ -168,9 +168,10 @@ export const everyday: readonly string[] = [
   '(swim|swimming|back|golf|brush) strokes?', 'strokes? (class|lesson|technique)\\w*',
   '(smoke|co|carbon monoxide) (detector|alarm)s? (batter|install|replac|requir|rule|law|permit)\\w*',
   '(install|replace|buy|new) (an? |my |the )?(smoke|co|carbon monoxide) (detector|alarm)s?', 'no smoking',
-  'smoking (ban|rule|law|area|section)s?', // Things that break, fall or get lost. Anything else that falls may be a person.
-  `se (me |nos )?cayo (el|la|mi) (${THING_ES})`, `(perdio|desaparecio|encuentro a) mi (${THING_ES}|perr[oa]|gat[oa]|mascota)`, `no (reacciona|responde) (el|la|mi) (${THING_ES})`,
-  `(${THING_ES}) no (reacciona|responde)`, 'arbol se esta muriendo',
+  'smoking (ban|rule|law|area|section)s?',
+  // Things that break, fall or get lost, and only when nothing else is typed: hot water that fell on someone is a danger.
+  `^se (me |nos )?cayo (el|la|mi) (${THING_ES})$`, `^(se |no )?(perdio|desaparecio|encuentro a) mi (${THING_ES}|perr[oa]|gat[oa]|mascota)$`, `^no (reacciona|responde) (el|la|mi) (${THING_ES})$`,
+  `^(el |la |mi )?(${THING_ES}) no (reacciona|responde)$`, '^(el |mi )?arbol se esta muriendo$',
   'seguro (de|contra) (incendio|inundacion)(e?s)?', 'pistola de agua',
 ];
 
