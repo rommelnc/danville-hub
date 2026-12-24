@@ -53,8 +53,9 @@ describe('what to do when a kid is sick', () => {
     expect(page('windemere-ranch-middle').rules).toEqual([
       "If you don't give a reason, the absence counts as unexcused.",
       'Tell the school within 48 hours, or the absence is changed to a "cut."',
-      "Another of the school's pages says within two school days of your kid's return.",
     ]);
+    expect(page('windemere-ranch-middle').otherRule).toBe("Another of the school's pages says within two school days of your kid's return.");
+    expect(schools.filter((school) => oneSchool(school).otherRule).map(({ id }) => id)).toEqual(['windemere-ranch-middle']);
   });
 
   // Each list was read on the schools' own pages. One that is missing here would look like a school without the rule.

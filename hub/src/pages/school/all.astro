@@ -29,7 +29,7 @@ const groups = [
     <div class="say" id="answer" tabindex="-1"><h1><b>Find your school.</b></h1> <p>All {schools.length} public schools in the valley.</p></div>
     <label class="field" id="find">
       <Icon name="search" /><span class="sr">Type your school’s name or its town</span>
-      <input type="search" id="name" placeholder="Type its name or town" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+      <input type="search" id="name" placeholder="Name or town" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
     </label>
     <nav class="jumps" aria-label="On this page">{groups.map(({ id, link }) => <a href={`#${id}`}>{link}</a>)}</nav>
   </Fragment>
@@ -51,7 +51,7 @@ const groups = [
             <ul class="list two">
               {schools.map(({ id, name, town }) => (
                 <li data-name={name} data-town={town}>
-                  <a class="row" href={to(`/school/${id}/`)}><span class="need">{name.replace(/ (Elementary|Middle)$/, '')}</span><span class="to">{town}</span><span class="act">Open<Icon name="go" /></span></a>
+                  <a class="row" href={to(`/school/${id}/`)}><h3 class="need">{name.replace(/ (Elementary|Middle)$/, '')}</h3><span class="to">{town}</span><span class="act">Open<Icon name="go" /></span></a>
                 </li>
               ))}
             </ul>
@@ -109,25 +109,10 @@ const groups = [
   });
 </script>
 <style is:global>
-  /* While someone types on a phone, the keyboard takes half the screen. The schools have to show in the other half. */
-  @media (max-width: 50em), (max-height: 30em) {
-    .scene .view {
-      display: none;
-    }
-    .hello .field {
-      margin-top: 12px;
-    }
-    .scene + .band {
-      padding-top: 20px;
-    }
-  }
   @media (scripting: none) {
     #find {
       display: none;
     }
-  }
-  #find {
-    scroll-margin-top: -16px; /* the page keeps 24px free above: this leaves 8, and no cut line of the title */
   }
   /* The first group on show starts at the top, whichever it is. */
   .area[data-group]:not(.area[data-group]:not([hidden]) ~ *) {
@@ -135,9 +120,6 @@ const groups = [
   }
   #more .soft {
     margin-bottom: 32px;
-  }
-  #find input {
-    scroll-margin-top: -14px; /* or typing moves the page back down */
   }
   #none {
     max-width: 560px;

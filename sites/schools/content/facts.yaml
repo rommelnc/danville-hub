@@ -558,6 +558,7 @@ montevideo-elementary-absence-clear:
   kind: rule
   text: "Tell the school within two days, or the absence becomes a \"cut.\""
   source: montevideo-elementary-absences
+  section: "Attendance Information"
   checked: 2026-12-24
 
 # Neil Armstrong Elementary

@@ -19,7 +19,7 @@ const link = { ...everyPlace, short: some.optional(), url: z.url({ protocol: /^h
 const place = z.union([
   z.strictObject({ ...everyPlace, page: z.templateLiteral(['/', z.string(), '/']) }),
   z.strictObject(link),
-  z.strictObject({ ...link, short: some, more: z.array(z.union([words, z.strictObject({ say: words, ...dates })])).min(1), act: words }),
+  z.strictObject({ ...link, short: some, more: z.array(z.union([words, z.strictObject({ say: words, ...dates })])).min(1), act: words, danger: z.literal(true).optional() }),
   z.strictObject({ ...everyPlace, where: words, tile: words, phone: words, doubt: words.optional() }),
 ]);
 const group = z.strictObject({ id: words, title: words, tile: words, places: z.array(place).min(1) });
@@ -46,6 +46,8 @@ export interface Place {
   url?: string;
   /** What the button inside says. */
   act?: string;
+  /** Someone could be in danger: "Call 911" goes beside the button. */
+  danger: boolean;
 }
 
 /** One need, and the office to call. */
@@ -131,10 +133,10 @@ export function loadPlaces(folder = fileURLToPath(new URL('..', import.meta.url)
         // One line under the name, unless its words change with the date.
         const line = [row.where, row.say && say(row.say), row.tip].filter((part) => typeof part === 'string');
         const about = Array.isArray(row.where) ? all(row.where) : line.length > 0 ? [{ text: sentences(line) }] : [];
-        if ('page' in row) return [{ need, short: [], about, more: [], page: row.page }];
+        if ('page' in row) return [{ need, short: [], about, more: [], page: row.page, danger: false }];
         source(row.source);
         const more = 'more' in row ? row.more.map((part) => one(typeof part === 'string' ? { say: part } : part)) : [];
-        return [{ need, short: all(row.short), about, more, url: row.url, act: 'act' in row ? row.act : undefined }];
+        return [{ need, short: all(row.short), about, more, url: row.url, act: 'act' in row ? row.act : undefined, danger: 'danger' in row && row.danger === true }];
       }),
     }));
   return { groups, sources: [...used].map((name) => sources.get(name)!), checked: checks.sort()[0]! };

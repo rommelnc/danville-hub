@@ -16,7 +16,8 @@ const hub = loadContent(import.meta.env.HUB_CONTENT);
 const crisisPhone = factText(find(hub.facts, 'crisis-phone'));
 const crisis = factText(find(hub.facts, 'crisis-steps'));
 const crisisPage = find(hub.sources, find(hub.facts, 'crisis-phone').source);
-const curly = (text: string) => text.replaceAll("'", '’').replace(/"([^"]*)"/g, '“$1”').replace(/(\d{4})-(\d\d)\b/g, '$1–\u2060$2');
+const MONTHS = /\b(January|February|March|April|May|June|July|August|September|October|November|December) (?=\d)/g; // a date stays on one line
+const curly = (text: string) => text.replaceAll("'", '’').replace(/"([^"]*)"/g, '“$1”').replace(/(\d{4})-(\d\d)\b/g, '$1–\u2060$2').replace(MONTHS, '$1\u00a0');
 const slug = (need: string) => need.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // The next build drops words whose last day has passed. Until then, the browser does it, and shows the ones whose first day has come.
@@ -68,10 +69,10 @@ const columns = [groups.slice(0, 2), groups.slice(2)];
               </ul>
             )}
             <ul class="list answers">
-              {places.map(({ need, short: answer, about, more, page, url, act }) => {
+              {places.map(({ need, short: answer, about, more, page, url, act, danger }) => {
                 const line = (
                   <>
-                    <span class="need">{curly(need)}{now(about).map(({ text, dates }) => <small {...dates}>{text}</small>)}</span>
+                    <h3 class="need">{curly(need)}{now(about).map(({ text, dates }) => <small {...dates}>{text}</small>)}</h3>
                     {now(answer).map(({ text, dates }) => <span class={/^\$/.test(text) ? 'sum' : 'fact'} {...dates}>{text}</span>)}
                   </>
                 );
@@ -82,7 +83,7 @@ const columns = [groups.slice(0, 2), groups.slice(2)];
                         <summary class="row">{line}<Icon name="down" /></summary>
                         <div class="more">
                           {now(more).map(({ text, dates }) => <p {...dates}><b>{lead(text)[0]}</b>{lead(text)[1]}</p>)}
-                          <p class="do"><a class="btn" href={url}>{act}<Icon name="out" /></a></p>
+                          <p class="do"><a class="btn" href={url}>{act}<Icon name="out" /></a>{danger && <a class="btn quiet" href="tel:911"><Icon name="phone" />Call 911</a>}</p>
                         </div>
                       </details>
                     ) : (
@@ -147,8 +148,5 @@ const columns = [groups.slice(0, 2), groups.slice(2)];
     display: flex;
     flex-wrap: wrap;
     gap: 0 24px;
-  }
-  .areas .calls {
-    grid-template-columns: minmax(0, 1fr);
   }
 </style>

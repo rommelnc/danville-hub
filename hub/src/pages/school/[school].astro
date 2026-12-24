@@ -34,11 +34,14 @@ const all: Pick<Source, 'title' | 'publisher' | 'url'>[] = [
 ];
 
 const fullName = level === 'independent-study' ? name : `${name} School`;
+const [user, host] = page.email?.split('@') ?? [];
 const PORTAL = 'https://srvusd.infinitecampus.org/campus/portal/parents/sanRamon.jsp';
 const mainPhone = way === 'office' ? office.phone : page.phone;
 const phoneSecond = way === 'portal' || way === 'email';
 const officeHours = office.hours.replace('Weekdays', 'weekdays');
 const clock = (text: string) => text.replaceAll("'", '’').replace(/"([^"]*)"/g, '“$1”');
+/** The time limit, for bold. */
+const LIMIT = /(within (?:48 hours|two (?:school )?days))/;
 const cap = (time: string) => time.replace('noon', 'Noon');
 const look = [
   ['Grades and schedules', 'Infinite Campus', PORTAL, 'Sign in'],
@@ -166,11 +169,12 @@ const look = [
             </div>
           )
         }
-        {page.rules.length > 0 && <p>{clock(page.rules.join(' '))}</p>}
+        {page.rules.length > 0 && <p>{clock(page.rules.join(' ')).split(LIMIT).map((part, i) => (i % 2 ? <b>{part}</b> : part))}</p>}
+        {page.otherRule && <p class="maybe small"><Icon name="ask" /><span>{clock(page.otherRule)}</span></p>}
         {way === 'portal' && <p>The school prefers the <a href={PORTAL}>parent portal</a>. You can also call.</p>}
         {page.notes.map((note) => <p>{clock(note)}</p>)}
-        {page.email && way !== 'email' && <p>Rather write? Email the same things to <a href={`mailto:${page.email}`}>{page.email}</a>.</p>}
-        {page.email && way === 'email' && <p>The address is <a href={`mailto:${page.email}`}>{page.email}</a>.</p>}
+        {page.email && way !== 'email' && <p>Rather write? Email the same things to <a href={`mailto:${page.email}`}>{user}@<wbr />{host}</a>.</p>}
+        {page.email && way === 'email' && <p>The address is <a href={`mailto:${page.email}`}>{user}@<wbr />{host}</a>.</p>}
         {page.portal && way === 'call' && <p>You can also report it in the <a href={PORTAL}>Infinite Campus parent portal</a>.</p>}
         {page.also && <p>{clock(page.also.text)} <a href={sources.get(page.also.source)!.url}>{page.also.link}</a>.</p>}
         <dl class="hours">
@@ -250,7 +254,7 @@ const look = [
         }
         <p class="do"><a class="btn quiet" href={bellFile}>Open the bell schedule (PDF)</a></p>
         {bellsNote && <div class="unknown"><Icon name="ask" /><p>{clock(bellsNote)} The office: <a class="num" href={dial(office.phone)}>{phoneText(office.phone)}</a>.</p></div>}
-        <p class="small soft">Which days are short? <a href={to('/school/#dates')}>See the school year</a>.</p>
+        <p class="small soft no-print">Which days are short? <a href={to('/school/#dates')}>See the school year</a>.</p>
         {
           sourcesOf(school, sources, 'bell').length > 0 && (
             <p class="receipt">
@@ -263,7 +267,7 @@ const look = [
     </div>
   </section>
 
-  <section class="band">
+  <section class="band no-print">
     <div class="wrap split">
       <div>
         <h2>Where do I look for…</h2>
@@ -272,17 +276,17 @@ const look = [
       <div>
         <ul class="list">
           <li>
-            <a class="row" href={to('/school/')}><span class="need">Days off</span><span class="to">This site</span><span class="act">Open<Icon name="go" /></span></a>
+            <a class="row" href={to('/school/')}><h3 class="need">Days off</h3><span class="to">This site</span><span class="act">Open<Icon name="go" /></span></a>
           </li>
           {
             look.map(([need, where, url, act]) => (
               <li>
-                <a class="row" href={url}><span class="need">{need}</span><span class="to">{where}</span><span class="act">{act}<Icon name="out" /></span></a>
+                <a class="row" href={url}><h3 class="need">{need}</h3><span class="to">{where}</span><span class="act">{act}<Icon name="out" /></span></a>
               </li>
             ))
           }
           <li>
-            <a class="row" href={to('/school/find/')}><span class="need">Buses, child care, forms and help</span><span class="to">This site</span><span class="act">Open<Icon name="go" /></span></a>
+            <a class="row" href={to('/school/find/')}><h3 class="need">Buses, child care, forms and help</h3><span class="to">This site</span><span class="act">Open<Icon name="go" /></span></a>
           </li>
         </ul>
         <p class="soft from">This page is new. Something wrong or missing? <a href="https://github.com/rommelnc/danville-hub/issues/new/choose">Tell us</a> on GitHub, which needs a free account.</p>
