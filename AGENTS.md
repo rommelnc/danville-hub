@@ -36,7 +36,7 @@ Needs the Node version in `.nvmrc`. First time: `npm ci`, then `npx playwright i
 | `npm test` | Tests. One file: `npm test -- links` |
 | `npm run build` | Builds the hub into `hub/dist` |
 | `npm run check:links` | Links between our own pages. Needs a build |
-| `npm run check:accessibility` | Every page in a browser, light and dark, on a narrow phone. Needs a build |
+| `npm run check:accessibility` | Every page in a browser, light and dark, on a phone and a wide screen. Needs a build |
 
 **Where things are:** `hub/` is the site, `packages/site-checks/` the link and accessibility checks.
 **Styling is a placeholder** until the shared design ([#9](https://github.com/rommelnc/danville-hub/issues/9)) is ready.

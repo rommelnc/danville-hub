@@ -1,7 +1,7 @@
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { parse, type HTMLElement } from 'node-html-parser';
-import { listPages, pagePath, type Problem } from './pages.ts';
+import type { HTMLElement } from 'node-html-parser';
+import { listPages, pagePath, readPage, type Problem } from './pages.ts';
 
 export interface LinkOptions {
   /** Where the site is published, with a slash at both ends: "/danville-hub/". */
@@ -10,17 +10,18 @@ export interface LinkOptions {
   origin: string;
 }
 
-const ALLOWED_OUTSIDE = new Set(['http:', 'https:', 'mailto:', 'tel:']);
+const ALLOWED_OUTSIDE = new Set(['http:', 'https:', 'mailto:', 'tel:', 'sms:', 'webcal:']);
 
 /**
- * Finds links, images, scripts and styles that point to a file or a section the built site doesn't
- * have. Other websites are not contacted: they can be down or refuse robots, and that must not
+ * Finds links, images, scripts and styles in the pages that point to a file or a section the built
+ * site doesn't have. Files that only a stylesheet or script asks for are caught by the accessibility
+ * check, which loads each page in a browser. Other websites are not contacted: they can be down or refuse robots, and that must not
  * block an unrelated change.
  */
 export function checkLinks(dir: string, { base, origin }: LinkOptions): Problem[] {
   const files = listPages(dir);
   const documents = new Map<string, HTMLElement>(
-    files.map((file) => [join(dir, file), parse(readFileSync(join(dir, file), 'utf8'))]),
+    files.map((file) => [join(dir, file), readPage(dir, file)]),
   );
   const problems: Problem[] = [];
 
@@ -54,9 +55,9 @@ export function checkLinks(dir: string, { base, origin }: LinkOptions): Problem[
         report(`"${link}" goes to a page or file that doesn't exist`);
         continue;
       }
-      const section = decode(url.hash.slice(1));
+      const section = decode(url.hash.slice(1).split(':~:')[0]!);
       const targetDocument = documents.get(target);
-      if (section && targetDocument && !hasId(targetDocument, section)) {
+      if (section && section !== 'top' && targetDocument && !hasId(targetDocument, section)) {
         report(`"${link}" goes to a section that doesn't exist`);
       }
     }
@@ -66,14 +67,19 @@ export function checkLinks(dir: string, { base, origin }: LinkOptions): Problem[
 
 function linksIn(document: HTMLElement): string[] {
   const links: string[] = [];
-  for (const element of document.querySelectorAll('[href], [src], [srcset], [poster]')) {
-    for (const name of ['href', 'src', 'poster']) {
+  for (const element of document.querySelectorAll('[href], [src], [srcset], [poster], object[data]')) {
+    for (const name of ['href', 'src', 'poster', 'data']) {
       const value = element.getAttribute(name);
       if (value !== undefined) links.push(value);
     }
-    for (const candidate of element.getAttribute('srcset')?.split(/,\s+/) ?? []) {
-      links.push(candidate.trim().split(/\s+/)[0] ?? '');
+    // "small.png 1x,large.png 2x". An address can hold a comma, but can't start or end with one.
+    const images = element.getAttribute('srcset') ?? '';
+    for (const [, image] of images.matchAll(/([^\s,](?:\S*[^\s,])?)(?:\s+[^,]+)?\s*(?:,|$)/g)) {
+      links.push(image!);
     }
+  }
+  for (const meta of document.querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]')) {
+    links.push(meta.getAttribute('content') ?? '');
   }
   return links;
 }

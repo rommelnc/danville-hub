@@ -11,7 +11,8 @@ test('accepts links that work', () => {
     <a href="https://example.org/hub/permits/">Full address</a>
     <a href="https://www.danville.ca.gov/">Town</a> <a href="mailto:a@example.org">Write</a>
     <img src="/hub/a%20b.svg" alt="" srcset="/hub/a%20b.svg 1x, /hub/a%20b.svg 2x">
-    <p id="top">Text</p>`;
+    <a href="permits/#:~:text=Fees">Passage</a> <a href="#in-pre">Example</a> <pre id="in-pre">Text</pre>
+    <a href="webcal://example.org/dates.ics">Subscribe</a> <a href="sms:911">Text</a>`;
   expect(
     check({
       'index.html': html(body),
@@ -26,6 +27,11 @@ test.each([
   ['a missing full address to ourselves', '<a href="https://example.org/hub/no/">x</a>', /doesn't exist/],
   ['a missing image', '<img src="/hub/no.png" alt="">', /doesn't exist/],
   ['a missing larger image', '<img srcset="/hub/no.png 2x" alt="">', /doesn't exist/],
+  ['a missing larger image, written without spaces', '<img srcset="/hub/a.svg 1x,/hub/no.png 2x" alt="">', /no.png/],
+  ['a missing link in a code block', '<pre><a href="/hub/no/">x</a></pre>', /doesn't exist/],
+  ['a missing link shown without scripts', '<noscript><a href="/hub/no/">x</a></noscript>', /doesn't exist/],
+  ['a missing embedded file', '<object data="/hub/no.pdf"></object>', /doesn't exist/],
+  ['a missing preview image', '<meta property="og:image" content="https://example.org/hub/no.png">', /doesn't exist/],
   ['a missing section', '<a href="#nowhere">x</a>', /section/],
   ['a folder without its last slash', '<a href="/hub/permits">x</a>', /doesn't exist/],
   ['a link that forgets the base', '<a href="/permits/">x</a>', /leaves the site/],
@@ -33,7 +39,7 @@ test.each([
   ['a script address', '<a href="javascript:void(0)">x</a>', /javascript:/],
   ['a malformed address', '<a href="https://">x</a>', /not a valid/],
 ])('reports %s', (_name, body, message) => {
-  const found = check({ 'index.html': html(body), 'permits/index.html': html('') });
+  const found = check({ 'index.html': html(body), 'permits/index.html': html(''), 'a.svg': '<svg/>' });
   expect(found).toHaveLength(1);
   expect(found[0]).toMatch(message);
 });
