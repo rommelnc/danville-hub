@@ -1,68 +1,138 @@
-# Public websites that serve Danville
+# Public websites that serve the San Ramon Valley
 
-**Status:** Draft, first pass. **Checked:** 2026-12-23. **Next:** confirm with residents.
+**Status:** Draft, second pass. **Checked:** 2026-12-23. **Next:** confirm with residents.
 
-One place to see who publishes what. Then a ranked pick of the first sites to modernize.
+Who publishes what for people in Danville, San Ramon, Alamo, Blackhawk and Diablo, how the sites
+connect, and which ones to modernize first. Walnut Creek, Dublin and Pleasanton are covered lightly.
 
-**How to read "Use".** Real visitor numbers are private. *Use* is our estimate, from how many
-households the topic touches and how often. As a check, we looked up the public
-[Tranco popularity list](https://tranco-list.eu/) (lower is busier): school district about 149,000th,
-library 609,000th, Central San 1.1 millionth, fire district 4.2 millionth. The town, the county and
-RecycleSmart have no rank there, which says nothing about their traffic. The district's rank also counts
-staff and students using its other systems.
+**How sure we are.** The town of Danville's permit page, page list and rules file were read directly. Everything
+else came through a search tool, often from a saved copy, so details may have changed. *Use* is our
+estimate, because real visitor numbers are private.
 
-We read the town's Permit Center page and rules file directly. Everything else was read through a
-search tool, often from a saved copy, so details may have changed since.
+## What we learned by looking wider
+
+**Your town doesn't decide who serves you. Your address does.** Four examples:
+
+- **A Danville mailing address may not be in Danville.** The town
+  [lists](https://danville.ca.gov/m/faq?cat=28) Blackhawk, Alamo, Diablo, Bettencourt Ranch, Alamo Creek,
+  Monterosso, Shadow Creek, Bryan Ranch and Whitegate as outside its limits. Building permits there come from the
+  county, and town classes generally cost more.
+- **School follows the address, not the town.** One district covers the whole valley and small parts
+  of Walnut Creek and Pleasanton. Families look up their school in a
+  [separate tool](https://www.schoolsitelocator.com/apps/sanramon/), and growth
+  [can mean a place elsewhere](https://www.srvusd.net/Departments/Facilities/Find-Your-School/index.html).
+- **San Ramon is split.** Water in the Dougherty Valley part comes from a
+  [different agency](https://dsrsd.prod.govaccess.org/about-us/relationships-with-other-agencies) than in
+  the rest of the city, and two agencies run sewers there. The city's
+  [utilities page](https://sanramon.ca.gov/how_do_i_/sign_up/utilities) names both without saying who serves where.
+- **The school district is part of a building permit.** Home additions over 500 square feet
+  [owe it a fee](https://www.srvusd.net/Departments/Facilities/Development-Impact-Fees/index.html) of
+  $5.17 per square foot, by check or cash, in person, by appointment.
+
+So the piece that ties the hub together is **"enter your address, see who serves you"**. None of the
+sites we read does this for all services.
+
+### Who serves you, by where you live
+
+| | Danville (in town) | San Ramon | Alamo, Blackhawk, Diablo |
+|---|---|---|---|
+| **Permits** | [Town](https://www.danville.ca.gov/155/Permit-Center) | [City](https://www.sanramon.ca.gov/our_city/permit_center) | [County](https://www.contracosta.ca.gov/9972/Permit-Portal) |
+| **Schools** | [San Ramon Valley Unified](https://www.srvusd.net/) | Same | Same |
+| **Fire** | [San Ramon Valley Fire](https://www.firedepartment.org/) | Same | Same |
+| **Water** | [EBMUD](http://www.ebmud.com) | EBMUD, or [DSRSD](http://www.dsrsd.com) in Dougherty Valley | EBMUD (to confirm) |
+| **Sewer** | [Central San](https://www.centralsan.org/) | Central San or DSRSD, by area | Central San in Alamo; others to confirm |
+| **Garbage** | [RecycleSmart](https://www.recyclesmart.org) and [Republic](https://www.republicservices.com/municipality/recyclesmart-ca) | [ACI](https://sanramonrecycles.com) | RecycleSmart and Republic |
+| **Library** | [County library](https://ccclib.org/) | Same, two branches | Same |
+| **Classes, resident price** | [Town](https://www.danville.ca.gov/424/Programs-Classes) | [City](https://sanramonrecguide.com) | Neither, with an exception for some Alamo residents at Hap Magee Ranch |
+
+Diablo also has its own small [services district](http://www.diablocsd.org) for security and roads.
+HOA rules come on top of all of this.
 
 ## First three to modernize
 
-They are separate enough for three teams to work in parallel. The first two are close: the town covers
-more topics, and the district has the best evidence of heavy use. If only two teams start, start those.
+| Rank | Site | Why | First slice |
+|---|---|---|---|
+| **1** | [School district](https://www.srvusd.net/), with its 36 school sites | The only everyday site the whole valley shares. 27,986 students. It has the strongest sign of heavy use | One calendar with every school's days, "where do I find…", one page per school |
+| **2** | [Town of Danville](https://www.danville.ca.gov/) | Broadest set of everyday needs for 42,625 people, and the most evidence of age and errors | Permits and home projects |
+| **3** | [City of San Ramon](https://www.sanramon.ca.gov/) | Twice Danville's size, 83,963 people, with the same kinds of topics, so it can reuse Danville's page design | Permits and home projects, then who serves which area |
 
-| Rank | Site | Why | Size | First slice |
-|---|---|---|---|---|
-| **1** | [Town of Danville](https://www.danville.ca.gov/) | Covers the most everyday needs: permits, police, classes, parks, parking, alerts. All 43,401 residents | Large: its [site map](https://www.danville.ca.gov/sitemap) has about 600 links, some repeated | Permits and home projects |
-| **2** | [San Ramon Valley Unified School District](https://www.srvusd.net/) | The most frequent need. 27,986 students, in Danville and neighboring towns | Large: about 300 menu links, plus a site for each school | Calendar, "where do I find…", one page per school |
-| **3** | [Central San](https://www.centralsan.org/), permit pages only | Few people need it, but some home projects can't move without it, and it is hard to follow | Small: a handful of pages and PDF forms | All of the permit pages |
+**How to run them together.** Start 1 and 2 at full speed. On 3, start by listing its content and questions, and design it
+once Danville's permit pages are settled, so two teams don't invent the same thing twice.
 
-**What we saw on each**
+**What changed from the first pass.** The school district moved from second to first. San Ramon replaced the Central San sewer pages, which now
+belong inside the renovation guide, next to the county, fire and school fee steps. The town and
+the district are still close.
 
-1. **Town.**
-   - The [Permit Center page](https://www.danville.ca.gov/155/Permit-Center) gives two sets of hours:
-     Friday closing is noon in one place and 1 p.m. in another. They may mean different services,
-     but the page doesn't explain.
-   - A home project sends you from that page to a permit portal, a zoning map, the municipal code,
-     the sewer district, a construction waste tracker and many PDFs.
-   - The [questions page](https://www.danville.ca.gov/m/faq) has over 200 questions in 19 groups. It
-     is a ready-made list of what people ask.
-2. **School district.**
-   - The [calendar](https://www.srvusd.net/District/Instructional-Calendar/index.html) is only in
-     PDFs, and it sends you to each school's site for extra minimum days.
-   - The [A-Z page](https://www.srvusd.net/A-Z/) has six entries.
-   - [Back to school](https://www.srvusd.net/Students-and-Families/Resources/Back-to-School) sends
-     parents to Infinite Campus, ParentSquare, a volunteer clearance site, Google documents and more.
-   - Grades and messages sit behind a sign-in. We can explain where they are, not show them.
-3. **Central San (sewer).**
-   - Its [permit page](https://www.centralsan.org/permit-information) says plan review takes at
-     least 10 to 25 business days, with no fast track.
-   - Plans must be on paper, dropped off in Martinez or mailed. They can't be emailed.
-   - The town asks for this approval first where it applies, so a homeowner who learns this late
-     loses weeks.
+### What we found on each
 
-**Close calls**
+**School district**
 
-- **RecycleSmart** reaches every home and would be the pick on use alone. It ranked fourth because
-  its site is already organized around "what do I put in which cart".
-- **Fire district** matters a lot in an emergency, but a second version of safety information could do
-  harm if it goes stale. Link to it and don't rebuild it. We could read little of its site.
-- **County** is too big for one project. Take single topics when a use case needs them.
+- **The calendar is only in PDFs.** It marks shared minimum days, and
+  [sends you to each school](https://www.srvusd.net/District/Instructional-Calendar/index.html) for the
+  extra ones.
+- **Schools differ.** We looked at three home pages, one per level. All use the same website system, but
+  [Greenbrook](https://gbes.srvusd.net) puts its bell schedule in a Google Drive file, while
+  [Dougherty Valley High](https://dvhs.srvusd.net) and [Gale Ranch](https://grms.srvusd.net) link to the
+  district. None showed minimum days on the home page.
+- **Parents are sent to many systems:** Infinite Campus, ParentSquare, ClassLink, Peachjar for flyers
+  and Nutrislice for lunch, plus Google files. Grades and most messages need a sign-in. We can explain
+  where they are, not show them.
+- **The [A-Z page](https://www.srvusd.net/A-Z/) has six entries.** The menus have about 300 links.
 
-**What would change this ranking:** real visitor numbers, or talks with 10 to 15 residents that point
-elsewhere.
+**Town of Danville**
+
+- **Much of it is old.** Its own [page list](https://www.danville.ca.gov/sitemap.xml) has 379 pages and
+  177 question entries. 64 of the pages and 96 of the questions show no change since 2020 or earlier. Old
+  doesn't always mean wrong, but each needs a check.
+- **The [permit page](https://www.danville.ca.gov/155/Permit-Center) has 254 links,** 106 of them to
+  documents. One application link is broken: two addresses are stuck together.
+- **It shows two sets of hours** without explaining the difference. Friday ends at noon in one and at
+  1 p.m. in the other.
+- **It doesn't mention HOAs or how long review takes.**
+
+**City of San Ramon**
+
+- **The [permit page](https://www.sanramon.ca.gov/our_city/permit_center) explains the online system,** but not
+  the other agencies you may need or how long review takes.
+- **Another page says to** [contact each agency yourself](https://sanramon.ca.gov/our_city/departments_and_divisions/community_development/development_application_and_building_permit_proces)
+  to find out whether you need its approval.
+- **The menus are deep:** some pages sit five or six levels down.
+
+### Close calls
+
+- **Garbage** touches every home, but the sites are already organized around common questions.
+- **Fire district:** link to it, don't rebuild it. A stale copy of safety information could do harm.
+- **County:** too big for one project. Take single topics, starting with permits for Alamo and
+  Blackhawk.
+- **Walnut Creek** [redesigned its sites](https://patch.com/california/walnutcreek/walnut-creek-reveals-redesigned-city-website)
+  in late 2023 with surveys, workshops and user testing. It is a local example to learn from, and maybe people to talk to.
+
+### The evidence on use
+
+Public [Tranco popularity list](https://tranco-list.eu/), where a lower number is busier. It counts whole domains,
+so the district's number includes staff and students using its other systems.
+
+| Site | Position |
+|---|---|
+| School district | 149,000 |
+| County health | 173,000 |
+| EBMUD (water) | 242,000 |
+| Pleasanton | 448,000 |
+| County library | 609,000 |
+| Walnut Creek | 1,009,000 |
+| Central San | 1,114,000 |
+| Dublin San Ramon Services District | 4,187,000 |
+| Fire district | 4,219,000 |
+
+Danville, San Ramon, Dublin, the county and RecycleSmart have no position there. That says nothing about
+their traffic.
+
+**What would change this ranking:** real visitor numbers, or talks with 10 to 15 residents of both
+Danville and San Ramon.
 
 ## The map
 
-### Town
+### Town of Danville
 
 | Site | What it answers | Use |
 |---|---|---|
@@ -74,6 +144,25 @@ elsewhere.
 | [Danville Pioneer](http://www.danvillepioneer.org/) | Zoning and property information | Low |
 
 Police is run by the town, with officers from the county sheriff.
+
+### City of San Ramon
+
+| Site | What it answers | Use |
+|---|---|---|
+| [City of San Ramon](https://www.sanramon.ca.gov/) | Permits, police, parks, classes, events, meetings | High |
+| Online permit system (linked from the [permit page](https://www.sanramon.ca.gov/our_city/permit_center)) | Apply, estimate fees, book an inspection | Medium |
+| [Class sign-up](https://sanramonrecguide.com) | Classes, camps and swimming | High |
+| [Meeting agendas](https://sanramonca.portal.civicclerk.com) | City Council and commissions | Low |
+
+### Alamo, Blackhawk and Diablo
+
+| Site | What it answers | Use |
+|---|---|---|
+| [County permit portal](https://www.contracosta.ca.gov/9972/Permit-Portal) | Building, planning and health permits | Medium |
+| [Online county permits](https://aca-prod.accela.com/CCC/) | Apply and check status | Medium |
+| [Diablo services district](http://www.diablocsd.org) | Security, roads and lighting in Diablo | Low |
+
+The county supervisor's office is the nearest thing to a city hall here.
 
 ### Schools
 
@@ -87,10 +176,22 @@ Police is run by the town, with officers from the county sheriff.
 | [Council of PTAs](https://www.srvcouncilpta.org/) | Parent groups | Medium |
 | [Education foundation](https://srvef.org/) | Fundraising for schools | Low |
 
-**District schools in Danville**, as [the town lists them](https://danville.ca.gov/405/Schools):
-Green Valley, Greenbrook, John Baldwin, Montair, Sycamore Valley and Vista Grande (elementary);
-Charlotte Wood, Diablo Vista and Los Cerros (middle); Monte Vista, San Ramon Valley and Del Amigo
-(high). **Private:** San Ramon Valley Christian Academy, St. Isidore, Athenian.
+**All 36 school sites** use the same pattern, such as [chs.srvusd.net](https://chs.srvusd.net) for
+California High. The district's home page lists them.
+
+| Level | Schools |
+|---|---|
+| Elementary, Danville | Creekside, Green Valley, Greenbrook, John Baldwin, Montair, Sycamore Valley, Tassajara Hills, Vista Grande |
+| Elementary, San Ramon | Bella Vista, Bollinger Canyon, Country Club, Coyote Creek, Golden View, Hidden Hills, Live Oak, Montevideo, Neil Armstrong, Quail Run, Twin Creeks, Walt Disney |
+| Elementary, Alamo | Alamo, Rancho Romero |
+| Middle | Charlotte Wood, Diablo Vista, Gale Ranch, Iron Horse, Los Cerros, Pine Valley, Stone Valley, Windemere Ranch |
+| High | California, Del Amigo, Dougherty Valley, Monte Vista, San Ramon Valley, Venture (independent study) |
+
+Elementary schools are grouped by [mailing address](https://www.srvusd.net/documents/Our-Schools/School-Site-Locator/Elementary-map.pdf).
+The [town's own list](https://danville.ca.gov/405/Schools) leaves out Creekside and Tassajara Hills, so
+a family reading only that page would miss them.
+
+**Private, listed by the town:** San Ramon Valley Christian Academy, St. Isidore, Athenian.
 
 ### Home services
 
@@ -101,9 +202,11 @@ Charlotte Wood, Diablo Vista and Los Cerros (middle); Monte Vista, San Ramon Val
 | [EBMUD](http://www.ebmud.com) | Water service and bill | High |
 | [PG&E](https://www.pge.com/) | Power delivery and gas, bill, outages | High |
 | [MCE](https://www.mcecleanenergy.org) | Where your electricity comes from. The default here; you can opt out | Low |
-| [Central San](https://www.centralsan.org/) | Sewer permits, plan review, hazardous waste drop-off | Medium |
+| [Central San](https://www.centralsan.org/) | Sewer permits, hazardous waste drop-off, and [plan review](https://www.centralsan.org/permit-information): paper plans, at least 10 to 25 business days | Medium |
+| [Dublin San Ramon Services District](http://www.dsrsd.com) | Water in Dougherty Valley, sewer in part of San Ramon | Medium |
+| [San Ramon Recycles](https://sanramonrecycles.com) (ACI) | Garbage and cleanup days in San Ramon | High |
 
-Garbage is split in two: RecycleSmart explains the carts, Republic Services has your pickup day and
+In Danville and Alamo, garbage is split in two: RecycleSmart explains the carts, Republic Services has your pickup day and
 bill.
 
 ### Safety
@@ -119,7 +222,7 @@ bill.
 |---|---|---|
 | [Contra Costa County](https://www.contracosta.ca.gov/) | Taxes, permits outside town limits, all county departments | Medium |
 | [Property tax](https://ptops.contracosta.ca.gov/) | Look up and pay property tax | Medium |
-| [Library](https://ccclib.org/locations/9) and [its events](https://ccclib.bibliocommons.com/v2/events) | Danville branch, catalog, story times | High |
+| [Library](https://ccclib.org/locations/9) and [its events](https://ccclib.bibliocommons.com/v2/events) | Danville and two San Ramon branches, catalog, story times | High |
 | [Elections](https://www.cocovote.us/) | Register and vote | Medium, by season |
 | [Health](https://cchealth.org/eh/) | Environmental health rules | Low |
 | [Animal Services](https://www.contracosta.ca.gov/7282/Animal-Services) | Animal control, under contract with the town | Low |
@@ -138,11 +241,25 @@ bill.
 | [Chamber of Commerce](https://www.danvilleareachamber.com/) | Local businesses and some events | Medium |
 | [Visit Tri-Valley](https://visittrivalley.com/) | Things to do nearby | Low |
 
+### Neighbors
+
+| Place | City site | Worth knowing |
+|---|---|---|
+| Walnut Creek | [walnutcreekca.gov](https://www.walnutcreekca.gov/home) | Redesigned in 2023. RecycleSmart covers it too |
+| Dublin | [dublin.ca.gov](https://www.dublin.ca.gov/) | Alameda County, so a different county, library system and fire service |
+| Pleasanton | [cityofpleasantonca.gov](https://www.cityofpleasantonca.gov/) | Alameda County. A small part is in the San Ramon Valley school district |
+
+### State
+
+| Site | What it answers | Use |
+|---|---|---|
+| [Contractor license check](https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx) | Is this contractor licensed? | Medium |
+
 The town keeps its own longer list of [outside agencies](https://danville.ca.gov/607/Other-Public-Agencies),
 including state and federal ones.
 
-**Not mapped yet:** state sites such as the DMV and contractor license lookup, courts, HOA sites, sports leagues, and
-neighboring towns.
+**Not mapped yet:** other state sites such as the DMV, courts, HOA sites, sports leagues, and police
+in Alamo, Blackhawk and Diablo.
 
 ## Reading these sites automatically
 
@@ -153,10 +270,10 @@ Our versions need regular checks against the originals, so each site's rules mat
 | Town | Ordinary pages are open to automated readers, one every 10 seconds. Feeds and search are off limits to all of them. AI readers are also asked to stay off the calendar, news, bids and `faq.aspx` pages. All rights reserved: rewrite, don't copy |
 | Town meeting documents (Granicus) | Refused our reader. Leave alone |
 | District, fire | Couldn't read their rules file. Check before building anything automatic |
-| Central San, RecycleSmart and the rest | Not checked yet |
+| San Ramon, Central San, RecycleSmart and the rest | Not checked yet |
 
 ## A deadline that helps
 
 Federal accessibility rules for websites [were pushed back a year](https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web):
 April 26, 2027 for public bodies serving 50,000 people or more, and April 26, 2028 for smaller ones and special
-districts. By population, that puts the town in the 2028 group. As a special district, Central San should be too. The school district's date is unconfirmed.
+districts. By population, that puts Danville in the 2028 group and San Ramon in the 2027 one. As a special district, Central San should also have until 2028. The school district's date is unconfirmed.

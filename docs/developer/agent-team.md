@@ -12,7 +12,7 @@ flowchart TD
     CS --> H[Hub team]
     CS --> A[Town team]
     CS --> B[Schools team]
-    CS --> S[Sewer team]
+    CS --> S[San Ramon team]
     CS --> J[Jobs team]
     TL -.reviews risky work.-> R & H & A & B & S & J
 ```
@@ -26,7 +26,7 @@ rarely touch the same files.
 |---|---|---|---|---|
 | **Research** | What people need, the map, the ranking, tests with people | `project:research` | `research/` | Now |
 | **Hub** | The front door, shared design, publishing, search, questions, events | `project:hub` | `hub/`, `packages/` | Now |
-| **Town, Schools, Sewer** (provisional) | One website each | `project:town`, … | `sites/<name>/` | Town and Schools when the owner confirms the sites; Sewer when reviews keep up |
+| **Schools, Town, San Ramon** (provisional) | One website each | `project:town`, … | `sites/<name>/` | Schools and Town when the owner confirms the sites; San Ramon when reviews keep up |
 | **Jobs** | Use cases that combine sites | `project:jobs` | `jobs/` | When the sites it needs are live |
 
 **A new site team is a copy:** a folder, a label, a milestone and two sessions. Nothing else changes.
@@ -70,7 +70,7 @@ label. Changes to the shared design or data shape are always `gate:tl`.
    reviewer each for Research and Hub.
 2. **When the sites are confirmed:** Town and Schools, two sessions each, and the content editor.
 3. **When the first pages are live:** the source steward.
-4. **When reviews keep up:** Sewer. Then Jobs.
+4. **When reviews keep up:** San Ramon, starting with its content list. Then Jobs.
 
 A second implementer joins a team only when its reviewer keeps up and ready issues wait more than
 two days.

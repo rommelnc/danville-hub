@@ -71,7 +71,7 @@ public announcements to be shown.
 ## 2. Build or renovate
 
 **Done when** a homeowner can list the approvals their project needs, in order, before calling
-anyone: the HOA's, the other agencies' and the town's.
+anyone: the HOA's, the other agencies' and the town's, city's or county's.
 
 **Three sets of rules can apply to one house:** the town's (or the county's, just outside the town
 line), other agencies', and the HOA's. A yes from one is not a yes from another.
@@ -87,6 +87,10 @@ line), other agencies', and the HOA's. A yes from one is not a yes from another.
 - **A like-for-like kitchen or bathroom** has a [shorter checklist](https://www.danville.ca.gov/DocumentCenter/View/4512/Like-for-Like-Residential-Bathroom--Kitchen-Remodels-PDF).
   Adding an island or changing the layout moves you to the full one.
 - **Building noise** is allowed weekdays 7:30 a.m. to 7 p.m., weekends and holidays 9 a.m. to 7 p.m.
+- **Larger additions owe the school district a fee.** Over 500 square feet, it is
+  [$5.17 per square foot](https://www.srvusd.net/Departments/Facilities/Development-Impact-Fees/index.html),
+  by check or cash, by appointment, before the building permit is issued. The town, city or county first fills in its part
+  of a certificate. (Checked 2026-12-23.)
 - **Not stated on the pages we read:** who usually applies, how long review takes, and the fee for
   your project. Those are the questions people ask first.
 - **Other agencies do say how long.** Central San (sewer)
@@ -107,6 +111,9 @@ line), other agencies', and the HOA's. A yes from one is not a yes from another.
 - **Limits.** Many HOAs keep design rules on a members-only site. We won't copy those. The hub shows
   how to find your HOA, what to ask it for and what the law gives you. An HOA can choose to have
   its public rules explained here.
+
+**The sewer, fire and school fee steps live in this guide.** We link to those agencies and don't rebuild
+their sites.
 
 **Start with one project,** a kitchen or bathroom. Then a deck or patio cover, an addition, a
 second home on the lot (ADU), and exterior changes such as windows, roof, paint and solar, which
