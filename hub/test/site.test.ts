@@ -14,7 +14,7 @@ test('every page says it is unofficial and when it was published', async () => {
   expect(pages).not.toHaveLength(0);
   for (const file of pages) {
     const page = readFileSync(join(outDir, file), 'utf8');
-    expect(page, file).toContain('Unofficial.');
+    expect(page, file).toContain('is an unofficial volunteer site');
     const [, published] = /Last published <time datetime="([^"]+)"/.exec(page) ?? [];
     expect(Date.parse(published ?? ''), file).toBeGreaterThanOrEqual(before);
   }

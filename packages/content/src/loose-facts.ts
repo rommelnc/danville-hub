@@ -14,7 +14,7 @@ const NAMES = new RegExp(
     String.raw`\b(?:Mon|Tues?|Wed|Thu(?:rs?)?|Fri|Sat|Sun)\b`,
     String.raw`\b(?:January|February|March|April|June|July|August|September|October|November|December)\b`,
     // With a capital in the middle of a sentence it is the month. "May I…" starts one.
-    String.raw`(?<=\w,? )May\b`,
+    String.raw`(?<=\w,?[\s-])May\b`,
     String.raw`\b(?:${HOLIDAYS})\b`,
   ].join('|'),
   'g',

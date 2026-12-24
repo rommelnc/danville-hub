@@ -49,6 +49,7 @@ python3 -m http.server 8123 -d packages/design
 | `fonts/` | Two typefaces, cut down to the letters we use, with their licenses |
 | `skylines/` | The view of Mount Diablo from each town. Colors come from the tokens |
 | `art/` | `tiles.svg`: the small posters. `icons.svg`: line drawings and the mark. `home.svg`: the house on the front page. `favicon.svg`: the browser tab. `share.png`: what a shared link shows |
+| `astro/` | Parts for Astro pages: `Icon`, `Tile`, each town's view, and the season and sky for the hour |
 | `tools/skyline.py` | Draws a town's view from public elevation maps |
 | `preview/` | The clickable preview: plain scripts, no build. A reference, not the site's code |
 | `test/` | What must stay true: words, search, contrast, links, phone numbers, sources, weight |
@@ -63,7 +64,9 @@ source steward, with the official page open.
 
 ## Use it in a site
 
-Tried with the Astro version in `hub/`:
+In the hub, `hub/src/layouts/Page.astro` already does all of this: it sets the season and the sky, and brings the
+top bar, view, footer and phone bar. Use `astro/Icon.astro` and `astro/Tile.astro` for drawings. For anything
+else, this is how the files are brought in:
 
 ```astro
 ---

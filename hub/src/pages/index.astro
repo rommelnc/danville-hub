@@ -1,18 +1,28 @@
 ---
-import Base from '../layouts/Base.astro';
+import Page from '../layouts/Page.astro';
 ---
 
-<Base
-  title="Danville Hub: an unofficial local guide, coming soon"
-  description="An unofficial guide to public information in the San Ramon Valley. Not ready to use yet."
+<Page
+  title="Local information that is easier to find"
+  description="An unofficial guide to public information in the San Ramon Valley. We are still building it, so there is nothing to use yet."
+  view="home"
 >
-  <h1>Local information that is easier to find</h1>
-  <p>
-    We are building an unofficial guide to public information for people who live in Danville and nearby.
-    There is nothing to use here yet.
-  </p>
-  <p>
-    See <a href="https://github.com/rommelnc/danville-hub/blob/main/docs/roadmap.md">what we plan to build
-    and when</a>.
-  </p>
-</Base>
+  <Fragment slot="sky">
+    <div class="say" id="answer" tabindex="-1">
+      <h1>We’re making local information <b>easier to find</b>.</h1>
+      <p>There is <b>nothing to use here yet</b>.</p>
+    </div>
+  </Fragment>
+  <section class="band">
+    <div class="wrap">
+      <h2>What’s coming</h2>
+      <p class="lead">
+        Plain answers from the public sites that serve Danville and nearby: permits and home projects, school
+        days, and who to call. Each one will link to the official page it comes from.
+      </p>
+      <p>
+        <a href="https://github.com/rommelnc/danville-hub/blob/main/docs/roadmap.md">See what we plan to build and when</a>
+      </p>
+    </div>
+  </section>
+</Page>
