@@ -259,9 +259,9 @@ people look one up only once, and other people may use the same phone.
 
   | Where | What the open row says |
   |---|---|
-  | Any browser on an iPhone or iPad | **For an icon that stays,** find Share in your browser, then tap Add to Home Screen. **Or on this site:** *the button.* It shows at the top, but only to people who use this browser on this device. The browser may forget it after a week without a tap on this site. |
+  | Any browser on an iPhone or iPad | **For an icon that stays,** find Share in your browser, then tap Add to Home Screen. It opens this page. **Or on this site:** *the button.* Your school shows at the top, but only to people who use this browser on this device. The browser may forget it after a week without a tap on this site. |
   | Safari on a Mac | **For a shortcut that stays,** bookmark this page. **Or on this site:** *the button and the same words, with* "a click" |
-  | Any other browser | *The button.* It shows at the top of this site, but only to people who use this browser on this device. |
+  | Any other browser | *The button.* Your school shows at the top of this site, but only to people who use this browser on this device. |
 
   Some words near the button have to say "this site". Without them, and next to "Home Screen", people take "your front page"
   for their phone's first screen.

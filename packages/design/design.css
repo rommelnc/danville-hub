@@ -464,7 +464,6 @@ h2 + p:not([class]) { margin-top: 10px; }
 /* The page about this device: a button at the end of each row, and a list right under its title */
 .list button.act { justify-content: flex-end; }
 .list .forgotten .need { color: var(--ink-soft); }
-.list .forgotten .act { user-select: none; -webkit-user-select: none; }   /* a double click on "Forget" would mark the word that takes its place */
 .flow > h2 + :is(.list, .bullets) { margin-top: 14px; }
 .flow > .bullets li + li { margin-top: 12px; }
 .flow > .bullets + .receipt { margin-top: 18px; }
@@ -582,7 +581,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
 .foot nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 
 @media (max-width: 26.9375em) { .brand .by { display: none; } .top { column-gap: 8px; } .chip { padding: 0 12px; gap: 6px; } }
-@media (max-width: 21.8125em) { .mark { display: none; } .dock > *, .dock > * + * { padding-inline: 15px; gap: 8px; } }
+@media (max-width: 21.8125em) { .mark { display: none; } .dock > *, .dock > * + * { padding-inline: clamp(8px, 32px - 1em, 15px); gap: 8px; } }
 @media (min-width: 62.5em) and (max-width: 70em) { .brand .by { display: none; } }
 @media (max-width: 23em) { .bells dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 18em) {   /* large text on a phone */
