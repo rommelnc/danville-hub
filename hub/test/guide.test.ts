@@ -176,8 +176,8 @@ test('facts count as old on the 91st day after the oldest check', () => {
 
 test('writes quotes, periods, links and unsafe letters the way a page needs them', () => {
   const html = (body: string) => read(`## A\n\n${body}\n`).sections[0]!.html;
-  expect(html('It\'s "so" < {{hours}}. Then')).toContain('It’s “so” &lt; 8 a.m. to 4 p.m. Then');
-  expect(html('Until "**Issued**", the **town**\'s **{{hours}}**.')).toContain('“<b>Issued</b>”, the <b>town</b>’s <b>8 a.m. to 4 p.m.</b><');
+  expect(html('It\'s "so" < {{hours}}. Then')).toContain('It’s “so” &lt; 8\u00a0a.m. to 4\u00a0p.m. Then');
+  expect(html('Until "**Issued**", the **town**\'s **{{hours}}**.')).toContain('“<b>Issued</b>”, the <b>town</b>’s <b>8\u00a0a.m. to 4\u00a0p.m.</b><');
   expect(html('See [other](other.md#fees) now.')).toContain('<a href="/x/permits/other/#fees">');
   expect(read('## A\n').description).toBe('It costs $10 & up. We open Monday, January 4.'); // Plain spaces, for search engines
 });
@@ -216,7 +216,7 @@ test('rows show the short answer, open for the rest, and have an address', () =>
   const { html, rows } = section!;
   expect(rows).toBe(5);
   expect(html).toContain(
-    '<li id="deck"><div class="row"><h3 class="need">Deck<small>With <b>stairs</b>, 8 a.m. to 4 p.m.</small></h3><span class="sum">$20</span></div></li>',
+    '<li id="deck"><div class="row"><h3 class="need">Deck<small>With <b>stairs</b>, 8\u00a0a.m. to 4\u00a0p.m.</small></h3><span class="sum">$20</span></div></li>',
   );
   expect(html).toMatch(/<li id="fence"><details><summary class="row"><h3 class="need">Fence<\/h3><span class="fact unsure">Ask first<\/span><svg.*?#icon-down/);
   expect(html).toContain('<span>Desk &amp; door <span class="num">(925) 555-0101</span></span></a>');
@@ -238,6 +238,12 @@ test('the name of a row is a heading, one level below the title above it', () =>
 
 test('a price for each square foot is as large as any other', () => {
   expect(read('## Costs\n\n- ### School fee\n\n  *{{area-fee}}*\n').sections[0]!.html).toContain('<span class="sum">$5 a square foot</span>');
+});
+
+test('an email address too long for its line goes on after the @', () => {
+  const { html } = read('## Ask\n\nWrite to {{write}} first.\n\n{{write}}\n').sections[0]!;
+  expect(html).toContain('Write to <a href="mailto:a@example.org">a@<wbr>example.org</a> first.');
+  expect(html).toMatch(/<a class="btn" href="mailto:a@example.org"><svg.*?<\/svg><span>a@<wbr>example.org<\/span><\/a>/);
 });
 
 test('a row that opens has its own receipt, and the list names only what the others need', () => {

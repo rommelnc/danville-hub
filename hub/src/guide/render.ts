@@ -264,7 +264,7 @@ function buttons(node: Paragraph, around: Around): string | undefined {
       for (const [, name] of child.value.matchAll(FACT)) {
         const fact = around.content.facts.get(name!)!;
         if (fact.kind === 'phone') found.push({ url: dial(fact.phone), label: phoneLabel(fact), icon: 'phone' });
-        else if (fact.kind === 'email') found.push({ url: `mailto:${fact.email}`, label: fact.email, icon: 'mail' });
+        else if (fact.kind === 'email') found.push({ url: `mailto:${fact.email}`, label: `<span>${emailText(fact.email)}</span>`, icon: 'mail' });
         else return undefined;
       }
     } else if (child.type !== 'break') return undefined;
@@ -281,6 +281,9 @@ function buttons(node: Paragraph, around: Around): string | undefined {
 function phoneLabel({ phone, office }: Extract<Fact, { kind: 'phone' }>): string {
   return office ? `<span>${escape(office)} <span class="num">${phoneText(phone)}</span></span>` : phoneText(phone);
 }
+
+/** An address too long for its line goes on after the @, not in the middle of a word. */
+const emailText = (email: string) => escape(email).replace('@', '@<wbr>');
 
 function inline(nodes: readonly Nodes[], around: Around): string {
   return curly(raw(nodes, around));
@@ -319,7 +322,7 @@ function words(text: string, around: Around): string {
 
 function factHtml(fact: Fact, today: string): string {
   if (fact.kind === 'phone') return `<a class="num" href="${dial(fact.phone)}">${phoneText(fact.phone)}</a>`;
-  if (fact.kind === 'email') return `<a href="mailto:${escape(fact.email)}">${escape(fact.email)}</a>`;
+  if (fact.kind === 'email') return `<a href="mailto:${escape(fact.email)}">${emailText(fact.email)}</a>`;
   return escape(factWords(fact, today));
 }
 
@@ -461,7 +464,7 @@ const slug = (html: string) =>
 const ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const escape = (text: string) => text.replace(/[&<>"]/g, (letter) => ESCAPES[letter]!);
 
-/** Curly quotes, and one period where a fact that ends in "p.m." ends the sentence too. Tags are left alone. */
+/** Curly quotes, a time that stays on one line, and one period where a fact that ends in "p.m." ends the sentence too. Tags are left alone. */
 function curly(html: string): string {
   let before = '';
   return html
@@ -469,7 +472,7 @@ function curly(html: string): string {
     .map((part) => {
       if (part.startsWith('<')) return part;
       let out = '';
-      for (const letter of part.replaceAll('&quot;', '"')) {
+      for (const letter of part.replaceAll('&quot;', '"').replace(/(\d) (?=[ap]\.m\.)/g, '$1\u00a0')) {
         const opens = before === '' || /[\s([]/.test(before);
         if (letter === '.' && before === '.') continue;
         out += letter === '"' ? (opens ? '“' : '”') : letter === "'" ? (opens ? '‘' : '’') : letter;
