@@ -1,0 +1,166 @@
+# The official pages these guides rest on. The shape is in docs/design/content.md.
+permit-center:
+  title: Permit Center
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/155/Permit-Center
+  official: true
+permit-status:
+  title: Permitting process and status, explained
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/1128/Permitting-Process-Status-Explained
+  official: true
+online-permits:
+  title: Online permits and instructions
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/484/Online-Permits-Instructions
+  official: true
+schedule-inspection:
+  title: Schedule an inspection
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/815/Schedule-an-Inspection
+  official: true
+inspection-guide:
+  title: Building inspection quick reference guide
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/835/Instructions-to-Schedule-Inspections-PDF
+  official: true
+fee-schedule:
+  title: Master Fee Schedule 2026/27
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/836/Master-Fee-Schedule-PDF
+  official: true
+holiday-schedule:
+  title: Permit Center holiday schedule 2026
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/11234/Permit-Center-Holiday-Schedule-PDF
+  official: true
+like-for-like:
+  title: Like-for-like bathroom and kitchen remodel checklist
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/4512/Like-for-Like-Residential-Bathroom--Kitchen-Remodels-PDF
+  official: true
+full-remodel:
+  title: Additions and remodel checklist
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/786/-Residential-Additions--Alterations--Remodel-PDF
+  official: true
+new-construction-policy:
+  title: When a remodel counts as new construction
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/10864/Alterations-vs-New-Construction-Policy-PDF
+  official: true
+water-heater:
+  title: Water heater requirements
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/5173/Water-Heater-Requirements-PDF
+  official: true
+tankless:
+  title: Tankless water heater checklist
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/13668/Forms---TANKLESS-WATER-HEATER-Submittal-Requirements
+  official: true
+furnace-ac:
+  title: Furnace and A/C requirements
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/853/Furnace-and-AC-Requirements-PDF
+  official: true
+accessory-sheet:
+  title: Accessory structures handout
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/1009/Accessory-Structure-Handout-PDF
+  official: true
+retaining-drawing:
+  title: 'Retaining walls: permit requirements'
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/771/Retaining-Walls-PDF
+  official: true
+retaining-page:
+  title: Retaining wall permit
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/508/Retaining-Wall-Permit
+  official: true
+fence-sheet:
+  title: Fence standards
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/6246/Fence-Guidelines-PDF
+  official: true
+tree-rules:
+  title: Tree removal requirements
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/1010/Tree-Removal-Requirements-PDF
+  official: true
+window-sheet:
+  title: Window replacement
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/772/Window-Replacement-PDF
+  official: true
+door-sheet:
+  title: Patio and exterior door replacement
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/769
+  official: true
+siding-sheet:
+  title: Siding replacement checklist
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/5762/Residential-Siding-Submittal-Requirments
+  official: true
+reroof-form:
+  title: Re-roof questionnaire
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/758/ReRoof-Questionnaire-PDF
+  official: true
+pool-remodel:
+  title: Pool and spa remodel guidelines
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/785/-Pool-Spa-Remodel-PDF
+  official: true
+pool-removal:
+  title: Pool demolition guidelines
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/783/Pool-Demolition-PDF
+  official: true
+street-work:
+  title: Encroachment permit
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/298/Encroachment-Permit
+  official: true
+solar-fast:
+  title: SolarAPP+ submittals
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/1042/SolarApp-Submittals
+  official: true
+owner-builder:
+  title: Addendum for owner-builders
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/718/Addendum-for-OwnerBuilders-PDF
+  official: true
+file-format:
+  title: Electronic file format
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/4365/Electronic-File-Submittal-Format-PDF
+  official: true
+agencies-page:
+  title: Regional permitting agencies
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/369/Regional-Permitting-Agencies
+  official: true
+agency-checklist:
+  title: Outside agency checklist
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/720/Outside-Agency-Checklist-PDF
+  official: true
+noise-rules:
+  title: Noise ordinance
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/3946/Noise-Ordinance-PDF
+  official: true
+debris:
+  title: Construction and demolition debris recycling
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/351/Construction-Demolition-Debris-Recycling
+  official: true
+school-fee:
+  title: Development impact fees
+  publisher: San Ramon Valley Unified School District
+  url: https://www.srvusd.net/Departments/Facilities/Development-Impact-Fees/index.html
+  official: true
