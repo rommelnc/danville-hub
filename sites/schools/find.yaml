@@ -3,6 +3,7 @@
 # "say" and "more" name district facts in content/facts.yaml, and "phone" the start of two: <phone>-phone and <phone>-hours.
 # A row leads to "page" on this site, to "url", or to "phone". With "more", it opens in place first, and "act" is its button.
 # In "more", the words before a colon are bold: put the date there.
+# "danger: true" adds a quiet "Call 911" button inside the row.
 # "source" is the district page that sends people there.
 # "tip" is our own advice, not the district's. "doubt" names a fact that says why the row could be wrong.
 # Words with a date say when they stop being true: "until" is their last day, and "from" the first. A test checks each one.
@@ -71,6 +72,7 @@
       tip: "In danger now? Call 911"
       more: [careline-about]
       act: "Report on CareLine"
+      danger: true
       url: https://mobile.catapultems.com/san-ramonusd/Sites
       source: careline
     - need: "A counselor for your kid"

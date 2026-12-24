@@ -19,10 +19,9 @@ test('every page says it is unofficial, when it was published, and sets its sky 
   }
 });
 
-// The School team's pages write some of their own dates.
 test('a date on our pages stays on one line', () => {
   const { dir } = inject('built');
-  const pages = readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.html') && !file.startsWith('school'));
+  const pages = readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.html'));
   expect(pages.length).toBeGreaterThan(10);
   for (const file of pages) {
     const words = readFileSync(join(dir, file), 'utf8').replace(/<(head|script|style)\b[^]*?<\/\1>/g, '').replace(/<[^>]+>/g, '');
