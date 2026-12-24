@@ -65,7 +65,7 @@ const others = Object.fromEntries(townIds.filter((id) => id !== town).map((id) =
 const goHome = `try { const at = ${JSON.stringify(others)}[(${townKept})()]; if (at) location.replace(at + location.hash); } catch {}`;
 ---
 
-<Page title={`What’s open and closed in ${name} today`} description={summary(data, now)} town={town} view="home">
+<Page title={`What’s open and closed in ${name} today`} description={summary(data, now)} town={town} shortName="Danville Hub" view="home">
   {door && <link slot="head" rel="canonical" href={new URL(to(`/${town}/`), Astro.site)} />}
   {door && <script is:inline slot="head" set:html={goHome} />}
   <a class="chip" slot="bar" href="#towns" aria-label={`Your town: ${name}. Change it`}>{name}<Icon name="down" /></a>

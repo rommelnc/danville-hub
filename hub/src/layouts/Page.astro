@@ -14,6 +14,7 @@ import '@danville-hub/design/tokens.css';
 import '@danville-hub/design/design.css';
 import favicon from '@danville-hub/design/art/favicon.svg?url&no-inline';
 import icons from '@danville-hub/design/art/icons.svg?url&no-inline';
+import touchIcon from '@danville-hub/design/art/touch-icon.png?url&no-inline';
 import share from '@danville-hub/design/art/share.png?url&no-inline';
 import textFont from '@danville-hub/design/fonts/atkinson-hyperlegible-next.woff2?url&no-inline';
 import displayFont from '@danville-hub/design/fonts/familjen-grotesk.woff2?url&no-inline';
@@ -31,11 +32,13 @@ interface Props {
   current?: MainPageId;
   /** Whose view of the mountain. */
   town?: Town;
+  /** The name under the icon, when someone puts this page on their phone's Home Screen. Short: a phone cuts the end. Left out, the phone offers the title. */
+  shortName?: string;
   /** How much of the view shows: all of it on the front page, less above a guide, least above a list. */
   view?: 'home' | 'low' | 'short';
 }
 
-const { title, description, current, town = 'danville', view = 'low' } = Astro.props;
+const { title, description, current, shortName, town = 'danville', view = 'low' } = Astro.props;
 const { name: townName, drawing, px, py, view: seen } = towns[town];
 const published = new Date();
 const publishedHere = new Intl.DateTimeFormat('en-US', {
@@ -67,6 +70,9 @@ const setLight = `{
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(share, Astro.site)} />
     <link rel="icon" href={favicon} type="image/svg+xml" />
+    {/* For the Home Screen. No web app manifest: with a start page in it, every icon would open that page. */}
+    <link rel="apple-touch-icon" href={touchIcon} />
+    {shortName && <meta name="apple-mobile-web-app-title" content={shortName} />}
     {[displayFont, textFont].map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
     <script is:inline set:html={setLight} />
     <slot name="head" />
