@@ -339,4 +339,10 @@ const look = [
   .call .hours + .receipt {
     margin-top: 14px;
   }
+  /* Each half of an email address stays whole, until even one half is wider than a phone with large text. */
+  @media (max-width: 12.5em) {
+    #ready a[href^='mailto:'] .num {
+      white-space: normal;
+    }
+  }
 </style>

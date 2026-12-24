@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { expect, inject, test } from 'vitest';
+import { chromium } from 'playwright';
+import { expect, inject, onTestFinished, test } from 'vitest';
+import { serve } from '../../packages/site-checks/src/serve.ts';
 
 const read = (page: string) => readFileSync(join(inject('built').dir, 'school', page, 'index.html'), 'utf8').replace(/ (data-astro-[\w-]+|class="")(="[^"]*")?/g, '');
 
@@ -27,4 +29,34 @@ test('what is only links stays off the paper, and a long address goes on after t
   expect(page).toMatch(/<section class="band no-print">[^]*Where do I look for/);
   expect(page).toMatch(/<p class="small soft no-print">Which days are short/);
   expect(page).toMatch(/<a href="mailto:([^@"]+)@srvusd\.net"><span class="num">\1@<\/span><wbr><span class="num">srvusd\.net<\/span><\/a>/);
+});
+
+test('an email address fits its card, also on the smallest phone with text at 200%', async () => {
+  const site = await serve(inject('built').dir, '/danville-hub/');
+  const browser = await chromium.launch();
+  onTestFinished(async () => {
+    await browser.close();
+    site.close();
+  });
+  const page = await browser.newPage();
+  const devtools = await page.context().newCDPSession(page);
+  await devtools.send('Page.enable');
+  for (const [width, text] of [[390, 100], [390, 200], [320, 200]] as const) {
+    await page.setViewportSize({ width, height: 800 });
+    await devtools.send('Page.setFontSizes', { fontSizes: { standard: (16 * text) / 100 } });
+    for (const school of ['alamo-elementary', 'montevideo-elementary', 'rancho-romero-elementary']) {
+      await page.goto(`${site.origin}/danville-hub/school/${school}/`);
+      const { sideways, over, lines } = await page.evaluate(() => {
+        const halves = [...document.querySelectorAll('#ready a[href^="mailto:"] .num')];
+        return {
+          sideways: document.documentElement.scrollWidth - innerWidth,
+          over: Math.max(...halves.map((half) => half.getBoundingClientRect().right - half.closest('p')!.getBoundingClientRect().right)),
+          lines: Math.max(...halves.map((half) => half.getClientRects().length)),
+        };
+      });
+      expect(sideways, `${school}, ${width} wide, text at ${text}%`).toBeLessThanOrEqual(0);
+      expect(over, `${school}, ${width} wide, text at ${text}%`).toBeLessThanOrEqual(1);
+      if (width === 390) expect(lines, `${school}, text at ${text}%`).toBe(1);
+    }
+  }
 });
