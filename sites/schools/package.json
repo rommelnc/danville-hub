@@ -6,7 +6,10 @@
     ".": "./src/index.ts",
     "./SchoolAnswer.astro": "./page/SchoolAnswer.astro",
     "./SchoolYear.astro": "./page/SchoolYear.astro",
-    "./view.ts": "./page/view.ts"
+    "./view.ts": "./page/view.ts",
+    "./days.ts": "./src/days.ts",
+    "./school-day.ts": "./src/school-day.ts",
+    "./words.ts": "./src/words.ts"
   },
   "scripts": {
     "types": "tsc"

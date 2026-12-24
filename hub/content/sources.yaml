@@ -119,6 +119,11 @@ aci:
   publisher: "ACI"
   url: https://sanramonrecycles.com/
   official: true
+aci-holidays:
+  title: "Holiday collection schedule"
+  publisher: "ACI of San Ramon"
+  url: https://sanramonrecycles.com/holiday/
+  official: true
 ebmud-contact:
   title: "Contact us"
   publisher: "East Bay Municipal Utility District"

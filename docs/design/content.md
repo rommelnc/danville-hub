@@ -74,6 +74,9 @@ Questions? Call {{permit-phone}}.
 The code is in [`packages/content`](../../packages/content/src/schema.ts). A site calls
 `loadContent(folder)` and gets its pages, with every fact and source.
 
+Opening hours, closings and garbage weeks that code has to work with are in
+[`hub/content/services.yaml`](../../hub/content/services.yaml), each with its source and check date too.
+
 ## Key decisions
 
 - **D1. Facts live outside the page.** The check can then prove each has a source, one correction
