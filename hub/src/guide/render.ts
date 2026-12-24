@@ -12,6 +12,8 @@ export interface Around {
   address: (path: string) => string;
   /** The address of icons.svg in the finished site. */
   icons: string;
+  /** Whether a smaller title, such as a step's, already stands above these words. */
+  deep?: boolean;
 }
 
 export interface Step {
@@ -118,7 +120,7 @@ function step(item: ListItem, index: number, around: Around): Step {
     rest.shift();
   }
   askable(rest, heading?.type === 'heading' ? inline(heading.children, around) : '', around);
-  html += blocks(rest, around) + receipt(item.children, around);
+  html += blocks(rest, { ...around, deep: true }) + receipt(item.children, around);
   return { id: `step-${index + 1}`, title: heading?.type === 'heading' ? inline(heading.children, around) : '', html };
 }
 
@@ -135,7 +137,7 @@ function areas(nodes: RootContent[], around: Around): string {
       const [first, ...rest] = part;
       const title = first?.type === 'heading' ? `<h3>${inline(first.children, around)}</h3>` : '';
       askable(part, title, around);
-      return `<div class="part">${title}${blocks(title ? rest : part, around)}${receipt(part, around)}</div>`;
+      return `<div class="part">${title}${title ? blocks(rest, { ...around, deep: true }) : blocks(part, around)}${receipt(part, around)}</div>`;
     })
     .join('');
 }
@@ -172,7 +174,7 @@ function isRows(node: Nodes): node is List & { ordered?: false | null } {
   return node.type === 'list' && !node.ordered && node.children.some((item) => item.children[0]?.type === 'heading');
 }
 
-const PRICE = /^(?:from |about )?\$\S+(?: (?:to|an?) \S+)?$/;
+const PRICE = /^(?:from |about )?\$\S+(?: (?:to|an?(?: square)?) \S+)?$/;
 
 function row(item: ListItem, around: Around): string {
   const [heading, short, ...rest] = item.children;
@@ -197,8 +199,10 @@ function row(item: ListItem, around: Around): string {
   askable(rest, title, around);
 
   const look = PRICE.test(words) ? 'sum' : unsure ? 'fact unsure' : words === 'Your turn' ? 'fact yours' : 'fact';
+  // A heading, so people who listen can jump from row to row.
+  const tag = around.deep ? 'h4' : 'h3';
   const line =
-    `<span class="need">${name.replace(/^<b>(.*)<\/b>$/s, '$1')}${small ? `<small>${small}</small>` : ''}</span>` + `<span class="${look}">${answer}</span>`;
+    `<${tag} class="need">${name.replace(/^<b>(.*)<\/b>$/s, '$1')}${small ? `<small>${small}</small>` : ''}</${tag}>` + `<span class="${look}">${answer}</span>`;
   const id = `id="${slug(title)}"`;
   if (link) {
     if (rest.length > 0) fail(`the row "${title}" leads to another page, so it can't hold more`);
@@ -208,7 +212,7 @@ function row(item: ListItem, around: Around): string {
   if (rest.length === 0) return `<li ${id}${name.startsWith('<b>') ? ' class="total"' : ''}><div class="row">${line}</div></li>`;
   return (
     `<li ${id}><details><summary class="row">${line}${icon('down', around)}</summary>` +
-    `<div class="more">${blocks(rest, around)}${receipt(item.children, around)}</div></details></li>`
+    `<div class="more">${blocks(rest, { ...around, deep: true })}${receipt(item.children, around)}</div></details></li>`
   );
 }
 
