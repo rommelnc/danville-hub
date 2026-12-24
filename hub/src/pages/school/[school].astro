@@ -173,8 +173,8 @@ const look = [
         {page.otherRule && <p class="maybe small"><Icon name="ask" /><span>{clock(page.otherRule)}</span></p>}
         {way === 'portal' && <p>The school prefers the <a href={PORTAL}>parent portal</a>. You can also call.</p>}
         {page.notes.map((note) => <p>{clock(note)}</p>)}
-        {page.email && way !== 'email' && <p>Rather write? Email the same things to <a href={`mailto:${page.email}`}><span class="num">{user}@</span><wbr /><span class="num">{host}</span></a>.</p>}
-        {page.email && way === 'email' && <p>The address is <a href={`mailto:${page.email}`}><span class="num">{user}@</span><wbr /><span class="num">{host}</span></a>.</p>}
+        {page.email && way !== 'email' && <p>Rather write? Email the same things to <a href={`mailto:${page.email}`} aria-label={page.email}><span class="num">{user}@</span><wbr /><span class="num">{host}</span></a>.</p>}
+        {page.email && way === 'email' && <p>The address is <a href={`mailto:${page.email}`} aria-label={page.email}><span class="num">{user}@</span><wbr /><span class="num">{host}</span></a>.</p>}
         {page.portal && way === 'call' && <p>You can also report it in the <a href={PORTAL}>Infinite Campus parent portal</a>.</p>}
         {page.also && <p>{clock(page.also.text)} <a href={sources.get(page.also.source)!.url}>{page.also.link}</a>.</p>}
         <dl class="hours">
