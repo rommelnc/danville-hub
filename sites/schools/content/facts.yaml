@@ -37,6 +37,11 @@ alamo-elementary-absence-say:
   text: "your child's name and teacher, the date, the reason, your name and how you are related, and your phone number"
   source: alamo-elementary-absences
   checked: 2026-12-24
+alamo-elementary-absence-reason:
+  kind: rule
+  text: "If you don't give a reason, the absence counts as unexcused."
+  source: alamo-elementary-absences
+  checked: 2026-12-24
 alamo-elementary-bell-regular-tk:
   kind: hours
   text: "8 to 11:30 a.m."
@@ -179,6 +184,16 @@ country-club-elementary-absence-email:
 country-club-elementary-absence-say:
   kind: rule
   text: "your child's full name, with the last name spelled, and grade, the reason, the dates, and your name and how you are related"
+  source: country-club-elementary-absences
+  checked: 2026-12-24
+country-club-elementary-absence-reason:
+  kind: rule
+  text: "If you don't give a reason, the absence counts as unexcused."
+  source: country-club-elementary-absences
+  checked: 2026-12-24
+country-club-elementary-absence-clear:
+  kind: rule
+  text: "You have two school days after your kid is back to clear an absence. After that, it's recorded as a cut."
   source: country-club-elementary-absences
   checked: 2026-12-24
 country-club-elementary-bell-starts:

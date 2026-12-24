@@ -49,7 +49,7 @@ export function oneSchool(school: School) {
     lines: by ? `Call your line <b>${by}</b>` : 'Call <b>your line</b>',
     email: by ? `Email the school <b>${by}</b>` : '<b>Email</b> the school',
     portal: 'Tell the school in the <b>parent portal</b>',
-    office: 'We’d call the <b>office</b>',
+    office: 'Try the <b>office</b>',
   };
   const note = absence('phone')?.note ?? '';
   const open = Object.entries(OPEN).find(([start]) => note.startsWith(start));
@@ -61,6 +61,8 @@ export function oneSchool(school: School) {
     /** The words after "Kid sick?", true on any day. */
     what: what[way] + (what[way].endsWith('.</b>') ? '' : '.'),
     phone,
+    /** The number where there's no room to say why we doubt it, such as in search results. */
+    sure: gap ? undefined : phone,
     lines,
     email: email?.kind === 'email' ? email.email : undefined,
     portal: portal !== undefined,
@@ -72,6 +74,8 @@ export function oneSchool(school: School) {
     notes: [note.slice(open?.[0].length ?? 0).trim(), email?.note ?? ''].filter(Boolean),
     /** What to have ready. Empty when the school's pages don't say. */
     ready: say ? [...parts(say), ...(ill ? ['Their symptoms, briefly, if they’re ill'] : [])] : [],
+    /** What happens if you leave something out, or wait. */
+    rules: ['reason', 'clear'].flatMap((name) => textOf(absence(name)) ?? []),
     ill: !say && ill !== undefined,
     also,
     gap,
