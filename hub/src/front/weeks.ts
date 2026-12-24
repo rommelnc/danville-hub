@@ -81,8 +81,9 @@ function schoolRow(years: SchoolYear[], days: Day[]): WeeksRow {
 }
 
 /** "Nov 25 and 26, which are holidays", or "Jan 18, a holiday". */
+const dayList = (days: Day[]) => and(days.map((day, i) => (i > 0 && days[i - 1]!.slice(0, 7) === day.slice(0, 7) ? String(Number(day.slice(8))) : short(day))));
 const holidays = (days: Day[]) =>
-  `${and(days.map((day, i) => (i > 0 && days[i - 1]!.slice(0, 7) === day.slice(0, 7) ? String(Number(day.slice(8))) : short(day))))}, ${days.length === 1 ? 'a holiday' : 'which are holidays'}`;
+  `${dayList(days)}, ${days.length === 1 ? 'a holiday' : 'which are holidays'}`;
 
 /** An office with a list of closings. A public holiday that its list doesn't reach is dashed; the days around it are not. */
 function officeRow(name: string, hours: Hours, closings: Closings, days: Day[], sources: string[]): WeeksRow {
@@ -205,16 +206,19 @@ export function afterThat({ years, services }: Known, { day, town }: Now): Later
     ...from(closedDays(libraryOf(services, town).hours, libraryClosings), 'Libraries are closed'),
   ];
   // A holiday no list of theirs tells us about. Next to "Libraries are closed", saying nothing would read as "open".
-  const unknown = (on: Day) => (town === 'danville' ? hoursOn(offices.hours, offices.closings, on) && sure(offices.closings, on) === 'unsure' : !weekend(on) && holiday(on));
+  const unsure = (on: Day) => (town === 'danville' ? hoursOn(offices.hours, offices.closings, on) && sure(offices.closings, on) === 'unsure' : !weekend(on) && holiday(on));
   const theirs = town === 'danville' ? 'town' : town === 'san-ramon' ? 'city' : 'county';
-  const found = new Map<Day, Later>();
+  const found = new Map<Day, Later & { through: Day }>();
   for (const { from: on, through, what, more } of all.sort((x, y) => (x.from < y.from ? -1 : x.from > y.from ? 1 : 0))) {
     if (on <= end) continue;
     const first = found.get(on);
-    if (first) first.more = sentences([first.more, what]);
-    else found.set(on, { from: on, what, more: sentences([on === through ? nameOf(on) : `Through ${long(through)}`, more]) });
+    if (first) Object.assign(first, { more: sentences([first.more, what]), through: through > first.through ? through : first.through });
+    else found.set(on, { from: on, through, what, more: sentences([on === through ? nameOf(on) : `Through ${long(through)}`, more]) });
   }
-  const next = [...found.values()].slice(0, 3);
-  for (const one of next) if (unknown(one.from)) one.more = sentences([one.more, `We don’t know about ${theirs} offices`]);
-  return next;
+  return [...found.values()].slice(0, 3).map(({ from: on, through, what, more }) => {
+    const all: Day[] = [];
+    for (let other = on; other <= through; other = add(other, 1)) if (unsure(other)) all.push(other);
+    const when = through === on ? '' : ` ${dayList(all)}`;
+    return { from: on, what, more: sentences([more, all.length > 0 && `We don’t know if ${theirs} offices are open${when}`]) };
+  });
 }

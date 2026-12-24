@@ -36,8 +36,12 @@ export const guidesAt = (root: string): Guide[] => [
     also: 'absent ill flu fever attendance call late start end dismissal time times hours office phone find list enfermo enferma hijo hija falta ausencia',
   },
   {
-    title: 'Find grades, menus, buses and forms', names: 'grade menu bus form lunch', more: 'Everything else for school families', tile: 'pack', href: `${root}school/find/`,
-    also: 'school schools food breakfast meal meals milk infinite campus parentsquare nutrislice portal login sign in password messages report card medicine medication bully bullying counselor social worker special education childcare child care after before enroll enrollment register registration kindergarten transfer address boundary moved trip sports team volunteer kid kids calificaciones almuerzo comida inscribir inscripcion matricula autobus transporte',
+    title: 'Find grades, menus, buses and forms', names: 'grade menu bus form lunch', more: 'Everything else for school families', tile: 'pack', href: `${root}school/find/`, whole: true,
+    also: 'school schools breakfast infinite campus parentsquare nutrislice portal report medicine childcare after before enroll enrollment kindergarten transfer volunteer calificaciones almuerzo escolar escuela inscribir hijo hija hijos autobus',
+  },
+  {
+    title: 'Report bullying or a threat', names: 'bully bullied', more: 'At a public school: where the district takes reports', tile: 'pack', href: `${root}school/find/#report-bullying-or-a-threat`, whole: true,
+    also: 'being school schools student kid child threaten threatened acoso escolar escuela sufre hijo hija',
   },
   { title: 'Find who to call', names: 'phone numbers contacts', more: 'Every office and its number', tile: 'phone', href: `${root}who/`, also: 'office offices list telefono' },
 ];

@@ -102,11 +102,13 @@ test('says when there are no later dates', () => {
 
 test('the dates after the two weeks start on the 15th day, are never past, and come in order', () => {
   expect(afterThat(known, { day: '2026-12-24', hour: 0, town: 'danville' })).toEqual([
-    { from: '2027-01-18', what: 'No school: Martin Luther King Jr. Day', more: 'Monday. Libraries are closed. We don’t know about town offices' },
-    { from: '2027-02-15', what: 'No school: Presidents’ Day', more: 'Monday. Libraries are closed. We don’t know about town offices' },
+    { from: '2027-01-18', what: 'No school: Martin Luther King Jr. Day', more: 'Monday. Libraries are closed. We don’t know if town offices are open' },
+    { from: '2027-02-15', what: 'No school: Presidents’ Day', more: 'Monday. Libraries are closed. We don’t know if town offices are open' },
     { from: '2027-02-16', what: 'No school: Staff training day', more: 'Tuesday' },
   ]);
-  expect(afterThat(known, { day: '2026-12-24', hour: 0, town: 'san-ramon' })[0]!.more).toBe('Monday. Libraries are closed. We don’t know about city offices');
+  expect(afterThat(known, { day: '2026-12-24', hour: 0, town: 'san-ramon' })[0]!.more).toBe('Monday. Libraries are closed. We don’t know if city offices are open');
+  // The holiday nobody told us about can be inside a longer closing.
+  expect(afterThat(known, { day: '2027-12-01', hour: 0, town: 'danville' }).map(({ more }) => more.replaceAll('\u00a0', ' ')).join()).toContain('We don’t know if town offices are open Dec 24');
   for (const day of SIXTY) {
     for (const town of townIds) {
       const found = afterThat(known, { day, hour: 0, town }).map(({ from }) => from);

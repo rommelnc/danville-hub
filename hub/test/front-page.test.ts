@@ -93,12 +93,18 @@ test('Back, Escape and the close button all close "Where’s home?", and stay on
 
 test('a line about an office leads to its number', async () => {
   const page = await visit('2027-01-18T09:00:00-08:00');
+  await page.setViewportSize({ width: 390, height: 664 });
   for (const [words, number] of [['town offices', '(925) 314-3388'], ['Libraries', '(925) 314-3750']] as const) {
     await page.goto(`${site.origin}${BASE}danville/`);
     await page.locator('#answer a', { hasText: words }).click();
     await page.waitForURL('**/who/danville/#*');
-    await expect.poll(() => page.locator(`.num:text-is("${number}")`).first().evaluate((node) => node.getBoundingClientRect().top < innerHeight && node.getBoundingClientRect().top > 0)).toBe(true);
+    await expect.poll(() => page.locator(`.num:text-is("${number}")`).first().evaluate((node) => node.getBoundingClientRect().top > 0 && node.getBoundingClientRect().bottom < innerHeight - 90)).toBe(true);
   }
+});
+
+test('the search’s link to one row of the school page finds it', async () => {
+  const page = await visit('2026-12-24T09:00:00-08:00', 'school/find/');
+  expect(await page.locator('#report-bullying-or-a-threat').count()).toBe(1);
 });
 
 test('without scripts it still answers, and offers nothing that can’t work', async () => {

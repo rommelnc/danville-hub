@@ -23,7 +23,8 @@ export interface FrontData extends Known, Art {
   pages: Record<string, Source>;
   /** The addresses of the pages the lines lead to. */
   school: string;
-  who: string;
+  offices: string;
+  library: string;
 }
 export type Moment = Omit<Now, 'town'>;
 
@@ -37,7 +38,7 @@ const linesFor = (data: FrontData, now: Moment) => todaysLines(data, { ...now, t
 
 /** Each line starts with the picture of its service, and leads to the page or the part of this page that says more. */
 export function linesHtml(data: FrontData, now: Moment): string {
-  const href: Record<Line['about'], string> = { school: data.school, offices: `${data.who}#around-town`, library: `${data.who}#school-and-library`, garbage: '#two-weeks', trees: '#two-weeks', day: '#two-weeks' };
+  const href: Record<Line['about'], string> = { school: data.school, offices: data.offices, library: data.library, garbage: '#two-weeks', trees: '#two-weeks', day: '#two-weeks' };
   return linesFor(data, now)
     .map(({ about, html }, i) => {
       const line = `<a class="line" href="${href[about]}">${tile(data, TILES[about])}<span>${html}\u00a0${icon(data, 'go')}</span></a>`;
