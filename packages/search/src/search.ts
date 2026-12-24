@@ -1,4 +1,4 @@
-import { dangerIn, showsAlone, type Danger } from './danger.ts';
+import { dangerIn, isEveryday, showsAlone, type Danger } from './danger.ts';
 import { addDays, typedDate, type Break, type TypedDate } from './dates.ts';
 import { placeIn, schoolIn, type School } from './places.ts';
 import { find, meaning, type Item, type Match } from './words.ts';
@@ -86,6 +86,8 @@ export interface Results<Town extends string> {
   found: 'empty' | 'sure' | 'spelling' | 'closest' | 'none';
   /** Help for this comes before everything else. */
   danger?: Danger;
+  /** An everyday name with a danger word in it, like "fire station". */
+  everyday?: boolean;
   /** A place to say something about, before the rest. */
   place?: Place<Town>;
   /** Whose offices and answers these are. */
@@ -149,7 +151,7 @@ export function search<Town extends string>(text: string, catalog: Catalog<Town>
   }
   const alone = named && meaning(named.rest).words.length === 0;
   const place = named && (moved || alone) ? { name: named.name, town, moved } : undefined;
-  const so = { danger, place, town };
+  const so = { danger, everyday: isEveryday(text) || undefined, place, town };
   if (alone) {
     return { ...so, found: 'sure', groups: [{ kind: 'offices', items: offices.filter(({ front, safety }) => front && !safety).slice(0, 4) }] };
   }

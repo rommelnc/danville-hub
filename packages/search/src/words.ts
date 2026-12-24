@@ -37,7 +37,9 @@ const SMALL = new Set(
     'information into is it its just kid kids child children know like look looking me my near need needs new ' +
     'not now of old on or our please put question rid should so some someone somewhere son daughter tell thank ' +
     'thanks that the their them there these they thing things this those to today tomorrow tonight up us want ' +
-    'was we were what whats when where wheres which who whom whos why will with would yes yesterday you your'
+    'was we were what whats when where wheres which who whom whos why will with would yes yesterday you your ' +
+    // Spanish
+    'cuando de del donde el en es hay hoy la las los mi para pasa por que se tiro un una'
   ).split(' '),
 );
 /** Words that only help to choose between two good matches. */
@@ -75,8 +77,8 @@ export function stem(word: string): string {
     .replace(/([^aeiou])\1$/, '$1');
 }
 
-/** One letter away from a word of ours, but another word: not "backing" up. */
-const REAL = new Set(['barking']);
+/** One letter away from a word of ours, but another word: not "backing" up, "bleach" or "poison". */
+const REAL = new Set('barking beach blending breeding cooking prison'.split(' '));
 
 /** One letter missing, added, wrong or swapped: "garbge", "libary". Only for longer words, where it can't become another by accident. */
 export function typo(a: string, b: string): boolean {

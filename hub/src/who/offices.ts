@@ -42,7 +42,7 @@ const NOT_SAN_RAMON = ['danville', ...COUNTY] as const;
 const LIBRARY_CLOSED = ['library-christmas', { early: 'library-early-day', at: 'library-early-time' }, 'library-new-year'];
 
 // Everyday words, for the search.
-const POLICE = 'cop cops crime burglary broken broke vandalism noise loud party report stolen theft package porch pirate parking car accident crash neighbor suspicious nonemergency policia';
+const POLICE = 'cop cops crime burglary broken broke vandalism noise loud party report stolen theft package porch pirate parking car accident crash neighbor suspicious nonemergency policia ruido';
 const BUILDING = 'permits permiso remodel renovate renovation addition deck roof solar pool window electrical construction inspection inspector plans build building kitchen bathroom furnace waterheater siding sink stove cabinet move add install replace counter office hours open closed cost price fee long take';
 const PLANNING = 'fence tree oak cut down remove removal zoning setback shed deck adu unit';
 const WATER = 'leak leaking pipe bill meter pressure tap agua';
@@ -50,8 +50,8 @@ const SEWER = 'sewage shower bathtub toilet drain sink clog clogged smell backup
 const GARBAGE = 'trash rubbish waste bulky couch sofa furniture mattress junk cleanup bin can cart green organics recycling compost truck missed late day picked collected collection dump holiday christmas tree basura';
 const CARTS = 'compost plastic glass battery batteries mattress food scraps garbage trash organics reciclaje';
 const HAZARD = 'hazard toxic poison battery batteries oil disposal dispose garbage dump';
-const BOOKS = 'library book books card address location story reading hours open time biblioteca';
-const STREETS = 'storm drain clogged pothole streetlight light lamp sidewalk sign signal road street tree branch fallen broken repair fix graffiti calle';
+const BOOKS = 'library book books card address location story reading hours open time biblioteca horario';
+const STREETS = 'bache storm drain clogged pothole streetlight light lamp sidewalk sign signal road street tree branch fallen broken repair fix graffiti calle';
 
 export const offices: readonly Office[] = [
   { area: 'Safety', tile: 'beacon', need: 'Police, when it’s not an emergency', who: 'Danville Police', phone: 'danville-police-phone', towns: ['danville'], also: POLICE },
@@ -92,7 +92,7 @@ export const offices: readonly Office[] = [
   { area: 'Your home', tile: 'carts', need: 'Paint, chemicals and other hazardous waste', who: 'Central San drop-off', phone: 'hazardous-phone', source: 'hazardous-waste', covers: 'hazardous-covers', where: 'hazardous-place', hours: 'hazardous-hours', closed: ['hazardous-closed'], towns: ['danville', 'san-ramon', 'alamo', 'blackhawk'], also: HAZARD },
   { area: 'Your home', tile: 'carts', need: 'Paint, chemicals and other hazardous waste', who: 'Central San drop-off', phone: 'hazardous-phone', source: 'hazardous-waste', covers: 'hazardous-covers', where: 'hazardous-place', hours: 'hazardous-hours', closed: ['hazardous-closed'], unsure: 'Their list doesn’t name Diablo, so call before you drive there.', towns: ['diablo'], also: HAZARD },
   { area: 'Your home', tile: 'bulb', need: 'Power and gas', who: 'PG&E', phone: 'power-phone', also: 'electricity electric energy bill meter pge luz', rank: 'main' },
-  { area: 'Your home', tile: 'bulb', need: 'Power is out', who: 'PG&E outage line, any hour', phone: 'outage-phone', also: 'outage blackout lights off electricity electric went pge luz' },
+  { area: 'Your home', tile: 'bulb', need: 'Power is out', who: 'PG&E outage line, any hour', phone: 'outage-phone', also: 'outage blackout lights off electricity electric went pge luz fue apagon' },
 
   { area: 'School and library', tile: 'pack', need: 'Public schools', who: 'San Ramon Valley Unified', phone: 'schools-phone', also: 'district srvusd enroll enrollment register registration transfer kindergarten teacher escuela', rank: 'fallback' },
   { area: 'School and library', tile: 'pin', need: 'Which school goes with my address?', who: 'School district', link: 'Look it up', source: 'find-your-school', also: 'boundary zone moving move neighborhood assigned' },
@@ -104,7 +104,7 @@ export const offices: readonly Office[] = [
   { area: 'Around town', tile: 'cone', need: 'Pothole, broken light or graffiti', who: 'City of San Ramon, Public Works', phone: 'san-ramon-streets-phone', towns: ['san-ramon'], also: STREETS },
   { area: 'Around town', tile: 'cone', need: 'Pothole on a county road', who: 'Contra Costa County, Public Works', phone: 'county-roads-phone', towns: COUNTY, also: STREETS },
   { area: 'Around town', tile: 'paw', need: 'Lost or stray animal', who: 'County Animal Services', link: 'What to do', source: 'county-animals', covers: 'animals-covers', also: 'dog cat pet found injured deer bird raccoon dead coyote shelter abuse cruelty perro gato' },
-  { area: 'Around town', tile: 'bug', need: 'Mosquitoes, rats and ticks', who: 'Mosquito and Vector Control', phone: 'mosquito-phone', note: 'No extra charge for people who live in the county.', also: 'mouse mice rodent pest bug insect' },
+  { area: 'Around town', tile: 'bug', need: 'Mosquitoes, rats and ticks', who: 'Mosquito and Vector Control', phone: 'mosquito-phone', note: 'No extra charge for people who live in the county.', also: 'mouse mice rodent pest bug insect ratas ratones mosquitos' },
   { area: 'Around town', tile: 'pool', need: 'Classes, camps and renting a room', who: 'Town of Danville, Recreation', phone: 'danville-recreation-phone', closed: ['danville-closed'], towns: ['danville'], also: 'swim swimming pool lesson lessons summer class sports activity activities park party rent hall community center' },
   { area: 'Around town', tile: 'tower', need: 'Anything else at the town', who: 'Town of Danville, main office', phone: 'danville-office-phone', where: 'danville-office-place', closed: ['danville-closed'], towns: ['danville'], also: 'city hall office council mayor event park hours open', rank: 'fallback' },
   { area: 'Around town', tile: 'tower', need: 'Anything else at the city', who: 'City of San Ramon', phone: 'san-ramon-city-phone', towns: ['san-ramon'], also: 'town hall office council mayor event park classes camp', rank: 'fallback' },

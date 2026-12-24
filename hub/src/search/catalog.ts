@@ -68,7 +68,7 @@ function datesIn(services: Services, town: Town, today: Day): Dated[] {
     ...closed('Library closing days', libraryClosings),
     ...libraryClosings.early.map(({ on, closes }) => ({ title: `Library early closing, at ${clock(closes)}`, also: 'close closes closed', from: on, source: libraryClosings.source })),
     ...unknownDays('libraries', libraryClosings, today),
-    ...moved.map((day) => ({ title: `Holiday weeks: ${nameOf(day)}’s garbage comes ${nameOf(add(day, 1))}`, also: 'trash truck pickup picked late delay delayed basura', from: day, to: add(day, 1), on: add(day, 1), source })),
+    ...moved.map((day) => ({ title: `Holiday pickup: ${nameOf(day)}’s garbage comes ${nameOf(add(day, 1))}`, also: 'trash truck pickup picked late delay delayed basura', from: day, to: add(day, 1), on: add(day, 1), source })),
     ...[...unsure, ...later].map((day) => ({ title: `We don’t know if garbage comes on ${holiday(day) ?? 'this holiday'}`, also: 'trash pickup truck late delay delayed holiday basura', from: day, source })),
     { title: `${town === 'san-ramon' ? 'Houses: holiday' : 'Holiday'} trees go out on your garbage day`, names: 'christmas tree', also: 'xmas pickup recycle arbol navidad', from: trees.from, to: trees.through, source },
   ];

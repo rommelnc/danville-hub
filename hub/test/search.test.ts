@@ -28,7 +28,11 @@ describe('danger', () => {
 
   test('911 and 988 come first for a safety office too, and for a misspelling', () => {
     for (const words of ['loud party', 'bleach', 'pills', 'power line', 'wire', 'my husband', 'hotline', 'garbge']) expect(look(words).html, words).toMatch(/^<p class="sos loud">/);
-    for (const words of ['trash', 'library', 'my power is out', 'jan 15']) expect(look(words).html, words).not.toContain('sos loud');
+    for (const words of ['week of dec 28', 'week of thanksgiving']) expect(look(words).html, words).not.toContain('Holiday pickup');
+    for (const words of ['fire station', 'trash', 'library', 'my power is out', 'jan 15']) expect(look(words).html, words).not.toContain('sos loud');
+    expect(first('hay clases hoy')).toBe('No school on Thursday, December 24.');
+    expect(first('clases mañana')).toBe('No school on Friday, December 25.');
+    expect(look('prison').found.danger).toBeUndefined();
     expect(look('gas is leeking').html).toMatch(/^<div class="hit urgent"/);
   });
 
@@ -62,6 +66,13 @@ describe('what people look for', () => {
     ['coyote', 'Lost or stray animal'],
     ['rats', 'Mosquitoes, rats and ticks'],
     ['library hours', 'Danville Library'],
+    ['loud party', 'Police, when it’s not an emergency'],
+    ['se fue la luz', 'Power is out'],
+    ['cuando pasa la basura', 'Garbage pickup'],
+    ['ratas', 'Mosquitoes, rats and ticks'],
+    ['bache', 'Pothole or broken streetlight'],
+    ['ruido', 'Police, when it’s not an emergency'],
+    ['horario de la biblioteca', 'Danville Library'],
     ['enroll my kid', 'Public schools'],
     ['city hall', 'Anything else at the town'],
   ])('"%s" brings up "%s" first', (words, need) => {
@@ -108,7 +119,7 @@ describe('what people look for', () => {
   });
 
   test('a late pickup shows for its holiday, not only for the day it comes', () => {
-    const late = 'Holiday weeks: Friday’s garbage comes Saturday';
+    const late = 'Holiday pickup: Friday’s garbage comes Saturday';
     for (const words of ['garbage christmas', 'trash christmas', 'trash pickup christmas', 'is trash picked up on christmas', 'is trash late christmas', 'christmas', 'dec 25', 'dec 26', 'jan 1', 'trash late']) {
       const { lines } = look(words);
       expect(lines.find((line) => line.startsWith(late)), words).toContain('Saturday, ');

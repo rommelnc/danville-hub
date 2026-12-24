@@ -99,8 +99,8 @@ function askedCard(asked: NonNullable<Results<Town>['asked']>, town: Town, { dat
 export const startHtml = (around: Around) => pages('What do you need to do?', [...around.catalog.guides, ...around.catalog.inTown(around.town).answers], around);
 
 /** 911 and 988 come before a guess, a misspelling or a safety office: someone may be in danger and have said it another way. */
-const isLoud = ({ found, danger, groups }: Results<Town>) =>
-  !danger && (['closest', 'none', 'spelling'].includes(found) || groups.some(({ kind, items }) => kind === 'offices' && (items as OfficeHit[])[0]?.safety));
+const isLoud = ({ found, danger, everyday, groups }: Results<Town>) =>
+  !danger && (['closest', 'none', 'spelling'].includes(found) || (!everyday && groups.some(({ kind, items }) => kind === 'offices' && (items as OfficeHit[])[0]?.safety)));
 
 export function resultsHtml(found: Results<Town>, around: Around): string {
   if (found.found === 'empty') return startHtml(around);
