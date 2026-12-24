@@ -12,6 +12,9 @@ Read AGENTS.md, then the issue (yours carry your team's `project:` label) and wh
    saved sample and a test for a broken one.
 4. **Look at it** on a phone-sized screen if it shows anything, and attach a screenshot.
 5. **Pull request:** `Fixes #n`, how it was tested, `## Revisit`, `Agent-Role: implementer`, a gate
-   label. Don't merge it.
+   label.
+6. **Review:** start a fresh reviewer and post its verdict word for word. Set the gate it names. Merge only a
+   `gate:auto` change, at the approved commit, with every check green. The Uber TL merges the rest ([who
+   merges](../../docs/developer/agent-team.md#where-each-role-lives)).
 
 If the issue is unclear or turns into a design question, comment, label it `status:blocked`, stop.
