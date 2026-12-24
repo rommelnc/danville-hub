@@ -28,7 +28,7 @@ test('what is only links stays off the paper, and a long address goes on after t
   const page = read('alamo-elementary');
   expect(page).toMatch(/<section class="band no-print">[^]*Where do I look for/);
   expect(page).toMatch(/<p class="small soft no-print">Which days are short/);
-  expect(page).toMatch(/<a href="mailto:([^@"]+)@srvusd\.net"><span class="num">\1@<\/span><wbr><span class="num">srvusd\.net<\/span><\/a>/);
+  expect(page).toMatch(/<a href="mailto:([^@"]+)@srvusd\.net" aria-label="\1@srvusd\.net"><span class="num">\1@<\/span><wbr><span class="num">srvusd\.net<\/span><\/a>/);
 });
 
 test('an email address fits its card, also on the smallest phone with text at 200%', async () => {
@@ -46,6 +46,7 @@ test('an email address fits its card, also on the smallest phone with text at 20
     await devtools.send('Page.setFontSizes', { fontSizes: { standard: (16 * text) / 100 } });
     for (const school of ['alamo-elementary', 'montevideo-elementary', 'rancho-romero-elementary']) {
       await page.goto(`${site.origin}/danville-hub/school/${school}/`);
+      await page.evaluate(() => document.fonts.ready); // until then, letters are wider
       const { sideways, over, wrapped, underlined } = await page.evaluate(() => {
         const halves = [...document.querySelectorAll('#ready a[href^="mailto:"] .num')];
         return {
