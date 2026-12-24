@@ -96,6 +96,12 @@ describe('with text at 200%', () => {
     }
   });
 
+  test('the arrow at the end of a folded line stays in the line', async () => {
+    const page = await open('front.html', { width: 360, text: 200 });
+    const over = await page.$eval('.sources summary', (line) => line.querySelector('.turn .icon')!.getBoundingClientRect().right - line.getBoundingClientRect().right);
+    expect(over).toBeLessThanOrEqual(0);
+  });
+
   test('the words of a step get the whole line, and so does the name of a row, with no arrow alone under it', async () => {
     const steps = await open('topic.html', { text: 200 });
     expect(await steps.$$eval('.route > li', (all) => all.filter((step) => step.lastElementChild!.clientWidth < step.clientWidth).length)).toBe(0);
@@ -338,6 +344,41 @@ test('a full stop stays on the line of the phone number before it', async () => 
   expect(alone).toBe(0);
 });
 
+test.each([390, 360, 320])('where only the text is enlarged, no word in the bar touches the line between its parts, at %i', async (width) => {
+  const page = await open('front.html', { width });
+  await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+  const room = await page.$$eval('.dock > *', (parts) => parts.map((part) => {
+    const words = document.createRange();
+    words.selectNodeContents(part);
+    return part.getBoundingClientRect().right - words.getBoundingClientRect().right;
+  }));
+  expect(Math.min(...room)).toBeGreaterThan(7);
+});
+
+test('a pill stands out from the sky in every light, and so do its words', async () => {
+  const page = await open('front.html');
+  const weak = await page.evaluate(() => {
+    const dot = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })!;
+    const light = (color: string) => {
+      dot.fillStyle = color;
+      dot.fillRect(0, 0, 1, 1);
+      const [r = 0, g = 0, b = 0] = [...dot.getImageData(0, 0, 1, 1).data].map((c) => (c / 255 <= 0.04045 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const lights = [['light', 'day'], ['light', 'morning'], ['light', 'evening'], ['dark', 'night'], ['dark', 'dusk']] as const;
+    const needs = [['pill', 'sky', 1.2], ['pill-on', 'pill', 1.05], ['on-sky', 'pill', 4.5], ['on-sky', 'pill-on', 4.5]] as const;
+    return lights.flatMap(([theme, sky]) => {
+      Object.assign(document.documentElement.dataset, { theme, sky });
+      const colors = getComputedStyle(document.documentElement);
+      return needs.filter(([one, other, least]) => {
+        const [low = 0, high = 0] = [one, other].map((name) => light(colors.getPropertyValue(`--${name}`))).sort((x, y) => x - y);
+        return (high + 0.05) / (low + 0.05) < least;
+      }).map(([one, other]) => `${one} on ${other}, ${sky}`);
+    });
+  });
+  expect(weak).toEqual([]);
+});
+
 test('in high contrast with text at 200%, the edge around 911 is whole', async () => {
   // This mode paints a plain panel behind every word, as tall as its line. One that reaches the edge wipes it out.
   const page = await open('front.html', { width: 360, text: 200, forcedColors: 'active' });
@@ -380,6 +421,12 @@ test('in high contrast, which drops shadows and fills, boxes and today keep an e
     }).map((box) => box.className);
   });
   expect(bare).toEqual([]);
+  // Nothing is filled, so the main button gets a stronger edge than the one beside it.
+  const [main = 0, other = 0] = await page.evaluate(() => {
+    document.body.insertAdjacentHTML('beforeend', '<p class="do" id="two"><button class="btn">Yes, in town</button><button class="btn quiet">No, or not sure</button></p>');
+    return [...document.querySelectorAll('#two .btn')].map((button) => parseFloat(getComputedStyle(button).borderTopWidth));
+  });
+  expect(main).toBeGreaterThan(other);
   // What a page says about its colors leaves out what high contrast does to them. So the dot needs a picture, with it and without.
   await page.locator('.bullets li').scrollIntoViewIfNeeded();
   const beside = (await page.locator('.bullets li').boundingBox())!;
