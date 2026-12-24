@@ -54,8 +54,8 @@ svg { display: block; }
 .top nav { display: none; gap: 4px; }
 .top nav a { padding: 12px 13px; text-decoration: none; font-weight: 600; border-radius: 10px; }
 .top nav a:hover, .top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .45em; text-decoration-color: currentColor; }
-.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 15px; border-radius: 23px; white-space: nowrap; background: color-mix(in oklab, var(--sky), var(--paper) 72%); color: var(--ink); font-weight: 600; text-decoration: none; }
-.chip:hover { background: var(--paper); }
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 15px; border-radius: 23px; white-space: nowrap; background: var(--pill); color: var(--on-sky); font-weight: 600; text-decoration: none; }
+.chip:hover { background: var(--pill-on); }
 .chip .icon { width: 1.1em; height: 1.1em; }
 .chip.search { display: none; }
 
@@ -121,7 +121,7 @@ svg { display: block; }
 details.sources { margin-top: 20px; font-size: var(--small); }
 details.sources summary { cursor: pointer; display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font-weight: 600; list-style: none; }
 details.sources summary::-webkit-details-marker { display: none; }
-details.sources summary .turn { transition: transform .2s; }
+details.sources summary .turn { flex: none; transition: transform .2s; }
 details.sources[open] summary .turn { transform: rotate(180deg); }
 details.sources ul { padding: 2px 0 12px 1.9em; display: grid; gap: 8px; }
 /* A school that a family keeps on its own device: a row on the school's page puts it there, and one line under the big sentence leads back to it */
@@ -464,6 +464,7 @@ h2 + p:not([class]) { margin-top: 10px; }
 /* The page about this device: a button at the end of each row, and a list right under its title */
 .list button.act { justify-content: flex-end; }
 .list .forgotten .need { color: var(--ink-soft); }
+.list .forgotten .act { user-select: none; -webkit-user-select: none; }   /* a double click on "Forget" would mark the word that takes its place */
 .flow > h2 + :is(.list, .bullets) { margin-top: 14px; }
 .flow > .bullets li + li { margin-top: 12px; }
 .flow > .bullets + .receipt { margin-top: 18px; }
@@ -563,10 +564,11 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
 @keyframes up { from { opacity: 0; translate: 0 24px; } }
 .live:not([hidden]) { animation: up .25s ease-out both; }
 .dock { position: fixed; z-index: 20; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(420px, calc(100% - 32px)); border-radius: 29px; background: var(--ink); color: var(--paper); display: flex; box-shadow: 0 0 0 2px var(--paper), 0 10px 30px rgb(6 16 12 / .28); }
-.dock > * { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 6px 22px; font-weight: 600; font-size: 1.0625rem; border-radius: 29px; text-decoration: none; }
+.dock > * { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 6px clamp(12px, 40px - 1em, 22px); font-weight: 600; font-size: 1.0625rem; border-radius: 29px; text-decoration: none; }
 .dock > :first-child { flex: 1; }
+.dock .icon { flex-shrink: 1; }   /* where only the text is enlarged, first the space around the words gives way, then the pictures */
 .dock:has(> :only-child) { width: auto; }
-.dock > * + * { padding-left: 18px; gap: 9px; border-radius: 0 29px 29px 0; box-shadow: -1px 0 0 color-mix(in oklab, var(--ink), var(--paper) 34%); }
+.dock > * + * { padding-left: clamp(10px, 36px - 1em, 18px); gap: 9px; border-radius: 0 29px 29px 0; box-shadow: -1px 0 0 color-mix(in oklab, var(--ink), var(--paper) 34%); }
 .dock > :hover { text-decoration: underline; text-decoration-color: var(--poppy); text-decoration-thickness: 2px; text-underline-offset: .22em; }
 .dock > :focus-visible { outline-color: var(--paper); outline-offset: -6px; box-shadow: none; }
 
@@ -683,6 +685,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .weeks i.yours, .weeks i.later { background: Highlight; }
   .weeks i { background: GrayText; } .weeks i.rest, .weeks i.none { background: none; } .bullets li::before, .speech::after { background: CanvasText; }
   .btn, .chip, .dock, .live > *, .hit, .sos.loud, .notice, .big, .mine button, dialog, .call, .speech, .elsewhere, .calls .reach .now { border: 2px solid; }
+  .btn:not(.quiet, .on-ground) { border-width: 4px; } :is(.do ~ .unknown + .do, .unknown + .do:has(~ .do), .elsewhere .do ~ .do) > .btn { border-width: 2px; }   /* the main button of a step still stands out */
   .calls .reach .now { margin-bottom: .2em; }   /* high contrast paints a panel behind each word. With large text, the next number's would cover this edge */
   .weeks .days .is-today { outline: 2px solid; outline-offset: -2px; }
 }

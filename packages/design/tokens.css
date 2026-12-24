@@ -66,6 +66,7 @@
   --sky: #c9e6f8; --haze: #b6d8ea;
   --light-0: #1c4a33; --light-1: #3b7a3c; --light-2: #7cb03f; --light-3: #c6de63; --light: 0%;
   --on-sky: #0f2018; --on-sky-soft: #3d5247;
+  --pill: color-mix(in oklab, var(--sky), var(--paper) 72%); --pill-on: var(--paper);   /* a pill on the sky, and under the pointer */
   --ground: #143524; --on-ground: #ffffff; --on-ground-soft: #c3d8c6; --ground-line: #3c5e4a;
 
   /* Pictures drawn for the site */
@@ -92,6 +93,7 @@
     --block: #204034; --on-block: #edf5ee; --moon: #f7efd6;
     --sky: #101c33; --haze: #1e344c; --light-0: #071219; --light-1: #0e2530; --light-2: #1a3f49; --light-3: #336670; --light: 72%;
     --on-sky: #f3f7f4; --on-sky-soft: #b4c3cf;
+    --pill: color-mix(in oklab, var(--sky), var(--on-sky) 15%); --pill-on: color-mix(in oklab, var(--sky), var(--on-sky) 25%);
     --ground: #08110e; --on-ground: #edf5ee; --on-ground-soft: #a8bcaf; --ground-line: #2b3d33;
   }
   :root[data-theme="dark"][data-sky="dusk"] { --sky: #463b7c; --haze: #63549b; --light-0: #1b1a3c; --light-1: #2f2c5c; --light-2: #55508c; --light-3: #8f86c4; --light: 80%; --on-sky-soft: #d0c8ea; }
@@ -107,6 +109,7 @@
     --block: #204034; --on-block: #edf5ee; --moon: #f7efd6;
     --sky: #101c33; --haze: #1e344c; --light-0: #071219; --light-1: #0e2530; --light-2: #1a3f49; --light-3: #336670; --light: 72%;
     --on-sky: #f3f7f4; --on-sky-soft: #b4c3cf;
+    --pill: color-mix(in oklab, var(--sky), var(--on-sky) 15%); --pill-on: color-mix(in oklab, var(--sky), var(--on-sky) 25%);
     --ground: #08110e; --on-ground: #edf5ee; --on-ground-soft: #a8bcaf; --ground-line: #2b3d33;
   }
   :root:not([data-theme])[data-sky="dusk"] { --sky: #463b7c; --haze: #63549b; --light-0: #1b1a3c; --light-1: #2f2c5c; --light-2: #55508c; --light-3: #8f86c4; --light: 80%; --on-sky-soft: #d0c8ea; }
