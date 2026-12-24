@@ -347,6 +347,7 @@ h2 + p:not([class]) { margin-top: 10px; }
 .state.shut::before { background: none; border: 3px solid currentColor; box-shadow: none; }
 .hours { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 18px; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
 .hours dt { color: var(--ink-soft); }
+.hours:not(.lines) a.num { position: relative; } .hours:not(.lines) a.num::after { content: ""; position: absolute; inset: -12px 0; }   /* tall enough to tap, in the space of one line */
 .elsewhere .tel { font: 700 min(2.125rem, 9vw)/1.1 var(--display); letter-spacing: -.04em; margin: 8px 0; }
 
 /* When school lets out: one row for each kind of day. Today's is marked */
@@ -556,7 +557,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
 @media (max-width: 18em) {   /* large text on a phone */
   a.num { white-space: normal; display: inline-block; max-width: 100%; }   /* so a phone number stays on the screen */
   .calls .reach { margin-left: 0; }
-  .calls .reach .num, .offs .num, .route .num, .hours .num { white-space: normal; }
+  .calls .reach .num, .offs .num, .route .num { white-space: normal; }
   .hours { grid-template-columns: minmax(0, 1fr); gap: 0; } .hours dd { margin-bottom: 10px; }
   .offs button { flex-wrap: wrap; padding-block: 8px; gap: 0 14px; }
   .btn { padding-inline: 14px; } .btn:has(.num) .icon { display: none; }
@@ -564,7 +565,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .list .row { grid-template-columns: minmax(0, 1fr); } .list .row:has(.tile) { grid-template-columns: 44px minmax(0, 1fr); }
   .list .act { grid-row: auto; min-height: 0; }
   .route > li { grid-template-columns: minmax(0, 1fr); gap: 6px; } .route > li::before { display: none; }   /* a step's number goes over its words, which get the whole line */
-  .call, .elsewhere { padding-inline: 12px; } .places h2 { font-size: 1.5rem; }
+  .call, .elsewhere, .hit { padding-inline: 12px; } .hit .btn { padding-inline: 10px; } .places h2 { font-size: 1.5rem; }
   .mine > span { display: flex; flex-wrap: wrap; } .mine button { flex: 1 0 auto; padding-inline: 12px; }
   .dock .icon, .posters a > .icon, .list .act .icon { display: none; }
   .posters a { gap: 12px; }
@@ -678,7 +679,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .year { gap: 14px; margin-top: 14px; }
   .d { height: 2rem; }
   .d.now::before, .d[aria-pressed="true"]::before { width: 1.875rem; height: 1.875rem; }
-  .weeks { margin-top: 10px; } .weeks li { padding: 8px 0; }
+  .weeks { margin-top: 10px; } .weeks li { padding: 8px 0; } .weeks .days { position: static; }   /* on a phone it follows the reader, and would print over the bars */
   .dates { gap: 14px 20px; margin-top: 12px; } .then { margin-top: 18px; }
   .serves > .wrap { padding-top: 0; } .serves .ground { padding-block: 0; } .serves h2, .serves .lead { max-width: none; }
   .calls { margin-top: 12px; } .calls li { align-items: flex-start; align-content: flex-start; padding: 9px 0; }
@@ -691,12 +692,14 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .split .unknown, .from { max-width: none; } .from { margin-top: 12px; }
   /* The end of the page is a few small lines, so it seldom takes a sheet of its own */
   main > .band:nth-last-child(1 of section:not(.no-print)) { padding-bottom: 0; }
-  .foot { break-before: avoid; break-inside: avoid; margin-top: 12px; padding-block: 6px 0; border-top: 1px solid var(--line); font-size: .8125rem; line-height: 1.4; }
+  .foot { break-inside: avoid; margin-top: 12px; padding-block: 6px 0; border-top: 1px solid var(--line); font-size: .8125rem; line-height: 1.4; }
   .foot .cols, .foot .cols > div, .foot nav, .foot h2, .foot p { display: inline; margin: 0; }
   .foot h2, .foot .small { font-size: inherit; } .foot h2 { letter-spacing: -.01em; } .foot h2::after { content: ". "; } .foot nav::before { content: " "; }
   .month, .weeks, .unknown, .notice, .speech, .elsewhere, .hours, .bells, .bullets, li { break-inside: avoid; }
-  .route > li, .answers > li { break-inside: auto; }   /* a step or an answer can run on to the next sheet, but never away from its name, the number to call or its source */
-  .answers .row { break-inside: avoid; } .answers summary, .unknown:not(.call *) { break-after: avoid; } .receipt { break-before: avoid; }   /* the shaded box has two columns to fill */
+  .route > li { break-inside: auto; }   /* a step can be longer than a sheet */
+  /* An answer stays whole. In a step, the number to call and the source stay with the words before them. Rows without a source of their own hold on to the row that has it */
+  .unknown:not(.call *) { break-after: avoid; } .do, .receipt { break-before: avoid; }
+  .answers:is(:has(> li .receipt), :has(+ .receipt)) > li:not(:has(.receipt)):has(+ li) { break-after: avoid; }
   .answers details::details-content { content-visibility: visible; }   /* on paper, every row is open */
 }
 @media print and (min-width: 43em) {   /* side by side, while the sheet has room for the reader's letters: printed at 125%, or in large text, everything stands in one column */

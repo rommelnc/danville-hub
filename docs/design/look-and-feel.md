@@ -102,8 +102,8 @@ sources, never from here.
 9. **Footer.** Who makes the site, how to report a mistake, how the view was drawn, and every page.
 
 **Each town has a front page** with its own address, such as `/danville/`, so a shared link always shows the same town.
-The site's own address opens the town that the reader picked, or Danville. Only this page has the town's name at the
-top, because only this page changes with it.
+The site's own address opens the town that the reader picked, or Danville. Only this page has the town's name in the
+top bar. Every other page says in its own words which towns it covers.
 
 On phones, **Search or ask** and **Menu** stay at the bottom. They step aside while you read down and return
 when you scroll up.
@@ -513,8 +513,9 @@ next, a new thing pops into the kitchen drawing. With "reduce motion" on, nothin
 - **Printed larger, it still reads.** People who can't read small print at 125% or more, or have large text set. Then
   everything stands in one column. A date, a phone number or an email address never breaks: nobody can tap paper, so
   they copy it by hand.
-- **What belongs together stays on one sheet:** a month, an office, a doubt and the number to call. A long answer or a
-  step can run on to the next sheet, but never away from its name or its source.
+- **What belongs together stays on one sheet:** a month, an office, prices that share a source, and every answer with its
+  number to call and its source. Only a step can run on to the next sheet. Then its doubt, its number and its source
+  stay together.
 
 ![Three printed sheets side by side: the front page on two, and a school's page on one](look-and-feel/paper.webp)
 
