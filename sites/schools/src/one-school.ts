@@ -76,8 +76,8 @@ export function oneSchool(school: School) {
     notes: [note.slice(open?.[0].length ?? 0).trim(), email?.note ?? ''].filter(Boolean),
     /** What to have ready. Empty when the school's pages don't say. */
     ready: say ? [...parts(say), ...(ill ? ['Their symptoms, briefly, if they’re ill'] : [])] : [],
-    /** What happens if you leave something out, or wait. */
-    rules: ['reason', 'clear'].flatMap((name) => textOf(absence(name)) ?? []),
+    /** What happens if you leave something out, or wait. "clear-too" is for a school whose pages disagree. */
+    rules: ['reason', 'clear', 'clear-too'].flatMap((name) => textOf(absence(name)) ?? []),
     ill: !say && ill !== undefined,
     also,
     gap,

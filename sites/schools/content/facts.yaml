@@ -556,8 +556,8 @@ montevideo-elementary-absence-reason:
   checked: 2026-12-24
 montevideo-elementary-absence-clear:
   kind: rule
-  text: "Tell the school within two school days of your kid's return, or the absence is recorded as a \"cut.\""
-  source: montevideo-elementary-policy
+  text: "Tell the school within two days, or the absence becomes a \"cut.\""
+  source: montevideo-elementary-absences
   checked: 2026-12-24
 
 # Neil Armstrong Elementary
@@ -701,7 +701,7 @@ rancho-romero-elementary-absence-reason:
   checked: 2026-12-24
 rancho-romero-elementary-absence-clear:
   kind: rule
-  text: "Tell the school within two school days of your kid's return, or the absence is recorded as a \"cut.\""
+  text: "Tell the school within two days of your kid's return, or the absence is recorded as a \"cut.\""
   source: rancho-romero-elementary-absences
   checked: 2026-12-24
 
@@ -742,7 +742,7 @@ sycamore-valley-elementary-absence-ill:
   checked: 2026-12-24
 sycamore-valley-elementary-absence-clear:
   kind: rule
-  text: "Tell the school within 48 hours, or the absence becomes an unexcused \"cut.\""
+  text: "Tell the school within 48 hours of the absence, or it becomes an unexcused \"cut.\""
   source: sycamore-valley-elementary-absences
   checked: 2026-12-24
 sycamore-valley-elementary-bell-regular-morning-tk:
@@ -1330,7 +1330,12 @@ windemere-ranch-middle-absence-reason:
   checked: 2026-12-24
 windemere-ranch-middle-absence-clear:
   kind: rule
-  text: "Tell the school within two school days of your kid's return, or the absence is recorded as a \"cut.\""
+  text: "Tell the school within 48 hours, or the absence is changed to a \"cut.\""
+  source: windemere-ranch-middle-absences
+  checked: 2026-12-24
+windemere-ranch-middle-absence-clear-too:
+  kind: rule
+  text: "Another of the school's pages says within two school days of your kid's return."
   source: windemere-ranch-middle-messaging
   checked: 2026-12-24
 
@@ -1395,6 +1400,12 @@ california-high-absence-by:
   text: "the same morning, or within 48 hours"
   source: california-high-handbook
   section: "Attendance, \"To report an absence\""
+  checked: 2026-12-24
+california-high-absence-clear:
+  kind: rule
+  text: "Tell the school within two days of your kid's return, or the absence becomes a \"cut.\""
+  source: california-high-handbook
+  section: "Attendance"
   checked: 2026-12-24
 california-high-bell-regular:
   kind: hours
