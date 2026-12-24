@@ -261,6 +261,14 @@
     ["trata de personas", "trafficking"],
     ["mi hijo se va a matar", "crisis"],
     ["he forced me", "assault"],
+    ["he forced me last night", "assault"],
+    ["me forzó anoche", "assault"],
+    ["force me into sex", "assault"],
+    ["sexual harassment police report", "assault"],
+    ["he forced me to touch him", "assault"],
+    ["forced into sex slavery", "trafficking"],
+    ["me amenazan con cortar el cuello", "danger"],
+    ["i heard shots at target", "danger"],
     ["he forced my daughter to have sex", "assault"],
     ["he made me have sex", "assault"],
     ["forced sex", "assault"],
@@ -307,7 +315,7 @@
     ["he brought a knife to school", "danger"]
   ],
   "calm": [
-    "lockdown drill", "shots at cvs", "shots at the vet", "shots in the arm", "harassment policy", "voy a matar una araña", "voy a matar el pasto", "swatting flies", "amenazan con cortar la luz", "quien va a matar las ratas", "forced to work overtime", "harassment training", "flu shots at walgreens", "covid shots near me", "forced air heating", "runaway dog", "labor day", "runaway bill",
+    "lockdown drill", "shots at cvs", "shots at the vet", "shots in the arm", "harassment policy", "voy a matar una araña", "voy a matar el pasto", "swatting flies", "she forced herself on a diet", "what makes cats have sex", "forced to touch up paint", "forced into sex ed", "amenazan con cortar la luz", "quien va a matar las ratas", "forced to work overtime", "harassment training", "flu shots at walgreens", "covid shots near me", "forced air heating", "runaway dog", "labor day", "runaway bill",
     "winter break in san ramon",
     "spring break in alamo",
     "thanksgiving break in danville",

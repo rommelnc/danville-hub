@@ -57,10 +57,10 @@ export const dangers: Record<Danger, readonly string[]> = {
     'rap(e|ed|es|ing|ist)', 'molest\\w*', '(sex|sexual|sexually) (assault|harass|abus|attack)\\w*',
     '(me|la|lo) viol(o|aron)', 'violaron a', 'violad[oa]s?', 'violacion sexual', 'victima de (una )?violacion', '^(fue )?(una )?violacion$', // it also means breaking a rule
     '(abusos?|acoso) sexual(es)?', 'abus(o|aron|ad[oa]s?) sexualmente', 'abusaron de', 'abuso de (mi|ella)',
-    `${THEM} forced (me|her|him)$`, 'forced (himself|herself|themselves|themself) on', '(forc|coerc|pressur)(e|ed|es|ing) (\\w+ ){0,2}to (have sex|touch|kiss|undress)', '(made|makes|making) (\\w+ ){1,2}have sex', 'forced sex',
-    '(forc|coerc|pressur)(ed|es|ing) (\\w+ ){0,2}(in)?to sex(?! (work|traffick\\w*))', '(me|la|lo) (forzo|obligo)( a tener (sexo|relaciones)\\b.*)?$',
+    `${THEM} forced (me|her|him)( (last night|yesterday|today))?$`, 'forced (himself|herself|themselves|themself) on (me|her|him|us|them|my|someone)', '(forc|coerc|pressur)(e|ed|es|ing) (\\w+ ){0,2}to (have sex|kiss|undress|touch (me|him|her|them|his|my))', '(made|makes|making) (me|her|him|my \\w+) have sex', 'forced sex',
+    '(forc|coerc|pressur)(e|ed|es|ing) (\\w+ ){0,2}(in)?to sex(?! (work|traffick\\w*|slave\\w*|trade|ed|education))', '(me|la|lo) (forzo|obligo)( anoche| ayer| a tener (sexo|relaciones)\\b.*)?$',
   ],
-  trafficking: ['traffick(ed|er|ers|ing)', 'tra(ta|fico) de (personas|mujeres|ninas|ninos)', 'forced (labor|labour|work|prostitution)', 'forc(ed|ing) (\\w+ )?(to|into) (work(?! overtime)|sex work|prostitution)', 'trabajos? forzados?'],
+  trafficking: ['traffick(ed|er|ers|ing)', 'tra(ta|fico) de (personas|mujeres|ninas|ninos)', 'forced (labor|labour|work|prostitution)', 'forc(ed|ing) (\\w+ )?(to|into) (work(?! overtime)|sex (work|slavery|trade)|prostitution)', 'trabajos? forzados?'],
   hurting: [
     'abus(e|es|ed|er|ing|ive|o)', `${THEM} (\\w+ )?(controls|(is )?controlling) me`, 'domestic (violence|dispute)',
     'stalk(ed|er|ers|ing)', 'strangl\\w*',
@@ -164,7 +164,7 @@ export const everyday: readonly string[] = [
   '(^wood burning$|wood burning (stove|fireplace|ban|rule|law|permit|day)s?)',
   '(flood|earthquake) (insurance|zone|map|kit|safety|drill|control|retrofit\\w*)s?', 'evacuation (zone|map|route)s?',
   'emergency (kit|supplies|alert|contact|plan|vet|plumber|electrician|locksmith)s?', 'non ?emergency',
-  'not an? emergency', '(active )?shooter drills?', 'shots (at|in|near) (the |a |my )?(cvs|walgreens|safeway|costco|kaiser|rite aid|target|vet|pharmacy|clinic|doctors?|arm)', 'amenazan con cortar', 'matar (a )?(las |los |un |una |el |la )?(rata|raton|hormiga|cucaracha|mosquito|arana|avispa|abeja|termita|arbol|pasto|maleza)(e?s)?', 'swatting flies', 'lockdown (drill|procedure|polic)\\w*', '(sexual )?harassment (training|class|course|polic)\\w*',
+  'not an? emergency', '(active )?shooter drills?', '(?<!\\b(hear|heard|hearing) )shots (at|in|near) (the |a |my )?(cvs|walgreens|safeway|costco|kaiser|rite aid|target|vet|pharmacy|clinic|doctors?|arm)', 'amenazan con cortar(me|nos|le)? (la |el )?(luz|agua|gas|internet|telefono|servicio)', 'matar (a )?(las |los |un |una |el |la )?(rata|raton|hormiga|cucaracha|mosquito|arana|avispa|abeja|termita|arbol|pasto|maleza)(e?s)?', 'swatting flies', 'lockdown (drill|procedure|polic)\\w*', '(sexual )?harassment (training|class|classes|course|policy|policies)',
   '(accident|crash|police) reports?', 'crash course', 'hit an? (pothole|curb|bump|nail)',
   'gun (range|shop|safe|club|permit)s?', '(nerf|water|glue|staple|nail) guns?', '(photo|film|basketball|hoops?) shoot(s|ing)?', 'bamboo shoots?', 'shoot me an? (email|text|message)', '^(report )?drug traffick(ing|ers?)$', 'shoot (some )?(hoops|baskets|photos|pictures)', 'shooting (range|star)s?',
   'burglar alarms?', '(animal|pet|dog|cat) (abuse|cruelty)',
