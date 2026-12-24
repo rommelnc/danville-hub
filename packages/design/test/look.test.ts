@@ -222,11 +222,11 @@ describe('the finished pages in examples/', () => {
   test('front.html says what the preview works out for that day', () => {
     expect(differ('front.html', pageHome().body)).toEqual({
       onlyHere: [
-        'Find your school', 'Who serves a home in Danville', 'The town handles permits and police. Almost everything else is someone else.',
+        'Find your school', 'Sick days, office, bell times', 'Who serves a home in Danville', 'The town handles permits and police. Almost everything else is someone else.',
         'We read each number on an official page. The oldest check was on December 23, 2026.',
       ],
       onlyInPreview: [
-        'Sample: Alamo Elementary', 'Tell us your day and we’ll mark it:', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri',   // the days need a script
+        'My kid is sick', 'Sample: Alamo Elementary', 'Tell us your day and we’ll mark it:', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri',   // the days need a script
         'Nine offices serve one home in Danville', 'The town handles permits, police and parks. Almost everything else is someone else.',
       ],
     });
