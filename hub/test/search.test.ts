@@ -213,6 +213,16 @@ describe('what people look for', () => {
     expect(searchOn('2027-01-04')('building permit').lines).not.toContain(closed);
   });
 
+  test('"find" and "call" lead to the list of schools, or to the offices, by what comes with them', () => {
+    const go = (words: string) => look(words).found.go;
+    for (const words of ['find your school', 'find my school', 'find school', 'call school', 'call my school', 'who do i call at school']) expect(go(words), words).toBe('/school/all/');
+    expect(go('find who to call')).toBe('/who/');
+    expect(look('find elementary school').html).toContain('/school/all/');
+    expect(look('find police').lines).toContain('Police, when it’s not an emergency');
+    expect(look('find police').html).not.toContain('/school/');
+    expect(look('find library').lines).toContain('Danville Library');
+  });
+
   test('a school’s name, or a sick day, leads to its page', () => {
     expect(first('monte vista')).toBe('Monte Vista High School');
     expect(look('monte vista').html).toContain('href="/school/monte-vista-high/"');

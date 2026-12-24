@@ -38,7 +38,7 @@ const json = JSON.stringify(data).replaceAll('<', '\\u003c');
 
 const jobs = [
   { name: 'See if there’s school', path: '/school/', tile: 'pack' },
-  { name: 'My kid is sick', note: 'Find your school', path: '/school/all/', tile: 'thermo' },
+  { name: 'Find your school', note: 'Sick days, office, bell times', path: '/school/all/', tile: 'school' },
   // The Town's guides are for homes in Danville.
   ...(town === 'danville' ? [{ name: 'See if you need a permit', path: '/danville/permits/do-i-need-one/', tile: 'hammer' } as const] : []),
   { name: 'Find who to call', path: `/who/${town}/`, tile: 'phone' },
