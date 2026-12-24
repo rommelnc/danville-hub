@@ -13,8 +13,8 @@ export interface Line {
 const textOf = (fact: Fact | undefined) => (fact && 'text' in fact ? fact.text : undefined);
 const phoneOf = (fact: Fact | undefined) => (fact?.kind === 'phone' ? fact.phone : undefined);
 
-const DAY_AND_NIGHT = 'Open day and night.';
-const PREFERRED = 'The school prefers this way.';
+/** Notes that belong beside the button, and what it says there. */
+const OPEN = { 'Open day and night.': 'The line is open day and night', "It's voicemail, so any hour works.": 'It’s voicemail, so any hour works' };
 
 /** Hours as people say them: "Weekdays 7:30 to 4". A school is never open at 4 in the morning. */
 export const brief = (hours: string) => hours.replace(/ [ap]\.m\./g, '').replace(/^Monday to Friday,/, 'Weekdays');
@@ -40,17 +40,19 @@ export function oneSchool(school: School) {
     return from && to && fact.kind === 'phone' ? [{ phone: fact.phone, letters: `${from} to ${to}`.toUpperCase().replace(' TO ', ' to ') }] : [];
   });
 
+  const prefers = (fact: Fact | undefined) => fact?.note?.startsWith('The school prefers');
   const way: Way =
-    portal?.note === PREFERRED ? 'portal' : phone ? 'call' : lines.length > 0 ? 'lines' : email ? 'email' : portal ? 'portal' : 'office';
+    prefers(portal) ? 'portal' : prefers(email) ? 'email' : phone ? 'call' : lines.length > 0 ? 'lines' : email ? 'email' : portal ? 'portal' : 'office';
   const by = textOf(absence('by'));
   const what: Record<Way, string> = {
     call: by ? `Call <b>${by}</b>` : 'Call the <b>attendance line</b>',
     lines: by ? `Call your line <b>${by}</b>` : 'Call <b>your line</b>',
     email: by ? `Email the school <b>${by}</b>` : '<b>Email</b> the school',
     portal: 'Tell the school in the <b>parent portal</b>',
-    office: 'Call the <b>office</b>',
+    office: 'We’d call the <b>office</b>',
   };
   const note = absence('phone')?.note ?? '';
+  const open = Object.entries(OPEN).find(([start]) => note.startsWith(start));
   const say = textOf(absence('say'));
   const ill = textOf(absence('ill'));
 
@@ -62,11 +64,12 @@ export function oneSchool(school: School) {
     lines,
     email: email?.kind === 'email' ? email.email : undefined,
     portal: portal !== undefined,
-    menu: textOf(absence('menu')),
+    /** What to press after the first 1, by last name. */
+    menu: [...(textOf(absence('menu')) ?? '').matchAll(/(\d) for (?:last names )?(\w+ to \w+)/g)].map(([, key, letters]) => ({ key: key!, letters: letters! })),
     /** Beside the button. */
-    open: way !== 'office' && note.startsWith(DAY_AND_NIGHT),
+    open: open?.[1],
     /** What to know about the line or the email address, in the school's order. */
-    notes: [note.replace(DAY_AND_NIGHT, '').trim(), email?.note ?? ''].filter(Boolean),
+    notes: [note.slice(open?.[0].length ?? 0).trim(), email?.note ?? ''].filter(Boolean),
     /** What to have ready. Empty when the school's pages don't say. */
     ready: say ? [...parts(say), ...(ill ? ['Their symptoms, briefly, if they’re ill'] : [])] : [],
     ill: !say && ill !== undefined,
@@ -118,15 +121,21 @@ function bells(facts: School['facts']) {
     })),
   });
   const byGrade = times.some(({ group }) => group);
-  const names = [...facts.keys()].filter((name) => name.startsWith('bell-'));
+  const notes = [...facts].filter(([name]) => name.startsWith('bell-')).flatMap(([, { note }]) => note?.match(/[^.]+\./g) ?? []);
+  const unique = [...new Set(notes.map((note) => note.trim()))];
+  const complete = times.some(({ kind }) => kind === 'regular');
   return {
     tables: byGrade ? [...(['regular', 'wednesday', 'minimum'] as const).map((kind) => table(KINDS[kind], kind, 'ends')), table('School starts, most days', 'regular', 'starts')] : [],
     rows: byGrade ? [] : times.map(({ kind, text }) => ({ days: KINDS[kind], text: brief(text) })),
     /** "8:15, or 9:30 on Wednesday", when that is all the school's page says. */
     starts: facts.has('bell-starts') ? brief(textOf(facts.get('bell-starts'))!) : undefined,
     /** Whether we know when school lets out on an ordinary day. */
-    complete: times.some(({ kind }) => kind === 'regular'),
-    notes: [...new Set(names.flatMap((name) => facts.get(name)!.note?.match(/[^.]+\./g) ?? []).map((note) => note.trim()))],
+    complete,
+    /** Whether we know it for short days too. */
+    short: times.some(({ kind }) => kind === 'minimum'),
+    notes: unique.filter((note) => note.startsWith('In ')),
+    /** Why the times could be wrong. */
+    doubts: unique.filter((note) => !note.startsWith('In ')),
   };
 }
 

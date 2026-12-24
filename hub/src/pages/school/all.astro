@@ -3,7 +3,7 @@
 import { join } from 'node:path';
 import Icon from '@danville-hub/design/astro/Icon.astro';
 import Tile from '@danville-hub/design/astro/Tile.astro';
-import { checkedOn, loadSchools, short } from '@danville-hub/schools';
+import { loadSchools } from '@danville-hub/schools';
 import Page from '../../layouts/Page.astro';
 import { to } from '../../site.ts';
 
@@ -13,12 +13,11 @@ const groups = [
   { id: 'middle', title: 'Middle schools', link: 'Middle', levels: ['middle'] },
   { id: 'high', title: 'High schools and independent study', link: 'High school', levels: ['high', 'independent-study'] },
 ].map((group) => ({ ...group, schools: schools.filter(({ level }) => group.levels.includes(level)) }));
-const checked = schools.map(checkedOn).sort()[0]!;
 ---
 
 <Page
   title="All 36 public schools in the San Ramon Valley"
-  description="Pick your school to report a sick day, call the office, or see when school lets out."
+  description="Pick your school to report a sick day, call the office, or find its bell schedule."
   current="school"
   view="short"
 >
@@ -31,7 +30,7 @@ const checked = schools.map(checkedOn).sort()[0]!;
 
   <section class="band">
     <div class="wrap">
-      <p class="soft">Each page has who to tell when your kid is sick, the office, and bell times.</p>
+      <p class="soft">Each page has who to tell when your kid is sick, how to reach the office, and the bell schedule.</p>
       {
         groups.map(({ id, title, schools }) => (
           <section class="area" id={id}>
@@ -53,7 +52,7 @@ const checked = schools.map(checkedOn).sort()[0]!;
       <p class="receipt from">
         <Icon name="source" />
         <span>
-          The names are from <a href="https://www.srvusd.net/">the school district’s own list</a>. Checked {short(checked)}. This page is new. Something wrong or missing? <a href="https://github.com/rommelnc/danville-hub/issues/new/choose">Tell us</a> on GitHub, which needs a free account.
+          The names are from <a href="https://www.srvusd.net/">the school district’s site</a>. Each page says when we checked it. This page is new. Something wrong or missing? <a href="https://github.com/rommelnc/danville-hub/issues/new/choose">Tell us</a> on GitHub, which needs a free account.
         </span>
       </p>
     </div>

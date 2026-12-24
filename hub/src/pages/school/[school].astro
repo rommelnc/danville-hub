@@ -37,6 +37,8 @@ const fullName = level === 'independent-study' ? name : `${name} School`;
 const PORTAL = 'https://srvusd.infinitecampus.org/campus/portal/parents/sanRamon.jsp';
 const plain = (html: string) => html.replace(/<\/?b>/g, '');
 const mainPhone = way === 'office' ? office.phone : page.phone;
+const phoneSecond = way === 'portal' || way === 'email';
+const officeHours = office.hours.replace('Weekdays', 'weekdays');
 const clock = (text: string) => text.replaceAll("'", '’');
 const cap = (time: string) => time.replace('noon', 'Noon');
 const look = [
@@ -50,7 +52,7 @@ const look = [
 
 <Page
   title={`Sick day at ${name}`}
-  description={`Kid sick? ${plain(page.what)}${mainPhone && way !== 'portal' ? ` ${phoneText(mainPhone)}.` : ''} Also the office’s number and hours, and ${bells.complete ? 'when school lets out' : 'where the bell schedule is'}.`}
+  description={`Kid sick? ${plain(page.what)}${mainPhone && !phoneSecond ? ` ${phoneText(mainPhone)}.` : ''} Also the office’s number and hours, and ${bells.complete ? 'when school lets out' : 'where the bell schedule is'}.`}
   current="school"
   town={town.toLowerCase().replace(' ', '-') as Town}
 >
@@ -61,7 +63,7 @@ const look = [
     <div class="say" id="answer" tabindex="-1" data-breaks={JSON.stringify(breaks)}>
       <h1><b>Kid sick?</b> <Fragment set:html={page.what} /></h1>
     </div>
-    <template id="during-break"><h1><b>No school until <span class="back"></span></b>.</h1> <p><b>Kid sick</b> after that? <Fragment set:html={page.what} /></p></template>
+    <template id="during-break"><h1><b>No school until <span class="back"></span></b>.</h1> <p><b>Kid sick</b> once school is back? <Fragment set:html={page.what} /></p></template>
     <script is:inline>
       // During a break, when school is back comes first. Without scripts, the page says what is true on any day.
       {
@@ -72,8 +74,8 @@ const look = [
         if (now) {
           answer.replaceChildren(document.getElementById('during-break').content.cloneNode(true));
           answer.querySelector('.back').textContent = now.back;
-          document.documentElement.dataset.break = '';
         }
+        document.documentElement.dataset.break = now ? 'yes' : 'no';
         // An old tab that comes back to the front on another day.
         document.addEventListener('visibilitychange', () => {
           if (!document.hidden && day() !== today) location.reload();
@@ -83,19 +85,29 @@ const look = [
     <div class="ring">
       {way === 'portal' && <a class="big" href={PORTAL}><Icon name="out" /><span>Open the portal</span></a>}
       {way === 'lines' && <a class="big" href="#ready"><Icon name="phone" /><span>Find your line</span></a>}
+      {way === 'email' && <a class="big" href={`mailto:${page.email}`}><Icon name="mail" /><span>Email the school</span></a>}
       {
         mainPhone && (
-          <a class:list={['big', { second: way === 'portal' }]} href={dial(mainPhone)} aria-label={`Call the ${way === 'office' ? 'office' : 'attendance line'}, ${phoneText(mainPhone)}`}>
+          <a class:list={['big', { second: phoneSecond }]} href={dial(mainPhone)} aria-label={`Call the ${way === 'office' ? 'office' : 'attendance line'}, ${phoneText(mainPhone)}`}>
             <Icon name="phone" /><span class="num">{phoneText(mainPhone)}</span>
           </a>
         )
       }
-      {page.email && way !== 'portal' && <a class:list={['big', { second: way !== 'email' }]} href={`mailto:${page.email}`}><Icon name="mail" /><span>{way === 'email' ? 'Email the school' : 'Email instead'}</span></a>}
+      {page.email && !phoneSecond && <a class="big second" href={`mailto:${page.email}`}><Icon name="mail" /><span>Email instead</span></a>}
       {way === 'lines' && page.portal && <a class="big second" href={PORTAL}><Icon name="out" /><span>Use the portal</span></a>}
-      {page.open && <p class="state">Open day and night</p>}
+      {mainPhone && phoneSecond && !page.open && <p>Or call the attendance line</p>}
+      {page.open && <p class="state">{page.open}</p>}
       {way === 'office' && <p>{office.hours}</p>}
     </div>
-    <div class="unknown" id="old" data-from={oldFrom} hidden>
+    {
+      page.gap && way !== 'office' && (
+        <div class="unknown doubt">
+          <Icon name="ask" />
+          <p>{clock(page.gap).replace(/\.$/, '')}: <a class="num" href={dial(office.phone)}>{phoneText(office.phone)}</a>, {officeHours}.</p>
+        </div>
+      )
+    }
+    <div class="unknown doubt" id="old" data-from={oldFrom} hidden>
       <Icon name="ask" />
       <p>We last checked this on {short(checked)}, {checked.slice(0, 4)}, so it may have changed. Open the school’s page before you count on it.</p>
     </div>
@@ -121,7 +133,23 @@ const look = [
                 {page.lines.map(({ phone, letters }) => (
                   <>
                     <dt>{letters}</dt>
-                    <dd><a class="num" href={dial(phone)}>{phoneText(phone)}</a></dd>
+                    <dd><a class="num" href={dial(phone)} aria-label={`Last names ${letters}, ${phoneText(phone)}`}>{phoneText(phone)}</a></dd>
+                  </>
+                ))}
+              </dl>
+            </>
+          )
+        }
+        {
+          page.menu.length > 0 && (
+            <>
+              <h2>Which button to press</h2>
+              <p>Press 1 when asked. Then, by your kid’s last name:</p>
+              <dl class="hours lines">
+                {page.menu.map(({ key, letters }) => (
+                  <>
+                    <dt>{letters}</dt>
+                    <dd>{key}</dd>
                   </>
                 ))}
               </dl>
@@ -135,23 +163,22 @@ const look = [
           ) : (
             <div class="unknown">
               <Icon name="ask" />
-              <p>{page.gap && way === 'office' ? clock(page.gap) : 'The pages we could read don’t say what to include.'} Most schools here ask for your kid’s name and grade, the dates and the reason, and your name.{page.ill && ' This one asks for symptoms if your kid is ill.'}</p>
+              <p>{page.gap && way === 'office' ? clock(page.gap) : 'The pages we could read don’t say what to include.'} Of the schools that do say, most ask for your kid’s name and grade, the dates and the reason, and your name.{page.ill && ' This one asks for symptoms if your kid is ill.'}</p>
             </div>
           )
         }
-        {page.menu && <p>On the phone menu, {page.menu}.</p>}
+        {way === 'portal' && <p>The school prefers the <a href={PORTAL}>parent portal</a>. You can also call.</p>}
         {page.notes.map((note) => <p>{clock(note)}</p>)}
         {page.email && way !== 'email' && <p>Rather write? Email the same things to <a href={`mailto:${page.email}`}>{page.email}</a>.</p>}
         {page.email && way === 'email' && <p>The address is <a href={`mailto:${page.email}`}>{page.email}</a>.</p>}
         {page.portal && way === 'call' && <p>You can also report it in the <a href={PORTAL}>Infinite Campus parent portal</a>.</p>}
-        {page.also && <p>{page.also}</p>}
-        {page.gap && way !== 'office' && <div class="unknown"><Icon name="ask" /><p>{clock(page.gap)}</p></div>}
+        {page.also && <p>{page.also.text} <a href={sources.get(page.also.source)!.url}>{page.also.link}</a>.</p>}
         <dl class="hours">
           <dt>Office</dt>
           <dd>
             <a class="num" href={dial(office.phone)}>{phoneText(office.phone)}</a><br />{office.hours}
             {office.otherHours.map((hours) => <span class="maybe small"><Icon name="ask" /><span>Another of the school’s pages says {hours[0]!.toLowerCase() === "w" ? hours.replace("Weekdays", "weekdays") : hours}.</span></span>)}
-            <span class="maybe small on-break"><Icon name="ask" /><span>We don’t know if anyone answers during the break.</span></span>
+            <span class="maybe small on-break"><Icon name="ask" /><span>We don’t know if anyone answers during school breaks.</span></span>
           </dd>
           <dt>Address</dt>
           <dd>{office.address}</dd>
@@ -185,7 +212,7 @@ const look = [
                 ))}
               </div>
               <p class="small soft">
-                Two times? In kindergarten and 1st grade, half the class starts early and half starts late, and the school says which half is yours. In TK, the later time is for the afternoon class.
+                Two times? In kindergarten and 1st grade, the class is split into an early group and a late group, and the school says which one your kid is in. In TK, the later time is for the afternoon class.
                 Schools call a short day a “minimum day.”
               </p>
             </>
@@ -206,15 +233,23 @@ const look = [
         {bells.starts && <p>School starts at <b>{bells.starts}</b>.</p>}
         {bells.notes.length > 0 && <p class="small soft">{clock(bells.notes.join(' '))}</p>}
         {
-          !bells.complete && (
+          bells.doubts.length > 0 && (
             <div class="unknown">
               <Icon name="ask" />
-              <p>We haven’t read when school lets out{bells.rows.length > 0 && ' on other days'}. The times are in the district’s file.</p>
+              <p>{clock(bells.doubts.join(' '))} The office: <a class="num" href={dial(office.phone)}>{phoneText(office.phone)}</a>.</p>
+            </div>
+          )
+        }
+        {
+          !(bells.complete && bells.short) && (
+            <div class="unknown">
+              <Icon name="ask" />
+              <p>We haven’t read when school lets out{bells.complete ? ' on short days' : bells.short ? ' on other days' : ''}. Look in the district’s bell schedule file.</p>
             </div>
           )
         }
         <p class="do"><a class="btn quiet" href={bellFile}>Open the bell schedule (PDF)</a></p>
-        {bellsNote && <p class="small soft">{bellsNote}</p>}
+        {bellsNote && <div class="unknown"><Icon name="ask" /><p>{bellsNote}</p></div>}
         <p class="small soft">Which days are short? <a href={to('/school/#dates')}>See the school year</a>.</p>
         {
           sourcesOf(school, sources, 'bell').length > 0 && (
@@ -260,7 +295,7 @@ const look = [
   }
 </script>
 <style is:global>
-  html:not([data-break]) .on-break {
+  html[data-break='no'] .on-break {
     display: none;
   }
   /* The poster is in this corner on a phone. */
@@ -268,7 +303,8 @@ const look = [
     padding-right: 56px;
     text-wrap: balance;
   }
-  #old {
+  .hello .doubt {
+    max-width: 34rem;
     margin-top: 20px;
   }
   .do + p {
@@ -276,6 +312,21 @@ const look = [
   }
   #ready .lines {
     margin-bottom: 28px;
+    align-items: center;
+    row-gap: 0;
+  }
+  #ready .lines a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch);
+    font-size: var(--lead);
+    font-weight: 600;
+  }
+  .flow .unknown + p {
+    margin-top: 16px;
+  }
+  .flow .unknown + .unknown {
+    margin-top: 12px;
   }
   .call .unknown + p,
   .call .hours + .receipt {

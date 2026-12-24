@@ -19,7 +19,7 @@ const school = z.strictObject({
   bellsNote: words.optional(),
   calendar: webPage,
   /** Another way to report an absence, that we don't list ourselves. */
-  also: words.optional(),
+  also: z.strictObject({ text: words, link: words, source: words }).optional(),
   /** What we couldn't find, or aren't sure of, about reporting an absence. */
   gap: words.optional(),
 });
@@ -49,5 +49,7 @@ export function loadSchools(folder = fileURLToPath(new URL('..', import.meta.url
   const { facts, sources, problems } = loadContent(join(folder, 'content'));
   if (problems.length > 0) throw new Error(`sites/schools/content:\n${problems.join('\n')}`);
   const list = z.record(z.string(), school).parse(parse(readFileSync(join(folder, 'schools.yaml'), 'utf8')));
+  for (const [id, { also }] of Object.entries(list))
+    if (also && !sources.has(also.source)) throw new Error(`schools.yaml: ${id}: no source is called "${also.source}"`);
   return { schools: giveFacts(Object.entries(list).map(([id, details]) => ({ id, ...details })), facts), sources };
 }

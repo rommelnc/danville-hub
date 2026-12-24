@@ -26,6 +26,7 @@ alamo-elementary-absence-phone:
   phone: "925-855-7598"
   source: alamo-elementary-absences
   checked: 2026-12-24
+  note: "It's voicemail, so any hour works."
 alamo-elementary-absence-email:
   kind: email
   email: "AlamoAttendance@srvusd.net"
@@ -168,6 +169,7 @@ country-club-elementary-absence-phone:
   phone: "925-479-6098"
   source: country-club-elementary-absences
   checked: 2026-12-24
+  note: "It's voicemail, so any hour works."
 country-club-elementary-absence-email:
   kind: email
   email: "ccattend@srvusd.net"
@@ -830,61 +832,61 @@ walt-disney-elementary-bell-regular-morning-tk:
   text: "8 to 11:30 a.m."
   source: walt-disney-elementary-bells-tk-k
   checked: 2026-12-24
-  note: "The file is titled \"Sample\"."
+  note: "The school's bell schedule file is titled \"Sample\", so check these times with the school."
 walt-disney-elementary-bell-regular-afternoon-tk:
   kind: hours
   text: "11:30 a.m. to 3 p.m."
   source: walt-disney-elementary-bells-tk-k
   checked: 2026-12-24
-  note: "The file is titled \"Sample\"."
+  note: "The school's bell schedule file is titled \"Sample\", so check these times with the school."
 walt-disney-elementary-bell-regular-kindergarten:
   kind: hours
   text: "8 to 11:30 a.m. for early birds, or 9 a.m. to 12:30 p.m. for late birds"
   source: walt-disney-elementary-bells-tk-k
   checked: 2026-12-24
-  note: "The file is titled \"Sample\"."
+  note: "The school's bell schedule file is titled \"Sample\", so check these times with the school."
 walt-disney-elementary-bell-regular-grade-1:
   kind: hours
   text: "8 a.m. to 1:50 p.m. for early birds, or 8:40 a.m. to 2:30 p.m. for late birds"
   source: walt-disney-elementary-bells
   checked: 2026-12-24
-  note: "The file is titled \"Sample\"."
+  note: "The school's bell schedule file is titled \"Sample\", so check these times with the school."
 walt-disney-elementary-bell-regular-grades-2-to-5:
   kind: hours
   text: "8 a.m. to 2:30 p.m."
   source: walt-disney-elementary-bells
   checked: 2026-12-24
-  note: "The file is titled \"Sample\"."
+  note: "The school's bell schedule file is titled \"Sample\", so check these times with the school."
 walt-disney-elementary-bell-wednesday-tk-and-kindergarten:
   kind: hours
   text: "8 to 11:30 a.m."
   source: walt-disney-elementary-bells-tk-k
   checked: 2026-12-24
-  note: "The file is titled \"Sample\"."
+  note: "The school's bell schedule file is titled \"Sample\", so check these times with the school."
 walt-disney-elementary-bell-wednesday-grades-1-to-5:
   kind: hours
   text: "8 a.m. to 12:50 p.m."
   source: walt-disney-elementary-bells
   checked: 2026-12-24
-  note: "The file is titled \"Sample\"."
+  note: "The school's bell schedule file is titled \"Sample\", so check these times with the school."
 walt-disney-elementary-bell-minimum-morning-tk-and-kindergarten:
   kind: hours
   text: "8 to 10:30 a.m."
   source: walt-disney-elementary-bells-tk-k
   checked: 2026-12-24
-  note: "In TK and kindergarten, the first and last days of school are different. The file is titled \"Sample\"."
+  note: "In TK and kindergarten, the first and last days of school are different. The school's bell schedule file is titled \"Sample\", so check these times with the school."
 walt-disney-elementary-bell-minimum-afternoon-tk:
   kind: hours
   text: "9:30 a.m. to noon"
   source: walt-disney-elementary-bells-tk-k
   checked: 2026-12-24
-  note: "In TK and kindergarten, the first and last days of school are different. The file is titled \"Sample\"."
+  note: "In TK and kindergarten, the first and last days of school are different. The school's bell schedule file is titled \"Sample\", so check these times with the school."
 walt-disney-elementary-bell-minimum-grades-1-to-5:
   kind: hours
   text: "8 a.m. to noon"
   source: walt-disney-elementary-bells
   checked: 2026-12-24
-  note: "The file is titled \"Sample\"."
+  note: "The school's bell schedule file is titled \"Sample\", so check these times with the school."
 
 # Charlotte Wood Middle
 charlotte-wood-middle-office-phone:
@@ -992,7 +994,7 @@ gale-ranch-middle-absence-phone:
   phone: "925-479-1598"
   source: gale-ranch-middle-absences
   checked: 2026-12-24
-  note: "Open day and night. Call each morning your child is out. Students may not call for themselves."
+  note: "Open day and night. Call each morning your kid is out. Students may not call for themselves."
 gale-ranch-middle-absence-email:
   kind: email
   email: "GRAttendance@srvusd.net"
@@ -1098,7 +1100,7 @@ pine-valley-middle-absence-phone:
   phone: "925-479-7700"
   source: pine-valley-middle-absences
   checked: 2026-12-24
-  note: "This is also the office's number."
+  note: "The attendance line and the office share one number."
 pine-valley-middle-absence-online:
   kind: rule
   text: "you can report an absence in the Infinite Campus parent portal"
@@ -1170,7 +1172,7 @@ windemere-ranch-middle-absence-phone:
   phone: "925-479-7470"
   source: windemere-ranch-middle-absences
   checked: 2026-12-24
-  note: "Report each day your child is out. Students may not call for themselves."
+  note: "Report each day your kid is out. Students may not call for themselves."
 windemere-ranch-middle-absence-email:
   kind: email
   email: "WRAttend@srvusd.net"
@@ -1236,7 +1238,7 @@ california-high-absence-phone:
   source: california-high-handbook
   section: "Attendance, \"To report an absence\""
   checked: 2026-12-24
-  note: "Open day and night. This is also the office's number."
+  note: "Open day and night. The attendance line and the office share one number."
 california-high-absence-say:
   kind: rule
   text: "the date, your child's first and last name, with the last name spelled, the reason, and who you are"
@@ -1289,7 +1291,7 @@ dougherty-valley-high-absence-phone:
   phone: "925-479-6400"
   source: dougherty-valley-high-absences
   checked: 2026-12-24
-  note: "This is also the office's number."
+  note: "The attendance line and the office share one number."
 dougherty-valley-high-absence-menu:
   kind: rule
   text: "press 1 when asked, then 1 for last names A to Guo, 2 for Gup to Kuo, 3 for Kur to Rav, or 4 for Raw to Z"

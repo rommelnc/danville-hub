@@ -12,7 +12,8 @@ describe('what to do when a kid is sick', () => {
     ['coyote-creek-elementary', 'email', 'Email the school before 8 a.m.'],
     ['diablo-vista-middle', 'portal', 'Tell the school in the parent portal.'],
     ['monte-vista-high', 'lines', 'Call your line by 9 a.m.'],
-    ['greenbrook-elementary', 'office', 'Call the office.'],
+    ['country-club-elementary', 'email', 'Email the school.'],
+    ['greenbrook-elementary', 'office', 'We’d call the office.'],
   ])('%s: %s', (id, way, what) => {
     expect(page(id).way).toBe(way);
     expect(plain(page(id).what)).toBe(what);
@@ -24,6 +25,26 @@ describe('what to do when a kid is sick', () => {
       const has = { call: phone, email, portal, lines: lines.length > 1, office: office.phone && school.gap }[way];
       expect(has, school.name).toBeTruthy();
     }
+  });
+
+  test('says beside the button when a line answers at any hour', () => {
+    expect(page('live-oak-elementary')).toMatchObject({ open: 'The line is open day and night', notes: ['Only an adult may call.'] });
+    expect(page('alamo-elementary')).toMatchObject({ open: 'It’s voicemail, so any hour works', notes: [] });
+    expect(page('bella-vista-elementary').open).toBeUndefined();
+  });
+
+  test('shows both when a school’s pages disagree about office hours', () => {
+    expect(schools.filter((school) => oneSchool(school).office.otherHours.length > 0).map(({ id }) => id)).toEqual(['john-baldwin-elementary', 'dougherty-valley-high', 'monte-vista-high']);
+    expect(page('monte-vista-high').office).toMatchObject({ hours: 'Weekdays 7 to 4', otherHours: ['7:30 to 4 on school days'] });
+  });
+
+  test('turns a phone menu into rows', () => {
+    expect(page('dougherty-valley-high').menu).toEqual([
+      { key: '1', letters: 'A to Guo' },
+      { key: '2', letters: 'Gup to Kuo' },
+      { key: '3', letters: 'Kur to Rav' },
+      { key: '4', letters: 'Raw to Z' },
+    ]);
   });
 
   test('lines by last name cover the alphabet once', () => {
@@ -72,6 +93,13 @@ describe('bell times', () => {
     expect(page('charlotte-wood-middle').bells).toMatchObject({ complete: false, starts: '8:15, or 9:30 on Wednesday' });
   });
 
+  test('says nothing about bells when the school’s pages don’t, and says why a time could be wrong', () => {
+    expect(page('bella-vista-elementary').bells).toEqual({ tables: [], rows: [], starts: undefined, complete: false, short: false, notes: [], doubts: [] });
+    expect(page('live-oak-elementary').bells.doubts).toEqual(['The page gives no school year for this time.']);
+    expect(page('walt-disney-elementary').bells.doubts).toHaveLength(1);
+    expect(page('stone-valley-middle').bells).toMatchObject({ complete: true, short: false });
+  });
+
   test('shortens hours', () => expect(brief('Monday to Friday, 7:30 a.m. to 4 p.m.')).toBe('Weekdays 7:30 to 4'));
 });
 
@@ -90,6 +118,7 @@ describe('breaks', () => {
   });
   test('says nothing after the last calendar we have read', () => {
     expect(breaks.at(-1)!.through < '2028-06-30').toBe(true);
+    expect(on('2028-06-15')).toBeUndefined();
     expect(on('2028-07-04')).toBeUndefined();
   });
 });
