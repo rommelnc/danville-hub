@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Every night, so each page already holds the new day's lines: 12:20 a.m. in winter, 1:20 a.m. in summer, Pacific.
+    - cron: '20 8 * * *'
 
 permissions:
   contents: read
