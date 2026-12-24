@@ -22,6 +22,10 @@ export interface Step {
 
 export interface Section {
   id: string;
+  /** On a page to look things up in: its poster. */
+  tile?: string;
+  /** How many rows it has. */
+  rows: number;
   title: string;
   /** What comes before the steps, or the whole section when it has none. */
   html: string;
@@ -63,6 +67,14 @@ export function guide(around: Around): Guide {
     else sections.at(-1)!.nodes.push(node);
   }
 
+  const titles = sections.map(({ nodes, title }) => ({ title, plain: strip(title), nodes }));
+  const unknown = Object.keys(page.lookup?.tiles ?? {}).find((name) => !titles.some((section) => section.plain === curly(name)));
+  if (unknown) throw new Error(`${page.path}: lookup has a tile for "${unknown}", but there is no such ## title`);
+  const all = sections.map(({ title, nodes }) => section(title, nodes, around));
+  const ids = all.flatMap(({ id, steps, html }) => [id, ...steps.map((one) => one.id), ...[html, ...steps.map((one) => one.html)].flatMap(rowIds)]);
+  const twice = ids.find((id, index) => ids.indexOf(id) !== index);
+  if (twice) throw new Error(`${page.path}: two titles share the address #${twice}. Change one`);
+
   return {
     answer,
     description: plain(page.summary, around),
@@ -70,7 +82,7 @@ export function guide(around: Around): Guide {
     official: [...used].every((name) => content.sources.get(name)!.official),
     checked: shortDate(checked, around.today),
     oldFrom: addDays(checked, STALE_AFTER_DAYS + 1),
-    sections: sections.map(({ title, nodes }) => section(title, nodes, around)),
+    sections: all,
   };
 }
 
@@ -82,7 +94,12 @@ function section(title: string, nodes: RootContent[], around: Around): Section {
       steps.push(...node.children.map((item, index) => step(item, index, around)));
     } else rest.push(node);
   }
-  return { id: slug(title), title, html: areas(rest, around), steps };
+  const { lookup } = around.page;
+  const tile = Object.entries(lookup?.tiles ?? {}).find(([name]) => curly(name) === strip(title))?.[1];
+  const rows = rest.reduce((sum, node) => sum + (isRows(node) ? node.children.length : 0), 0);
+  // A page to look things up in puts each group in a block of its own, so its parts need none.
+  const html = lookup ? blocks(rest, around) + receipt(rest, around) : areas(rest, around);
+  return { id: slug(title), title, tile, rows, html, steps };
 }
 
 function step(item: ListItem, index: number, around: Around): Step {
@@ -94,7 +111,7 @@ function step(item: ListItem, index: number, around: Around): Step {
     rest.shift();
   }
   const [facts] = rest;
-  if (facts?.type === 'list' && !facts.ordered) {
+  if (facts?.type === 'list' && !facts.ordered && !isRows(facts)) {
     const now = facts.children.filter((fact) => !isPast(fact, around));
     if (now.length > 0) html += `<div class="facts"${untilAll(now, around)}>${now.map((fact) => `<span class="fact"${until([fact], around)}><span>${itemWords(fact, around)}</span></span>`).join('')}</div>`;
     rest.shift();
@@ -129,8 +146,9 @@ function block(node: Nodes, around: Around): string {
   const day = until([node], around);
   switch (node.type) {
     case 'paragraph':
-      return buttons(node, around) ?? `<p${day}>${inline(node.children, around)}</p>`;
+      return buttons(node, around) ?? `<p${day}>${capital(inline(node.children, around))}</p>`;
     case 'list':
+      if (isRows(node)) return `<ul class="list answers">${node.children.map((item) => row(item, around)).join('')}</ul>`;
       return list(node, node.ordered ? 'count' : 'bullets', around);
     case 'blockquote': {
       const [only] = node.children;
@@ -145,6 +163,65 @@ function block(node: Nodes, around: Around): string {
       throw new Error(`${around.page.path}: a guide has no place for "${node.type}" yet`);
   }
 }
+
+/** A bulleted list where every item starts with a ### title: the thing, a short answer, and the rest on a tap. */
+function isRows(node: Nodes): node is List & { ordered?: false | null } {
+  return node.type === 'list' && !node.ordered && node.children.some((item) => item.children[0]?.type === 'heading');
+}
+
+const PRICE = /^(?:from |about )?\$\S+(?: (?:to|an?) \S+)?$/;
+
+function row(item: ListItem, around: Around): string {
+  const [heading, short, ...rest] = item.children;
+  const fail = (problem: string) => {
+    throw new Error(`${around.page.path}: ${problem}`);
+  };
+  if (heading?.type !== 'heading') return fail('every row in a list of rows starts with a ### title');
+  const [only] = heading.children;
+  const link = heading.children.length === 1 && only?.type === 'link' ? only : undefined;
+  // What stands between round brackets at the end is the smaller second line.
+  const [, name = '', small] = /^(.*?)(?: \((.*)\))?$/s.exec(inline(link ? link.children : heading.children, around))!;
+  const title = strip(name);
+  if (title.split(/\s+/).length > 6) fail(`the row "${title}" needs a name of six words or fewer`);
+
+  const said = short?.type === 'paragraph' && short.children.length === 1 && short.children[0]!.type === 'emphasis' ? short.children[0]! : undefined;
+  if (!said) return fail(`the row "${title}" needs a short answer in *italics* right under its title`);
+  const answer = inline(said.children, around);
+  const words = strip(answer);
+  if (words.split(/\s+/).length > 4) fail(`the short answer "${words}" is longer than four words`);
+  const unsure = words === 'Ask first';
+  const doubt = unsure || rest.some((node) => node.type === 'blockquote' && node.children[0]?.type !== 'list');
+  if (doubt && !calls(rest, around)) fail(`the row "${title}" has a doubt, so it needs a phone number to ask`);
+
+  const look = PRICE.test(words) ? 'sum' : unsure ? 'fact unsure' : words === 'Your turn' ? 'fact yours' : 'fact';
+  const line =
+    `<span class="need">${name.replace(/^<b>(.*)<\/b>$/s, '$1')}${small ? `<small>${small}</small>` : ''}</span>` + `<span class="${look}">${answer}</span>`;
+  const id = `id="${slug(title)}"`;
+  if (link) {
+    if (rest.length > 0) fail(`the row "${title}" leads to another page, so it can't hold more`);
+    const url = linkTo(link.url, around);
+    return `<li ${id}><a class="row" href="${escape(url)}">${line}${icon(/^https?:/.test(url) ? 'out' : 'go', around)}</a></li>`;
+  }
+  if (rest.length === 0) return `<li ${id}${name.startsWith('<b>') ? ' class="total"' : ''}><div class="row">${line}</div></li>`;
+  return (
+    `<li ${id}><details><summary class="row">${line}${icon('down', around)}</summary>` +
+    `<div class="more">${blocks(rest, around)}${receipt(item.children, around)}</div></details></li>`
+  );
+}
+
+/** Is there a number to call in here? */
+function calls(nodes: readonly Nodes[], { content }: Around): boolean {
+  let found = false;
+  walk(nodes, (node) => {
+    if (node.type === 'text') found ||= [...node.value.matchAll(FACT)].some(([, name]) => content.facts.get(name!)?.kind === 'phone');
+  });
+  return found;
+}
+
+/** A fact can start a sentence: "replacing any window needs a permit". */
+const capital = (html: string) => html.replace(/^[a-z]/, (letter) => letter.toUpperCase());
+const rowIds = (html: string) => [...html.matchAll(/<li id="([^"]*)"/g)].map(([, id]) => id!);
+const strip = (html: string) => html.replace(/<[^>]*>/g, '').replaceAll('&amp;', '&');
 
 function list(node: List, look: 'count' | 'bullets' | 'speech', around: Around): string {
   const now = node.children.filter((item) => !isPast(item, around));
@@ -170,7 +247,7 @@ function buttons(node: Paragraph, around: Around): string | undefined {
       if (child.value.replaceAll(FACT, '').trim() !== '') return undefined;
       for (const [, name] of child.value.matchAll(FACT)) {
         const fact = around.content.facts.get(name!)!;
-        if (fact.kind === 'phone') found.push({ url: dial(fact.phone), label: phoneText(fact.phone), icon: 'phone' });
+        if (fact.kind === 'phone') found.push({ url: dial(fact.phone), label: phoneLabel(fact), icon: 'phone' });
         else if (fact.kind === 'email') found.push({ url: `mailto:${fact.email}`, label: fact.email, icon: 'mail' });
         else return undefined;
       }
@@ -183,6 +260,10 @@ function buttons(node: Paragraph, around: Around): string | undefined {
     return `<a class="btn${index > 0 ? ' quiet' : ''}" href="${escape(url)}">${words}</a>`;
   });
   return `<p class="do">${all.join('')}</p>`;
+}
+
+function phoneLabel({ phone, office }: Extract<Fact, { kind: 'phone' }>): string {
+  return office ? `<span>${escape(office)} <span class="num">${phoneText(phone)}</span></span>` : phoneText(phone);
 }
 
 function inline(nodes: readonly Nodes[], around: Around): string {
@@ -246,7 +327,7 @@ function receipt(nodes: readonly Nodes[], around: Around): string {
     if (page) pages.add(page);
     pagesOf.set(name, pages);
   };
-  walk(withoutPast(nodes, around), (node) => {
+  walk(withoutOpening(withoutPast(nodes, around)), (node) => {
     if (node.type === 'text') {
       for (const [, name] of node.value.matchAll(FACT)) {
         const fact = content.facts.get(name!)!;
@@ -263,6 +344,11 @@ function receipt(nodes: readonly Nodes[], around: Around): string {
   });
   const checked = [...pagesOf.keys()].map((name) => checkedOn(name, content)).sort()[0]!;
   return `<p class="receipt">${icon('source', around)}<span>${names.join(', ')}. Checked ${shortDate(checked, today)}</span></p>`;
+}
+
+/** A row that opens has a receipt of its own inside. */
+function withoutOpening(nodes: readonly Nodes[]): Nodes[] {
+  return nodes.map((node) => (isRows(node) ? { ...node, children: node.children.filter((item) => item.children.length < 3) } : node));
 }
 
 /** The name of a source, as the receipt says it. */
@@ -314,6 +400,8 @@ function parts(node: Nodes): readonly Nodes[] {
 
 function isPast(node: Nodes, { content, today }: Around): boolean {
   if (node.type !== 'paragraph' && node.type !== 'listItem') return false;
+  // A row keeps its place. What is past inside it goes away by itself.
+  if (node.type === 'listItem' && node.children[0]?.type === 'heading') return false;
   const day = lastDay([node], content);
   return day !== undefined && day < today;
 }

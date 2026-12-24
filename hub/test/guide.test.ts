@@ -3,11 +3,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { loadContent } from '@danville-hub/content';
 import { expect, onTestFinished, test } from 'vitest';
+import { openRow, tidy } from '../src/guide/after.ts';
 import { guide } from '../src/guide/render.ts';
 
 const FACTS = `
 deck-fee: { kind: fee, text: "$10 & up", source: fees, section: "Page 18", checked: 2026-12-01 }
 late-fee: { kind: fee, text: "$20", source: fees, section: "Page 4", checked: 2026-11-30 }
+line: { kind: phone, phone: 925-555-0101, office: Desk & door, source: desk-page, checked: 2026-12-01 }
 desk: { kind: phone, phone: 925-555-0100, source: desk-page, checked: 2026-12-01 }
 write: { kind: email, email: a@example.org, source: desk-page, checked: 2026-12-01 }
 hours: { kind: hours, text: "8 a.m. to 4 p.m.", source: desk-page, checked: 2026-12-01 }
@@ -170,6 +172,111 @@ test('writes quotes, periods, links and unsafe letters the way a page needs them
   expect(read('## A\n').description).toBe('It costs $10 & up.');
 });
 
+const ROWS = `## How much
+
+- ### Deck (With **stairs**, {{hours}})
+
+  *{{late-fee}}*
+
+- ### Fence
+
+  *Ask first*
+
+  > Nobody says.
+
+  {{line}}
+
+- ### Roof
+
+  *Your turn*
+
+  {{opinion}}, or {{deck-fee}}.
+
+- ### [Other work](other.md)
+
+  *Yes, {{late-fee}}*
+
+- ### **In all**
+
+  *about {{late-fee}}*
+`;
+
+test('rows show the short answer, open for the rest, and have an address', () => {
+  const [section] = read(ROWS).sections;
+  const { html, rows } = section!;
+  expect(rows).toBe(5);
+  expect(html).toContain(
+    '<li id="deck"><div class="row"><span class="need">Deck<small>With <b>stairs</b>, 8 a.m. to 4 p.m.</small></span><span class="sum">$20</span></div></li>',
+  );
+  expect(html).toMatch(/<li id="fence"><details><summary class="row"><span class="need">Fence<\/span><span class="fact unsure">Ask first<\/span><svg.*?#icon-down/);
+  expect(html).toContain('<span>Desk &amp; door <span class="num">(925) 555-0101</span></span></a>');
+  expect(html).toMatch(/<li id="roof">.*?<span class="fact yours">Your turn<\/span>.*?<div class="more"><p>Ask twice, or/);
+  expect(html).toMatch(/<li id="other-work"><a class="row" href="\/x\/permits\/other\/">.*?<span class="fact">Yes, \$20<\/span><svg.*?#icon-go/);
+  expect(html).toContain('<li id="in-all" class="total"><div class="row"><span class="need">In all</span><span class="sum">about $20</span>');
+});
+
+test('a row that opens has its own receipt, and the list names only what the others need', () => {
+  const { html } = read(ROWS).sections[0]!;
+  const [fence, roof, list] = [...html.matchAll(/class="receipt">.*?<\/p>/g)].map(([receipt]) => receipt);
+  expect(fence).toContain('Permit desk');
+  expect(fence).not.toContain('Fee list');
+  expect(roof).toMatch(/Local blog.*Fee list<\/a>, page 18/);
+  expect(list).toMatch(/Permit desk.*Fee list<\/a>, page 4\./);
+  expect(list).not.toContain('Local blog');
+});
+
+test('a row stays when something dated inside it goes away', () => {
+  const body = '## Now\n\n- ### Desk\n\n  *Closed*\n\n  Closed {{closed}}.\n\n  Always.\n';
+  expect(read(body).sections[0]!.html).toContain('<li id="desk"><details>');
+  const after = read(body, '2027-01-02').sections[0]!.html;
+  expect(after).toContain('<li id="desk"><details>');
+  expect(after).not.toContain('Closed December');
+});
+
+test.each([
+  ['no short answer', '- ### Fence\n\n  Some words.\n', /"Fence" needs a short answer/],
+  ['a long short answer', '- ### Fence\n\n  *Yes, but only if tall*\n', /longer than four words/],
+  ['a long name', '- ### A fence that is behind the house\n\n  *Yes*\n', /six words or fewer/],
+  ['a doubt with nobody to ask', '- ### Fence\n\n  *Ask first*\n\n  Call them.\n', /needs a phone number/],
+  ['a dashed box with nobody to ask', '- ### Fence\n\n  *Yes*\n\n  > Maybe.\n', /needs a phone number/],
+  ['an item without a title', '- ### Fence\n\n  *Yes*\n\n- Shed\n', /starts with a ### title/],
+  ['a link that also holds words', '- ### [Fence](other.md)\n\n  *Yes*\n\n  More.\n', /can't hold more/],
+  ['the same name twice', '- ### Fence\n\n  *Yes*\n\n- ### Fence\n\n  *No*\n', /share the address #fence/],
+])('stops at a row with %s', (_, rows, problem) => {
+  expect(() => read(`## Yard\n\n${rows}`)).toThrow(problem);
+});
+
+test('a page to look things up in has a poster for every group', () => {
+  const lookup = (tiles: string) => `answer: ["Yes."]\nlookup: { asks: "Permit?", tiles: { ${tiles} } }`;
+  const page = read('## Kid\'s yard\n\n- ### Fence\n\n  *Yes*\n', undefined, lookup('"Kid\'s yard": fence'));
+  expect(page.sections[0]).toMatchObject({ tile: 'fence', rows: 1 });
+  expect(page.sections[0]!.html).toMatch(/^<ul class="list answers">/);
+  expect(() => read('## Yard\n', undefined, lookup('Roof: house'))).toThrow(/no such ## title/);
+});
+
+test('an old copy drops what is past, and shows the note about old facts', () => {
+  const gone: string[] = [];
+  const words = ['2027-01-01', '2027-01-04'].map((until) => ({ dataset: { until }, remove: () => gone.push(until) }));
+  const note = { dataset: { from: '2027-03-01' }, hidden: true };
+  const page = { querySelectorAll: (what: string) => (what === '[data-until]' ? words : [note]) } as unknown as ParentNode;
+  tidy(page, new Date('2027-01-02T07:59:00Z')); // Still January 1 in Danville
+  expect(gone).toEqual([]);
+  tidy(page, new Date('2027-01-02T08:00:00Z'));
+  expect([gone, note.hidden]).toEqual([['2027-01-01'], true]);
+  tidy(page, new Date('2027-03-01T08:00:00Z'));
+  expect(note.hidden).toBe(false);
+});
+
+test('an address opens its row', () => {
+  const opened: string[] = [];
+  const row = (id: string) => ({ querySelector: () => ({ setAttribute: (name: string) => opened.push(`${id} ${name}`) }) });
+  const page = { getElementById: (id: string) => (id === 'fence' ? row(id) : null) } as unknown as Document;
+  openRow(page, '#fence');
+  openRow(page, '#nothing');
+  openRow(page, '');
+  expect(opened).toEqual(['fence open']);
+});
+
 test('stops at something a guide cannot show', () => {
   expect(() => read('## A\n\n```\ncode\n```\n')).toThrow(/no place for "code"/);
   expect(() => read('Words first.\n')).toThrow(/start the text with a ## title/);
@@ -178,7 +285,7 @@ test('stops at something a guide cannot show', () => {
 test("every guide's poster is in the shared drawings", () => {
   const root = join(import.meta.dirname, '../..');
   const tiles = readFileSync(join(root, 'packages/design/art/tiles.svg'), 'utf8');
-  for (const { path, tile } of loadContent(join(root, 'sites/town/content')).pages) {
-    expect(tiles, path).toContain(`id="tile-${tile}"`);
+  for (const { path, tile, lookup } of loadContent(join(root, 'sites/town/content')).pages) {
+    for (const name of [tile, ...Object.values(lookup?.tiles ?? {})]) expect(tiles, path).toContain(`id="tile-${name}"`);
   }
 });
