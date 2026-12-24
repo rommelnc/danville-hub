@@ -766,3 +766,19 @@ tree-measure:
   source: tree-rules
   section: "How a tree's diameter is measured"
   checked: 2026-12-23
+san-ramon-phone:
+  kind: phone
+  phone: 925-973-2580
+  office: San Ramon permits
+  source: san-ramon-permits
+  checked: 2026-12-24
+san-ramon-email:
+  kind: email
+  email: building@sanramon.ca.gov
+  source: san-ramon-permits
+  checked: 2026-12-24
+san-ramon-hours:
+  kind: hours
+  text: "Monday to Friday 8:30 a.m. to 5 p.m., except on holidays"
+  source: san-ramon-permits
+  checked: 2026-12-24
