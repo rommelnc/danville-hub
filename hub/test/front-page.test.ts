@@ -183,7 +183,8 @@ test('the sun steps out of the picture when words or the edge of the screen woul
 });
 
 test('the moon steps out when the top of the page would cut it', async () => {
-  const page = await visit('2027-06-30T04:00:00-07:00', 'danville/');
+  // Cut through the middle, so words that move a little don't let it in.
+  const page = await visit('2027-09-23T01:15:00-07:00', 'danville/');
   await page.setViewportSize({ width: 1920, height: 1080 });
   const moon = page.locator('.orb.moon');
   expect(await moon.count()).toBe(1);
