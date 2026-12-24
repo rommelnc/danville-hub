@@ -280,7 +280,7 @@ test('one button forgets all of it, also what we can’t name', async () => {
   expect(await rowsOf(page)).toEqual([]);
   await page.reload();
   expect(await title(page)).toBe('This device remembers nothing you picked in this browser.');
-  expect(await page.innerText('#kept')).toContain('When you keep a school, or pick your garbage day on the front page, it shows here.');
+  expect(await page.innerText('#kept')).toContain('When you pick your town or garbage day, or keep a school, it shows here.');
   const front = await open(context);
   expect(await front.locator('.kept').count()).toBe(0);
 });
@@ -292,6 +292,49 @@ test('the page says so when nothing is kept, and without scripts what is always 
   const plain = await open(await visitor(FRIDAY_AFTERNOON, undefined, { javaScriptEnabled: false }), 'device/');
   expect(await title(plain)).toBe('What you pick here stays on your device.');
   expect(await plain.locator('#kept button').count()).toBe(0);
+});
+
+test('what is forgotten there is gone on the pages the reader comes back to', async () => {
+  const context = await withAll();
+  const front = await open(context);
+  const search = await open(context, 'search/');
+  expect(await front.innerText('#weeks')).toContain('Change my day');
+  await front.evaluate(() => (document.getElementById('picked')!.textContent = 'Garbage: Tue'));
+  await search.selectOption('#town', 'alamo');
+  const device = await open(context, 'device/');
+  await device.getByRole('button', { name: 'Forget all of it' }).click();
+  for (const how of ['pageshow', 'visibilitychange']) {
+    for (const page of [front, search])
+      await page.evaluate((name) => (name === 'pageshow' ? dispatchEvent(new PageTransitionEvent(name, { persisted: true })) : document.dispatchEvent(new Event(name))), how);
+    expect(await front.innerText('#weeks'), how).not.toContain('Change my day');
+    expect(await front.textContent('#picked'), how).toBe('');
+    expect(await front.locator('.kept').count(), how).toBe(0);
+    expect(await search.inputValue('#town'), how).toBe('danville');
+    // All of it kept again, for the other event.
+    await front.evaluate((all) => Object.entries(all).forEach(([name, value]) => localStorage.setItem(name, value)), EXAMPLE);
+    for (const page of [front, search]) await page.reload();
+    await device.reload();
+    await device.getByRole('button', { name: 'Forget all of it' }).click();
+  }
+});
+
+test('a garbage day picked for one visit stays when the browser keeps nothing', async () => {
+  const context = await visitor(FRIDAY_AFTERNOON);
+  await context.addInitScript(() => Object.defineProperty(window, 'localStorage', { get: () => { throw new DOMException('no', 'SecurityError'); } }));
+  const page = await open(context);
+  await page.getByRole('button', { name: 'Fri', exact: true }).click();
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  expect(await page.innerText('#weeks')).toContain('Change my day');
+});
+
+test('a school that no longer exists is dropped, so it doesn’t count as one', async () => {
+  for (const path of ['', 'device/']) {
+    const page = await open(await visitor(FRIDAY_AFTERNOON, `["no-such-school","${ALAMO}"]`), path);
+    expect(await page.evaluate(() => localStorage.getItem('schools')), path).toBe(JSON.stringify([ALAMO]));
+  }
+  const page = await open(await visitor(FRIDAY_AFTERNOON, '["no-such-school"]'), 'device/');
+  await page.goto(`${site.origin}${BASE}school/${ALAMO}/`);
+  expect(await page.innerText('#keep summary')).toContain('Your school? Keep it one tap away');
 });
 
 test('its buttons don’t print', async () => {

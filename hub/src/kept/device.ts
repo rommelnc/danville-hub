@@ -63,6 +63,10 @@ export function forgetSchool(id: string): boolean {
   const left = schoolsKept().filter((other) => other !== id);
   return left.length > 0 ? keep('schools', JSON.stringify(left)) : forget('schools');
 }
+/** Drops a school that closed or got another name. Its row would be gone, and its id would still count as a school. */
+export function forgetUnknownSchools(known: Record<string, unknown>): void {
+  for (const id of schoolsKept()) if (!Object.hasOwn(known, id)) forgetSchool(id);
+}
 export function forget(name: Kept): boolean {
   try {
     localStorage.removeItem(name);

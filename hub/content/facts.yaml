@@ -497,7 +497,7 @@ device-week:
   checked: 2026-12-24
 device-week-iphone:
   kind: rule
-  text: "Other browsers on an iPhone or iPad usually do the same."
+  text: "Other browsers on an iPhone or iPad usually forget it too."
   source: apple-webviews
   section: "Transcript, from 25:11: tracking prevention is on by default in every app that shows web pages this way, and people can turn it off"
   checked: 2026-12-24

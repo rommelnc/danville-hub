@@ -1,9 +1,10 @@
 // Forgets what the reader taps on /device/. A script in the page itself has already drawn what is kept.
-import { forget, forgetAll, forgetSchool, garbageDayKept, schoolsKept, townKept } from './device.ts';
+import { forget, forgetAll, forgetSchool, forgetUnknownSchools, garbageDayKept, schoolsKept, townKept } from './device.ts';
 import { itemsFrom, rowsHtml, sentence, type Names } from './list.ts';
 
 const get = (id: string) => document.getElementById(id)!;
 const names = JSON.parse(get('names').textContent!) as Names;
+forgetUnknownSchools(names.schools);
 const items = () => itemsFrom(townKept(), garbageDayKept(), schoolsKept(), names);
 const title = () => (get('answer').querySelector('h1')!.innerHTML = sentence(items()));
 

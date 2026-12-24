@@ -1,6 +1,6 @@
 // The line with a family's own schools, under the big sentence. Look and words: "A school that a family keeps" in
 // docs/design/look-and-feel.md. A page gets it from KeptLine.astro, and keeps it right with showKept().
-import { schoolsKept } from './device.ts';
+import { forgetUnknownSchools, schoolsKept } from './device.ts';
 
 export interface KeptLine {
   /** The name of every school, by id. */
@@ -30,7 +30,9 @@ export function keptHtml(kept: readonly string[], { names, root, icons, another 
 
 /** Draws the line again, after the big sentence, for what is kept and what is true now. */
 export function showKept(answer: HTMLElement, soon: boolean): void {
-  const html = keptHtml(schoolsKept(), JSON.parse(document.getElementById('kept-data')!.textContent!) as KeptLine, soon);
+  const data = JSON.parse(document.getElementById('kept-data')!.textContent!) as KeptLine;
+  forgetUnknownSchools(data.names);
+  const html = keptHtml(schoolsKept(), data, soon);
   const old = answer.parentElement!.querySelector('.kept');
   if (old?.outerHTML === tidy(html)) return; // focus stays where it is
   old?.remove();

@@ -40,7 +40,7 @@ export function sentence(items: readonly Item[]): string {
 
 export function rowsHtml(items: readonly Item[], { tiles }: Names): string {
   const title = '<h2>What you picked</h2>';
-  if (items.length === 0) return `${title}<p>When you keep a school, or pick your garbage day on the front page, it shows here.</p>`;
+  if (items.length === 0) return `${title}<p>When you pick your town or garbage day, or keep a school, it shows here.</p>`;
   const says: Record<Kept, [tile: string, to: string]> = { town: ['house', 'Your town'], bin: ['bin', 'Your garbage day'], schools: ['school', 'Your school'] };
   const rows = items.map(({ kind, id, name }) => {
     const [tile, to] = says[kind];

@@ -61,13 +61,13 @@ const drawRows = `{ ${draw}
         <h2>Good to know</h2>
         <ul class="bullets">
           <li><b>Who can see it?</b> Anyone who uses this device. We can’t: there’s no account, and nothing you pick is sent to us.</li>
-          <li><b>How long does it last?</b> Until you tap Forget. {week} {others}</li>
-          <li><b>What does Forget leave behind?</b> The pages in your browser’s history, an icon on your Home Screen, and what you picked in another browser. Delete those yourself, where they are.</li>
+          <li><b>How long does it last?</b> Until you tap Forget, or your browser clears it. {week} {others}</li>
+          <li><b>What does Forget leave behind?</b> The pages in your browser’s history, and an icon on your Home Screen. Delete those yourself. What you picked in another browser stays there, and the icon can keep its own picks: open this page there to forget them too.</li>
           <li><b>Who sees that you were here?</b> {visits}</li>
         </ul>
         <p class="receipt">
           <Icon name="source" />
-          <span>{facts.map((fact, i) => { const { publisher, title, url } = find(content.sources, fact.source); return <>{i > 0 && ', '}<a href={url}>{publisher}: {title}</a></>; })}. Checked {short(checked)}</span>
+          <span>{facts.map((fact, i) => { const { publisher, title, url } = find(content.sources, fact.source); return <>{i > 0 && ', '}<a href={url}>{publisher}: {title}</a></>; })}{/[?!]$/.test(find(content.sources, facts.at(-1)!.source).title) ? ' ' : '. '}Checked {short(checked)}</span>
         </p>
       </div>
     </div>
