@@ -511,6 +511,11 @@ large numbers. [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkin
 carries the rest; the Braille Institute had it drawn so that letters are hard to mix up. Both are free to
 use and come from our own site, so no reader is reported to a font company.
 
+A page asks for both files early. Until they arrive, letters from the reader's own device stand in. On iPhones, Macs and
+Windows that is Arial, made as wide and as high as ours, so nearly every line breaks where it will break in the end, and
+hardly anything jumps while someone is reading. Android has no Arial: its letters stand in as they are, and a line can
+still move.
+
 | Use | Size on a phone | On a wide screen |
 |---|---|---|
 | Big sentence | 33 px | 58 px, smaller in a short window |

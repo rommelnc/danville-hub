@@ -8,14 +8,23 @@
 @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("fonts/atkinson-hyperlegible-next.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 /* Atkinson has only a slashed zero. That helps in codes, but "$70" and "10:30" read better with an open one, so the zero comes from Familjen. */
 @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("fonts/familjen-grotesk.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+30; }
+/* Until these arrive, the device's own letters stand in. On iPhones, iPads, Macs and Windows that is Arial, made as wide and as high as ours,
+   so nearly every line breaks where it will break in the end, and hardly anything jumps. Android has no Arial: its letters stand in as they are.
+   size-adjust is our width in percent of Arial's. It scales the heights too, so they are ours divided by it: Familjen's are 102.5% and 22.5%,
+   Atkinson's 98.4% and 31.6%. "until our letters arrive" in test/screen.test.ts measures all this and says which number no longer fits. */
+@font-face { font-family: "Familjen stand-in"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); font-weight: 600; size-adjust: 90.5%; ascent-override: 113.3%; descent-override: 24.9%; }
+@font-face { font-family: "Familjen stand-in"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); font-weight: 700; size-adjust: 92.9%; ascent-override: 110.4%; descent-override: 24.3%; }
+@font-face { font-family: "Atkinson stand-in"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); font-weight: 400; size-adjust: 98.4%; ascent-override: 100%; descent-override: 32.1%; }
+@font-face { font-family: "Atkinson stand-in"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); font-weight: 500; size-adjust: 102.7%; ascent-override: 95.8%; descent-override: 30.8%; }
+@font-face { font-family: "Atkinson stand-in"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); font-weight: 600; size-adjust: 97.1%; ascent-override: 101.3%; descent-override: 32.5%; }
+@font-face { font-family: "Atkinson stand-in"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); font-weight: 700; size-adjust: 98.5%; ascent-override: 99.9%; descent-override: 32.1%; }
 
 :root {
   color-scheme: light;
 
-  /* Type. Familjen Grotesk speaks; Atkinson Hyperlegible Next, drawn so that letters never look alike, carries the details.
-     Until it arrives, Arial stands in: its words are almost as wide (Verdana's are a seventh wider), so lines break in the same places and nothing jumps. */
-  --display: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --text: "Atkinson Hyperlegible Next", Arial, system-ui, sans-serif;
+  /* Type. Familjen Grotesk speaks; Atkinson Hyperlegible Next, drawn so that letters never look alike, carries the details. */
+  --display: "Familjen Grotesk", "Familjen stand-in", "Helvetica Neue", Arial, sans-serif;
+  --text: "Atkinson Hyperlegible Next", "Atkinson stand-in", Arial, system-ui, sans-serif;
   --say: min(11.8vw, clamp(2.0625rem, 1.5rem + 2.2vw, 3.625rem), max(2.0625rem, 6.6vh));   /* the answer at the top of a page; smaller in a short window, so the hills still show */
   --h2: clamp(1.75rem, 1.4rem + 1.5vw, 2.625rem);
   --h3: 1.3125rem;

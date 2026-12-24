@@ -18,10 +18,11 @@ afterAll(async () => {
   site?.close();
 });
 
-/** A finished page, on a phone unless `width` says otherwise. `text: 200` is someone whose browser shows everything twice as large. */
-async function open(name: string, { width = 390, text = 100, ...device }: { width?: number; text?: number } & BrowserContextOptions = {}): Promise<Page> {
+/** A finished page, on a phone unless `width` says otherwise. `text: 200` is someone whose browser shows everything twice as large. `letters: false`: ours haven't arrived. */
+async function open(name: string, { width = 390, text = 100, letters = true, ...device }: { width?: number; text?: number; letters?: boolean } & BrowserContextOptions = {}): Promise<Page> {
   const context = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce', ...device });
   onTestFinished(() => context.close());
+  if (!letters) await context.route('**/*.woff2', (route) => route.abort());
   const page = await context.newPage();
   if (text !== 100) {
     const devtools = await context.newCDPSession(page);
@@ -49,6 +50,40 @@ const broken = (page: Page, whole: string) => page.evaluate((pattern) => {
   }
   return found;
 }, whole);
+
+test('until our letters arrive, what stands in for them is as wide and as high, so no line breaks anew', async () => {
+  /** By typeface and weight: how wide all words of the finished pages are together, each text on one line, and how high the letters are together. */
+  const measure = async (letters: boolean) => {
+    const sums: Record<string, { wide: number; high: number }> = {};
+    for (const name of pages) {
+      const page = await open(name, { letters });
+      await page.addStyleTag({ content: 'main * { white-space: nowrap !important }' });
+      // The height is read at the size people see, where it is a whole number of pixels. The width is read eight times as large:
+      // some browsers, GitHub's among them, round every letter to whole pixels, and in a few small words that adds up to over 1%.
+      for (const [what, zoom] of [['high', 1], ['wide', 8]] as const)
+        for (const [key, size] of await page.evaluate(([side, zoom]) => {
+          const main = document.querySelector('main')!, texts = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), found: [key: string, size: number][] = [];
+          main.style.zoom = String(zoom);
+          for (let node = texts.nextNode(); node; node = texts.nextNode()) {
+            if (!node.nodeValue!.trim() || !node.parentElement!.checkVisibility()) continue;
+            const { fontFamily, fontWeight } = getComputedStyle(node.parentElement!), range = document.createRange();
+            range.selectNodeContents(node);
+            found.push([`${fontFamily.match(/\w+/)![0]} ${fontWeight}`, range.getBoundingClientRect()[side]]);
+          }
+          return found;
+        }, [what === 'wide' ? 'width' : 'height', zoom] as const)) (sums[key] ??= { wide: 0, high: 0 })[what] += size;
+    }
+    return sums;
+  };
+  const [ours, standIns] = [await measure(true), await measure(false)];
+  for (const [key, sizes] of Object.entries(ours))
+    for (const what of ['wide', 'high'] as const) {
+      const percent = (100 * standIns[key]![what]) / sizes[what];
+      expect(Math.abs(percent - 100), `${key} is ${percent.toFixed(1)}% as ${what}: change its numbers in tokens.css`).toBeLessThan(1);
+    }
+  // Each has a line of its own in tokens.css. A new weight needs one too.
+  expect(Object.keys(ours).sort()).toEqual(['Atkinson 400', 'Atkinson 500', 'Atkinson 600', 'Atkinson 700', 'Familjen 600', 'Familjen 700']);
+});
 
 describe('with text at 200%', () => {
   test.each(pages)('%s fits a phone, and no phone number breaks in the middle', async (name) => {
