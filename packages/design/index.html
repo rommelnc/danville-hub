@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Danville Hub design preview</title>
+<meta name="claude:search" content="Clickable design preview for Danville Hub, an unofficial site by neighbors for Danville, San Ramon and nearby towns. Tap through the front page, the kitchen permit guide, the school calendar, a school’s page, who to call, and the search. It says what matters today in large type, over a drawn view of Mount Diablo that changes with the season and the time of day. Other names for it: mock-up, prototype, look and feel.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="preview/preview.css">
+</head>
+<body>
+<div id="tiles" hidden></div>
+<button class="skip" data-skip>Skip to the answer</button>
+<div class="pv" role="region" aria-label="Preview controls">
+  <b>Design preview</b>
+  <label>Day <select id="pv-day"><option value="">Today</option><option value="2026-12-24">Dec 24, break</option><option value="2027-01-04">Jan 4, first Monday</option><option value="2027-01-15">Jan 15, long weekend</option><option value="2027-01-21">Jan 21, ordinary</option><option value="2027-03-17">Mar 17, short days</option><option value="2027-05-20">May 20, hills turning</option><option value="2027-07-14">Jul 14, summer</option></select></label>
+  <label>Light <select id="pv-hour"><option value="">Now</option><option value="morning,light">Morning</option><option value="midday,light">Midday</option><option value="evening,light">Evening</option><option value="dusk,dark">Dusk, dark mode</option><option value="night,dark">Night, dark mode</option></select></label>
+</div>
+<main id="page"></main>
+<div id="foot"></div>
+<div class="dock"><button data-open="search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search or ask</button><button data-open="menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button></div>
+<div class="live" id="live" hidden></div>
+<dialog class="sheet" id="search" aria-label="Search or ask"></dialog>
+<dialog class="places" id="places" aria-label="Choose your town"></dialog>
+<dialog class="places" id="report" aria-label="Tell us what’s wrong"></dialog>
+<dialog class="places" id="menu" aria-label="Menu"></dialog>
+<script type="module" src="preview/app.js"></script>
+</body>
+</html>
