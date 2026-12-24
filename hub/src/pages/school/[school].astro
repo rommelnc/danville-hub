@@ -34,6 +34,10 @@ const all: Pick<Source, 'title' | 'publisher' | 'url'>[] = [
   { title: `calendar, ${district.year.replace('-', '–')} (PDF)`, publisher: 'School district', url: district.source.url },
 ];
 
+// Under an icon on a phone, which cuts a name after about 12 letters. What stands before "Middle" or "High" mostly says which school.
+// But "California" and "San Ramon Valley" are places, so these two get the names people here use.
+const known: Record<string, string> = { 'California High': 'Cal High', 'San Ramon Valley High': 'SRV High' };
+const homeName = known[name] ?? name.replace('Elementary', 'Elem.').replace(' Independent Study', '').replace(/^(\S+ .+) (Middle|High)$/, '$1');
 const fullName = level === 'independent-study' ? name : `${name} School`;
 const [user, host] = page.email?.split('@') ?? [];
 const PORTAL = 'https://srvusd.infinitecampus.org/campus/portal/parents/sanRamon.jsp';
@@ -57,6 +61,7 @@ const look = [
   title={`Sick day at ${name}`}
   description={`${page.summary} Also the office’s number and hours, and ${bells.complete ? 'when school lets out' : 'where the bell schedule is'}.`}
   current="school"
+  shortName={homeName}
   town={town.toLowerCase().replace(' ', '-') as Town}
 >
   <Fragment slot="sky">
