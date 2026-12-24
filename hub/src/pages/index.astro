@@ -1,24 +1,36 @@
 ---
+import Icon from '@danville-hub/design/astro/Icon.astro';
+import { towns } from '@danville-hub/design/astro/towns.ts';
 import Page from '../layouts/Page.astro';
+import { to } from '../site.ts';
+import { townIds } from '../who/list.ts';
 ---
 
 <Page
   title="Local information that is easier to find"
-  description="An unofficial guide to public information in the San Ramon Valley. We are still building it, so there is nothing to use yet."
+  description="An unofficial guide to public information in the San Ramon Valley. You can look up who to call in each town, and the days with no school."
   view="home"
 >
   <Fragment slot="sky">
     <div class="say" id="answer" tabindex="-1">
       <h1>We’re making local information <b>easier to find</b>.</h1>
-      <p>There is <b>nothing to use here yet</b>.</p>
+      <p>You can now look up <a href={to('/who/')}>who to call</a>, and the <a href={to('/school/')}>days with no school</a>.</p>
     </div>
   </Fragment>
   <section class="band">
     <div class="wrap">
+      <h2>Who to call in…</h2>
+      <ul class="jobs small-jobs">
+        {townIds.map((town) => <li><a href={to(`/who/${town}/`)}>{towns[town].name}<Icon name="go" /></a></li>)}
+      </ul>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
       <h2>What’s coming</h2>
       <p class="lead">
-        Plain answers from the public sites that serve Danville and nearby: permits and home projects, school
-        days, and who to call. Each one will link to the official page it comes from.
+        Plain answers from the public sites that serve Danville and nearby: permits and home
+        projects, and more about school. Each one will link to the official page it comes from.
       </p>
       <p class="do">
         <a href="https://github.com/rommelnc/danville-hub/blob/main/docs/roadmap.md">See what we plan to build and when</a>

@@ -8,6 +8,7 @@
     "types": "astro check"
   },
   "dependencies": {
+    "@danville-hub/content": "*",
     "@danville-hub/design": "*",
     "@danville-hub/schools": "*",
     "astro": "7.5.3"
