@@ -88,7 +88,9 @@ bring a new perspective.
   doesn't count.
 - **Who:** the team's reviewer for code and text, a design critic for designs, and a new session of any role
   for plans. Specialist reviews come on top.
-- **It ends.** One round, and a second only after big changes. What the author and the reviewer still disagree on
+- **An approval covers one commit.** After any later change, the reviewer checks what changed and approves the
+  new commit.
+- **It ends.** One full round, and a second only after big changes. What the author and the reviewer still disagree on
   goes to the Uber TL, or to the owner when it is about direction.
 - **The author answers every point,** by changing the work or saying why not.
 - **Design gets the most capable model at maximum effort,** for the designer and the critic.
@@ -102,13 +104,21 @@ the issue. A visible change waits up to two hours for the designer's review.
 
 Every pull request has one gate label and one project label.
 
+**Merge once reviewed.** The owner's standing rule since 2026-12-23, for this repository only: a change merges
+without asking them, once a fresh reviewer has approved that exact commit and every check is green. That includes
+new public pages, which go live on merge. The owner can end the rule at any time.
+
 | Gate | For | Who lets it merge |
 |---|---|---|
-| `gate:auto` | Work inside one team's folder: pages, tests, contained fixes | The team's reviewer, with checks green |
-| `gate:tl` | Shared design, data shape, dependencies, workflows, a new kind of source, anything across teams | Uber TL |
-| `gate:rommel` | Releases, which sites to do, the public name, spending, contact with any organization, roadmap order | Owner, in their own words |
+| `gate:auto` | Work inside one team's folder: pages, tests, contained fixes | The team's reviewer |
+| `gate:tl` | Shared design, data shape, dependencies, workflows, a new kind of source, every page of a site's or a job's first version, anything across teams | Uber TL |
+| `gate:rommel` | The public name, anything that costs money, contact with anyone outside, a change to the look the owner picked, which sites to do and in what order, and anything that loosens the gates, the merge rule, the fresh-reviewer rule or the required checks, wherever it is written | Owner, in their own words |
 
-Never automatic, whatever the gate: weakening a test, publishing a release, contacting anyone.
+If more than one gate fits, the strictest applies. After the owner's yes, quoted on the pull request, the Uber TL
+merges a `gate:rommel` change once it is reviewed and green. The label stays on.
+
+Never automatic, whatever the gate: weakening a test, spending money, contacting anyone. If you can't tell whether
+a change is the owner's to decide, ask.
 
 ## How work flows
 
@@ -116,9 +126,10 @@ Never automatic, whatever the gate: weakening a test, publishing a release, cont
 2. The Chief of Staff keeps its issues clear and labels ready ones `agent-ready`.
 3. An implementer claims one (`status:claimed`), then opens one pull request for it.
 4. The team's reviewer reviews that exact commit and merges it, or sends it to the Uber TL.
-5. **First version:** when its pages are ready and checked, the owner gives the go to publish. After that, small
-   changes to it publish on merge.
-6. **Done:** the Uber TL checks the "done when", people included. The owner closes the release.
+5. **First version:** its pages are `gate:tl` and go live when they merge. The Uber TL first checks that every rule on them has its
+   source and check date, and that a fresh reviewer compared it with the original.
+6. **Done:** the Uber TL checks the "done when", people included. The owner closes the release;
+   that holds back no merge and no page.
 
 **Questions for the owner** live on an issue labelled `gate:rommel`, with a recommendation.
 
@@ -130,8 +141,7 @@ Learned while running the same model on UnBBayes.
 - **The Chief of Staff delegates.** When the coordinator does staff work, coordination stops.
 - **One active release per team.** Many half-finished ones help nobody.
 - **Merge exactly what was reviewed,** with every check green. A later commit can slip in.
-- **An answer passed along is not a go.** Release and outreach decisions are quoted in the owner's own
-  words.
+- **An answer passed along is not a go.** What waits for the owner needs the owner's own words, quoted.
 - **Check before saying something waits on the owner.** A status mark can be out of date.
 - **Test the first five minutes** as a brand-new visitor, on a clean phone, before each release.
 - **Compare the live site with what we claim,** privacy included, not only the code.
