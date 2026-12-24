@@ -1467,3 +1467,107 @@ venture-independent-study-absence-phone:
   phone: "925-479-1212"
   source: venture-independent-study-absences
   checked: 2026-12-24
+
+# The school district
+district-meals-free:
+  kind: fee
+  text: "One breakfast and one lunch are free every school day."
+  source: district-meals
+  checked: 2026-12-24
+district-meals-more:
+  kind: fee
+  text: "Second breakfast, $4. Second lunch, $5.75 in elementary school and $6 in middle and high school. Milk, 50 cents."
+  source: district-meals
+  checked: 2026-12-24
+district-medicine-form:
+  kind: rule
+  text: "A new form every school year, even for medicine you buy without a prescription."
+  source: district-medicine
+  checked: 2026-12-24
+district-concerns-first:
+  kind: rule
+  text: "Start with the teacher. Next is the principal in elementary school, or a counselor or assistant principal in middle and high school."
+  source: district-concerns
+  checked: 2026-12-24
+district-careline-about:
+  kind: rule
+  text: "Also for hate, or anything unsafe. You don't have to give your name."
+  source: district-careline
+  checked: 2026-12-24
+district-counselors:
+  kind: rule
+  text: "Counselors work at every level. The big high schools each have a wellness center with a social worker."
+  source: district-wellness
+  checked: 2026-12-24
+district-technology-phone:
+  kind: phone
+  phone: "925-824-1840"
+  source: district-technology
+  checked: 2026-12-24
+district-technology-hours:
+  kind: hours
+  text: "Monday to Friday, 7:30 a.m. to 4:30 p.m., except holidays"
+  source: district-technology
+  checked: 2026-12-24
+district-buses-regular:
+  kind: rule
+  text: "The district doesn't run regular buses to and from school."
+  source: district-buses
+  section: "General Education Transportation"
+  checked: 2026-12-24
+district-buses-special:
+  kind: rule
+  text: "Mainly for students whose special education plan (IEP) includes it."
+  source: district-buses
+  section: "Special Education Transportation"
+  checked: 2026-12-24
+district-buses-phone:
+  kind: phone
+  phone: "925-824-0264"
+  source: district-buses
+  checked: 2026-12-24
+district-buses-hours:
+  kind: hours
+  text: "Monday to Friday, 8 a.m. to 4 p.m."
+  source: district-buses
+  checked: 2026-12-24
+district-child-care-where:
+  kind: rule
+  text: "Every elementary school has it. The district lists who runs it at yours."
+  source: district-child-care
+  checked: 2026-12-24
+district-locator-full:
+  kind: rule
+  text: "A full school may not have room, even if you live in its area."
+  source: district-locator
+  checked: 2026-12-24
+district-enrollment-dates:
+  kind: rule
+  text: "Enrollment for 2026-27 is open. For 2027-28, grades 1 to 12 open February 1."
+  source: district-enrollment
+  checked: 2026-12-24
+district-address-days:
+  kind: rule
+  text: "Tell the school office within 5 days of the move."
+  source: district-address
+  checked: 2026-12-24
+district-transfers-dates:
+  kind: rule
+  text: "For 2027-28, ask from December 15 to February 15 for middle and high school, and from February 1 to March 6 for elementary school. Nothing after May 1."
+  source: district-transfers
+  checked: 2026-12-24
+district-trips-notice:
+  kind: rule
+  text: "Ask five school days ahead for 1 to 9 days away, and ten for 10 to 15."
+  source: district-trips
+  checked: 2026-12-24
+district-sports-physical:
+  kind: rule
+  text: "You need a physical from the last year, with the doctor's stamp."
+  source: district-sports
+  checked: 2026-12-24
+district-volunteers-steps:
+  kind: rule
+  text: "Fingerprints, a tuberculosis check and online training come first."
+  source: district-volunteers
+  checked: 2026-12-24

@@ -32,10 +32,14 @@ export interface School extends z.infer<typeof school> {
 
 type Listed = Omit<School, 'facts'>;
 
+/** How the names of the district's own facts and sources begin. find.ts uses those. */
+export const DISTRICT = 'district-';
+
 /** Gives each school its facts. Throws if one belongs to no school, or cites another school's page. */
 export function giveFacts(list: readonly Listed[], facts: ReadonlyMap<string, Fact>): School[] {
   const schools = list.map((listed): School => ({ ...listed, facts: new Map() }));
   for (const [name, fact] of facts) {
+    if (name.startsWith(DISTRICT)) continue;
     const owner = schools.find(({ id }) => name.startsWith(`${id}-`));
     if (!owner) throw new Error(`facts.yaml: ${name} doesn't start with the name of a school in schools.yaml`);
     if (!fact.source.startsWith(`${owner.id}-`)) throw new Error(`facts.yaml: ${name} has another school's source`);

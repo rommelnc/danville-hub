@@ -10,6 +10,7 @@ calendar and bell schedule pages of the district's 36 schools. This is a list of
 | [calendar.yaml](calendar.yaml) | The district's days off, short days and finals, 2026-27 and 2027-28. Typed by hand, and tested against its PDFs |
 | [top-tasks.md](top-tasks.md) | The 20 things families need most, and what gets in the way today |
 | [content/](content/) | Each school's office, how to report an absence, and bell times where its own page gives them. Every fact has its source and the day we read it |
+| [find.yaml](find.yaml) | Where families find everything else, for `/school/find/` |
 | [schools.yaml](schools.yaml) | The 36 schools, each one's bell schedule file and calendar page, and what we could not find |
 | [schools.csv](schools.csv) | Each school's bell schedule, calendar page, and any minimum days its pages state |
 

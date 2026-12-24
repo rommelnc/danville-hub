@@ -1,0 +1,98 @@
+---
+// Where school families find everything else. The rows are in sites/schools/find.yaml.
+import { join } from 'node:path';
+import { factText, loadContent, STALE_AFTER_DAYS } from '@danville-hub/content';
+import Icon from '@danville-hub/design/astro/Icon.astro';
+import Tile from '@danville-hub/design/astro/Tile.astro';
+import { add, loadPlaces, short } from '@danville-hub/schools';
+import Page from '../../layouts/Page.astro';
+import { dial, phoneText } from '../../phone.ts';
+import { to } from '../../site.ts';
+import { find } from '../../who/list.ts';
+
+const { groups, sources, checked } = loadPlaces(join(import.meta.env.HUB_CONTENT, '../../sites/schools'));
+const hub = loadContent(import.meta.env.HUB_CONTENT);
+const crisisPhone = factText(find(hub.facts, 'crisis-phone'));
+const crisis = factText(find(hub.facts, 'crisis-steps'));
+const crisisPage = find(hub.sources, find(hub.facts, 'crisis-phone').source);
+const curly = (text: string) => text.replaceAll("'", '’').replace(/"([^"]*)"/g, '“$1”').replace(/(\d{4})-(\d\d)\b/g, '$1–$2');
+---
+
+<Page
+  title="Where to find school things"
+  description="Grades, messages, lunch menus, buses, child care, enrolling and who to ask: one tap to the right place for public schools in the San Ramon Valley."
+  current="school"
+  view="short"
+>
+  <Fragment slot="sky">
+    <Tile name="pack" poster />
+    <a class="crumb" href={to('/school/')}><Icon name="back" />School year</a>
+    <div class="say" id="answer" tabindex="-1"><h1><b>Grades, menus, buses, forms:</b> where to find each one.</h1></div>
+    <p class="crisis"><b>In a crisis?</b> <a href={dial(crisisPhone)}>Call</a> or <a href={`sms:${crisisPhone}`}>text {crisisPhone}</a>. In danger, <a href="tel:911">call 911</a>.</p>
+    <div class="unknown" data-from={add(checked, STALE_AFTER_DAYS + 1)} hidden>
+      <Icon name="ask" />
+      <p>We last checked this on {short(checked)}, {checked.slice(0, 4)}, so it may have changed. Open the official page before you count on it.</p>
+    </div>
+    <nav class="jumps" aria-label="On this page">{groups.map(({ id, link }) => <a href={`#${id}`}>{link}</a>)}</nav>
+  </Fragment>
+
+  <section class="band">
+    <div class="wrap">
+      {
+        groups.map(({ id, title, places }) => (
+          <section class="area" id={id}>
+            <h2>{title}</h2>
+            {id === 'help' && (
+              <ul class="calls">
+                <li>
+                  <Tile name="care" />
+                  <div class="who">
+                    <p class="org">In a crisis, or thinking about suicide</p>
+                    <p class="soft">{crisis}</p>
+                  </div>
+                  <p class="reach"><a class="num" href={dial(crisisPhone)} aria-label={`In a crisis, call ${crisisPhone}`}>{crisisPhone}</a></p>
+                </li>
+              </ul>
+            )}
+            <ul class="list two">
+              {places.map(({ need, about, page, url, phone, act }) => (
+                <li>
+                  <a class="row" href={page ? to(page) : phone ? dial(phone) : url}>
+                    <span class="need">{curly(need)}</span>
+                    <span class="to">{curly(about)}</span>
+                    <span class="act">{phone ? <span class="num">{phoneText(phone)}</span> : act}<Icon name={page ? 'go' : phone ? 'phone' : 'out'} /></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+      <p class="receipt from">
+        <Icon name="source" />
+        <span>
+          What we say here is from the school district’s pages, and <a href={crisisPage.url}>{crisisPage.publisher}</a> for {crisisPhone}. Checked {short(checked)}. We haven’t looked inside the sites that need a sign-in, or that other companies run. This page is new. Something wrong or missing? <a href="https://github.com/rommelnc/danville-hub/issues/new/choose">Tell us</a> on GitHub, which needs a free account.
+        </span>
+      </p>
+      <details class="sources">
+        <summary>
+          <Icon name="source" /><span>{sources.length} official pages</span><span class="turn"><Icon name="down" /></span>
+        </summary>
+        <ul>{sources.map(({ title, url }) => <li><a href={url}>School district: {title}</a></li>)}</ul>
+      </details>
+    </div>
+  </section>
+</Page>
+
+<script>
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
+  for (const box of document.querySelectorAll<HTMLElement>('[data-from]')) if (box.dataset.from! <= today) box.hidden = false;
+</script>
+<style>
+  .crisis {
+    margin-top: 14px;
+  }
+  .calls + .list {
+    margin-top: 0;
+  }
+</style>

@@ -1,0 +1,135 @@
+# Where school families find things: one row for each need, in the words people use.
+# "say" names a district fact in content/facts.yaml, and "phone" the start of two: <phone>-phone and <phone>-hours.
+# A row leads to "page" on this site, to "url", or to "phone". "source" is the district page that sends people there.
+- id: week
+  title: "Every week"
+  link: "Every week"
+  places:
+    - need: "Grades, assignments and schedules"
+      where: "Infinite Campus, the parent portal"
+      url: https://srvusd.infinitecampus.org/campus/portal/parents/sanRamon.jsp
+      act: "Sign in"
+      source: campus
+    - need: "Messages from your school"
+      where: "ParentSquare"
+      url: https://www.parentsquare.com/
+      act: "Sign in"
+      source: messages
+    - need: "Lunch menus"
+      where: "Nutrislice"
+      say: meals-free
+      url: https://srvusd.nutrislice.com/
+      act: "Open"
+      source: menus
+    - need: "Pay for a second meal, or milk"
+      where: "Paid online, ahead of time"
+      say: meals-more
+      url: https://family.titank12.com/
+      act: "Sign in"
+      source: meals
+    - need: "Days off and short days"
+      where: "This site"
+      page: /school/
+    - need: "Events at your school"
+      where: "Pick your school. Its page here links to its calendar"
+      page: /school/all/
+- id: help
+  title: "When you need help"
+  link: "Help"
+  places:
+    - need: "Report a sick day"
+      where: "Pick your school"
+      page: /school/all/
+    - need: "Too sick for school?"
+      where: "The district's guide, by symptom"
+      url: https://www.srvusd.net/Departments/Educational-Services/Student-Services/Health-Services/Illness-Guidelines/
+      act: "Open"
+      source: illness
+    - need: "Medicine at school"
+      say: medicine-form
+      url: https://www.srvusd.net/Departments/Educational-Services/Student-Services/Health-Services/Medication-Administration/
+      act: "Open"
+      source: medicine
+    - need: "A problem at school"
+      say: concerns-first
+      url: https://www.srvusd.net/District/Contact-Information-and-Help-with-School-Site-Issues-and-Concerns/
+      act: "Open"
+      source: concerns
+    - need: "Report bullying or a threat"
+      where: "CareLine"
+      say: careline-about
+      url: https://mobile.catapultems.com/san-ramonusd/Sites
+      act: "Open"
+      source: careline
+    - need: "A counselor for your kid"
+      say: counselors
+      url: https://www.srvusd.net/Departments/Educational-Services/Student-Services/Social-Emotional-Wellness/
+      act: "Open"
+      source: wellness
+    - need: "Your school's social worker"
+      where: "The district's list"
+      url: https://www.srvusd.net/Departments/Educational-Services/Student-Services/Social-Work-Services/
+      act: "Open"
+      source: social-work
+    - need: "Can't sign in, or other tech help"
+      where: "Help desk"
+      phone: technology
+- id: getting-there
+  title: "Getting there, and after school"
+  link: "Buses and care"
+  places:
+    - need: "A bus to school"
+      where: "TRAFFIX"
+      say: buses-regular
+      url: https://www.ridetraffix.com/
+      act: "Open"
+      source: buses
+    - need: "A bus for special education"
+      say: buses-special
+      phone: buses
+    - need: "Care before and after school"
+      say: child-care-where
+      url: https://www.srvusd.net/Departments/Educational-Services/Enrollment-Info/Child-Care/
+      act: "Open"
+      source: child-care
+- id: forms
+  title: "Enrolling, moving and forms"
+  link: "Forms"
+  places:
+    - need: "Which school goes with my address?"
+      where: "School Site Locator"
+      say: locator-full
+      url: https://www.schoolsitelocator.com/apps/sanramon/
+      act: "Look it up"
+      source: locator
+    - need: "Enroll a kid"
+      say: enrollment-dates
+      url: https://www.srvusd.net/Departments/Educational-Services/Enrollment-Info/Enrollment/
+      act: "Open"
+      source: enrollment
+    - need: "Ask for another school"
+      say: transfers-dates
+      url: https://www.srvusd.net/Departments/Educational-Services/Enrollment-Info/School-Transfers/
+      act: "Open"
+      source: transfers
+    - need: "You moved"
+      say: address-days
+      url: https://www.srvusd.net/Departments/Educational-Services/Enrollment-Info/How-to-Change-Your-Address/
+      act: "Open"
+      source: address
+    - need: "Time off for a trip"
+      where: "\"Independent study\""
+      say: trips-notice
+      url: https://www.srvusd.net/Departments/Educational-Services/Enrollment-Info/Independent-Study/
+      act: "Open"
+      source: trips
+    - need: "Join a high school team"
+      say: sports-physical
+      url: https://www.srvusd.net/Students-and-Families/Resources/Athletics/Athlete-Registration/
+      act: "Open"
+      source: sports
+    - need: "Volunteer at school"
+      say: volunteers-steps
+      url: https://www.srvusd.net/Students-and-Families/Volunteer-Requirements/
+      act: "Open"
+      source: volunteers
