@@ -6,7 +6,7 @@ const read = (page: string) => readFileSync(join(inject('built').dir, 'school', 
 
 test('the row about bullying or a threat has 911 inside, after its own button', () => {
   const [row] = /<li id="report-bullying-or-a-threat">[^]*?<\/li>/.exec(read('find'))!;
-  expect(row).toMatch(/<a class="btn" href="https:\/\/mobile\.catapultems[^]*<a class="btn quiet" href="tel:911">[^]*Call 911<\/a>/);
+  expect(row).toMatch(/<p class="do no-print"><a class="btn" href="https:\/\/mobile\.catapultems[^]*<a class="btn quiet" href="tel:911">[^]*Call 911<\/a>/);
 });
 
 test('the time limit is bold, and what another page says is a doubt', () => {
@@ -26,5 +26,5 @@ test('what is only links stays off the paper, and a long address goes on after t
   const page = read('alamo-elementary');
   expect(page).toMatch(/<section class="band no-print">[^]*Where do I look for/);
   expect(page).toMatch(/<p class="small soft no-print">Which days are short/);
-  expect(page).toMatch(/<a href="mailto:([^@"]+)@srvusd\.net">\1@<wbr>srvusd\.net<\/a>/);
+  expect(page).toMatch(/<a href="mailto:([^@"]+)@srvusd\.net"><span class="num">\1@<\/span><wbr><span class="num">srvusd\.net<\/span><\/a>/);
 });

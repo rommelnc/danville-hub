@@ -83,7 +83,7 @@ const columns = [groups.slice(0, 2), groups.slice(2)];
                         <summary class="row">{line}<Icon name="down" /></summary>
                         <div class="more">
                           {now(more).map(({ text, dates }) => <p {...dates}><b>{lead(text)[0]}</b>{lead(text)[1]}</p>)}
-                          <p class="do"><a class="btn" href={url}>{act}<Icon name="out" /></a>{danger && <a class="btn quiet" href="tel:911"><Icon name="phone" />Call 911</a>}</p>
+                          <p class:list={['do', { 'no-print': danger }]}><a class="btn" href={url}>{act}<Icon name="out" /></a>{danger && <a class="btn quiet" href="tel:911"><Icon name="phone" />Call 911</a>}</p>
                         </div>
                       </details>
                     ) : (
