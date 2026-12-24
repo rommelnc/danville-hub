@@ -1,8 +1,15 @@
 # One entry for each thing that could be wrong or change. Checked: the day someone opened the source.
 building-phone:
   kind: phone
-  phone: 925-314-3330
+  phone: &permit-desk 925-314-3330
   office: Permit desk
+  source: permit-center
+  checked: 2026-12-23
+# The same desk, named in full where other towns' desks stand beside it.
+danville-building-phone:
+  kind: phone
+  phone: *permit-desk
+  office: Danville permit desk
   source: permit-center
   checked: 2026-12-23
 planning-phone:
@@ -765,6 +772,13 @@ tree-measure:
   text: "measure around the trunk and divide by 3.14 to get how wide it is"
   source: tree-rules
   section: "How a tree's diameter is measured"
+  checked: 2026-12-23
+county-permits-phone:
+  kind: phone
+  phone: 925-655-2700
+  office: County permits
+  source: county-permits
+  section: "Application and Permit Center"
   checked: 2026-12-23
 san-ramon-phone:
   kind: phone

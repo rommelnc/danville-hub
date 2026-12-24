@@ -180,11 +180,13 @@ The town lists the problems its inspectors find most. This is a summary, so open
 Some homes with a Danville address are on county land, and the county gives their permits. The town's permit desk can look yours up. Or check the
 [property map](https://www.danvillepioneer.org/) that the town's [Permit Center](source:permit-center) sends people to.
 
-{{building-phone}}
+The town's desk is **closed from {{holiday-closing}}**, and **opens again {{holiday-reopen}}**.
+
+{{danville-building-phone}}
 
 **On county land,** ask the county. This guide doesn't cover its rules, or San Ramon's.
 
-[County permit center](https://www.contracosta.ca.gov/4712/Contact-Location-Hours)
+{{county-permits-phone}} [County permit center](https://www.contracosta.ca.gov/4712/Contact-Location-Hours)
 
 **In San Ramon,** ask the city. Its [Permit Center](source:san-ramon-permits) is open {{san-ramon-hours}}, and {{san-ramon-holiday-rule}}. See the [city's holiday list](source:san-ramon-holidays).
 
