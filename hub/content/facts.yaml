@@ -368,6 +368,12 @@ library-new-year:
   on: 2027-01-01
   source: library-holidays
   checked: 2026-12-23
+library-january:
+  kind: date
+  on: 2027-01-17
+  until: 2027-01-18
+  source: library-holidays
+  checked: 2026-12-24
 
 # What to do on each danger card in the search (hub/src/search/cards.ts). Ready to read as whole sentences.
 crisis-steps:
@@ -396,6 +402,12 @@ trafficking-steps:
   source: federal-hotlines
   section: "Help for trafficking survivors"
   checked: 2026-12-24
+gas-first:
+  kind: rule
+  text: "Leave the area now. Then call 911."
+  source: pge-gas-safety
+  section: "What to do if you suspect a gas leak"
+  checked: 2026-12-24
 gas-steps:
   kind: rule
   text: "Tell everyone nearby and get away, into the wind if you can. Until you’re far away, don’t use anything that could spark, like a phone, light switch, flashlight, match, lighter or car. Then call 911, and after that PG&E."
@@ -407,6 +419,12 @@ carbon-monoxide-steps:
   text: "Don’t stop to find the cause. Get everyone into fresh air, then call 911. Don’t go back in until the emergency crew says you can."
   source: carbon-monoxide
   section: "What should you do when the CO alarm sounds?"
+  checked: 2026-12-24
+line-first:
+  kind: rule
+  text: "Stay away from it. If you’re in a car or at home, stay inside unless there’s a fire."
+  source: pge-electric-safety
+  section: "Top of the page, and What to do if you see a downed powerline"
   checked: 2026-12-24
 line-steps:
   kind: rule
@@ -431,6 +449,12 @@ fire-steps:
   text: "Crawl low under the smoke and get out, then call 911. If you can’t get to someone, get out anyway and tell 911 where they are. If you can’t get out yourself, close the door, cover the gaps with cloth, call 911 and say where you are."
   source: home-fires
   section: "During a fire"
+  checked: 2026-12-24
+poison-first:
+  kind: rule
+  text: "Call right away, even if they seem fine. If they collapse, have a seizure, have trouble breathing or won’t wake up, call 911 instead."
+  source: poison-help
+  section: "For a poison emergency"
   checked: 2026-12-24
 poison-steps:
   kind: rule
