@@ -64,13 +64,15 @@
 
       <!-- 4. Every source the page names further down, folded -->
       <details class="sources">
-        <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span>9 official sources, checked Dec 23</span><span class="turn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-down"/></svg></span></summary>
+        <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span>11 official sources, checked Dec 23</span><span class="turn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-down"/></svg></span></summary>
         <ul>
           <li><a href="https://www.danville.ca.gov/155/Permit-Center">Danville Permit Center</a></li>
           <li><a href="https://www.danville.ca.gov/1128/Permitting-Process-Status-Explained">Danville permit steps and review times</a></li>
           <li><a href="https://www.danville.ca.gov/DocumentCenter/View/718/Addendum-for-OwnerBuilders-PDF">Danville’s form for owners who build</a></li>
           <li><a href="https://www.danville.ca.gov/DocumentCenter/View/836/Master-Fee-Schedule-PDF">Danville fee schedule 2026–27, page 18</a></li>
           <li><a href="https://www.danville.ca.gov/DocumentCenter/View/5173/Water-Heater-Requirements-PDF">Danville’s water heater checklist</a></li>
+          <li><a href="https://www.danville.ca.gov/DocumentCenter/View/13668/Forms---TANKLESS-WATER-HEATER-Submittal-Requirements">Danville list for heaters without a tank</a></li>
+          <li><a href="https://www.danville.ca.gov/369/Regional-Permitting-Agencies">Danville list of other agencies</a></li>
           <li><a href="https://www.danville.ca.gov/DocumentCenter/View/835/Instructions-to-Schedule-Inspections-PDF">Danville’s inspection guide</a></li>
           <li><a href="https://www.danville.ca.gov/DocumentCenter/View/11234/Permit-Center-Holiday-Schedule-PDF">Town of Danville holiday schedule</a></li>
           <li><a href="https://www.sanramon.ca.gov/our_city/permit_center">San Ramon Permit Center</a></li>
@@ -132,9 +134,8 @@
           <h3>Pay the bill, so the review can start</h3>
           <p class="org">Whoever applied</p>
           <div class="facts"><span class="fact">$122, plus small fees</span><span class="fact">Then 5 or 10 working days, depending on the work</span></div>
-          <p>The town looks your papers over first, and aims to do that in 3 working days. Then it sends a bill, and nothing else happens until it’s paid.</p>
+          <p>The town looks your papers over first, and aims to do that in 3 working days. Then it sends a bill, and nothing else happens until it’s paid. The status online says <a href="#status">whose turn it is</a>.</p>
           <p>Once it’s approved, sign the permit and pay anything that’s left. <b>Only then can the work start.</b></p>
-          <p>The small fees are for paperwork, planning and the state. For a $2,500 water heater they come to about $14, plus $1 for each page. Paying by credit card adds 2.99%.</p>
           <p class="receipt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span><a href="https://www.danville.ca.gov/1128/Permitting-Process-Status-Explained">Danville permit steps and review times</a>, <a href="https://www.danville.ca.gov/DocumentCenter/View/836/Master-Fee-Schedule-PDF">Danville fee schedule 2026–27, page 18</a>. Checked Dec 23</span></p>
         </div>
       </li>
@@ -144,18 +145,26 @@
           <h3>Put it in, with the town’s checklist beside you</h3>
           <p class="org">Your plumber</p>
           <div class="facts"><span class="fact">Work hours: weekdays 7:30 to 7</span><span class="fact">Weekends and holidays 9 to 7</span></div>
-          <p>The town’s inspectors find ten things wrong most often. Before you ask them to come, check that:</p>
-          <ul class="bullets">
-            <li>Straps keep the heater standing in an earthquake</li>
-            <li>The safety valve, called a “temperature and pressure relief valve,” is put in the way its maker says</li>
-            <li>The metal vent is held firmly, with screws at every joint</li>
-            <li>A bare copper wire, number 8 or thicker, joins the hot, cold and gas pipes</li>
-            <li>The upper air vent has no screen, and a metal sleeve that ends 12 inches above the joists and insulation, or 2 inches above the roof boards</li>
-            <li>A pan with a drain sits under the heater, where a leak would damage the house</li>
-            <li>In a closet, air comes in within 12 inches of the top, and again within 12 inches of the bottom</li>
-            <li>In an attic, there’s an opening of at least 22 by 30 inches, a solid floor to walk on, a level platform to work on, an outlet and a light</li>
-            <li>In a garage, the burner is at least 18 inches above the floor, unless the heater is listed as “flammable vapor ignition resistant”</li>
-            <li>There’s an expansion tank, if your water system is a closed one. Your plumber can tell</li>
+          <p>The town’s inspectors find the same ten things wrong most often. Check them before you ask them to come.</p>
+          <!-- A long list that one person needs: a row that opens -->
+          <ul class="list answers">
+            <li id="ten-things"><details>
+              <summary class="row"><span class="need">The ten things, in plain words</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-down"/></svg></summary>
+              <div class="more">
+                <ul class="bullets">
+                  <li>Straps keep the heater standing in an earthquake</li>
+                  <li>The safety valve, called a “temperature and pressure relief valve,” is put in the way its maker says</li>
+                  <li>The metal vent is held firmly, with screws at every joint</li>
+                  <li>A bare copper wire, number 8 or thicker, joins the hot, cold and gas pipes</li>
+                  <li>The upper air vent has no screen, and a metal sleeve that ends 12 inches above the joists and insulation, or 2 inches above the roof boards</li>
+                  <li>A pan with a drain sits under the heater, where a leak would damage the house</li>
+                  <li>In a closet, air comes in within 12 inches of the top, and again within 12 inches of the bottom</li>
+                  <li>In an attic, there’s an opening of at least 22 by 30 inches, a solid floor to walk on, a level platform to work on, an outlet and a light</li>
+                  <li>In a garage, the burner is at least 18 inches above the floor, unless the heater is listed as “flammable vapor ignition resistant”</li>
+                  <li>There’s an expansion tank, if your water system is a closed one. Your plumber can tell</li>
+                </ul>
+              </div>
+            </details></li>
           </ul>
           <p class="do"><a class="btn" href="https://www.danville.ca.gov/DocumentCenter/View/5173/Water-Heater-Requirements-PDF">Open the town’s checklist<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></a></p>
           <p class="receipt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span><a href="https://www.danville.ca.gov/DocumentCenter/View/5173/Water-Heater-Requirements-PDF">Danville’s water heater checklist</a>, <a href="https://www.danville.ca.gov/155/Permit-Center">Danville Permit Center</a>. Checked Dec 23</span></p>
@@ -177,7 +186,80 @@
     </ol>
   </div></section>
 
-  <!-- For people the page doesn't fit. Last, so nobody else has to read past it.
+  <!-- 12. How much, line by line, when the big sentence can't hold it all. Everyone needs this, so it stays open.
+       A price that needs explaining is a row that opens -->
+  <section class="band"><div class="wrap split">
+    <h2>How much</h2>
+    <div>
+      <ul class="list answers">
+        <li><div class="row"><span class="need">The permit<small>One water heater</small></span><span class="sum">$122</span></div></li>
+        <li id="fees"><details>
+          <summary class="row"><span class="need">Small fees<small>For a $2,500 water heater</small></span><span class="sum">about $14</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-down"/></svg></summary>
+          <div class="more">
+            <ul class="bullets">
+              <li>Paperwork: $10, plus $1 for each page</li>
+              <li>Planning: 0.1% of the value of the work</li>
+              <li>The state: $1 for each $25,000 of value</li>
+              <li>Earthquake studies: 0.013% of the value</li>
+              <li>Paying by card: 2.99%, and at least $2</li>
+            </ul>
+          </div>
+        </details></li>
+        <li><div class="row"><span class="need">Another visit<small>If an inspection doesn’t pass</small></span><span class="sum">from $122</span></div></li>
+        <li><div class="row"><span class="need">Work without a permit<small>The town calls it an investigation fee</small></span><span class="sum">$244 to $1,000</span></div></li>
+      </ul>
+      <p class="receipt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span><a href="https://www.danville.ca.gov/DocumentCenter/View/836/Master-Fee-Schedule-PDF">Danville fee schedule 2026–27, page 18</a>. Checked Dec 23</span></p>
+    </div>
+  </div></section>
+
+  <!-- 13. What only some people need. The name of each row says who it is for, and the short answer beside it may be all they need.
+       Each row has an id, so a step can point to it. A script may open the row an address points to, such as #status -->
+  <section class="band"><div class="wrap split">
+    <h2>More, if you need it</h2>
+    <ul class="list answers">
+      <li id="no-tank"><details>
+        <summary class="row"><span class="need">A heater without a tank</span><span class="fact">An extra plan</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-down"/></svg></summary>
+        <div class="more">
+          <p>When you apply, you also hand in a plan that shows the gas meter, the heater and the pipe between them. It needs the size, length and material of the gas pipe, with the calculation behind it, and the maker’s sheet for the model.</p>
+          <p>The town warns that the old gas line may be too small: it must carry at least 200,000 Btu an hour. The heater also needs an outlet within 3 feet, or as its maker says.</p>
+          <p class="do"><a class="btn" href="https://www.danville.ca.gov/DocumentCenter/View/13668/Forms---TANKLESS-WATER-HEATER-Submittal-Requirements">Open the town’s list<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></a></p>
+          <p class="receipt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span><a href="https://www.danville.ca.gov/DocumentCenter/View/13668/Forms---TANKLESS-WATER-HEATER-Submittal-Requirements">Danville list for heaters without a tank</a>. Checked Dec 23</span></p>
+        </div>
+      </details></li>
+      <li id="status"><details>
+        <summary class="row"><span class="need">What the status means<small>The town’s words, and whose turn it is</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-down"/></svg></summary>
+        <div class="more">
+          <ul class="list answers">
+            <li><div class="row"><span class="need">Received in CAP<small>It aims to look within 3 business days</small></span><span class="fact">The town’s turn</span></div></li>
+            <li><div class="row"><span class="need">Incomplete submittal<small>Something is missing. They’ll contact you</small></span><span class="fact yours">Your turn</span></div></li>
+            <li><div class="row"><span class="need">Invoiced<small>Pay, or nothing else happens</small></span><span class="fact yours">Your turn</span></div></li>
+            <li><div class="row"><span class="need">Applied<small>The plans are being reviewed</small></span><span class="fact">The town’s turn</span></div></li>
+            <li><div class="row"><span class="need">Requires resubmit<small>Answer every comment, and send all the plans again</small></span><span class="fact yours">Your turn</span></div></li>
+            <li><div class="row"><span class="need">Approved<small>Sign it and pay what is left. You can’t start yet</small></span><span class="fact yours">Your turn</span></div></li>
+            <li><div class="row"><span class="need">Issued<small>Now the work can start</small></span><span class="fact yours">Your turn</span></div></li>
+          </ul>
+          <p class="receipt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span><a href="https://www.danville.ca.gov/1128/Permitting-Process-Status-Explained">Danville permit steps and review times</a>. Checked Dec 23</span></p>
+        </div>
+      </details></li>
+      <li id="time-limits"><details>
+        <summary class="row"><span class="need">If it takes a long time<small>A permit can run out</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-down"/></svg></summary>
+        <div class="more">
+          <p><b>While you wait:</b> if you go 180 days without answering comments, or without getting an approved permit issued, it’s dropped and you lose the fees.</p>
+          <p><b>Once it’s issued:</b> you have 365 days to finish the work. After that, an expired permit can sometimes be brought back, for a fee, if you email a good reason for the delay.</p>
+          <p class="receipt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span><a href="https://www.danville.ca.gov/1128/Permitting-Process-Status-Explained">Danville permit steps and review times</a>. Checked Dec 23</span></p>
+        </div>
+      </details></li>
+      <li id="fire-district"><details>
+        <summary class="row"><span class="need">Fire district approval</span><span class="fact unsure">Ask first</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-down"/></svg></summary>
+        <div class="more">
+          <div class="unknown"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-ask"/></svg><p>One town page says the fire district must review and approve every building permit. The town’s checklist for water heaters doesn’t mention it. Ask when you call.</p></div>
+          <p class="receipt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span><a href="https://www.danville.ca.gov/369/Regional-Permitting-Agencies">Danville list of other agencies</a>, <a href="https://www.danville.ca.gov/DocumentCenter/View/5173/Water-Heater-Requirements-PDF">Danville’s water heater checklist</a>. Checked Dec 23</span></p>
+        </div>
+      </details></li>
+    </ul>
+  </div></section>
+
+  <!-- 14. For people the page doesn't fit. Last, so nobody else has to read past it.
        "split even" makes two equal columns on a wide screen. -->
   <section class="band"><div class="wrap split even">
     <div class="elsewhere" id="elsewhere">
@@ -210,7 +292,7 @@
   <nav id="menu" aria-label="All pages"><ul>
     <li><a href="front.html">Today</a></li>
     <li><a href="list.html">School</a></li>
-    <li><a href="topic.html">Home projects</a></li>
+    <li><a href="lookup.html">Home projects</a></li>
     <li><a href="../index.html#who">Who to call</a></li>
     <li><a href="../index.html#ask">Ask</a></li>
     <li><a href="../index.html#about">About this site</a></li>

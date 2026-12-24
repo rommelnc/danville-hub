@@ -112,7 +112,28 @@ describe('the finished pages in examples/', () => {
   const each = (text: string, pattern: RegExp) => [...text.matchAll(pattern)].map((match) => match[1] ?? '');
 
   test('there is one of each kind', () => {
-    expect(pages).toEqual(['front.html', 'list.html', 'place.html', 'topic.html']);
+    expect(pages).toEqual(['front.html', 'list.html', 'lookup.html', 'place.html', 'topic.html']);
+  });
+
+  test('lookup.html answers in every row before it opens, and names a source in every row that does', () => {
+    const rows = page('lookup.html').split('class="row"').slice(1);
+    expect(rows.length).toBeGreaterThan(8);   // fewer don't need a page to look them up in
+    for (const row of rows) {
+      const name = /<span class="need">([^<]+)/.exec(row)?.[1];
+      expect(row, name).toMatch(/<span class="fact(?: unsure)?">[^<]{2,20}<\/span>/);
+      if (row.includes('class="more"')) expect(row, name).toContain('class="receipt"');
+    }
+  });
+
+  test.each(pages)('%s says "Ask first" in a dashed frame, and frames nothing else that way beside a row', (name) => {
+    const beside = each(page(name), /class="row">(.*?)<\/(?:summary|a|div)>/gs);
+    for (const row of beside) expect(row.includes('fact unsure'), row).toBe(row.includes('>Ask first<'));
+  });
+
+  test.each(pages)('%s gives every row that opens an address of its own', (name) => {
+    const html = page(name), ids = each(html, / id="([^"]+)"/g);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(html).not.toMatch(/<li>\s*<details>/);
   });
 
   test.each(pages)('%s has a title, an answer for people who search, one big heading and no scripts', (name) => {

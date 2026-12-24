@@ -14,6 +14,7 @@ python3 -m http.server 8123 -d packages/design
 | <http://localhost:8123> | The clickable preview. The gray bar changes the day and the light. It isn't part of the design |
 | <http://localhost:8123/examples/front.html> | A finished front page |
 | <http://localhost:8123/examples/topic.html> | A finished guide |
+| <http://localhost:8123/examples/lookup.html> | A finished page to look things up in, with rows that open |
 | <http://localhost:8123/examples/list.html> | A finished list |
 | <http://localhost:8123/examples/place.html> | A finished page about one place |
 
@@ -28,6 +29,14 @@ python3 -m http.server 8123 -d packages/design
 3. **Need another block?** Find it below, open that page of the preview, and copy its markup from the
    browser. Every class is in `design.css`.
 4. **Go through the list** at the end of Look and feel, then ask the designer for a review.
+
+**Rows that open** work with no script. This one opens the row that an address such as `#fence` points to:
+
+```js
+const openRow = () => document.getElementById(location.hash.slice(1))?.querySelector(':scope > details')?.setAttribute('open', '');
+addEventListener('hashchange', openRow);
+openRow();
+```
 
 | Block | Classes | See it in the preview |
 |---|---|---|
@@ -45,7 +54,7 @@ python3 -m http.server 8123 -d packages/design
 |---|---|
 | `tokens.css` | Colors, sizes, fonts, the seasons and the light. Change a color here and nowhere else |
 | `design.css` | The blocks. Needs `tokens.css` first |
-| `examples/` | Four finished pages to copy from |
+| `examples/` | Five finished pages to copy from |
 | `fonts/` | Two typefaces, cut down to the letters we use, with their licenses |
 | `skylines/` | The view of Mount Diablo from each town. Colors come from the tokens |
 | `art/` | `tiles.svg`: the small posters. `icons.svg`: line drawings and the mark. `home.svg`: the house on the front page. `favicon.svg`: the browser tab. `share.png`: what a shared link shows |

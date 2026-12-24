@@ -40,8 +40,9 @@ and a danger typed into the search.*
 **Try it.** Run `python3 -m http.server 8123 -d packages/design` and open <http://localhost:8123>. The gray
 bar at the top changes the day and the light; it isn't part of the design.
 
-**Build from it.** Four finished pages are ready to copy, in plain HTML: [the front
+**Build from it.** Five finished pages are ready to copy, in plain HTML: [the front
 page](../../packages/design/examples/front.html), [a guide](../../packages/design/examples/topic.html), [a
+page to look things up in](../../packages/design/examples/lookup.html), [a
 list](../../packages/design/examples/list.html) and [one place](../../packages/design/examples/place.html).
 Their comments use the numbers below. For anything they leave out, the preview is the reference. The
 [README](../../packages/design/README.md) says how to use the styles, fonts and drawings in a site. All
@@ -55,6 +56,7 @@ from here.
 | A parent at 7 a.m. | Know if there's school | Front page | "No school until Tuesday, January 5." |
 | A parent with a sick child | Report it | One school | "Kid sick? Leave the school a message." and the number. During a break, when school is back |
 | Someone planning a kitchen | Learn what it takes | Guide | "Yes, a kitchen remodel needs a permit in Danville." |
+| Someone who wants a fence | Know if it takes a permit | Look-up page | "Most building and repair work needs a permit." Then the row "Fence: ask first" |
 | Someone with a broken streetlight | Reach the right office | Who to call | The office and its number |
 | Someone who smells gas | Get help | Search | "Smell gas? Leave now." |
 
@@ -125,8 +127,58 @@ It answers the seven questions in [the use cases](../use-cases.md#what-every-gui
 10. **Not sure,** dashed, exactly where the doubt is.
 11. **Source and check date** under every step.
 
-After the steps come two things that most people never need to read: who to ask when a home isn't inside the
-town, and, on a page's first versions, "This page is new".
+![The end of a guide on a phone, in three columns: prices, special cases, and who else to ask](look-and-feel/after-steps.webp)
+
+After the steps, a guide gets short. People have what they came for, so each thing takes [one
+row](#rows-with-a-short-answer):
+
+12. **How much,** line by line, when the big sentence can't hold it all. The amounts are large and stand in one
+    column. A price that needs explaining opens.
+13. **More, if you need it.** One row for each case that only some people have: "A heater without a tank", "If
+    it takes a long time". A step can link to one: "The status online says whose turn it is".
+14. **Not inside the town?** Who to ask instead. On a page's first versions, "This page is new" comes last.
+
+**What stays open, and what goes in a row?** Everything most people need stays open: the steps, the prices, and
+before them any choice that decides the steps, like "Which kind is yours?" What only some people need goes in a
+row. So does a long list to come back to, like the ten things inspectors find wrong most often. If you aren't
+sure who needs it, leave it open.
+
+### Look-up page
+
+![Do I need a permit, on a phone, cut into four columns, with its parts numbered](look-and-feel/lookup.webp)
+
+For one question with many cases: do I need a permit for this, can I throw that away. People arrive with one
+thing in mind and want its line, not the page.
+
+1. **Back link and the poster** of the question.
+2. **The answer for most cases,** and what it costs to get it wrong. Then anything different this week.
+3. **Links to the groups,** when there are more than eight rows. Then the town question and the sources, as in
+   a guide.
+4. **The rows,** in groups, each under its poster. A row says the thing in the reader's words and [the short
+   answer](#rows-with-a-short-answer). It opens for the rest, or leads to a guide if the thing has one.
+5. **What comes next,** in a shaded box: how to get the permit.
+6. **Not inside the town?** and "This page is new", as in a guide.
+
+**Group by what people know, never by the answer.** They know the fence is in the yard. They don't know yet if
+it needs a permit, so "These need one" and "These depend" would make them read every list. Within a group, what
+most people come for goes first.
+
+### Rows with a short answer
+
+The same row serves a look-up, the prices and the special cases of a guide.
+
+| Part | How to write it |
+|---|---|
+| The name | The thing, in the reader's words, in six words or fewer. A second, smaller line only when they need it to know "is this me?" |
+| The short answer | Four words or fewer, and true on its own: "Yes", "Yes, $331", "Depends on size". A price is large, without a box |
+| **Ask first** | When we don't know, or two official pages disagree. Always these two words, in a dashed frame. Nothing else beside a row is dashed |
+| **Your turn** | Orange, when the reader has to act. Everything else is plain |
+| Inside | The rule, the doubt, one button, and the source. Start with the rule, not with the name again |
+
+An arrow that points down opens the row in place. One that points right leads to another page. A row with no
+more to say has neither, and can't be pressed. Several can be open at once, so people can compare. Each has its
+own address, such as `#fence`, and a small script opens the row that an address points to. Without scripts, the
+address still leads to the row and its short answer. On paper, every row is open.
 
 ### List page
 
@@ -143,8 +195,9 @@ town, and, on a page's first versions, "This page is new".
 7. **What we're not sure of,** with the dashed icon.
 8. **One receipt for the list,** and a way to tell us what's missing.
 
-**Which list?** Offices with a number use `calls`. Names that open something use `list`. Questions use
-`jobs`. The [finished list](../../packages/design/examples/list.html) shows the first two.
+**Which list?** Offices with a number use `calls`. Names that open something use `list`. Things with a short
+answer or a price use `list answers`. Questions use `jobs`. The [finished
+list](../../packages/design/examples/list.html) shows the first two.
 
 ### One place (a school, a library, an office)
 
@@ -186,7 +239,8 @@ The words stay the same. Two columns save scrolling, and the hills reach from ed
 | Page | What the columns hold |
 |---|---|
 | Front page | The five posters in one row. In the two weeks, the words beside the bar. The phone numbers in two columns |
-| Guide | Left: the title, how the waits add up, and a list of the steps that stays in view. Right: the steps |
+| Guide | Left: the title, how the waits add up, and a list of the steps that stays in view. Right: the steps. After them, each title on the left and its rows on the right |
+| Look-up page | Whole groups, in two columns. The first ones on the left |
 | List of offices | Two columns, read across, so the most needed stay on top |
 | List of names | Down the first column from A, then down the second |
 | One place | Left: what to have ready. Right: times and dates |
@@ -221,7 +275,9 @@ Class names are in [`design.css`](../../packages/design/design.css). The
 | Two weeks | `weeks` | What is different, day by day | Closings and moved days |
 | Next dates | `dates` | Up to three days worth knowing: days off, or an office's closings | A date, what happens, the weekday |
 | Steps | `route`, `outline` | Anything done in order. `outline` is the short list beside them on a wide screen | For each: title, who, facts, what to do, source |
-| Facts | `facts`, `fact` | Hours, limits and formats, two or three to a step | Short facts |
+| Facts | `facts`, `fact`, `fact yours` | Hours, limits and formats, two or three to a step. `yours` is orange: "Your turn" | Short facts |
+| Rows with a short answer | `list answers`, `row`, `need`, `sum`, `more` | Look-ups, prices, and what only some people need | A name, an answer of four words or fewer, what to say inside, and its source |
+| Groups of rows | `areas`, `area`, `titled` | More than eight rows, each group under its poster | Two to four groups that follow what people already know |
 | What to ask | `speech` | Questions to read aloud on the phone | Questions |
 | Who to call | `calls` | Offices and numbers | Need, office, number, source, closings, doubts |
 | Names or questions | `list`, `jobs` | Schools, places, pages; questions people ask | A name that says it all, and where it leads |
@@ -286,6 +342,7 @@ to get wrong.
 | Town | Where's home? *Then a list, with a note under each:* Inside the town limits · The whole city · Run by the county. *Below it:* "Near Danville" is for homes with a Danville address outside the town limits. The county handles their permits. |
 | Closed office | Closed until Monday, January 4. *The day before it opens:* Closed until tomorrow |
 | A day from another year | Checked Dec 23, 2026 |
+| Beside a row | Yes · No · Yes, $331 · Depends on size. *When we don't know:* Ask first |
 | Under the search box, always | Emergency: 911 · In crisis: 988. *Above a guess, in a box:* In danger? Call 911 · In crisis? Call or text 988 |
 | Report | Report a mistake. *Then:* What's wrong here? · Tell us in your own words · Your email, if you'd like an answer · Please leave out names and anything private. · Send |
 | Forget | Forget all of it |
@@ -413,6 +470,8 @@ next, a new thing pops into the kitchen drawing. With "reduce motion" on, nothin
 - **Numbers are read with their office:** "Water, 1-866-403-2683".
 - **Drawings and bars are hidden** from screen readers, because the words beside them say the same. The
   kitchen plan has a description that follows the ticks.
+- **Rows that open** are the browser's own `details`. Enter and Space open them, a screen reader reads the name,
+  the short answer and "collapsed", and in most browsers a search in the page finds what is inside.
 - **At 200% text or 320 pixels,** everything wraps into one column and nothing scrolls sideways.
 - **High contrast:** blue becomes solid, half days get stripes, buttons get borders.
 
@@ -421,6 +480,7 @@ next, a new thing pops into the kitchen drawing. With "reduce motion" on, nothin
 - [ ] A person who has never seen it finds the answer on the first screen of a phone.
 - [ ] Reading only the bold words tells the same story.
 - [ ] Every fact has its receipt, and every doubt its dashed box.
+- [ ] Nothing that most people need is inside a row that opens.
 - [ ] It names the towns it covers, and tells the others who to ask.
 - [ ] It says when it's new, and lets people report a mistake.
 - [ ] Its title and description make sense to someone who sees only those.
@@ -449,6 +509,11 @@ next, a new thing pops into the kitchen drawing. With "reduce motion" on, nothin
   owner chose this one on December 23, 2026.
 
 ![Three phone screens side by side: the sky over Mount Diablo, road signs, and plain words on white](look-and-feel/three-looks.webp)
+
+- **D8. A long page gets rows, not more pages.** Splitting a guide would hide the special cases behind links and
+  make people guess which page is theirs. In rows, the short answers are all in one place.
+- **D9. A look-up is never sorted by its answer.** That order suits people who know the rules already. Someone with
+  a fence would have to read every list.
 
 ## Risks and open questions
 
