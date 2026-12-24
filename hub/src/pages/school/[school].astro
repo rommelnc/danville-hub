@@ -339,10 +339,11 @@ const look = [
   .call .hours + .receipt {
     margin-top: 14px;
   }
-  /* Each half of an email address stays whole, until even one half is wider than a phone with large text. */
-  @media (max-width: 12.5em) {
-    #ready a[href^='mailto:'] .num {
-      white-space: normal;
-    }
+  /* Each half of an email address goes to the next line whole, and only wraps where it is wider than the line. */
+  .call a[href^='mailto:'] > .num {
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+    text-decoration: inherit; /* the underline doesn't reach into an inline-block by itself */
   }
 </style>

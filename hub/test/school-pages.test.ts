@@ -46,17 +46,20 @@ test('an email address fits its card, also on the smallest phone with text at 20
     await devtools.send('Page.setFontSizes', { fontSizes: { standard: (16 * text) / 100 } });
     for (const school of ['alamo-elementary', 'montevideo-elementary', 'rancho-romero-elementary']) {
       await page.goto(`${site.origin}/danville-hub/school/${school}/`);
-      const { sideways, over, lines } = await page.evaluate(() => {
+      const { sideways, over, wrapped, underlined } = await page.evaluate(() => {
         const halves = [...document.querySelectorAll('#ready a[href^="mailto:"] .num')];
         return {
           sideways: document.documentElement.scrollWidth - innerWidth,
           over: Math.max(...halves.map((half) => half.getBoundingClientRect().right - half.closest('p')!.getBoundingClientRect().right)),
-          lines: Math.max(...halves.map((half) => half.getClientRects().length)),
+          wrapped: halves.filter((half) => half.getBoundingClientRect().height > 1.9 * parseFloat(getComputedStyle(half).fontSize)).length,
+          underlined: halves.every((half) => getComputedStyle(half).textDecorationLine === 'underline'),
         };
       });
       expect(sideways, `${school}, ${width} wide, text at ${text}%`).toBeLessThanOrEqual(0);
       expect(over, `${school}, ${width} wide, text at ${text}%`).toBeLessThanOrEqual(1);
-      if (width === 390) expect(lines, `${school}, text at ${text}%`).toBe(1);
+      // On the smallest phone, only the first half of Alamo's is wider than the line. "mo-" is never left alone.
+      expect(wrapped, `${school}, ${width} wide, text at ${text}%`).toBe(width === 320 && school === 'alamo-elementary' ? 1 : 0);
+      expect(underlined, school).toBe(true);
     }
   }
 });
