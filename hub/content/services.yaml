@@ -29,7 +29,7 @@ libraries:
 
 # Every county library follows one list.
 library-closings:
-  covers: { from: 2026-12-21, through: 2027-12-31 }
+  covers: { from: 2026-12-21, through: 2028-01-01 }
   closed:
     - { from: 2026-12-24, through: 2026-12-25 }
     - { from: 2027-01-01 }
@@ -43,7 +43,7 @@ library-closings:
     - { from: 2027-11-11 }
     - { from: 2027-11-25 }
     - { from: 2027-12-23, through: 2027-12-25 }
-    - { from: 2027-12-31 }
+    - { from: 2027-12-31, through: 2028-01-01 }
   early:
     - { on: 2026-12-31, closes: 17 }
     - { on: 2027-11-24, closes: 18 }

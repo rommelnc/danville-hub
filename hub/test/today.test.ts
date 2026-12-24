@@ -172,6 +172,25 @@ describe('past the last day a list covers', () => {
   });
 });
 
+test('a closing typed only through Friday ends on Monday, when the offices really open', () => {
+  const thanksgiving = {
+    ...services.offices,
+    closings: { ...services.offices.closings, covers: { from: '2027-11-01', through: '2027-12-31' }, closed: [{ from: '2027-11-25', through: '2027-11-26' }] },
+  };
+  const offices = (day: string) =>
+    todaysLines({ ...known, services: { ...services, offices: thanksgiving } }, { day, hour: 9, town: 'danville' }).filter(({ about }) => about === 'offices').map(({ html }) => words(html));
+  expect(offices('2027-11-23')).toEqual(['Town offices close Thursday until Monday, November 29.']);
+  expect(offices('2027-11-24')).toEqual(['Town offices are open today, then closed until Monday, November 29.']);
+  expect(offices('2027-11-25')).toEqual(['Town offices are closed until Monday.']);
+  expect(offices('2027-11-27')).toEqual(['Town offices are closed until Monday.']);
+  expect(offices('2027-11-29')).toEqual(['Town offices are open again.']);
+  expect(offices('2027-11-30')).toEqual([]);
+});
+
+test('a week off is not "from Monday until Monday"', () => {
+  expect(read('2028-03-31', 9)[0]).toBe('No school from Monday, April 3 until Monday, April 10.');
+});
+
 describe('each town', () => {
   test('hears about its own library, and only Danville about the town offices', () => {
     expect(read('2027-01-22', 9, 'san-ramon')).toContain('San Ramon Library is open until 5.');

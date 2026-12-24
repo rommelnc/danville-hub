@@ -69,5 +69,12 @@ export function sure({ covers, closed }: Closings, day: Day): Sure {
 export function hoursOn(hours: Hours, closings: Closings, day: Day): [opens: number, closes: number] | undefined {
   const usual = hours[WEEKDAYS[weekday(day)]!];
   if (!usual || sure(closings, day) === 'closed') return undefined;
-  return [usual[0], closings.early.find(({ on }) => on === day)?.closes ?? usual[1]];
+  const early = closings.early.find(({ on }) => on === day);
+  return [usual[0], Math.min(usual[1], early?.closes ?? 24)];
+}
+/** The first day an office opens, from this day on. A holiday its list doesn't reach is skipped, because we can't vouch for it. */
+export function nextOpen(hours: Hours, closings: Closings, from: Day): Day {
+  let day = from;
+  while (!hoursOn(hours, closings, day) || sure(closings, day) === 'unsure') day = add(day, 1);
+  return day;
 }

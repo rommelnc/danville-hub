@@ -12,7 +12,9 @@ const range = z
   .strictObject({ from: day, through: day.optional() })
   .transform(({ from, through }) => ({ from, through: through ?? from }))
   .refine(({ from, through }) => from <= through, 'ends before it starts');
-const hours = z.partialRecord(z.enum(WEEKDAYS), z.tuple([hour, hour]).refine(([opens, closes]) => opens < closes, 'closes before it opens'));
+const hours = z
+  .partialRecord(z.enum(WEEKDAYS), z.tuple([hour, hour]).refine(([opens, closes]) => opens < closes, 'closes before it opens'))
+  .refine((week) => Object.keys(week).length > 0, 'never opens');
 
 const closings = z
   .strictObject({
