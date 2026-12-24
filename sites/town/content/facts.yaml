@@ -420,7 +420,7 @@ owner-risk:
   kind: rule
   text: "an owner can lower the financial risk by hiring a licensed contractor and having the permit in the contractor's name"
   source: owner-builder
-  section: "Item 3"
+  section: "Page 1, item 3"
   checked: 2026-12-23
 tighter-hours:
   kind: rule
@@ -573,13 +573,13 @@ owner-hurt:
   kind: rule
   text: "you may be liable if an unlicensed worker is hurt, and your home insurance may not cover it"
   source: owner-builder
-  section: "Item 1"
+  section: "Page 1, item 1"
   checked: 2026-12-23
 owner-employer:
   kind: rule
   text: "if your whole project is worth $500 or more, labor and materials included, hiring anyone without a contractor's license can make you their employer, with taxes and insurance to pay"
   source: owner-builder
-  section: "Items 5 and 6"
+  section: "Page 2, item 6, with item 5 on page 1"
   checked: 2026-12-23
 waste-plan:
   kind: rule
@@ -645,4 +645,16 @@ pay-first:
   text: "the fees have to be paid before anything else happens"
   source: permit-status
   section: "Invoiced"
+  checked: 2026-12-23
+owner-form:
+  kind: rule
+  text: "the town won't issue the permit until you have read its form, put your initials beside each point, signed it and returned it"
+  source: owner-builder
+  section: "Page 1"
+  checked: 2026-12-23
+owner-proof:
+  kind: rule
+  text: "when the permit is issued, you have to show that the signature is yours, with a copy of your driver's license, the form stamped by a notary or another proof the town accepts"
+  source: owner-builder
+  section: "Page 3"
   checked: 2026-12-23
