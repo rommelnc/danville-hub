@@ -49,6 +49,8 @@ test('typing narrows the list in the half of the screen above the keyboard, and 
   expect(await page.getByRole('status').innerText()).toBe('3 schools');
   const { y, height } = (await page.locator('li[data-name]:visible').first().boundingBox())!;
   expect(y + height).toBeLessThan(664 / 2);
+  const title = (await page.locator('#answer').boundingBox())!;
+  expect(title.y + title.height).toBeLessThan(-2); // no cut line of it above the box, nor the tail of its last letter
   await page.keyboard.press('Enter');
   expect(await page.getByRole('searchbox').evaluate((box) => box === document.activeElement)).toBe(false);
   expect(await listed(page)).toHaveLength(3);
@@ -69,12 +71,17 @@ test('a name we don’t have says what the list covers and where to look up an a
   expect(await none.isVisible()).toBe(false);
 });
 
-test('on a phone held sideways, the first school shows on the screen', async () => {
-  const page = await visit('school/all/', { viewport: { width: 844, height: 390 } });
-  await page.getByRole('searchbox').fill('danville mid');
-  const { y, height } = (await page.locator('li[data-name]:visible').first().boundingBox())!;
-  expect(y + height).toBeLessThan(390);
-});
+for (const [device, viewport, keyboard] of [
+  ['phone', { width: 844, height: 390 }, 390],
+  ['tablet', { width: 1180, height: 745 }, 745 / 2],
+] as const)
+  test(`on a ${device} held sideways, the first school’s name shows`, async () => {
+    const page = await visit('school/all/', { viewport });
+    await page.getByRole('searchbox').click();
+    await page.keyboard.type('danville mid');
+    const { y, height } = (await page.locator('li[data-name]:visible .need').first().boundingBox())!;
+    expect(y + height).toBeLessThan(keyboard);
+  });
 
 test('with a keyboard on a desk, Enter leaves you in the box', async () => {
   const page = await visit('school/all/', { hasTouch: false });

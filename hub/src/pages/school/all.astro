@@ -24,12 +24,12 @@ const groups = [
   view="short"
 >
   <Fragment slot="sky">
-    <Tile name="pack" poster />
+    <Tile name="school" poster />
     <a class="crumb" href={to('/school/')}><Icon name="back" />School year</a>
     <div class="say" id="answer" tabindex="-1"><h1><b>Find your school.</b></h1> <p>All {schools.length} public schools in the valley.</p></div>
     <label class="field" id="find">
       <Icon name="search" /><span class="sr">Type your school’s name or its town</span>
-      <input type="search" id="name" placeholder="Type its name or town" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+      <input type="search" id="name" placeholder="Type its name or town" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
     </label>
     <nav class="jumps" aria-label="On this page">{groups.map(({ id, link }) => <a href={`#${id}`}>{link}</a>)}</nav>
   </Fragment>
@@ -94,9 +94,9 @@ const groups = [
 
   look(); // some browsers bring the page back with its words
   box.addEventListener('input', look);
-  // A phone's keyboard hides half the screen: the box goes to the top, and the schools show right under it.
+  // A phone's or a tablet's keyboard hides half the screen: the box goes to the top, and the schools show right under it.
   box.addEventListener('focus', () => {
-    if (matchMedia('(max-width: 50em), (max-height: 30em)').matches) get('find').scrollIntoView({ block: 'start' });
+    if (matchMedia('(max-width: 50em), (pointer: coarse)').matches) get('find').scrollIntoView({ block: 'start' });
   });
   // Enter puts the keyboard away, so the whole screen shows the schools that are left.
   box.addEventListener('keydown', (event) => {
@@ -127,7 +127,7 @@ const groups = [
     }
   }
   #find {
-    scroll-margin-top: 12px;
+    scroll-margin-top: -16px; /* the page keeps 24px free above: this leaves 8, and no cut line of the title */
   }
   /* The first group on show starts at the top, whichever it is. */
   .area[data-group]:not(.area[data-group]:not([hidden]) ~ *) {
@@ -135,6 +135,12 @@ const groups = [
   }
   #more .soft {
     margin-bottom: 32px;
+  }
+  #find input {
+    scroll-margin-top: -14px; /* or typing moves the page back down */
+  }
+  #none {
+    max-width: 560px;
   }
   #none .btn {
     margin-top: 12px;
