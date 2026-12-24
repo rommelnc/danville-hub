@@ -32,8 +32,11 @@ export function loadContent(dir: string, today = todayHere()): Content {
   const sources = readRecords(dir, 'sources.yaml', source, problems);
   const facts = readRecords(dir, 'facts.yaml', fact, problems);
 
-  for (const [name, { source: sourceId, checked }] of facts) {
+  for (const [name, { source: sourceId, checked, note }] of facts) {
     if (!sources.has(sourceId)) problems.push(`facts.yaml: ${name}: no source is called "${sourceId}"`);
+    for (const words of looseFacts(note ?? '')) {
+      problems.push(`facts.yaml: ${name}: note: "${words}" needs its own fact and source`);
+    }
     if (checked > today) problems.push(`facts.yaml: ${name}: checked is in the future`);
   }
 
@@ -49,7 +52,9 @@ export function loadContent(dir: string, today = todayHere()): Content {
     if (!page) continue;
     pages.push(page);
     for (const name of page.originals) {
-      if (!sources.has(name)) problems.push(`pages/${file}: no source is called "${name}"`);
+      const original = sources.get(name);
+      if (!original) problems.push(`pages/${file}: no source is called "${name}"`);
+      else if (!original.official) problems.push(`pages/${file}: the original "${name}" isn't official`);
     }
     for (const name of new Set(page.uses)) {
       if (!facts.has(name)) problems.push(`pages/${file}: no fact is called "${name}"`);
@@ -106,7 +111,7 @@ function readPage(file: string, path: string, report: (message: string) => void)
     const rest = text.replaceAll(FACT, ' ');
     if (/\{\{|\}\}/.test(rest)) report(`${where}: write a fact on one line, as {{its-name}}`);
     for (const words of looseFacts(rest, notFacts)) {
-      report(`${where}: "${words}" needs a source. Add it to facts.yaml and write {{its-name}} here`);
+      report(`${where}: "${words}" needs a source. Add it to facts.yaml and write {{its-name}} here, or list it under notFacts`);
     }
   };
   read(': title', title);
@@ -117,8 +122,12 @@ function readPage(file: string, path: string, report: (message: string) => void)
   visit(body, (node) => {
     const where = `:${linesBefore + (node.position?.start.line ?? 0)}`;
     if (node.type === 'html') {
-      if (!/^<!--.*-->$/s.test(node.value.trim())) report(`${where}: write Markdown, not HTML`);
+      if (!/^<!--(?:(?!-->).)*-->$/s.test(node.value.trim())) report(`${where}: write Markdown, not HTML`);
       return;
+    }
+    if ('url' in node) {
+      if (/^(?:tel|sms|mailto):/i.test(node.url)) report(`${where}: write {{its-name}} instead of a phone or email link`);
+      if (/\{\{|%7B%7B/i.test(node.url)) report(`${where}: a fact can't be part of a web address`);
     }
     if ('value' in node) read(where, node.value);
     if ('alt' in node && node.alt) read(where, node.alt);
@@ -138,5 +147,7 @@ function readYaml(text: string, report: (message: string) => void): unknown {
 
 function visit(node: Nodes, see: (node: Nodes) => void): void {
   see(node);
+  // The text of a bare link, <https://…>, is its address and not something we claim.
+  if (node.type === 'link' && node.children.every((child) => child.type === 'text' && child.value === node.url)) return;
   if ('children' in node) for (const child of node.children) visit(child, see);
 }

@@ -45,6 +45,14 @@ test.each([
   ['a number typed into the text', 'pages/decks.md', '{{permit-phone}}', '925-555-0100', /^pages\/decks.md:11: "925-555-0100" needs a source/],
   ['a number typed into the summary', 'pages/decks.md', '{{deck-permit}}', 'pay $50', /summary: "\$50"/],
   ['a fact name broken over two lines', 'pages/decks.md', '{{permit-phone}}', '{{permit-\nphone}}', /on one line/],
+  ['a link that dials a number', 'pages/decks.md', 'https://town.example.org/questions/2026', 'tel:+19255550100', /phone or email link/],
+  ['a link that writes an email', 'pages/decks.md', 'https://town.example.org/questions/2026', 'mailto:a@example.org', /phone or email link/],
+  ['a fact inside a web address', 'pages/decks.md', 'questions/2026', '{{permit-phone}}', /part of a web address/],
+  ['text between two comments', 'pages/decks.md', '<!-- A note for editors. -->', '<!-- a --> It is $50. <!-- b -->', /not HTML/],
+  ['an original that is not official', 'sources.yaml', 'official: true', 'official: false', /isn't official/],
+  ['a number in a note', 'facts.yaml', 'disagrees', 'says 30 inches', /note: "30" needs its own fact/],
+  ['a fact inside a fact', 'facts.yaml', 'needs a permit', 'needs {{permit-phone}}', /can't point to another fact/],
+  ['a bare number excused as not a fact', 'pages/decks.md', '[K-12]', '["12", K-12]', /add the words around it/],
   ['HTML, which would hide text from the checks', 'pages/decks.md', '## Steps', '<p>Pay $50</p>', /not HTML/],
 ])('reports %s', (_name, file, from, to, message) => {
   expect(problemsAfter(file, from, to).join('\n')).toMatch(message);
@@ -57,9 +65,28 @@ test.each([
   ['Closed on Fridays and in July', ['Fridays', 'July']],
   ['Allow three business weeks', ['three business weeks']],
   ['You may start at noon', ['noon']],
-  ['May I build a deck? Ask one person.', []],
+  ['Open Mon–Fri, closed weekends', ['Mon', 'Fri', 'weekends']],
+  ['Closed in May and on Labor Day', ['in May', 'Labor Day']],
+  ['It costs a hundred dollars', ['hundred dollars']],
+  ['Over five hundred square feet', ['five hundred square feet']],
+  ['At least fifteen days, up to forty ft', ['fifteen days', 'forty ft']],
+  ['Leave a ½ inch gap', ['½']],
+  ["Quiet after five o'clock", ["five o'clock"]],
+  ['Write to permits@example.org.', ['permits@example.org']],
+  ['May I build a deck? Ask one person. They march on.', []],
 ])('in "%s" finds %j', (text, found) => {
   expect(looseFacts(text)).toEqual(found);
+});
+
+test('words listed as not facts excuse only themselves', () => {
+  expect(looseFacts('Step 1: pay. Step 12: K-12 and $1', ['Step 1', 'K-12'])).toEqual(['12', '$1']);
+});
+
+test('accepts the ways a phone number is written, and a bare link', () => {
+  for (const phone of ['911', '1-800-555-0100', '925-555-0100 ext. 12']) {
+    expect(problemsAfter('facts.yaml', '925-555-0100', phone)).toEqual([]);
+  }
+  expect(problemsAfter('pages/decks.md', '## Steps', '<https://town.example.org/498>')).toEqual([]);
 });
 
 test('a fact is stale after 90 days', () => {

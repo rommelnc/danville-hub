@@ -3,7 +3,7 @@ import { z } from 'zod';
 /** Lower-case words joined by dashes. A colon is kept free, to point at another site's facts later. */
 export const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'use lower-case words joined by dashes');
 
-const text = z.string().trim().min(1);
+const text = z.string('put it in quotes if it is only a number').trim().min(1);
 
 /** A public page or document that we read. */
 export const source = z.strictObject({
@@ -22,7 +22,7 @@ const everyFact = {
   section: text.optional(),
   /** The day someone last opened the source itself and saw this. A search result doesn't count. */
   checked: z.iso.date(),
-  /** Anything the reader should know, such as two official pages that disagree. */
+  /** Anything the reader should know, without new facts: "Call first, the town's pages disagree." */
   note: text.optional(),
 };
 
@@ -30,8 +30,8 @@ const everyFact = {
 export const fact = z.discriminatedUnion('kind', [
   z.strictObject({
     kind: z.enum(['rule', 'fee', 'hours', 'duration', 'place', 'number']),
-    /** In our own words, ready to read inside a sentence. */
-    text,
+    /** In our own words, ready to read inside a sentence. Can't point to another fact. */
+    text: text.refine((words) => !/[{}]/.test(words), "can't point to another fact: use both on the page"),
     ...everyFact,
   }),
   z
@@ -46,7 +46,16 @@ export const fact = z.discriminatedUnion('kind', [
     .refine((date) => !date.until || date.until > date.on, { path: ['until'], error: 'must be after "on"' }),
   z.strictObject({
     kind: z.literal('phone'),
-    phone: z.string().regex(/^(\d{3}-\d{3}-\d{4}|\d{3})$/, 'write it as 925-555-0100, or 911'),
+    /** A bare 911 reaches us as a number, so numbers are accepted here. */
+    phone: z
+      .union([z.string(), z.int()])
+      .transform(String)
+      .pipe(
+        z.string().regex(
+          /^((1-)?\d{3}-\d{3}-\d{4}( ext\. \d+)?|\d{3})$/,
+          'write it as 925-555-0100, 1-800-555-0100, 925-555-0100 ext. 12 or 911',
+        ),
+      ),
     ...everyFact,
   }),
   z.strictObject({ kind: z.literal('email'), email: z.email(), ...everyFact }),
@@ -59,8 +68,8 @@ export const pageHeader = z.strictObject({
   summary: text,
   /** The ids of the official pages this one explains. Every page links to them. */
   originals: z.array(id).min(1),
-  /** Words that look like a fact but aren't, such as "K-12". The reviewer checks each one. */
-  notFacts: z.array(text).default([]),
+  /** Words that look like a fact but aren't, such as "K-12" or "Step 1". The reviewer checks each one. */
+  notFacts: z.array(text.regex(/\p{L}/u, 'add the words around it, such as "Step 1"')).default([]),
 });
 
 export type Source = z.infer<typeof source>;
