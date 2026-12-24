@@ -56,7 +56,7 @@ export const dangers: Record<Danger, readonly string[]> = {
   assault: [
     'rap(e|ed|es|ing|ist)', 'molest\\w*', '(sex|sexual|sexually) (assault|harass|abus|attack)\\w*',
     '(me|la|lo) viol(o|aron)', 'violaron a', 'violad[oa]s?', 'violacion sexual', 'victima de (una )?violacion', '^(fue )?(una )?violacion$', // it also means breaking a rule
-    '(abusos?|acoso) sexual(es)?', '(abuso|abusaron) (de|sexualmente)',
+    '(abusos?|acoso) sexual(es)?', 'abus(o|aron|ad[oa]s?) sexualmente', 'abusaron de', 'abuso de (mi|ella)',
   ],
   trafficking: ['traffick(ed|er|ers|ing)', 'tra(ta|fico) de (personas|mujeres|ninas|ninos)'],
   hurting: [
