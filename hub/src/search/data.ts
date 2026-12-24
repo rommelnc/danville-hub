@@ -20,7 +20,8 @@ export interface SearchData {
   cards: Record<Danger, Card>;
   services: Services;
   years: SchoolYear[];
-  schools: School[];
+  /** `id` is its page's address, under /school/. */
+  schools: (School & { id: string })[];
   /** The official pages behind the dates, by their name in sources.yaml. */
   pages: Record<string, { publisher: string; url: string }>;
   /** The first day some of this counts as old, and the day it was checked. */
@@ -58,7 +59,7 @@ export function searchData({ content, services, years, schoolList, towns, today 
     services,
     years,
     // "Alamo Elementary" is an Elementary School called Alamo.
-    schools: Object.values(schoolsIn.parse(parse(schoolList))).map(({ name, level }) => ({ name: name.replace(/ (Elementary|Middle|High|Independent Study)$/, ''), kind: KINDS[level] })),
+    schools: Object.entries(schoolsIn.parse(parse(schoolList))).map(([id, { name, level }]) => ({ id, name: name.replace(/ (Elementary|Middle|High|Independent Study)$/, ''), kind: KINDS[level] })),
     pages: Object.fromEntries(
       read.map(({ source }) => {
         const { publisher, url } = find(content.sources, source);

@@ -158,8 +158,11 @@ describe('what people look for', () => {
     expect(searchOn('2027-01-04')('building permit').lines).not.toContain(closed);
   });
 
-  test('says so when we don’t have a school’s page', () => {
-    expect(first('monte vista')).toBe('We haven’t written Monte Vista High School’s page yet.');
+  test('a school’s name, or a sick day, leads to its page', () => {
+    expect(first('monte vista')).toBe('Monte Vista High School');
+    expect(look('monte vista').html).toContain('href="/school/monte-vista-high/"');
+    expect(look('monte vista').found.go).toBe('/school/monte-vista-high/');
+    for (const words of ['my kid is sick', 'absent', 'report an absence', 'bell schedule', 'fever']) expect(look(words).html, words).toMatch(/^<h2>Guides<\/h2><ul class="list"><li><a class="row" href="\/school\/all\/"/);
   });
 });
 

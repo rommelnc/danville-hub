@@ -84,8 +84,8 @@ function placeCard({ name, town, moved }: NonNullable<Results<Town>['place']>, {
   return hit(said, [fact, ...(moved ? [] : ['That’s the town you’re seeing now.'])], change);
 }
 
-const schoolCard = ({ name, kind }: School) =>
-  hit(`We haven’t written ${name} ${kind}’s page yet.`, ['For now, call the school district.']);
+const schoolCard = ({ name, kind, href }: School) =>
+  hit(`${name} ${kind}`, ['Report a sick day, call the office, or find the bell schedule.'], `<p class="do"><a class="btn" href="${href}">Open its page</a></p>`);
 
 function askedCard(asked: NonNullable<Results<Town>['asked']>, town: Town, { data, catalog, today }: Around): string {
   const [first = '', ...rest] = saysAbout(asked, town, today, data);

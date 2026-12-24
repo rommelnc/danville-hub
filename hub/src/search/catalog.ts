@@ -31,6 +31,10 @@ export const guidesAt = (root: string): Guide[] => [
     title: 'See if there’s school', names: 'calendar', more: 'Every day off this school year', tile: 'pack', href: `${root}school/`,
     also: 'holiday holidays break vacation minimum short closed open class classes day days off next start starts again back first last year schedule finals exams students escuela',
   },
+  {
+    title: 'Report a sick day, or reach your school', names: 'absence bell schedule', more: 'All 36 public schools', tile: 'thermo', href: `${root}school/all/`,
+    also: 'absent ill flu fever doctor attendance call late start end dismissal time times hours office phone find list enfermo enferma falta ausencia',
+  },
   { title: 'Find who to call', names: 'phone numbers contacts', more: 'Every office and its number', tile: 'phone', href: `${root}who/`, also: 'office offices list telefono' },
 ];
 /** The home project guides are the Town of Danville's, so they answer only there. */
@@ -104,7 +108,7 @@ export function catalogFor(data: SearchData, today: Day, { root, report }: { roo
     guides: guidesAt(root),
     site: siteAt(report),
     places: PLACES,
-    schools,
+    schools: schools.map((one) => ({ ...one, href: `${school}${one.id}/` })),
     schoolStarts: (years.find(({ last }) => today <= last) ?? years.at(-1)!).first,
     schoolDay: (day) => (schoolOn(years, day, 'tk8').state === 'unknown' ? undefined : `${school}?day=${day}`),
     schoolYear: school,
