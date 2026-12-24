@@ -1,0 +1,65 @@
+---
+// All 36 schools, each leading to its own page.
+import { join } from 'node:path';
+import Icon from '@danville-hub/design/astro/Icon.astro';
+import Tile from '@danville-hub/design/astro/Tile.astro';
+import { loadSchools } from '@danville-hub/schools';
+import Page from '../../layouts/Page.astro';
+import { to } from '../../site.ts';
+
+const { schools } = loadSchools(join(import.meta.env.HUB_CONTENT, '../../sites/schools'));
+const groups = [
+  { id: 'elementary', title: 'Elementary schools', link: 'Elementary', levels: ['elementary'] },
+  { id: 'middle', title: 'Middle schools', link: 'Middle', levels: ['middle'] },
+  { id: 'high', title: 'High schools and independent study', link: 'High school', levels: ['high', 'independent-study'] },
+].map((group) => ({ ...group, schools: schools.filter(({ level }) => group.levels.includes(level)) }));
+---
+
+<Page
+  title="All 36 public schools in the San Ramon Valley"
+  description="Pick your school to report a sick day, call the office, or find its bell schedule."
+  current="school"
+  view="short"
+>
+  <Fragment slot="sky">
+    <Tile name="pack" poster />
+    <a class="crumb" href={to('/school/')}><Icon name="back" />School year</a>
+    <div class="say" id="answer" tabindex="-1"><h1><b>All {schools.length} public schools</b> in the valley.</h1></div>
+    <nav class="jumps" aria-label="On this page">{groups.map(({ id, link }) => <a href={`#${id}`}>{link}</a>)}</nav>
+  </Fragment>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="soft">Each page has who to tell when your kid is sick, how to reach the office, and the bell schedule.</p>
+      {
+        groups.map(({ id, title, schools }) => (
+          <section class="area" id={id}>
+            <h2>{title}</h2>
+            <ul class="list two">
+              {schools.map(({ id, name, town }) => (
+                <li>
+                  <a class="row" href={to(`/school/${id}/`)}><span class="need">{name.replace(/ (Elementary|Middle)$/, '')}</span><span class="to">{town}</span><span class="act">Open<Icon name="go" /></span></a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+      <section class="area">
+        <h2>Not sure which is yours?</h2>
+        <p class="do"><a class="btn quiet" href="https://www.schoolsitelocator.com/apps/sanramon/">Look up your address</a></p>
+      </section>
+      <p class="receipt from">
+        <Icon name="source" />
+        <span>
+          The names are from <a href="https://www.srvusd.net/">the school district’s site</a>. Each page says when we checked it. This page is new. Something wrong or missing? <a href="https://github.com/rommelnc/danville-hub/issues/new/choose">Tell us</a> on GitHub, which needs a free account.
+        </span>
+      </p>
+    </div>
+  </section>
+</Page>
+<style is:global>
+  .wrap > p + .area {
+    margin-top: 32px;
+  }
+</style>
