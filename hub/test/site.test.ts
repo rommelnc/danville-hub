@@ -29,3 +29,14 @@ test('a date on our pages stays on one line', () => {
     expect(words.match(/\b(Jan(uary)?|Feb(ruary)?|Mar(ch)?|Apr(il)?|May|June?|July?|Aug(ust)?|Sep(t|tember)?|Oct(ober)?|Nov(ember)?|Dec(ember)?) \d.*/)?.[0], file).toBeUndefined();
   }
 });
+
+test('on the guides a time stays on one line, and what only leads to a form stays off the paper', () => {
+  const { dir } = inject('built');
+  const guides = readdirSync(join(dir, 'danville/permits'), { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.html'));
+  expect(guides.length).toBeGreaterThanOrEqual(4);
+  for (const file of guides) {
+    const page = readFileSync(join(dir, 'danville/permits', file), 'utf8');
+    expect(page.replace(/<head>[^]*?<\/head>/, '').match(/.{0,20}\d [ap]\.m\./)?.[0], file).toBeUndefined();
+    expect(page, file).toMatch(/<div class="no-print"[^>]*>\s*<h2[^>]*>This page is new/);
+  }
+});
