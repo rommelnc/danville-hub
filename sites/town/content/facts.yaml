@@ -2,16 +2,19 @@
 building-phone:
   kind: phone
   phone: 925-314-3330
+  office: Permit desk
   source: permit-center
   checked: 2026-12-23
 planning-phone:
   kind: phone
   phone: 925-314-3310
+  office: Planning
   source: permit-center
   checked: 2026-12-23
 inspection-phone:
   kind: phone
   phone: 925-314-3333
+  office: Inspection line
   source: schedule-inspection
   checked: 2026-12-23
 building-email:
@@ -113,7 +116,7 @@ wall-page:
   checked: 2026-12-23
 wall-load:
   kind: rule
-  text: "at any height when a slope, a vehicle or a building presses on it"
+  text: "at any height when a slope, a vehicle, a building or a second wall uphill presses on the wall"
   source: retaining-page
   checked: 2026-12-23
 tree-size:
@@ -162,7 +165,7 @@ roof-fee:
   checked: 2026-12-23
 street-permit:
   kind: rule
-  text: "any work in the public right of way, which on most streets reaches about 10 feet in from the curb"
+  text: "any work in the public right of way, the public strip along the street. On most streets it reaches about 10 feet in from the curb"
   source: street-work
   checked: 2026-12-23
 kitchen-fee:
@@ -188,12 +191,6 @@ value-fee:
   text: "the town first works out a building fee from the value of the work. Electrical work adds 20% of that fee, plumbing 17% and heating or air 18%. Reviewing the building and structural plans adds 65% of the building fee. Reviewing the plumbing, electrical and heating plans adds 17% to 20% of that review charge for each"
   source: fee-schedule
   section: "Page 17"
-  checked: 2026-12-23
-small-fees:
-  kind: fee
-  text: "$10 plus $1 a page for paperwork, 0.1% of the value of the work for planning, $1 for each $25,000 of value for the state, and 0.013% of the value for earthquake studies"
-  source: fee-schedule
-  section: "Page 18, fees that apply to all permits"
   checked: 2026-12-23
 card-fee:
   kind: fee
@@ -231,9 +228,15 @@ sewer-additions:
   checked: 2026-12-23
 fire-additions:
   kind: rule
-  text: "an addition needs the fire district's approval before the permit is issued, and again before the last inspection"
+  text: "an addition needs the fire district's approval before the permit is issued, and again before the final inspection"
   source: full-remodel
   section: "Page 1"
+  checked: 2026-12-23
+fire-phone:
+  kind: phone
+  phone: 925-838-6600
+  office: Fire district
+  source: agencies-page
   checked: 2026-12-23
 fire-all:
   kind: rule
@@ -268,7 +271,7 @@ heater-permit:
   checked: 2026-12-23
 single-fee:
   kind: fee
-  text: "$122 each"
+  text: "$122"
   source: fee-schedule
   section: "Page 18, water heater, furnace, A/C replacement"
   checked: 2026-12-23
@@ -430,7 +433,7 @@ tighter-hours:
   checked: 2026-12-23
 tankless-papers:
   kind: rule
-  text: "the size, length and material of the gas pipe, with the calculation behind it, and the maker's sheet for the model"
+  text: "the size, length and material of the gas pipe, the calculation behind them, and the maker's sheet for the model"
   source: tankless
   section: "Items 1 to 3"
   checked: 2026-12-23
@@ -441,19 +444,9 @@ form-upload:
   checked: 2026-12-23
 change-review-fee:
   kind: fee
-  text: "$158 an hour, or the real cost if that is higher"
+  text: "$158 an hour"
   source: fee-schedule
   section: "Page 18, additional plan review for changes or revisions"
-  checked: 2026-12-23
-wall-fence:
-  kind: rule
-  text: "for a wall over 4 feet with a fence on it, over 6 feet in all"
-  source: retaining-drawing
-  checked: 2026-12-23
-wall-uphill:
-  kind: rule
-  text: "when a second wall uphill presses on it"
-  source: retaining-page
   checked: 2026-12-23
 reinstate:
   kind: rule
@@ -494,6 +487,7 @@ code-final:
 school-phone:
   kind: phone
   phone: 925-552-2944
+  office: School district
   source: school-fee
   checked: 2026-12-23
 school-steps:
@@ -509,7 +503,7 @@ window-fee:
   checked: 2026-12-23
 door-fee:
   kind: fee
-  text: "$122 each for 1 or 2 patio doors, and $201 for 3 or more"
+  text: "$122 each for 1 or 2 patio doors, and $201 in all for 3 or more"
   source: fee-schedule
   section: "Page 18"
   checked: 2026-12-23
@@ -539,9 +533,14 @@ shed-place:
   checked: 2026-12-23
 tree-list:
   kind: rule
-  text: "oaks of several kinds, California bay, California buckeye, California sycamore, madrone, white alder and London plane"
+  text: "six oaks (blue, California black, canyon live, coast live, interior live and valley), California bay, California buckeye, California sycamore, madrone, white alder and London plane"
   source: tree-rules
   section: "Protected trees"
+  checked: 2026-12-23
+street-notice:
+  kind: rule
+  text: "email Development Services at least 48 hours before the work starts, and again when it is done"
+  source: street-work
   checked: 2026-12-23
 street-email:
   kind: email
@@ -551,11 +550,12 @@ street-email:
 street-phone:
   kind: phone
   phone: 925-314-3310
+  office: Development Services
   source: street-work
   checked: 2026-12-23
-wall-free:
+wall-with-fence:
   kind: rule
-  text: "for a wall up to 4 feet with level soil behind it and no fence, or for a wall up to 1 foot with a fence, 6 feet in all"
+  text: "for a wall of up to 1 foot, if the two together are 6 feet or less"
   source: retaining-drawing
   checked: 2026-12-23
 wall-engineer:
@@ -657,4 +657,94 @@ owner-proof:
   text: "when the permit is issued, you have to show that the signature is yours, with a copy of your driver's license, the form stamped by a notary or another proof the town accepts"
   source: owner-builder
   section: "Page 3"
+  checked: 2026-12-23
+small-paper:
+  kind: fee
+  text: "$10, plus $1 for each page"
+  source: fee-schedule
+  section: "Page 18, fees that apply to all permits"
+  checked: 2026-12-23
+small-planning:
+  kind: fee
+  text: "0.1% of the value of the work, up to $2,000"
+  source: fee-schedule
+  section: "Page 18, fees that apply to all permits"
+  checked: 2026-12-23
+small-state:
+  kind: fee
+  text: "$1 for each $25,000 of value"
+  source: fee-schedule
+  section: "Page 18, fees that apply to all permits"
+  checked: 2026-12-23
+small-quake:
+  kind: fee
+  text: "0.013% of the value, and at least $0.50"
+  source: fee-schedule
+  section: "Page 18, fees that apply to all permits"
+  checked: 2026-12-23
+heater-small:
+  kind: fee
+  text: "about $15"
+  source: fee-schedule
+  section: "Page 18, worked out for $2,500 of work and one page: $11 + $2.50 + $1 + $0.50"
+  checked: 2026-12-23
+heater-total:
+  kind: fee
+  text: "about $137"
+  source: fee-schedule
+  section: "Page 18, worked out: the $122 permit and $15 of small fees"
+  checked: 2026-12-23
+heater-card:
+  kind: fee
+  text: "about $4"
+  source: fee-schedule
+  section: "Page 18, worked out: 2.99% of $137"
+  checked: 2026-12-23
+kitchen-small:
+  kind: fee
+  text: "about $49"
+  source: fee-schedule
+  section: "Page 18, worked out for $25,000 of work and ten pages: $20 + $25 + $1 + $3.25"
+  checked: 2026-12-23
+lowest-permit:
+  kind: fee
+  text: "$122"
+  source: fee-schedule
+  section: "Page 18, minimum fee for any permit"
+  checked: 2026-12-23
+another-visit:
+  kind: fee
+  text: "from $122"
+  source: fee-schedule
+  section: "Page 18, reinspection"
+  checked: 2026-12-23
+no-permit-range:
+  kind: fee
+  text: "$244 to $1,000"
+  source: fee-schedule
+  section: "Page 18, investigation fee for work without a permit"
+  checked: 2026-12-23
+school-fee:
+  kind: fee
+  text: "$5.17 a square foot"
+  source: school-fee
+  section: "Fee for homes"
+  checked: 2026-12-23
+debris-share:
+  kind: number
+  text: "65% of debris"
+  source: debris
+  section: "Projects that must recycle"
+  checked: 2026-12-23
+finish-days:
+  kind: duration
+  text: "365 days"
+  source: permit-status
+  section: "Issued"
+  checked: 2026-12-23
+tree-measure:
+  kind: rule
+  text: "measure around the trunk and divide by 3.14 to get how wide it is"
+  source: tree-rules
+  section: "How a tree's diameter is measured"
   checked: 2026-12-23

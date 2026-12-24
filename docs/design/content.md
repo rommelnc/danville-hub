@@ -107,6 +107,7 @@ originals: [permit-page]
 | A quote, `>` | A dashed box: we don't know, or two pages disagree |
 | A quoted list, `> -` | What to ask, in a speech bubble |
 | A line with only links, phone numbers or emails | Buttons |
+| A bulleted list where every item starts with a `###` title | [Rows](#rows), with a short answer beside each name |
 | `[the list](source:permit-page)` | A link to that source, named in the receipt too |
 | `[Trees](trees.md)` | A link to another of our pages. A wrong one fails |
 
@@ -114,6 +115,35 @@ originals: [permit-page]
 - **A paragraph, bullet or answer line with a `date` fact goes away** the day after its last date. Give it a
   line of its own. A list or a dashed box goes away once everything in it has.
 - **The last section starts with "Not inside",** for people whose home is somewhere else.
+
+### Rows
+
+For what only some people need, and for a page to look things up in. How they should read is in [Rows with a short
+answer](look-and-feel.md#rows-with-a-short-answer).
+
+```markdown
+- ### Shed (Without wires or pipes)
+
+  *Usually not if small*
+
+  You don't need a permit if {{portable-shed}}.
+```
+
+| Write | To get |
+|---|---|
+| The `###` title, in six words or fewer | The name, and the row's address: `#shed` |
+| Words in round brackets after it | The smaller second line |
+| The line in `*italics*`, in four words or fewer | The short answer. A price is large, "Ask first" is dashed, "Your turn" is orange |
+| Anything after that | What a tap opens, with its own receipt. Without it, the row can't be pressed |
+| A link as the whole title | A row that leads to another page |
+| A title in `**bold**` | The last line of a bill |
+
+- **The build stops** when a short answer is missing or too long, or when a doubt has no phone number to ask.
+  A dashed box in a step or in plain text needs a number beside it too. The build can't tell if it is the right office's.
+- **`office: Permit desk`** on a phone fact names who answers, on its button.
+- **A page to look things up in** has a `lookup` in its header: `asks`, the question over the short answers, and
+  `tiles`, the poster for each `##` title. The first groups go on the left of a wide screen. The last one says what
+  comes next.
 
 | Kind | Holds |
 |---|---|

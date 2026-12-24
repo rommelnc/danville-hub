@@ -62,6 +62,8 @@ export const fact = z.discriminatedUnion('kind', [
           'write it as 925-555-0100, 1-800-555-0100, 925-555-0100 ext. 12 or 911',
         ),
       ),
+    /** Who answers, for the button that calls them: "Permit desk". */
+    office: text.optional(),
     ...everyFact,
   }),
   z.strictObject({ kind: z.literal('email'), email: z.email(), ...everyFact }),
@@ -76,6 +78,15 @@ export const pageHeader = z.strictObject({
   answer: z.array(text).min(1).max(4).optional(),
   /** The small poster for the subject, from packages/design/art/tiles.svg: "kitchen". */
   tile: id.optional(),
+  /** For a page to look things up in, where the ## titles are groups of rows. */
+  lookup: z
+    .strictObject({
+      /** The question that the short answers answer, in a word or two: "Permit?". */
+      asks: text,
+      /** The poster of each group, by its ## title. */
+      tiles: z.record(text, id),
+    })
+    .optional(),
   /** The ids of the official pages this one explains. Every page links to them. */
   originals: z.array(id).min(1),
   /** Words that look like a fact but aren't, such as "K-12" or "Step 1". The reviewer checks each one. */

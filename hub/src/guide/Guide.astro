@@ -30,10 +30,20 @@ const { answer, description, sources, official, checked, oldFrom, sections } = g
   address: (path) => `${start}${path}/`,
 });
 const [first, ...others] = answer;
+const { lookup } = page;
 const elsewhere = sections.find(({ title }) => title.startsWith('Not inside'));
 if (!first || first.until || !page.tile || !elsewhere) {
   throw new Error(`${page.path}: a guide needs an answer that starts without a date, a tile, and a last section called "Not inside the …?"`);
 }
+
+// A page to look things up in has its groups in two columns. The first half of the lists goes on the left.
+const groups = lookup ? sections.filter((section) => section !== elsewhere) : [];
+const bare = groups.find(({ tile, steps }) => !tile || steps.length > 0);
+if (bare) throw new Error(`${page.path}: "${bare.title}" needs a tile in lookup, and can't hold steps`);
+const lists = groups.filter(({ rows }) => rows > 0);
+const left = lists.slice(0, Math.ceil(lists.length / 2));
+const columns = [left, groups.filter((group) => !left.includes(group))];
+const next = groups.at(-1);
 ---
 
 <Page title={page.title} description={description} current="home-projects" town={town}>
@@ -51,10 +61,15 @@ if (!first || first.until || !page.tile || !elsewhere) {
     <div class="notice">
       <b>{place.question}</b> {place.note}
       <p class="do">
-        <a class="btn" href={`#${sections[0]!.id}`}>Yes, inside</a>
+        <a class="btn" href={lookup ? '#find' : `#${sections[0]!.id}`}>Yes, in town</a>
         <a class="btn quiet" href="#elsewhere">No, or not sure</a>
       </p>
     </div>
+    {lookup && (
+      <nav class="jumps" id="find" aria-label="On this page">
+        {groups.filter((group) => group !== next).map(({ id, title }) => <a href={`#${id}`} set:html={title} />)}
+      </nav>
+    )}
     <details class="sources">
       <summary>
         <Icon name="source" />
@@ -65,8 +80,29 @@ if (!first || first.until || !page.tile || !elsewhere) {
     </details>
   </Fragment>
 
+  {lookup && (
+    <section class="band">
+      <div class="wrap areas">
+        {columns.map((column) => (
+          <div>
+            {column.map((group) => (
+              <section class:list={['area', { call: group === next }]} id={group.id}>
+                <div class="titled">
+                  <Tile name={group.tile!} />
+                  <h2 set:html={group.title} />
+                  {group.rows > 0 && <p class="asks">{lookup.asks}</p>}
+                </div>
+                <Fragment set:html={group.html} />
+              </section>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
   {
-    sections.filter((section) => section !== elsewhere).map((section) => (
+    !lookup && sections.filter((section) => section !== elsewhere).map((section) => (
       <section class="band">
         <div class="wrap split">
           <div>
@@ -119,8 +155,15 @@ if (!first || first.until || !page.tile || !elsewhere) {
 </Page>
 
 <script>
+  import { openRow, tidy } from './after.ts';
+
   // An old copy of the page drops what is past, and says when its facts are old.
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
-  for (const words of document.querySelectorAll<HTMLElement>('[data-until]')) if (words.dataset.until! < today) words.remove();
-  for (const box of document.querySelectorAll<HTMLElement>('[data-from]')) if (box.dataset.from! <= today) box.hidden = false;
+  tidy(document, new Date());
+  // An address such as #fence opens its row, and so does a second tap on the same link.
+  openRow(document, location.hash);
+  addEventListener('hashchange', () => openRow(document, location.hash));
+  addEventListener('click', (event) => {
+    const link = event.target instanceof Element ? event.target.closest('a') : null;
+    if (link !== null && link.hash !== '' && link.hash === location.hash) openRow(document, link.hash);
+  });
 </script>
