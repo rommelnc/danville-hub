@@ -13,7 +13,7 @@ describe('what to do when a kid is sick', () => {
     ['diablo-vista-middle', 'portal', 'Tell the school in the parent portal.'],
     ['monte-vista-high', 'lines', 'Call your line by 9 a.m.'],
     ['country-club-elementary', 'email', 'Email the school.'],
-    ['greenbrook-elementary', 'office', 'We’d call the office.'],
+    ['greenbrook-elementary', 'office', 'Try the office.'],
   ])('%s: %s', (id, way, what) => {
     expect(page(id).way).toBe(way);
     expect(plain(page(id).what)).toBe(what);
@@ -36,6 +36,18 @@ describe('what to do when a kid is sick', () => {
   test('shows both when a school’s pages disagree about office hours', () => {
     expect(schools.filter((school) => oneSchool(school).office.otherHours.length > 0).map(({ id }) => id)).toEqual(['john-baldwin-elementary', 'dougherty-valley-high', 'monte-vista-high']);
     expect(page('monte-vista-high').office).toMatchObject({ hours: 'Weekdays 7 to 4', otherHours: ['7:30 to 4 on school days'] });
+  });
+
+  test('never gives a number we doubt without the doubt', () => {
+    expect(schools.filter((school) => school.gap && oneSchool(school).phone).map(({ id }) => id)).toEqual(['del-amigo-high', 'venture-independent-study']);
+    expect(page('venture-independent-study')).toMatchObject({ phone: '925-479-1212', sure: undefined });
+    expect(page('bella-vista-elementary').sure).toBe('925-659-5899');
+  });
+
+  test('says what happens with no reason, or after too long', () => {
+    expect(page('country-club-elementary').rules).toHaveLength(2);
+    expect(page('alamo-elementary').rules).toEqual(["If you don't give a reason, the absence counts as unexcused."]);
+    expect(page('bella-vista-elementary').rules).toEqual([]);
   });
 
   test('turns a phone menu into rows', () => {
