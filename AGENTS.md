@@ -57,4 +57,5 @@ pages, facts and sources, and `packages/site-checks/` the link and accessibility
 
 **Making a page?** Its words and facts go in your site's content folder: [how to write one](docs/design/content.md).
 For the look, read [Look and feel](docs/design/look-and-feel.md), then copy the closest finished page from
-`packages/design/examples/`. The hub's own page is still a placeholder: replace its styling, don't add to it.
+`packages/design/examples/`. Wrap it in `hub/src/layouts/Page.astro`, which brings the
+top bar, sky, footer and phone bar, and add a new main page to `hub/src/site.ts`.

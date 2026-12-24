@@ -1,9 +1,14 @@
 ---
-import Base from '../layouts/Base.astro';
+import Page from '../layouts/Page.astro';
+import { to } from '../site.ts';
 ---
 
-<Base title="Page not found: Danville Hub" description="This page does not exist.">
-  <h1>We can’t find that page</h1>
-  <p>It may have moved, or the address may have a typo.</p>
-  <p><a href={import.meta.env.BASE_URL}>Go to the first page</a></p>
-</Base>
+<Page title="Page not found" description="This page doesn’t exist. It may have moved, or the address may have a typo.">
+  <Fragment slot="sky">
+    <div class="say" id="answer" tabindex="-1">
+      <h1>We <b>can’t find that page</b>.</h1>
+      <p>It may have moved, or the address may have a typo.</p>
+    </div>
+    <p class="do"><a class="btn" href={to('/')}>Go to the front page</a></p>
+  </Fragment>
+</Page>
