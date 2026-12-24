@@ -59,6 +59,9 @@ test('during a break, its row asks about today', () => {
 
 test('a date typed with last year’s number offers the one people meant', () => {
   expect(text(answerHtml(view('2026-12-24', '2026-01-05')))).toContain('Did you mean Tuesday, January 5, 2027');
+  // A link looks like something to tap, and works in a new tab. Its page opens on the same grades.
+  expect(answerHtml(view('2026-12-24', '2026-01-05'))).toContain('<a href="?day=2027-01-05" data-day="2027-01-05">');
+  expect(answerHtml({ ...view('2026-12-24', '2026-01-05'), level: 'high' })).toContain('<a href="?day=2027-01-05&amp;grades=high" data-day="2027-01-05">');
   expect(answerHtml(view('2026-12-24', '2029-01-05'))).not.toContain('Did you mean');
   expect(folds(yearsHtml(view('2026-12-24', '2029-01-05')))).toEqual([['August to November', false], ['Next school year, 2027–28', false]]);
 });
