@@ -92,7 +92,8 @@ The code is in [`packages/content`](../../packages/content/src/schema.ts). A sit
 ## Risks and open questions
 
 - **Risk: some facts get past the check.** A rule in plain words ("You need a permit for a fence"), "free",
-  "takes a week", "from eight to five", or a count such as "fifty homes". The reviewer and the content editor look for these.
+  "takes a week", "from eight to five", a count such as "fifty homes", or a
+  sentence that starts with the month of May. The reviewer and the content editor look for these.
 - **Risk: only Markdown pages are checked.** A fact typed into the site's own code, such as the front page, is not.
 - **Risk: a site could ignore the problems it is given.** Checks on each pull request catch them today. The first
   site to use this must also stop its build when there are any.
