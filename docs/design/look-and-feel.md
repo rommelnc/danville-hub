@@ -350,7 +350,7 @@ to get wrong.
 | First versions of a page | This page is new. Something wrong or missing? Tell us. |
 | Who makes it | Made by neighbors, not by the town |
 | About the AI | AI reads the official pages and puts them in plain words. It can be wrong, so every answer links to its page. Open it before you count on it. |
-| Search box | Search or ask. *Inside it:* Try "trash" or "jan 15" |
+| Search box | Search or ask. *Inside it:* Try "trash" or "Monte Vista" |
 | Town | Where's home? *Then a list, with a note under each:* Inside the town limits · The whole city · Run by the county. *Below it:* "Near Danville" is for homes with a Danville address outside the town limits. The county handles their permits. |
 | Closed office | Closed until Monday, January 4. *The day before it opens:* Closed until tomorrow |
 | A day from another year | Checked Dec 23, 2026 |

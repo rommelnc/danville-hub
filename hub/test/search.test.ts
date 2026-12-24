@@ -213,9 +213,14 @@ describe('what people look for', () => {
     expect(searchOn('2027-01-04')('building permit').lines).not.toContain(closed);
   });
 
-  test('"find your school" leads to the list of schools, and "find who to call" still leads to the offices', () => {
-    for (const words of ['find your school', 'find my school']) expect(look(words).html, words).toMatch(/^<h2>Guides<\/h2><ul class="list"><li><a class="row" href="\/school\/all\/"/);
-    expect(look('find who to call').html).toMatch(/^<h2>Guides<\/h2><ul class="list"><li><a class="row" href="\/who\/"/);
+  test('"find" and "call" lead to the list of schools, or to the offices, by what comes with them', () => {
+    const go = (words: string) => look(words).found.go;
+    for (const words of ['find your school', 'find my school', 'find school', 'call school', 'call my school', 'who do i call at school']) expect(go(words), words).toBe('/school/all/');
+    expect(go('find who to call')).toBe('/who/');
+    expect(look('find elementary school').html).toContain('/school/all/');
+    expect(look('find police').lines).toContain('Police, when it’s not an emergency');
+    expect(look('find police').html).not.toContain('/school/');
+    expect(look('find library').lines).toContain('Danville Library');
   });
 
   test('a school’s name, or a sick day, leads to its page', () => {

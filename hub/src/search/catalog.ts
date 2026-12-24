@@ -33,7 +33,7 @@ export const guidesAt = (root: string): Guide[] => [
   },
   {
     title: 'Find your school', names: 'report sick day reach absence bell schedule', more: 'Sick days, office, bell times', tile: 'school', href: `${root}school/all/`,
-    also: 'absent ill flu fever attendance late start end dismissal time times hours office phone find list enfermo enferma hijo hija falta ausencia',
+    also: 'elementary middle high absent ill flu fever attendance call late start end dismissal time times hours office phone find list enfermo enferma hijo hija falta ausencia',
   },
   {
     title: 'Find grades, menus, buses and forms', names: 'grade menu bus form lunch', more: 'Everything else for school families', tile: 'pack', href: `${root}school/find/`, whole: true,
