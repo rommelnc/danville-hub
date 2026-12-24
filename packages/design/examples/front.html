@@ -13,6 +13,9 @@
   <meta property="og:description" content="What’s open, closed and different, and who to call.">
   <meta property="og:image" content="../art/share.png"><!-- On a site, the full address, https:// included -->
   <link rel="icon" href="../art/favicon.svg">
+  <!-- The picture and the name under it, when someone puts the page on their Home Screen -->
+  <link rel="apple-touch-icon" href="../art/touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Danville Hub">
   <link rel="preload" href="../fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../tokens.css">
   <link rel="stylesheet" href="../design.css">
@@ -48,10 +51,14 @@
         <p><a class="line" href="../index.html#ask-library-hours"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-book"/></svg><span><b>Libraries are closed</b> <b>today</b> and <b>tomorrow</b>. <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-go"/></svg></span></a></p>
         <p><a class="line" href="../index.html#ask-holiday-garbage"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-bin"/></svg><span><b>Friday’s garbage</b> is picked up <b>Saturday</b>. <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-go"/></svg></span></a></p>
       </div>
+      <!-- Only for a family that kept a school: right under the big sentence, in the order they kept them. "Kid sick?" when there's
+           school today or, after 3 p.m., tomorrow. "Your school" or "Your schools" on other days. A script adds it before the page
+           is drawn, so nothing moves -->
+      <p class="kept">Your school <a class="chip" href="place.html" aria-label="Alamo Elementary: sick days, office, bell times">Alamo Elementary<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-go"/></svg></a></p>
       <!-- 3. Sources, folded. Then the town, until they pick one -->
       <div class="under">
         <details class="sources">
-          <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span>4 official sources, checked Dec 23</span><span class="turn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-down"/></svg></span></summary>
+          <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span>4 official sources, checked Dec 23</span><span class="turn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-down"/></svg></span></summary>
           <ul>
             <li><a href="https://d16k74nzx9emoe.cloudfront.net/ed185d5e-e523-4646-bdff-a57c299fb094/2026-27%20Instructional%20Calendar%20Board%20Approved%203-5-24.pdf">School district calendar, 2026–27 (PDF)</a></li>
             <li><a href="https://www.danville.ca.gov/DocumentCenter/View/11234/Permit-Center-Holiday-Schedule-PDF">Town of Danville holiday schedule</a></li>
@@ -264,6 +271,7 @@
     <li><a href="../index.html#who">Who to call</a></li>
     <li><a href="../index.html#ask">Ask</a></li>
     <li><a href="../index.html#about">About this site</a></li>
+    <li><a href="device.html">What this device remembers</a></li>
   </ul></nav>
 </div></footer>
 

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38">
+<!-- The mark from icons.svg for the Home Screen: a little larger, with stronger colors. No sun, or it looks like the usual sign for "a picture". touch-icon.png is this drawing at 180 by 180 pixels: iOS rounds the corners itself. -->
+<path fill="#a4d4f3" d="M0 0h38v38H0z"/><g transform="translate(-2.66 -5.32) scale(1.14)"><path fill="#4f8b64" d="M0 26l9-6 4 1 9-10 4 3 5 7 7 5v12H0z"/><path fill="#c0dd97" d="M22 11l4 3 5 7-6 2-4-5z"/><path fill="#1d6847" d="M0 29l10-4 12 5 16-4v12H0z"/></g>
+</svg>

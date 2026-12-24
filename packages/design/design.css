@@ -124,6 +124,18 @@ details.sources summary::-webkit-details-marker { display: none; }
 details.sources summary .turn { transition: transform .2s; }
 details.sources[open] summary .turn { transform: rotate(180deg); }
 details.sources ul { padding: 2px 0 12px 1.9em; display: grid; gap: 8px; }
+/* A school that a family keeps on its own device: a row on the school's page puts it there, and one line under the big sentence leads back to it */
+details.sources + .keep { margin-top: 0; }
+.keep > div { padding: 4px 0 14px 1.9em; display: grid; gap: 12px; justify-items: start; }
+.keep > div > p { margin: 0; max-width: 34ch; }
+.keep .btn.quiet { border-color: var(--on-sky-soft); }   /* the usual gray is too weak on the sky */
+.keep .textlink { min-height: 44px; font-weight: 600; }
+.keep .icon.full { fill: currentColor; }
+.keep p .icon { display: inline-block; vertical-align: -.22em; }
+.kept { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 12px; font-weight: 600; }
+.kept .textlink { min-height: 44px; display: inline-flex; align-items: center; }
+.kept + .pick { margin-top: 20px; }
+@media (max-width: 22.5em) { details.sources + .keep { margin-top: 10px; } }   /* where each of the two takes two lines, they would run together */
 
 /* The ground: who to call where you live */
 .ground { background: var(--ground); color: var(--on-ground); padding-block: var(--s7) var(--s8); }
@@ -450,6 +462,11 @@ h2 + p:not([class]) { margin-top: 10px; }
 .list .to { color: var(--ink-soft); }
 .list .act { grid-row: 1 / span 2; grid-column: -2 / -1; gap: 8px; text-align: right; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
 /* Offices and names in one group read as one list */
+.list button.act { justify-content: flex-end; }
+.list .forgotten .need { color: var(--ink-soft); }
+.flow > h2 + :is(.list, .bullets) { margin-top: 14px; }
+.flow > .bullets li + li { margin-top: 12px; }
+.flow > .bullets + .receipt { margin-top: 18px; }
 .list + .calls { margin-top: -1px; }
 .calls + .list { margin-top: 0; }
 :is(.list + .calls, .calls:has(+ .list)) .org { font: 700 1.25rem/1.2 var(--display); letter-spacing: -.02em; }
@@ -578,6 +595,8 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .route > li { grid-template-columns: minmax(0, 1fr); gap: 6px; } .route > li::before { display: none; }   /* a step's number goes over its words, which get the whole line */
   .call, .elsewhere, .hit { padding-inline: 12px; } .hit .btn { padding-inline: 8px; } .places h2 { font-size: 1.5rem; }
   .mine > span { display: flex; flex-wrap: wrap; } .mine button { flex: 1 0 auto; padding-inline: 12px; }
+  .list button.act { min-height: 44px; grid-column: 1 / -1; justify-self: start; }
+  .kept .chip { white-space: normal; padding-block: 6px; line-height: 1.2; }
   .dock .icon, .posters a > .icon, .list .act .icon { display: none; }
   .posters a { gap: 12px; }
   .pick .date { flex-wrap: wrap; } .pick .date input { order: -1; flex: 1 1 100%; }   /* the day gets a line of its own, over its two arrows */
@@ -679,7 +698,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   :root { --say: 1.625rem; --h2: 1.5rem; --lead: 1.125rem; --body: 1rem; --small: .875rem; --gutter: 0px; --s6: 20px; --s7: 20px; --s8: 24px; --s9: 32px; }   /* fewer sheets: December to June on the first */
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   /* What only works on a screen stays off the paper: buttons that lead to a page, and what is folded away and isn't an answer */
-  .dock, .live, .top nav, .foot nav ul, .foot .cols > div + div, .btn:not([href^="tel:"], [href^="sms:"], [href^="mailto:"]), .do:not(:has([href^="tel:"], [href^="sms:"], [href^="mailto:"])), .big:not([href^="tel:"]), .weeks button, .no-print, .crumb, .jumps, .chip, .view, .street, .pick, dialog, .field, .skip, .turn, .say .line .icon, .answers summary .icon, .gone:not([open]), .ground:has(.posters), .calls .more, .mine, .under .textlink { display: none !important; }
+  .dock, .live, .top nav, .foot nav ul, .foot .cols > div + div, .btn:not([href^="tel:"], [href^="sms:"], [href^="mailto:"]), .do:not(:has([href^="tel:"], [href^="sms:"], [href^="mailto:"])), .big:not([href^="tel:"]), .weeks button, .no-print, .crumb, .jumps, .chip, .view, .street, .pick, dialog, .field, .skip, .turn, .say .line .icon, .answers summary .icon, .gone:not([open]), .ground:has(.posters), .calls .more, .mine, .under .textlink, .list button.act, .keep, .kept { display: none !important; }
   .scene, .serves, .ground, .foot, .print { background: none; color: var(--ink); --on-sky: var(--ink); --on-sky-soft: var(--ink-soft); --ground: var(--paper); --on-ground: var(--ink); --on-ground-soft: var(--ink-soft); --ground-line: var(--line); --print: var(--paper); --on-print: var(--ink); --on-print-soft: var(--ink-soft); --print-line: var(--line-strong); }
   .btn, .stop, .big { background: none; color: inherit; }
   /* Nobody taps paper, so nothing needs the height of a fingertip */
