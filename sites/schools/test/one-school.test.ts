@@ -40,8 +40,10 @@ describe('what to do when a kid is sick', () => {
 
   test('never gives a number we doubt without the doubt', () => {
     expect(schools.filter((school) => school.gap && oneSchool(school).phone).map(({ id }) => id)).toEqual(['del-amigo-high', 'venture-independent-study']);
-    expect(page('venture-independent-study')).toMatchObject({ phone: '925-479-1212', sure: undefined });
-    expect(page('bella-vista-elementary').sure).toBe('925-659-5899');
+    expect(page('venture-independent-study')).toMatchObject({ phone: '925-479-1212', summary: 'Kid sick? Call the attendance line.' });
+    expect(page('del-amigo-high').summary).not.toMatch(/\d/);
+    expect(page('bella-vista-elementary').summary).toBe('Kid sick? Call the attendance line. (925) 659-5899.');
+    expect(page('creekside-elementary').summary).toBe('Kid sick? Try the office. (925) 314-2000.');
   });
 
   test('says what happens with no reason, or after too long', () => {
