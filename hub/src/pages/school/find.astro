@@ -1,10 +1,10 @@
 ---
 // Where school families find everything else. The rows are in sites/schools/find.yaml.
 import { join } from 'node:path';
-import { factText, loadContent, STALE_AFTER_DAYS } from '@danville-hub/content';
+import { factText, loadContent, STALE_AFTER_DAYS, todayHere } from '@danville-hub/content';
 import Icon from '@danville-hub/design/astro/Icon.astro';
 import Tile from '@danville-hub/design/astro/Tile.astro';
-import { add, loadPlaces, short } from '@danville-hub/schools';
+import { add, holdsOn, loadPlaces, notPast, short, type Words } from '@danville-hub/schools';
 import { AREA } from '@danville-hub/schools/view.ts';
 import Page from '../../layouts/Page.astro';
 import { dial, phoneText } from '../../phone.ts';
@@ -17,6 +17,18 @@ const crisisPhone = factText(find(hub.facts, 'crisis-phone'));
 const crisis = factText(find(hub.facts, 'crisis-steps'));
 const crisisPage = find(hub.sources, find(hub.facts, 'crisis-phone').source);
 const curly = (text: string) => text.replaceAll("'", '’').replace(/"([^"]*)"/g, '“$1”').replace(/(\d{4})-(\d\d)\b/g, '$1–$2');
+const slug = (need: string) => need.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// The next build drops words whose last day has passed. Until then, the browser does it, and shows the ones whose first day has come.
+const today = todayHere();
+const now = (words: Words[]) =>
+  words.filter(notPast(today)).map(({ text, from, until }) => ({
+    text: curly(text),
+    dates: { 'data-from': from, 'data-until': until, hidden: !holdsOn(today)({ text, from, until }) },
+  }));
+/** The words before a colon, for bold, and the rest. */
+const lead = (text: string) => /^([^.:]+:)(.*)$/s.exec(text)?.slice(1) ?? ['', text];
+const columns = [groups.slice(0, 2), groups.slice(2)];
 ---
 
 <Page
@@ -34,15 +46,15 @@ const curly = (text: string) => text.replaceAll("'", '’').replace(/"([^"]*)"/g
       <Icon name="ask" />
       <p>We last checked this on {short(checked)}, {checked.slice(0, 4)}, so it may have changed. Open the official page before you count on it.</p>
     </div>
-    <nav class="jumps" aria-label="On this page">{groups.map(({ id, link }) => <a href={`#${id}`}>{link}</a>)}</nav>
+    <nav class="jumps" aria-label="On this page">{groups.map(({ id, title }) => <a href={`#${id}`}>{title}</a>)}</nav>
   </Fragment>
 
   <section class="band">
-    <div class="wrap">
-      {
-        groups.map(({ id, title, places, calls }) => (
+    <div class="wrap areas">
+      {columns.map((column) => <div>{
+        column.map(({ id, title, tile, places, calls }) => (
           <section class="area" id={id}>
-            <h2>{title}</h2>
+            <div class="titled"><Tile name={tile} /><h2>{title}</h2></div>
             {id === 'help' && (
               <ul class="calls">
                 <li>
@@ -55,16 +67,30 @@ const curly = (text: string) => text.replaceAll("'", '’').replace(/"([^"]*)"/g
                 </li>
               </ul>
             )}
-            <ul class="list two">
-              {places.map(({ need, about, page, url, act }) => (
-                <li>
-                  <a class="row" href={page ? to(page) : url}>
-                    <span class="need">{curly(need)}</span>
-                    <span class="to">{curly(about)}</span>
-                    <span class="act">{act}<Icon name={page ? 'go' : 'out'} /></span>
-                  </a>
-                </li>
-              ))}
+            <ul class="list answers">
+              {places.map(({ need, short: answer, about, more, page, url, act }) => {
+                const line = (
+                  <>
+                    <span class="need">{curly(need)}{now(about).map(({ text, dates }) => <small {...dates}>{text}</small>)}</span>
+                    {now(answer).map(({ text, dates }) => <span class={/^\$/.test(text) ? 'sum' : 'fact'} {...dates}>{text}</span>)}
+                  </>
+                );
+                return (
+                  <li id={slug(need)}>
+                    {more.length > 0 ? (
+                      <details>
+                        <summary class="row">{line}<Icon name="down" /></summary>
+                        <div class="more">
+                          {now(more).map(({ text, dates }) => <p {...dates}><b>{lead(text)[0]}</b>{lead(text)[1]}</p>)}
+                          <p class="do"><a class="btn" href={url}>{act}<Icon name="out" /></a></p>
+                        </div>
+                      </details>
+                    ) : (
+                      <a class="row" href={page ? to(page) : url}>{line}<Icon name={page ? 'go' : 'out'} /></a>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
             {calls.length > 0 && (
               <ul class="calls">
@@ -84,7 +110,9 @@ const curly = (text: string) => text.replaceAll("'", '’').replace(/"([^"]*)"/g
             )}
           </section>
         ))
-      }
+      }</div>)}
+    </div>
+    <div class="wrap">
       <p class="small soft from">This is the <a href={AREA}>San Ramon Valley school district</a>: Danville, San Ramon, Alamo, Blackhawk and Diablo. At a private school, or in another district? Ask the school.</p>
       <p class="receipt from">
         <Icon name="source" />
@@ -103,8 +131,12 @@ const curly = (text: string) => text.replaceAll("'", '’').replace(/"([^"]*)"/g
 </Page>
 
 <script>
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
-  for (const box of document.querySelectorAll<HTMLElement>('[data-from]')) if (box.dataset.from! <= today) box.hidden = false;
+  import { openRow, tidy } from '../../guide/after.ts';
+
+  tidy(document, new Date());
+  const open = () => openRow(document, location.hash);
+  addEventListener('hashchange', open);
+  open();
 </script>
 <style>
   .sos,
@@ -116,10 +148,7 @@ const curly = (text: string) => text.replaceAll("'", '’').replace(/"([^"]*)"/g
     flex-wrap: wrap;
     gap: 0 24px;
   }
-  .list + .calls {
-    margin-top: -1px;
-  }
-  .calls + .list {
-    margin-top: 0;
+  .areas .calls {
+    grid-template-columns: minmax(0, 1fr);
   }
 </style>

@@ -1479,6 +1479,11 @@ district-meals-more:
   text: "Second breakfast, $4. Second lunch, $5.75 in elementary school and $6 in middle and high school. Milk, 50 cents."
   source: district-meals
   checked: 2026-12-24
+district-meals-pay:
+  kind: rule
+  text: "Pay online, ahead of time. The lunch line takes no cash."
+  source: district-meals
+  checked: 2026-12-24
 district-medicine-form:
   kind: rule
   text: "A new form every school year, and whenever the medicine changes, signed by you and the doctor's office. That includes medicine you buy without a prescription. An adult brings it in. Kids can't carry medicine, except an inhaler or epinephrine pen approved on the form."
@@ -1491,7 +1496,7 @@ district-concerns-first:
   checked: 2026-12-24
 district-careline-about:
   kind: rule
-  text: "Also for hate, discrimination or anything unsafe. You don't have to give your name."
+  text: "For bullying and threats, and also for hate, discrimination or anything unsafe. You don't have to give your name."
   source: district-careline
   checked: 2026-12-24
 district-counselors:
@@ -1547,20 +1552,65 @@ district-locator-full:
   text: "A full school may not have room, even if you live in its area."
   source: district-locator
   checked: 2026-12-24
-district-enrollment-dates:
+district-enrollment-this-year:
   kind: rule
-  text: "For 2027-28, you can sign up for TK and kindergarten now, first come, first served for space. Grades 1 to 12 open February 1, 2027. For 2026-27, all grades can sign up."
+  text: "For 2026-27: all grades can sign up now."
+  source: district-enrollment
+  checked: 2026-12-24
+district-enrollment-young:
+  kind: rule
+  text: "For 2027-28: TK and kindergarten can sign up now, first come, first served for space."
+  source: district-enrollment
+  checked: 2026-12-24
+district-enrollment-soon:
+  kind: rule
+  text: "From February 1, 2027: sign-up for grades 1 to 12 opens for 2027-28."
+  source: district-enrollment
+  checked: 2026-12-24
+district-enrollment-all:
+  kind: rule
+  text: "For 2027-28: all grades can sign up now. For TK and kindergarten, it is first come, first served for space."
   source: district-enrollment
   checked: 2026-12-24
 district-address-days:
-  kind: rule
-  text: "Tell the school office within 5 days of the move."
+  kind: duration
+  text: "Within 5 days"
   source: district-address
   checked: 2026-12-24
-district-transfers-dates:
+district-address-who:
   kind: rule
-  text: "For kids already in a district school. Ask for 2027-28 by May 1, 2027. To get priority, ask by February 15 for kids now in grades 5 to 11, or from February 1 to March 6 for TK to grade 4. A yes depends on space, and your kid then loses the place at the current school."
+  text: "Tell the school office."
+  source: district-address
+  checked: 2026-12-24
+district-transfers-older:
+  kind: rule
+  text: "By February 15, 2027: ask, to get priority, for kids now in grades 5 to 11."
   source: district-transfers
+  checked: 2026-12-24
+district-transfers-younger:
+  kind: rule
+  text: "From February 1 to March 6, 2027: ask, to get priority, for kids now in TK to grade 4."
+  source: district-transfers
+  checked: 2026-12-24
+district-transfers-last:
+  kind: rule
+  text: "By May 1, 2027: ask for 2027-28. Then requests close."
+  source: district-transfers
+  checked: 2026-12-24
+district-transfers-closed:
+  kind: rule
+  text: "Requests for 2027-28 closed on May 1, 2027."
+  source: district-transfers
+  checked: 2026-12-24
+district-transfers-who:
+  kind: rule
+  text: "For kids already in a district school. A yes depends on space, and your kid then loses the place at the current school."
+  source: district-transfers
+  checked: 2026-12-24
+district-trips-name:
+  kind: rule
+  text: "The district calls it independent study."
+  source: district-trips
   checked: 2026-12-24
 district-trips-notice:
   kind: rule

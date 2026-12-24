@@ -1,20 +1,58 @@
 import { loadContent } from '@danville-hub/content';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
-import { loadPlaces } from '../src/index.ts';
+import { add, holdsOn, loadPlaces } from '../src/index.ts';
 
 const { groups, sources, checked } = loadPlaces();
 const places = groups.flatMap((group) => group.places);
 const calls = groups.flatMap((group) => group.calls);
 const content = loadContent(fileURLToPath(new URL('../content', import.meta.url)));
 
+/** What a family sees in one row on one day. */
+function rowOn(need: string, today: string) {
+  const { short, about, more } = places.find((place) => place.need === need)!;
+  const seen = (words: typeof short) => words.filter(holdsOn(today)).map(({ text }) => text);
+  return { short: seen(short), about: seen(about), more: seen(more) };
+}
+const days = Array.from({ length: 365 }, (_, index) => add('2026-12-24', index));
+
 test('every row leads somewhere, and says something about it', () => {
   expect(places.length).toBeGreaterThan(20);
-  for (const { need, about, page, url } of places) {
+  for (const { need, page, url, more, act } of places) {
     expect([page, url].filter(Boolean), need).toHaveLength(1);
-    expect(about, need).toMatch(/\S/);
+    expect(Boolean(act), need).toBe(more.length > 0);
+    for (const today of days) {
+      const { short, about, more: inside } = rowOn(need, today);
+      expect([...short, ...about].length, `${need} on ${today}`).toBeGreaterThan(0);
+      expect(short.length, `${need} on ${today}`).toBeLessThan(2);
+      expect(about.length, `${need} on ${today}`).toBeLessThan(2);
+      if (more.length > 0) expect([short.length, inside.length > 0], `${need} on ${today}`).toEqual([1, true]);
+      for (const answer of short) expect(answer.split(/\s+/).length, answer).toBeLessThan(5);
+    }
   }
   expect(new Set(places.map(({ need }) => need)).size).toBe(places.length);
+});
+
+test('no row still tells people to act by a day that has passed', () => {
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const dated = new RegExp(`(${months.join('|')}) (\\d+)`, 'g');
+  let found = 0;
+  for (const { need, short, about, more } of places)
+    for (const { text, until } of [...short, ...about, ...more]) {
+      // Every date we give is in the 2026-27 school year.
+      const last = [...text.matchAll(dated)]
+        .map(([, month, date]) => {
+          const number = months.indexOf(month!) + 1;
+          return `${number > 7 ? 2026 : 2027}-${String(number).padStart(2, '0')}-${date!.padStart(2, '0')}`;
+        })
+        .sort()
+        .at(-1);
+      if (!last || / closed on /.test(text)) continue;
+      found++;
+      expect(until, `${need}: ${text}`).toBeDefined();
+      expect(until! <= last, `${need}: ${text}`).toBe(true);
+    }
+  expect(found).toBeGreaterThan(5);
 });
 
 test('uses every fact and page we read on the district’s site', () => {
@@ -34,10 +72,31 @@ test('phone rows name the office, its page and its hours, and say so when two pa
   expect(calls.map(({ page }) => page.title)).toEqual(['Technology Support', 'Transportation']);
 });
 
-test('says that kindergarten is open, and which transfer dates only give priority', () => {
-  const about = (need: string) => places.find((place) => place.need === need)!.about;
-  expect(about('Enroll a kid')).toMatch(/sign up for TK and kindergarten now/);
-  expect(about('Ask for another school')).toMatch(/by May 1, 2027\. To get priority, ask by February 15 for kids now in grades 5 to 11/);
+test('the enrolling row changes on the day grades 1 to 12 open', () => {
+  expect(rowOn('Enroll a kid', '2027-01-31')).toEqual({
+    short: ['Open now'],
+    about: ['Grades 1 to 12 for 2027-28: from February 1'],
+    more: [
+      'For 2026-27: all grades can sign up now.',
+      'For 2027-28: TK and kindergarten can sign up now, first come, first served for space.',
+      'From February 1, 2027: sign-up for grades 1 to 12 opens for 2027-28.',
+    ],
+  });
+  const after = rowOn('Enroll a kid', '2027-02-01');
+  expect(after.about).toEqual([]);
+  expect(after.more).toEqual([expect.stringMatching(/^For 2026-27/), expect.stringMatching(/^For 2027-28: all grades can sign up now/)]);
+});
+
+test('the transfer row drops each priority date when it passes, and then says it is closed', () => {
+  const on = (today: string) => {
+    const { short, about, more } = rowOn('Ask for another school', today);
+    return [short[0], about[0], more.filter((text) => text.includes('priority')).length];
+  };
+  expect(on('2027-02-15')).toEqual(['By May 1, 2027', 'Sooner to get priority', 2]);
+  expect(on('2027-02-16')).toEqual(['By May 1, 2027', 'TK to grade 4: by March 6 to get priority', 1]);
+  expect(on('2027-03-07')).toEqual(['By May 1, 2027', undefined, 0]);
+  expect(on('2027-05-01')).toEqual(['By May 1, 2027', undefined, 0]);
+  expect(on('2027-05-02')).toEqual(['Closed for 2027-28', undefined, 0]);
 });
 
 // This repository is public.
