@@ -12,15 +12,17 @@ const [year, dates, live, when] = [get('year'), get('dates'), get('live'), get<H
 /** A real date between 2000 and 2099, or nothing. While someone types a year, the box passes through dates like 0002-01-05. */
 const realDay = (text: string | null): Day | undefined => (text && /^20\d\d-\d\d-\d\d$/.test(text) && !Number.isNaN(Date.parse(text)) && add(text, 0) === text ? text : undefined);
 
-// A link can carry the day and the grades: ?day=2027-02-15&grades=high
+// A link can carry the day and the grades: ?day=2027-02-15&grades=high. Without grades, a family that keeps a high school starts there.
 const link = new URLSearchParams(location.search);
+const usual: Level = document.documentElement.dataset.grades === 'high' ? 'high' : 'tk8';
+const asked = link.get('grades');
 const today = pacificToday();
 let opens = opensOn();
 const view: View = {
   years: JSON.parse(data.textContent!) as SchoolYear[],
   today,
   asked: realDay(link.get('day')) ?? opens,
-  level: link.get('grades') === 'high' ? 'high' : 'tk8',
+  level: asked === 'high' || asked === 'tk8' ? asked : usual,
   icons: data.dataset.icons!,
   live: true,
 };
@@ -38,7 +40,7 @@ function remember() {
   const url = new URL(location.href);
   const keep = (name: string, value: string | null) => (value ? url.searchParams.set(name, value) : url.searchParams.delete(name));
   keep('day', view.asked === opens ? null : view.asked);
-  keep('grades', view.level === 'high' ? 'high' : null);
+  keep('grades', view.level === 'high' || usual === 'high' ? view.level : null);
   history.replaceState(history.state, '', url);
 }
 

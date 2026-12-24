@@ -1,11 +1,41 @@
 ---
+import { join } from 'node:path';
+import { loadSchools } from '@danville-hub/schools';
 import SchoolAnswer from '@danville-hub/schools/SchoolAnswer.astro';
 import SchoolYear from '@danville-hub/schools/SchoolYear.astro';
-import { description } from '@danville-hub/schools/view.ts';
+import { description, view } from '@danville-hub/schools/view.ts';
+import { schoolsKept } from '../../kept/device.ts';
+import KeptLine from '../../kept/KeptLine.astro';
 import Page from '../../layouts/Page.astro';
+
+const { schools } = loadSchools(join(import.meta.env.HUB_CONTENT, '../../sites/schools'));
+const levels = Object.fromEntries(schools.map(({ id, level }) => [id, level]));
+// A family with only high schools starts with their days. With both kinds, or none, the page starts as it always does.
+const grades = `{
+  const levels = ${JSON.stringify(levels)};
+  const ours = (${schoolsKept})().filter((id) => Object.hasOwn(levels, id));
+  if (ours.length > 0 && ours.every((id) => levels[id] === 'high')) document.documentElement.dataset.grades = 'high';
+}`;
 ---
 
 <Page title="Is there school today? San Ramon Valley" description={description} current="school">
-  <SchoolAnswer slot="sky" />
+  <SchoolAnswer slot="sky">
+    <KeptLine schools={schools} years={view.years} today={view.today} another />
+    <script is:inline set:html={grades} />
+  </SchoolAnswer>
   <SchoolYear />
 </Page>
+<script>
+  import type { SchoolYear } from '@danville-hub/schools';
+  import { pacificToday } from '@danville-hub/schools/days.ts';
+  import { showKept } from '../../kept/line.ts';
+  import { schoolSoon } from '../../today/lines.ts';
+
+  // The line follows today, not the day that someone picks below it.
+  const years = JSON.parse(document.getElementById('school-years')!.textContent!) as SchoolYear[];
+  const hour = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', hourCycle: 'h23' });
+  const draw = () => showKept(document.getElementById('answer')!, schoolSoon(years, pacificToday(), Number(hour.format())));
+  draw();
+  addEventListener('pageshow', (event) => event.persisted && draw());
+  document.addEventListener('visibilitychange', () => !document.hidden && draw());
+</script>

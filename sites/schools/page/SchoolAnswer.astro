@@ -1,5 +1,7 @@
 ---
 // The school year page, in the sky: the answer for one day, the day picker and the sources. Needs SchoolYear.astro below it.
+// What goes in the slot stands right under the answer. A family's own school does, and takes the place of "Find your school".
+// <html data-grades="high"> starts with the high school's days.
 import Icon from '@danville-hub/design/astro/Icon.astro';
 import Tile from '@danville-hub/design/astro/Tile.astro';
 import { answerHtml, checkedOn, staleHtml } from '../src/page.ts';
@@ -15,6 +17,12 @@ const { years, today } = view;
   #find {
     color: var(--ink);
   }
+  .kept ~ #find {
+    display: none;
+  }
+  .kept ~ .pick {
+    margin-top: 20px;
+  }
   @media (scripting: none) {
     #pick {
       display: none;
@@ -24,15 +32,19 @@ const { years, today } = view;
 <Tile name="pack" poster />
 <p class="when">San Ramon Valley public schools</p>
 <div class="say" id="answer" tabindex="-1" data-built={today} set:html={answerHtml(view)} />
+<slot />
 <script is:inline>
   // A page built on another day opens with that day's answer. Hide it until the script below has today's, and show it
   // anyway if that script never comes: the date is in the sentence.
   {
     const answer = document.getElementById('answer');
     const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format();
-    if (day !== answer.dataset.built || location.search) {
-      answer.style.visibility = 'hidden';
-      setTimeout(() => (answer.style.visibility = ''), 4000);
+    const show = (visibility) => {
+      for (const part of [answer, answer.parentElement.querySelector('.kept')]) if (part) part.style.visibility = visibility;
+    };
+    if (day !== answer.dataset.built || location.search || document.documentElement.dataset.grades) {
+      show('hidden');
+      setTimeout(show, 4000, '');
     }
   }
 </script>
@@ -57,6 +69,9 @@ const { years, today } = view;
     }
   </fieldset>
 </div>
+<script is:inline>
+  if (document.documentElement.dataset.grades === 'high') document.querySelector('[name="level"][value="high"]').checked = true;
+</script>
 <div id="stale" set:html={staleHtml(view)} />
 <nav class="jumps" aria-label="More about school"><a href="all/">Report a sick day</a><a href="find/">Grades, menus, forms</a></nav>
 <details class="sources">
