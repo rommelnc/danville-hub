@@ -108,7 +108,8 @@ test('when the search isn’t sure, 911 and 988 come first and stand out', async
       const [r, g, b] = channels(text).map((value) => (value / 255 <= 0.04045 ? value / 255 / 12.92 : ((value / 255 + 0.055) / 1.055) ** 2.4)) as [number, number, number];
       return 0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05;
     };
-    const [ring, paper] = [light(color), light(getComputedStyle(back).backgroundColor)];
+    const paper = light(getComputedStyle(back).backgroundColor);
+    const ring = color ? light(color) : paper;
     let opacity = 1;
     for (let at: Element | null = element; at; at = at.parentElement) opacity *= Number(getComputedStyle(at).opacity);
     const above = [...element.parentElement!.children].indexOf(element);

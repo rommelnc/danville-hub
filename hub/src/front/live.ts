@@ -1,5 +1,6 @@
 // Keeps the front page on today, adds the hour, and marks the reader's garbage day. What they pick stays on this device.
 import { pacificToday } from '@danville-hub/schools/days.ts';
+import { long } from '@danville-hub/schools/words.ts';
 import { isGarbageDay, laterHtml, linesHtml, rowWords, sourcesHtml, staleHtml, weeksHtml, type FrontData, type Moment } from './draw.ts';
 import { drawSky } from './sky.ts';
 
@@ -36,7 +37,7 @@ function put(id: string, html: string) {
 }
 function draw() {
   const now = moment();
-  put('when', new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(`${now.day}T12:00:00Z`)));
+  put('when', long(now.day));
   put('answer', linesHtml(data, now));
   put('stale', staleHtml(data, now));
   put('sources', sourcesHtml(data, now));

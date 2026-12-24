@@ -28,7 +28,7 @@ const answer = async (page: Page) => (await page.innerText('#answer')).replaceAl
 
 test('the page is on the reader’s day and hour, and moves on when they come back to it', async () => {
   const page = await visit('2027-01-18T10:00:00-08:00');
-  expect(await page.innerText('#when')).toBe('Monday, January 18');
+  expect(await page.innerText('#when')).toBe('Monday, January\u00a018');
   expect(await answer(page)).toContain('No school today.');
   await page.clock.setFixedTime(new Date('2027-01-18T17:00:00-08:00'));
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
@@ -37,7 +37,7 @@ test('the page is on the reader’s day and hour, and moves on when they come ba
 
 test('late in the evening here, it is not tomorrow yet', async () => {
   const page = await visit('2027-01-18T23:30:00-08:00');
-  expect(await page.innerText('#when')).toBe('Monday, January 18');
+  expect(await page.innerText('#when')).toBe('Monday, January\u00a018');
 });
 
 test('a garbage day is marked, kept for the next visit, and can be changed', async () => {

@@ -17,3 +17,14 @@ test('every page says it is unofficial, when it was published, and sets its sky 
     expect(Date.parse(published ?? ''), file).toBeGreaterThanOrEqual(before);
   }
 });
+
+// The School and Town teams' pages write their own dates.
+test('a date on our pages stays on one line', () => {
+  const { dir } = inject('built');
+  const pages = readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.html') && !/^(school|danville.permits)/.test(file));
+  expect(pages.length).toBeGreaterThan(10);
+  for (const file of pages) {
+    const words = readFileSync(join(dir, file), 'utf8').replace(/<(head|script|style)\b[^]*?<\/\1>/g, '').replace(/<[^>]+>/g, '');
+    expect(words.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December) \d.*/)?.[0], file).toBeUndefined();
+  }
+});

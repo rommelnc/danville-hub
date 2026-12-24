@@ -51,27 +51,27 @@ test('a list counts as old when its oldest fact is more than 90 days old', () =>
 
 test('a closing shows until its last day, then goes away', () => {
   const closed = (today: string) => rows('danville', today).find(({ need }) => need === 'Building permit')?.closed.map(({ text }) => text);
-  expect(closed('2027-01-03')).toEqual(['Closed December 25 to January 3']);
+  expect(closed('2027-01-03')).toEqual(['Closed December\u00a025 to January\u00a03']);
   expect(closed('2027-01-04')).toEqual([]);
 });
 
 test('the libraries show the next closings, and the day they close early', () => {
   const closed = (today: string) => rows('san-ramon', today).find(({ need }) => need === 'San Ramon Library')?.closed.map(({ text }) => text);
-  expect(closed('2026-12-25')).toEqual(['Closed December 24 and 25', 'Closes at 5 p.m. on December 31', 'Closed January 1']);
-  expect(closed('2026-12-31')).toEqual(['Closes at 5 p.m. on December 31', 'Closed January 1', 'Closed January 17 and 18']);
-  expect(closed('2027-01-02')).toEqual(['Closed January 17 and 18']);
+  expect(closed('2026-12-25')).toEqual(['Closed December\u00a024 and 25', 'Closes at 5 p.m. on December\u00a031', 'Closed January\u00a01']);
+  expect(closed('2026-12-31')).toEqual(['Closes at 5 p.m. on December\u00a031', 'Closed January\u00a01', 'Closed January\u00a017 and 18']);
+  expect(closed('2027-01-02')).toEqual(['Closed January\u00a017 and 18']);
   expect(closed('2027-01-19')).toEqual([]);
 });
 
 test('a town, city or county office says when we don’t know if it is open on a holiday', () => {
   const doubt = (town: (typeof townIds)[number], today: string, need = 'Building permit') => rows(town, today).find((row) => row.need === need)?.doubt;
-  const january = { text: 'We don’t know if they’re open January 18, a holiday. Call before you go.', until: '2027-01-18' };
+  const january = { text: 'We don’t know if they’re open January\u00a018, a holiday. Call before you go.', until: '2027-01-18' };
   for (const town of townIds) expect(doubt(town, '2027-01-05'), town).toEqual(january);
   expect(doubt('danville', '2027-01-18')).toEqual(january);
   expect(doubt('danville', '2027-01-19')).toBeUndefined();
   // The town's own list covers this year's end. We haven't found one for the city.
   expect(doubt('danville', TODAY)).toBeUndefined();
-  expect(doubt('san-ramon', TODAY)?.text).toMatch(/^We don’t know if they’re open December 24, 25/);
+  expect(doubt('san-ramon', TODAY)?.text).toMatch(/^We don’t know if they’re open December\u00a024, 25/);
   // Nobody has to wonder about the police, or a company's phone line.
   expect(doubt('danville', '2027-01-05', 'Power is out')).toBeUndefined();
   const safety = offices.filter(({ area }) => area === 'Safety');
