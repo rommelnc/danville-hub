@@ -71,6 +71,7 @@ test.each([
   ['The board skips every May', ['May']],
   ['Closed in May and on Labor Day', ['May', 'Labor Day']],
   ['In May, the office is closed. The May meeting is open.', ['May', 'May']],
+  ['Closed from mid-May, and again in\nMay', ['May', 'May']],
   ['It costs a hundred dollars', ['hundred dollars']],
   ['Over five hundred square feet', ['five hundred square feet']],
   ['At least fifteen days, up to forty ft', ['fifteen days', 'forty ft']],
