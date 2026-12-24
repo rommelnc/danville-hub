@@ -74,7 +74,8 @@ describe('what people look for', () => {
       expect(offices('broken water main')[0], town).toMatch(/^Water/);
       expect(offices('broken toilet'), town).toContain('Sewer spilling or backing up');
       expect(offices('broken sewer pipe')[0], town).toMatch(/^Sewer/);
-      expect(offices('broken gas pipe')[0], town).toBe('You smell gas');
+      expect(searchOn('2026-12-24', town)('broken gas pipe').found.danger, town).toBe('gas');
+      expect(offices('leaking pipe').join(), town).not.toContain('gas');
       expect(offices('broken water heater')[0], town).toBe('Building permit');
       expect(offices('main number').join(), town).not.toContain('Water');
     }
@@ -86,6 +87,8 @@ describe('what people look for', () => {
 
   test.each([
     ['broken water main', 'Water'],
+    ['donde tiro pintura', 'Paint, chemicals and other hazardous waste'],
+    ['donde tiro las pilas', 'What goes in which cart'],
     ['trash', 'Garbage pickup'],
     ['basura', 'Garbage pickup'],
     ['do i need a permit to move my sink', 'Building permit'],
@@ -110,6 +113,12 @@ describe('what people look for', () => {
     const { found, lines } = look(words);
     expect(found.found).toBe('sure');
     expect(lines[lines.indexOf('Who to call') + 1]).toBe(need);
+  });
+
+  test('a report card is in the guide for school families', () => {
+    const { found, html } = look('report card');
+    expect(found.found).toBe('sure');
+    expect(html).toContain('/school/find/');
   });
 
   test('a day gets the school answer, then what else is different', () => {
@@ -217,6 +226,8 @@ describe('what people look for', () => {
     const go = (words: string) => look(words).found.go;
     for (const words of ['find your school', 'find my school', 'find school', 'call school', 'call my school', 'who do i call at school']) expect(go(words), words).toBe('/school/all/');
     expect(go('find who to call')).toBe('/who/');
+    for (const words of ['elementary school first day', 'middle school calendar', 'high school last day']) expect(look(words).html, words).toMatch(/^<h2>Guides<\/h2><ul class="list"><li><a class="row" href="\/school\/"/);
+    for (const words of ['elementary school', 'middle schools', 'high school bell schedule']) expect(go(words), words).toBe('/school/all/');
     expect(look('find elementary school').html).toContain('/school/all/');
     expect(look('find police').lines).toContain('Police, when it’s not an emergency');
     expect(look('find police').html).not.toContain('/school/');

@@ -80,7 +80,7 @@ export function stem(word: string): string {
 }
 
 /** One letter away from a word of ours, but another word: not "backing" up, "bleach" or "poison". */
-const REAL = new Set('barking beach blending breeding cooking prison'.split(' '));
+const REAL = new Set('barking beach blending breeding cooking policy prison'.split(' '));
 
 /** One letter missing, added, wrong or swapped: "garbge", "libary". Only for longer words, where it can't become another by accident. */
 export function typo(a: string, b: string): boolean {
