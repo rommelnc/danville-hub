@@ -11,6 +11,7 @@ import type { InferGetStaticPropsType } from 'astro';
 import Page from '../../layouts/Page.astro';
 import { dial, phoneText } from '../../phone.ts';
 import { to } from '../../site.ts';
+import KeepRow from './_KeepRow.astro';
 
 export function getStaticPaths() {
   const { schools, sources } = loadSchools(join(import.meta.env.HUB_CONTENT, '../../sites/schools'));
@@ -121,6 +122,7 @@ const look = [
         {all.map(({ title, publisher, url }) => <li><a href={url}>{title === publisher ? `${publisher}, home page` : `${publisher}, ${title}`}</a></li>)}
       </ul>
     </details>
+    <KeepRow school={school} />
   </Fragment>
 
   <section class="band">
