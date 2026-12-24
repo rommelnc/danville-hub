@@ -26,7 +26,7 @@ rarely touch the same files.
 |---|---|---|---|---|
 | **Research** | What people need, the map, the ranking, tests with people | `project:research` | `research/` | Now |
 | **Hub** | The front door, shared design, publishing, search, questions, events | `project:hub` | `hub/`, `packages/` | Now |
-| **Schools, Town, San Ramon** (provisional) | One website each | `project:town`, … | `sites/<name>/` | Schools and Town when the owner confirms the sites; San Ramon when reviews keep up |
+| **Schools, Town, San Ramon** | One website each | `project:town`, … | `sites/<name>/` | Schools and Town next (sites confirmed); San Ramon when reviews keep up |
 | **Jobs** | Use cases that combine sites | `project:jobs` | `jobs/` | When the sites it needs are live |
 
 **A new site team is a copy:** a folder, a label, a milestone and two sessions. Nothing else changes.
@@ -68,7 +68,7 @@ label. Changes to the shared design or data shape are always `gate:tl`.
 
 1. **Now, seven sessions:** Chief of Staff, Uber TL, product designer, and an implementer and
    reviewer each for Research and Hub.
-2. **When the sites are confirmed:** Town and Schools, two sessions each, and the content editor.
+2. **Next, now that the sites are confirmed:** Schools and Town, two sessions each, and the content editor.
 3. **When the first pages are live:** the source steward.
 4. **When reviews keep up:** San Ramon, starting with its content list. Then Jobs.
 
