@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 520" id="home">
+  <g class="land"><path fill="var(--land-02)" d="M0 268c120-40 210-46 330-26 90 14 150-22 250-24 130-2 180 40 300 30 110-10 170-52 290-42 110 10 180 32 270 26v130H0z"/>
+  <path fill="var(--land-12)" d="M0 300c160-26 300-20 430-4 170 20 280-26 460-20 190 6 330 34 550 8v90H0z"/></g>
+  <!-- power pole and wires -->
+  <path fill="none" stroke="var(--art-dark)" stroke-width="3" d="M0 92q130 34 262 22M262 114q190 78 352 76M262 128q190 78 352 76"/>
+  <path fill="var(--art-dark)" d="M256 82h12v260h-12zM222 104h80v8h-80zM232 122h60v7h-60z"/>
+  <!-- oaks -->
+  <path fill="var(--art-trunk)" d="M440 240h16v104h-16zM1006 262h12v82h-12z"/>
+  <path fill="var(--lit-1)" d="M372 236a40 40 0 0 1 38-52 52 52 0 0 1 94-6 42 42 0 0 1 22 74 40 40 0 0 1-58 12 44 44 0 0 1-60-2 38 38 0 0 1-36-26z"/>
+  <path fill="var(--lit-2)" d="M396 206a30 30 0 0 1 30-18 38 38 0 0 1 62-8 34 34 0 0 1 14 44c-20 10-40-2-52 6-18 12-46 2-54-24z"/>
+  <circle cx="1012" cy="232" r="42" fill="var(--lit-1)"/><circle cx="1002" cy="220" r="27" fill="var(--lit-2)"/>
+  <!-- the house -->
+  <path fill="var(--art-wall)" d="M586 206h270v140H586zM856 240h122v106H856z"/>
+  <path fill="var(--art-shade)" d="M586 206h270v14H586zM856 240h122v12H856z"/>
+  <path fill="var(--art-dark)" d="M780 118h30v52h-30z"/>
+  <path fill="var(--art-roof)" d="M556 208 636 128h170l80 80z"/><path fill="var(--art-roof-2)" d="M842 242l24-46h100l36 46zM556 208l80-80h42l-46 80z"/>
+  <path fill="var(--art-glass)" d="M616 240h72v48h-72zM780 240h46v48h-46z"/><path stroke="var(--art-wall)" stroke-width="5" d="M652 240v48M616 264h72M803 240v48" fill="none"/>
+  <path fill="var(--art-door)" d="M716 236h40v110h-40z"/><circle cx="748" cy="294" r="4" fill="var(--art-wall)"/>
+  <path fill="var(--art-garage)" d="M874 264h88v82h-88z"/><path stroke="var(--art-shade)" stroke-width="4" d="M874 284h88M874 305h88M874 326h88" fill="none"/>
+  <!-- lawn, path, driveway -->
+  <path fill="var(--lit-2)" d="M0 340h1440v60H0z"/>
+  <path fill="var(--art-stone)" d="M720 344h32l22 56h-76zM868 344h100l46 56H856z"/>
+  <!-- backpack on the step -->
+  <path fill="var(--art-dark)" d="M772 318a9 9 0 0 1 18 0h-5a4 4 0 0 0-8 0z"/><path fill="var(--off-art)" d="M765 330a16 16 0 0 1 32 0v22h-32z"/><path fill="var(--art-sun)" d="M770 338h22v10h-22z"/>
+  <!-- hydrant -->
+  <path fill="var(--poppy)" d="M530 334a11 11 0 0 1 22 0v34h-22z"/><path fill="var(--art-roof-2)" d="M524 366h34v7h-34zM527 332h28v5h-28z"/><path fill="var(--art-sun)" d="M521 344h9v10h-9zM552 344h9v10h-9z"/>
+  <!-- bins at the curb -->
+  <g><path fill="var(--art-dark)" d="M1050 330h34l-4 48h-26zM1046 320h42v11h-42z"/><path fill="var(--off-art)" d="M1096 330h34l-4 48h-26zM1092 320h42v11h-42z"/><path fill="var(--art-leaf)" d="M1142 330h34l-4 48h-26zM1138 320h42v11h-42z"/></g>
+  <!-- neighborhood book box -->
+  <path fill="var(--art-trunk)" d="M1262 300h9v84h-9z"/><path fill="var(--off-art)" d="M1238 262h57v42h-57z"/><path fill="var(--art-roof)" d="M1230 264l36-26 37 26z"/><path fill="var(--art-wall)" d="M1245 272h7v26h-7zM1255 270h6v28h-6zM1264 274h8v24h-8zM1275 271h6v27h-6z"/><path fill="var(--art-sun)" d="M1283 273h6v25h-6z"/>
+  <!-- under the lawn: water, gas, sewer -->
+  <path fill="var(--ground)" d="M0 398h1440v122H0z"/>
+  <g transform="translate(0 398)">
+  <path fill="var(--lit-0)" d="M0 0h1440v16c-90 8-150 0-240 4-120 6-210-4-330 0-150 6-240-6-390-2-140 4-300 8-480 0z"/>
+  <path fill="none" stroke="var(--art-water)" stroke-width="12" stroke-linejoin="round" d="M0 58h600q14 0 14-14V0"/>
+  <path fill="none" stroke="var(--art-sun)" stroke-width="7" stroke-linejoin="round" d="M0 88h656q12 0 12-12V0"/>
+  <path fill="none" stroke="var(--art-pipe)" stroke-width="20" stroke-linejoin="round" d="M840 0v44q0 20 20 22l580 20"/>
+  </g>
+</svg>

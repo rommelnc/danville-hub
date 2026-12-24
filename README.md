@@ -29,6 +29,7 @@ to know who publishes something before you can find it. The hub starts from the 
 | [Site map](docs/site-map.md) | Every public site, and which to modernize first |
 | [Sources](docs/sources.md) | Where the information comes from, and what we checked |
 | [Architecture](docs/design/architecture.md) | How it is built, and why |
+| [Look and feel](docs/design/look-and-feel.md) | How every page looks and works, and why |
 | [Agent org](docs/developer/agent-team.md) | Who does what, and who may merge |
 | [Contributing](CONTRIBUTING.md) | How to help |
 

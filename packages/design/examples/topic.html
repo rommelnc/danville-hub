@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<!-- A finished topic page, to copy from. Plain HTML: it works with no scripts at all.
+     Built for Thursday, December 24, 2026, in Danville. The numbers in the comments are the ones in "Topic page",
+     docs/design/look-and-feel.md. Facts read on December 23, 2026; take yours from your own checked files. -->
+<!-- data-season: seasonOf(day). Leave out data-sky without a script: it's then day, or night on a dark device. -->
+<html lang="en" data-season="green">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The title says what the page is about. The description is the answer: it's what people see in a search or a shared link. -->
+  <title>Replace a water heater in Danville · Danville Hub</title>
+  <meta name="description" content="Yes, a new water heater needs a permit in Danville. It costs $122, plus small fees. The steps in order, and what the inspector looks for.">
+  <meta property="og:title" content="Replace a water heater in Danville">
+  <meta property="og:description" content="Yes, it needs a permit. It costs $122, plus small fees.">
+  <meta property="og:image" content="../art/share.png"><!-- On a site, the full address, https:// included -->
+  <link rel="icon" href="../art/favicon.svg">
+  <link rel="preload" href="../fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../design.css">
+</head>
+<body>
+<a class="skip" href="#answer">Skip to the answer</a>
+
+<main>
+  <header class="scene low">
+
+    <!-- The top bar, the same on every page. On a phone CSS hides the links and the search, because the bar at the bottom has them.
+         Search, the town and Menu are links first: to a page with every guide and number, a page to pick a town, and the footer.
+         A script turns them into sheets. -->
+    <div class="wrap top">
+      <a class="brand" href="front.html">
+        <svg class="mark" viewBox="0 0 38 38" aria-hidden="true"><use href="../art/icons.svg#mark"/></svg>
+        <span><b>Danville Hub</b><small>Unofficial<span class="by">, by neighbors</span></small></span>
+      </a>
+      <nav aria-label="Main">
+        <a href="../index.html#school">School</a>
+        <a href="../index.html#kitchen" aria-current="true">Home projects</a>
+        <a href="../index.html#who">Who to call</a>
+      </nav>
+      <a class="chip search" href="../index.html#ask"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-search"/></svg>Search or ask</a>
+      <a class="chip" href="../index.html#today" aria-label="Your town: Danville. Change it">Danville<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-down"/></svg></a>
+    </div>
+
+    <div class="wrap hello">
+      <!-- 1. The poster of the subject, and the way back to where people came from -->
+      <svg class="tile poster" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-heater"/></svg>
+      <a class="crumb" href="front.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-back"/></svg>Today</a>
+
+      <!-- 2. The big sentence: do I need a permit, what it costs, how long it takes, and anything different this week.
+           The build writes the last line, and it goes away by itself after January 3. -->
+      <div class="say" id="answer" tabindex="-1">
+        <h1>Yes, <b>a new water heater needs a permit</b> in Danville.</h1>
+        <p>It costs <b>$122</b>, plus small fees.</p>
+        <p>The town’s review takes <b>up to 2 weeks</b>.</p>
+        <p>The permit counter <b>closes tomorrow until Monday, January 4</b>.</p>
+      </div>
+
+      <!-- 3. Is this for my address? Once they answer, one quiet line instead:
+           <p class="limits">For homes inside the town limits. <a href="#elsewhere">Not yours?</a></p> -->
+      <div class="notice">
+        <b>Is your home inside Danville’s town limits?</b> Alamo Creek, Blackhawk and a few other places have Danville addresses, but the county gives their permits.
+        <p class="do"><a class="btn" href="#steps">Yes, inside</a><a class="btn quiet" href="#elsewhere">No, or not sure</a></p>
+      </div>
+
+      <!-- 4. Every source the page names further down, folded -->
+      <details class="sources">
+        <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span>9 official sources, checked Dec 23</span><span class="turn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-down"/></svg></span></summary>
+        <ul>
+          <li><a href="https://www.danville.ca.gov/155/Permit-Center">Danville Permit Center</a></li>
+          <li><a href="https://www.danville.ca.gov/1128/Permitting-Process-Status-Explained">Danville permit steps and review times</a></li>
+          <li><a href="https://www.danville.ca.gov/DocumentCenter/View/718/Addendum-for-OwnerBuilders-PDF">Danville’s form for owners who build</a></li>
+          <li><a href="https://www.danville.ca.gov/DocumentCenter/View/836/Master-Fee-Schedule-PDF">Danville fee schedule 2026–27, page 18</a></li>
+          <li><a href="https://www.danville.ca.gov/DocumentCenter/View/5173/Water-Heater-Requirements-PDF">Danville’s water heater checklist</a></li>
+          <li><a href="https://www.danville.ca.gov/DocumentCenter/View/835/Instructions-to-Schedule-Inspections-PDF">Danville’s inspection guide</a></li>
+          <li><a href="https://www.danville.ca.gov/DocumentCenter/View/11234/Permit-Center-Holiday-Schedule-PDF">Town of Danville holiday schedule</a></li>
+          <li><a href="https://www.sanramon.ca.gov/our_city/permit_center">San Ramon Permit Center</a></li>
+          <li><a href="https://www.contracosta.ca.gov/4712/Contact-Location-Hours">County permit counter</a></li>
+        </ul>
+      </details>
+    </div>
+
+    <!-- The view. --px and --py: where the summit is in this town's drawing, from TOWNS in preview/data.js -->
+    <div class="view" style="--px:.655;--py:.233"><div class="hills" aria-hidden="true"><svg viewBox="0 0 1600 420"><use href="../skylines/danville.svg#skyline-danville"/></svg></div></div>
+  </header>
+
+  <!-- Parts 5 to 7 are for guides that depend on choices, like the kitchen. This one has none, so the steps come next.
+       On a wide screen "split" makes two columns. The list of steps on the left stays in view while the steps scroll;
+       on a phone it isn't there. -->
+  <section class="band"><div class="wrap split">
+    <div>
+      <h2 id="steps">Your steps, in order</h2>
+      <!-- With a script the numbers become buttons, and this line says so: "Tap a number when that step is done, and it folds up." -->
+      <p class="soft tip">Allow 3 weeks before the work can start, and more if the town asks for changes.</p>
+      <nav class="outline" aria-label="Steps"><ol>
+        <li><a href="#step-1">Decide who gets the permit</a></li>
+        <li><a href="#step-2">Pay the bill, so the review can start</a></li>
+        <li><a href="#step-3">Put it in, with the town’s checklist beside you</a></li>
+        <li><a href="#step-4">Pass the inspection</a></li>
+      </ol></nav>
+    </div>
+
+    <!-- 8. The steps. "Do this first" goes on the first one only -->
+    <ol class="route">
+      <li id="step-1">
+        <span class="stop" aria-hidden="true">1</span>
+        <div>
+          <p class="first">Do this first</p>
+          <h3>Decide who gets the permit</h3>
+          <p class="org">You, or your plumber</p>
+          <div class="facts"><span class="fact">Online or in person</span></div>
+          <p>The town’s own form tells owners they can protect themselves by letting the contractor apply. <a href="https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx">Check their license</a> first.</p>
+          <p>If you apply yourself, call before you buy anything, and ask:</p>
+          <!-- 9. What to say, in words people can read aloud. A copy button needs a script, so the script adds it -->
+          <ul class="speech">
+            <li>I’m putting a new water heater where the old one is. Do you need a drawing?</li>
+            <li>What does the whole bill come to, with the smaller fees?</li>
+            <li>Which inspection do I book once it’s in?</li>
+          </ul>
+          <p class="do">
+            <a class="btn" href="tel:+19253143330"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-phone"/></svg>(925) 314-3330</a>
+            <a class="btn quiet" href="https://danvilleca-energovpub.tylerhost.net/Apps/selfservice/DanvilleCAProd#/register">Apply online<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></a>
+          </p>
+          <!-- 10. Dashed, exactly where the doubt is -->
+          <div class="unknown"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-ask"/></svg><p>Is the old one leaking, and it can’t wait? The town’s pages don’t say what to do then. Call and ask.</p></div>
+          <!-- 11. Source and check date, under every step -->
+          <p class="receipt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span><a href="https://www.danville.ca.gov/155/Permit-Center">Danville Permit Center</a>, <a href="https://www.danville.ca.gov/DocumentCenter/View/718/Addendum-for-OwnerBuilders-PDF">Danville’s form for owners who build</a>. Checked Dec 23</span></p>
+        </div>
+      </li>
+      <li id="step-2">
+        <span class="stop" aria-hidden="true">2</span>
+        <div>
+          <h3>Pay the bill, so the review can start</h3>
+          <p class="org">Whoever applied</p>
+          <div class="facts"><span class="fact">$122, plus small fees</span><span class="fact">Then 5 or 10 working days, depending on the work</span></div>
+          <p>The town looks your papers over first, and aims to do that in 3 working days. Then it sends a bill, and nothing else happens until it’s paid.</p>
+          <p>Once it’s approved, sign the permit and pay anything that’s left. <b>Only then can the work start.</b></p>
+          <p>The small fees are for paperwork, planning and the state. For a $2,500 water heater they come to about $14, plus $1 for each page. Paying by credit card adds 2.99%.</p>
+          <p class="receipt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span><a href="https://www.danville.ca.gov/1128/Permitting-Process-Status-Explained">Danville permit steps and review times</a>, <a href="https://www.danville.ca.gov/DocumentCenter/View/836/Master-Fee-Schedule-PDF">Danville fee schedule 2026–27, page 18</a>. Checked Dec 23</span></p>
+        </div>
+      </li>
+      <li id="step-3">
+        <span class="stop" aria-hidden="true">3</span>
+        <div>
+          <h3>Put it in, with the town’s checklist beside you</h3>
+          <p class="org">Your plumber</p>
+          <div class="facts"><span class="fact">Work hours: weekdays 7:30 to 7</span><span class="fact">Weekends and holidays 9 to 7</span></div>
+          <p>The town’s inspectors find ten things wrong most often. Before you ask them to come, check that:</p>
+          <ul class="bullets">
+            <li>Straps keep the heater standing in an earthquake</li>
+            <li>The safety valve, called a “temperature and pressure relief valve,” is put in the way its maker says</li>
+            <li>The metal vent is held firmly, with screws at every joint</li>
+            <li>A bare copper wire, number 8 or thicker, joins the hot, cold and gas pipes</li>
+            <li>The upper air vent has no screen, and a metal sleeve that ends 12 inches above the joists and insulation, or 2 inches above the roof boards</li>
+            <li>A pan with a drain sits under the heater, where a leak would damage the house</li>
+            <li>In a closet, air comes in within 12 inches of the top, and again within 12 inches of the bottom</li>
+            <li>In an attic, there’s an opening of at least 22 by 30 inches, a solid floor to walk on, a level platform to work on, an outlet and a light</li>
+            <li>In a garage, the burner is at least 18 inches above the floor, unless the heater is listed as “flammable vapor ignition resistant”</li>
+            <li>There’s an expansion tank, if your water system is a closed one. Your plumber can tell</li>
+          </ul>
+          <p class="do"><a class="btn" href="https://www.danville.ca.gov/DocumentCenter/View/5173/Water-Heater-Requirements-PDF">Open the town’s checklist<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></a></p>
+          <p class="receipt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span><a href="https://www.danville.ca.gov/DocumentCenter/View/5173/Water-Heater-Requirements-PDF">Danville’s water heater checklist</a>, <a href="https://www.danville.ca.gov/155/Permit-Center">Danville Permit Center</a>. Checked Dec 23</span></p>
+        </div>
+      </li>
+      <li id="step-4">
+        <span class="stop" aria-hidden="true">4</span>
+        <div>
+          <h3>Pass the inspection</h3>
+          <p class="org">Town of Danville, Building</p>
+          <!-- The last fact is for this week only, like the last line of the big sentence -->
+          <div class="facts"><span class="fact">Before 3 p.m. for the next working day</span><span class="fact">Up to 5 days ahead</span><span class="fact">Over the holidays, only Dec 29 to 31</span></div>
+          <p>Your permit isn’t finished until this one passes. Have the PIN ready, from the top right of your inspection card. After 4 p.m. the day before, the town’s site shows a 2-hour window.</p>
+          <p class="do"><a class="btn" href="tel:+19253143333"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-phone"/></svg>(925) 314-3333</a></p>
+          <div class="unknown"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-ask"/></svg><p>The phone line asks for a code. The town’s list has 601 for a water heater and 905 for the last inspection, and doesn’t say if you need both. Ask when you call the permit desk.</p></div>
+          <p class="receipt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span><a href="https://www.danville.ca.gov/DocumentCenter/View/835/Instructions-to-Schedule-Inspections-PDF">Danville’s inspection guide</a>, <a href="https://www.danville.ca.gov/DocumentCenter/View/11234/Permit-Center-Holiday-Schedule-PDF">Town of Danville holiday schedule</a>. Checked Dec 23</span></p>
+        </div>
+      </li>
+    </ol>
+  </div></section>
+
+  <!-- For people the page doesn't fit. Last, so nobody else has to read past it.
+       "split even" makes two equal columns on a wide screen. -->
+  <section class="band"><div class="wrap split even">
+    <div class="elsewhere" id="elsewhere">
+      <h2>Not inside the town?</h2>
+      <p>The town’s permit desk can look up your address: <a class="num" href="tel:+19253143330">(925) 314-3330</a>. In San Ramon, ask the city: <a class="num" href="tel:+19259732574">(925) 973-2574</a>. Everywhere else in the valley, it’s the county:</p>
+      <p class="tel"><a class="num" href="tel:+19256552700">(925) 655-2700</a></p>
+      <p>30 Muir Road, Martinez. Monday to Thursday 7:30 to 5, Friday 7:30 to 4.</p>
+      <p class="receipt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span><a href="https://www.danville.ca.gov/155/Permit-Center">Danville Permit Center</a>, <a href="https://www.sanramon.ca.gov/our_city/permit_center">San Ramon Permit Center</a>, <a href="https://www.contracosta.ca.gov/4712/Contact-Location-Hours">County permit counter</a>. Checked Dec 23</span></p>
+    </div>
+    <!-- On the first versions of a page, and only then: the last thing before the footer -->
+    <div>
+      <h2>This page is new</h2>
+      <p class="lead">Something wrong or missing? <a href="https://github.com/rommelnc/danville-hub/issues/new/choose">Tell us</a>.</p>
+    </div>
+  </div></section>
+</main>
+
+<!-- The footer, the same on every page. Only the town's name changes -->
+<footer class="foot"><div class="wrap cols">
+  <div>
+    <h2>Made by neighbors, not by the town</h2>
+    <p>Danville Hub is an unofficial volunteer site. AI reads the official pages and puts them in plain words. It can be wrong, so every answer links to its page. Open it before you count on it.</p>
+    <p><a class="btn quiet" href="https://github.com/rommelnc/danville-hub/issues/new/choose">Report a mistake</a></p>
+  </div>
+  <div>
+    <h2>That’s your real view</h2>
+    <p>The hills are Mount Diablo as you see it from Danville, worked out from public elevation maps and drawn about twice as tall, so they show on a phone. They turn green after the rains and gold in summer. The sky follows the sun, and when the moon is in view, it’s in the right place too.</p>
+    <p class="small soft">Terrain: 3DEP data courtesy of the U.S. Geological Survey, by way of Terrain Tiles.</p>
+  </div>
+  <nav id="menu" aria-label="All pages"><ul>
+    <li><a href="front.html">Today</a></li>
+    <li><a href="list.html">School</a></li>
+    <li><a href="topic.html">Home projects</a></li>
+    <li><a href="../index.html#who">Who to call</a></li>
+    <li><a href="../index.html#ask">Ask</a></li>
+    <li><a href="../index.html#about">About this site</a></li>
+  </ul></nav>
+</div></footer>
+
+<!-- The bar at the bottom of a phone. From 50em wide only the search stays; from 62.5em the top bar has it all -->
+<nav class="dock" aria-label="Search and menu">
+  <a href="../index.html#ask"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-search"/></svg>Search or ask</a>
+  <a href="#menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-menu"/></svg>Menu</a>
+</nav>
+</body>
+</html>
