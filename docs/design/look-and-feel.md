@@ -327,7 +327,8 @@ next, a new thing pops into the kitchen drawing. With "reduce motion" on, nothin
   search box. It's what people came for, and it loads first.
 - **D2. The real view, worked out from elevation maps.** It says "here" without a seal, a flag or a stock
   photo. Each town gets its own, it needs nobody's photo rights, and its colors follow the season and the
-  hour.
+  hour. The hills are drawn 1.5 to 2.4 times as tall as they are, so they show on a phone, and the footer
+  says so.
 - **D3. "Unofficial" goes at the top,** where people look, not only in the footer.
 - **D4. Gaps are part of the design.** Pages that hide what they don't know get trusted for the wrong
   things.

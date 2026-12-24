@@ -82,7 +82,7 @@ export const foot = () => `<footer class="foot"><div class="wrap cols">
     <p>Danville Hub is an unofficial volunteer site. ${AI}</p>
     <p><button class="btn quiet" data-open="report">Report a mistake</button></p></div>
   <div><h2>That’s your real view</h2>
-    <p>The hills are Mount Diablo as you see it from ${town().name === "Near Danville" ? "Danville" : town().name}, drawn from public elevation maps and a bit taller than life. They turn green after the rains and gold in summer. The sky follows the sun, and when the moon is in view, it’s in the right place too.</p>
+    <p>The hills are Mount Diablo as you see it from ${town().name === "Near Danville" ? "Danville" : town().name}, worked out from public elevation maps and drawn about twice as tall, so they show on a phone. They turn green after the rains and gold in summer. The sky follows the sun, and when the moon is in view, it’s in the right place too.</p>
     <p class="small soft">Terrain: 3DEP data courtesy of the U.S. Geological Survey, by way of Terrain Tiles.</p></div>
   <nav aria-label="All pages"><ul>${[["#today", "Today"], ...NAV, ["#about", "About this site"]].map(([href, name]) => `<li><a href="${href}">${name}</a></li>`).join("")}</ul></nav>
 </div></footer>`;

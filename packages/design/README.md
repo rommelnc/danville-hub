@@ -132,7 +132,8 @@ The site teams rebuild these in TypeScript. The tests come along.
   dark, and for devices set to dark. The tests check that both match and that every pair can be read.
 - **A tile:** 44 by 44, flat shapes, colors already in `art/tiles.svg`. Ask the designer.
 - **A town's view:** add it to `TOWNS` in `tools/skyline.py`, then `python3 tools/skyline.py <town>`. It
-  prints where the summit is. It needs numpy, scipy, pillow and `potrace`.
+  prints where the summit is. `tall` is how much the heights are stretched, about 2. It needs numpy, scipy,
+  pillow and `potrace`.
 - **A phrase search got wrong:** add it to `test/phrases.json` with what people should see first, then fix
   the search.
 
