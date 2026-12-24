@@ -20,8 +20,10 @@ calendar and bell schedule pages of the district's 36 schools. This is a list of
 - **Extra minimum days are not in one place.** The
   [district calendar page](https://www.srvusd.net/District/Instructional-Calendar/index.html) says some
   are only on each school's own site. All 36 schools have a calendar page with a Google Calendar in it.
-  We did not read the events, so we can't say which calendars list minimum days
-  ([#26](https://github.com/rommelnc/danville-hub/issues/26) will check). Of the pages we read, three
+  We can't say which calendars list minimum days: Google
+  [asks automated readers to stay out](https://calendar.google.com/robots.txt) of its calendars, so we did not read
+  the events. A person can open them, and the district could tell us. Alamo also has an events PDF, which lists only the
+  district's own minimum days. Of the pages we read, three
   give minimum days in their text: [Quail Run](https://qres.srvusd.net/School-Info/About-Us/District-Calendar/)
   lists dates for the year, [Monte Vista](https://mvhs.srvusd.net/School-Info/About-Us/Bell-Schedule-2026-27/)
   gives the first day, and [Alamo](https://ales.srvusd.net/School-Info/About-Us/Daily-Bell-Schedule/)
@@ -154,7 +156,8 @@ These hold things the district's own pages only link to. We listed them and did 
   "not found". We read one page every 5 seconds, once.
 - None of the 36 school sites publishes robots rules either: each `robots.txt` is "not found". We read
   each live home page, calendar page and bell schedule page, and the other calendar pages the home pages link to.
-- We did not check Google's rules for the calendars, so we left the events unread.
+- Google's [rules for automated readers](https://calendar.google.com/robots.txt) close its calendars, so we left the
+  events unread (rules read 2026-12-23).
 - One page did not open after several tries: Alumni 30 Under 30, 2023.
 - Documents are listed by their link text and were not opened. The year is the latest one in
   the link text or file name. A school year counts as the year it ends, so 2026-27 shows as 2027.

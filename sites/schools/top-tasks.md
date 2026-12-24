@@ -63,7 +63,8 @@ place, for tasks whose answer sits behind a login or on another company's site.
 - **Today:** the [instructional calendar page](https://www.srvusd.net/District/Instructional-Calendar/index.html)
   links PDFs for 2026-27, 2027-28 and 2028-29. The district's home page also links this year's.
 - **In the way:** you have to open a PDF and read a year grid to answer one question. There are two files for
-  2026-27, one marked "SITES", and nothing on the page says how they differ. We saw no way to add these dates to a
+  2026-27. The one marked "SITES" is for a program that also runs in summer, with 200 days of school instead of 180. The
+  page doesn't say so. We saw no way to add these dates to a
   phone. The page warns that schools have extra minimum days it doesn't list.
 
 ### 2. Know when school starts and ends today
@@ -73,8 +74,8 @@ place, for tasks whose answer sits behind a login or on another company's site.
   Extra minimum days: on each school's calendar, if at all.
 - **In the way:** the times and the dates are in different places. You need the bell schedule, the district calendar and
   the school's own calendar to be sure about one day. We did not open the bell schedule files. The bell schedule page spends most of its length on a 2019 state law. Venture's shortcut opens a district page named
-  for 2023-24. Which school calendars list minimum days is still unknown
-  ([#26](https://github.com/rommelnc/danville-hub/issues/26)).
+  for 2023-24. We can't tell which school calendars list minimum days, because Google asks
+  automated readers to stay out of them.
 
 ### 3. Report an absence
 
@@ -274,5 +275,5 @@ and a wrong profile link on the board page.
 ## How we read it
 
 We read 45 district pages and the home page of all 36 schools, one page every 5 seconds, once. The district publishes no robots
-rules ([details](README.md#how-we-read-it-and-what-we-left-out)). We did not open PDFs, Google files or other companies'
+rules ([details](README.md#how-we-read-it-and-what-we-left-out)). We opened the district's 2026-27 calendars, and no other PDFs, Google files or other companies'
 sites, except the two lists of what people look for elsewhere. Nothing here comes from behind a login.
