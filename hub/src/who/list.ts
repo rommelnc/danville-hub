@@ -18,6 +18,8 @@ export interface Row extends Pick<Office, 'need' | 'who' | 'tile' | 'emergency' 
   closed: { text: string; until: string }[];
   /** Holidays coming up when we can't say whether it is open, and the last of them. */
   doubt?: { text: string; until: string };
+  /** What to do while they're closed. It takes the place of the note. */
+  meanwhile?: { text: string; until: string };
 }
 
 export interface TownList {
@@ -33,7 +35,7 @@ type Closing = NonNullable<Office['closed']>[number];
 
 /** The names of every fact an office's row rests on. */
 export const uses = (office: Office) =>
-  [office.phone, office.steps, office.covers, office.where, office.hours, ...(office.closed ?? []).flatMap(closingFacts)].filter((name) => name !== undefined);
+  [office.phone, office.steps, office.meanwhile, office.covers, office.where, office.hours, ...(office.closed ?? []).flatMap(closingFacts)].filter((name) => name !== undefined);
 export const closingFacts = (closing: Closing) => (typeof closing === 'string' ? [closing] : [closing.early, closing.at]);
 
 /** How many closings a row shows at most, so it stays short. The next one moves in when the first is over. */
@@ -64,15 +66,18 @@ export function rowFor(office: Office, { facts, sources }: Content, today: strin
   const text = (name: string | undefined) => (name ? factText(find(facts, name)) : undefined);
   const page = office.source ?? (office.phone && find(facts, office.phone).source);
   if (!page || Boolean(office.phone) === Boolean(link)) throw new Error(`"${need}, ${who}" needs a phone, or a link and its source`);
+  const closed = (office.closed ?? []).map((closing) => closingText(closing, facts)).filter(({ until }) => until >= today).slice(0, CLOSINGS);
+  const during = closed[0] && text(office.meanwhile);
   return {
     id: rowId(office),
     need, who, tile, emergency, link, unsure,
-    note: office.note ?? text(office.steps),
+    note: during ? undefined : (office.note ?? text(office.steps)),
+    meanwhile: during ? { text: during, until: closed[0]!.until } : undefined,
     phone: text(office.phone),
     page: find(sources, page),
     where: text(office.where),
     hours: text(office.hours),
-    closed: (office.closed ?? []).map((closing) => closingText(closing, facts)).filter(({ until }) => until >= today).slice(0, CLOSINGS),
+    closed,
     doubt: doubtOf(office, today, services),
   };
 }
