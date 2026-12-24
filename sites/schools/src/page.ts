@@ -24,7 +24,7 @@ const yearName = (year: SchoolYear) => year.year.replace('-', '–');
 export function answerHtml({ years, asked, level, today, live }: View): string {
   const [first, ...rest] = answerFor(years, asked, level, today, live);
   const meant = `${Number(asked.slice(0, 4)) + 1}${asked.slice(4)}`;
-  if (asked < years[0]!.covers.from && schoolOn(years, meant, level).state !== 'unknown') rest.push(`Did you mean <button type="button" data-day="${meant}"><b>${long(meant)}, ${meant.slice(0, 4)}</b></button>?`);
+  if (asked < years[0]!.covers.from && schoolOn(years, meant, level).state !== 'unknown') rest.push(`Did you mean <a href="?day=${meant}${level === 'high' ? '&amp;grades=high' : ''}" data-day="${meant}">${long(meant)}, ${meant.slice(0, 4)}</a>?`);
   return [`<h1>${first}</h1>`, ...rest.map((line) => `<p>${line}</p>`)].join(' ');
 }
 

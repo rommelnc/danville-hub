@@ -105,6 +105,10 @@ document.addEventListener('click', (event) => {
   const button = (event.target as Element).closest<HTMLElement>('[data-day], [data-move], #live button');
   if (!button) return;
   if (button.dataset.day) {
+    if (button instanceof HTMLAnchorElement) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return; // to a new tab or window
+      event.preventDefault();
+    }
     const top = () => button.getBoundingClientRect().top;
     const before = top();
     ask(button.dataset.day);
