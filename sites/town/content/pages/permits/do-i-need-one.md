@@ -13,7 +13,7 @@ lookup:
     Walls and roof: house
     Inside the house: room
     Something else: ask
-    Need one?: permit
+    Need a permit?: permit
 originals: [permit-center, accessory-sheet, retaining-drawing, fence-sheet, tree-rules, street-work]
 ---
 
@@ -85,7 +85,9 @@ originals: [permit-center, accessory-sheet, retaining-drawing, fence-sheet, tree
 
   You need an "encroachment permit" for {{street-permit}}. A dumpster or a storage box there counts.
 
-  Once you have it, {{street-notice}}.
+  The work has to be inspected. The town's page says to {{street-notice}}.
+
+  > The town's [permit form](source:street-form), which is older, says to phone {{street-inspection}} {{street-notice-form}}. Follow the permit you're given, or ask which one counts.
 
   {{street-phone}} {{street-email}}
 
@@ -171,7 +173,7 @@ In Danville, {{most-work}}, so ask before you start.
 
 The counter is at {{permit-office}}, open {{counter-hours}}. It closes {{counter-early}}.
 
-## Need one?
+## Need a permit?
 
 You or your contractor applies, online or at the counter. The town aims for a first look in {{first-look}}. A review of plans takes {{review-time}}.
 

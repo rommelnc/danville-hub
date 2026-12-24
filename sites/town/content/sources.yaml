@@ -119,6 +119,11 @@ pool-removal:
   publisher: Town of Danville
   url: https://www.danville.ca.gov/DocumentCenter/View/783/Pool-Demolition-PDF
   official: true
+street-form:
+  title: Danville street work permit form
+  publisher: Town of Danville
+  url: https://www.danville.ca.gov/DocumentCenter/View/4217/Encroachment-Permit-PDF
+  official: true
 street-work:
   title: Danville street work permit
   publisher: Town of Danville
