@@ -89,6 +89,15 @@ describe('with text at 200%', () => {
   });
 });
 
+test('with text at 200%, the mountain’s name stays on one line, under the words and inside the screen', async () => {
+  for (const width of [320, 360]) {
+    const page = await open('front.html', { width, text: 200 });
+    const [words, name] = [await page.locator('.hello > :last-child').boundingBox(), await page.locator('.view .peak').boundingBox()];
+    expect(name!.y, `at ${width}`).toBeGreaterThan(words!.y + words!.height);
+    expect(name!.x + name!.width, `at ${width}`).toBeLessThan(width);
+  }
+});
+
 test('on the smallest phone, a group’s title stays beside its poster, also when it takes two lines', async () => {
   const page = await open('lookup.html', { width: 320 });
   const below = await page.$$eval('.titled', (groups) => {
@@ -143,6 +152,57 @@ test('a step has one main button, and the number beside a doubt is the quiet one
   expect(main.slice(-3)).toEqual([['Apply online'], ['Apply online'], ['Permit desk']]);
 });
 
+test('in the box for homes outside the town, only the first button is dark', async () => {
+  const page = await open('topic.html');
+  const dark = () => page.$$eval('.elsewhere .btn', (all) => all.map((button) => [button.textContent.trim(), getComputedStyle(button).backgroundColor !== 'rgba(0, 0, 0, 0)']));
+  expect(await dark()).toEqual([['Permit desk (925) 314-3330', true], ['County permit center', false], ['San Ramon permits (925) 973-2580', false]]);
+});
+
+describe('a page where people type', () => {
+  /** The list page, with a real box in place of the link that looks like one. */
+  const typing = async (device: BrowserContextOptions, text = 100) => {
+    const page = await open('list.html', { ...device, text });
+    await page.evaluate(() => {
+      const box = '<label class="field"><span class="sr">School</span><input type="search" placeholder="Type its name or town" /></label>';
+      document.querySelector('.field')!.outerHTML = box;
+    });
+    return page;
+  };
+
+  test.each([[390, 664, false], [844, 390, false], [1280, 800, true]])('at %d by %d, the hills step aside when a keyboard would hide the list', async (width, height, hills) => {
+    const page = await typing({ viewport: { width, height } });
+    expect(await page.locator('.scene .view').isVisible()).toBe(hills);
+    // Its own words end where it starts, so no cut line stands above it
+    const top = await page.evaluate(() => {
+      const box = document.querySelector('.field')!;
+      box.scrollIntoView({ block: 'start' });
+      return box.getBoundingClientRect().top;
+    });
+    if (hills) return;
+    expect(top).toBeCloseTo(8, 0);
+    // The box inside, which people type in, doesn't move the page back
+    await page.locator('.field input').evaluate((input) => input.focus());
+    await page.keyboard.type('san');
+    expect((await page.locator('.field').boundingBox())!.y).toBeCloseTo(top, 0);
+  });
+
+  test('an example that is too long for the box ends in “…”', async () => {
+    const page = await typing({ viewport: { width: 320, height: 640 } }, 200);
+    const box = page.locator('.field input');
+    const tooLong = await box.evaluate((input: HTMLInputElement) => {
+      const words = document.createElement('span');
+      words.style.cssText = `position: absolute; white-space: nowrap; font: ${getComputedStyle(input).font}`;
+      words.textContent = input.placeholder;
+      document.body.append(words);
+      return words.offsetWidth > input.clientWidth;
+    });
+    expect(tooLong).toBe(true);
+    expect(await box.evaluate((input) => getComputedStyle(input).textOverflow)).toBe('ellipsis');
+    await box.fill('san ramon');
+    expect(await box.evaluate((input) => getComputedStyle(input).textOverflow)).toBe('clip');
+  });
+});
+
 test('opening the sources moves nothing beside them', async () => {
   const page = await open('front.html', { width: 1280 });
   const top = () => page.$eval('.under > p', (line) => line.getBoundingClientRect().top);
@@ -176,6 +236,26 @@ test('a full stop stays on the line of the phone number before it', async () => 
   expect(alone).toBe(0);
 });
 
+test('in high contrast with text at 200%, the edge around 911 is whole', async () => {
+  // This mode paints a plain panel behind every word, as tall as its line. One that reaches the edge wipes it out.
+  const page = await open('front.html', { width: 360, text: 200, forcedColors: 'active' });
+  const room = await page.evaluate(() => {
+    const numbers = '<a class="num now" href="tel:911">911</a><a class="num" href="tel:+1">1-800-555-0100</a>';
+    document.querySelector('.band .wrap')!.insertAdjacentHTML('beforeend', `<ul class="calls" id="two"><li><p class="reach">${numbers}</p></li></ul>`);
+    const [now, next] = [...document.querySelectorAll('#two a')];
+    const panel = (link: Element) => {
+      const range = document.createRange();
+      range.selectNodeContents(link);
+      return range.getBoundingClientRect();
+    };
+    const [{ top, bottom }, inside, below] = [now!.getBoundingClientRect(), panel(now!), panel(next!)];
+    return { above: inside.top - top, under: bottom - inside.bottom, next: below.top - bottom };
+  });
+  expect(room.above).toBeGreaterThan(2); // the edge itself
+  expect(room.under).toBeGreaterThan(2);
+  expect(room.next).toBeGreaterThanOrEqual(0);
+});
+
 test('the focus ring of a link in the big sentence doesn’t cover the words above it', async () => {
   const page = await open('place.html');
   await page.evaluate(() => document.querySelector('.say')!.insertAdjacentHTML('beforeend', '<p>Did you mean <a href="#answer">Tuesday, January 5, 2027</a>?</p>'));
@@ -190,8 +270,9 @@ test('in high contrast, which drops shadows and fills, boxes and today keep an e
   const page = await open('front.html', { forcedColors: 'active' });
   const bare = await page.evaluate(() => {
     const boxes = ['sos loud', 'hit', 'notice', 'call', 'speech', 'elsewhere'].map((name) => `<div class="${name}">In danger? Call 911</div>`);
-    document.body.insertAdjacentHTML('beforeend', `<div id="boxes">${boxes.join('')}<dialog class="places" open>Where’s home?</dialog></div><ul class="bullets"><li>Your name</li></ul>`);
-    return [...document.querySelectorAll('#boxes > *, .is-today')].filter((box) => {
+    document.body.insertAdjacentHTML('beforeend', `<div id="boxes">${boxes.join('')}<dialog class="places" open>Where’s home?</dialog></div><ul class="bullets"><li>Your name</li></ul>
+      <ul class="calls"><li><p class="reach"><a class="num now" href="tel:911">911</a></p></li></ul>`);
+    return [...document.querySelectorAll('#boxes > *, .is-today, .now')].filter((box) => {
       const { borderTopStyle, outlineStyle } = getComputedStyle(box);
       return borderTopStyle !== 'solid' && outlineStyle !== 'solid';
     }).map((box) => box.className);
@@ -465,7 +546,7 @@ describe('on paper', () => {
     const onScreen = await numbers();
     await page.emulateMedia({ media: 'print' });
     expect(await numbers()).toEqual(onScreen);
-    const useless = await page.$$eval('.btn, .big, .weeks button, .no-print, .crumb, .jumps, .posters, .dock', (all) => all.filter((part) => part.checkVisibility() && !/^(tel|sms|mailto):/.test(part.getAttribute('href') ?? '')).map((part) => part.textContent.trim()));
+    const useless = await page.$$eval('.btn, .big, .weeks button, .no-print, .crumb, .jumps, .field, .posters, .dock', (all) => all.filter((part) => part.checkVisibility() && !/^(tel|sms|mailto):/.test(part.getAttribute('href') ?? '')).map((part) => part.textContent.trim()));
     expect(useless).toEqual([]);
   });
 });

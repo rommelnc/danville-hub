@@ -35,9 +35,9 @@ svg { display: block; }
 .btn:hover { background: color-mix(in oklab, var(--ink), var(--paper) 16%); }
 .btn.quiet { background: transparent; color: var(--ink); border-color: var(--line-strong); }
 .btn.quiet:hover { border-color: var(--ink); }
-/* One main button to a step: the number beside a doubt turns quiet when the step has a button of its own */
-:is(.do ~ .unknown + .do, .unknown + .do:has(~ .do)) > .btn { background: transparent; color: var(--ink); border-color: var(--line-strong); }
-:is(.do ~ .unknown + .do, .unknown + .do:has(~ .do)) > .btn:hover { border-color: var(--ink); }
+/* One main button to a step or a box: the number beside a doubt turns quiet when the step has a button of its own */
+:is(.do ~ .unknown + .do, .unknown + .do:has(~ .do), .elsewhere .do ~ .do) > .btn { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+:is(.do ~ .unknown + .do, .unknown + .do:has(~ .do), .elsewhere .do ~ .do) > .btn:hover { border-color: var(--ink); }
 .btn.on-ground { background: transparent; color: var(--on-ground); border-color: var(--on-ground-soft); }
 .btn.on-ground:hover { border-color: var(--on-ground); }
 .do { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
@@ -90,7 +90,7 @@ svg { display: block; }
 .orb.moon { fill: var(--moon); } .orb.sun { fill: var(--sun); } .orb.high { display: none; }
 /* A device set to dark has night all day, where the sun would pass for a full moon. */
 :root[data-sky="night"] .orb.sun { display: none; }
-.view .peak { position: absolute; left: var(--at); bottom: calc(var(--h) * (1 - var(--py))); padding: 0 0 5px 7px; border-left: 2px solid currentColor; font-size: .875rem; line-height: 1.1; min-height: 26px; }
+.view .peak { position: absolute; left: var(--at); bottom: calc(var(--h) * (1 - var(--py))); padding: 0 0 5px 7px; border-left: 2px solid currentColor; font-size: min(.875rem, 6vw); line-height: 1.1; min-height: 26px; white-space: nowrap; }   /* on two lines it runs into the words above */
 .home .hello { padding-top: clamp(16px, 3.4vh, 40px); position: relative; z-index: 1; }
 .home .view { margin-top: -10px; }
 .low .hello { padding-top: 14px; position: relative; z-index: 1; }
@@ -113,7 +113,7 @@ svg { display: block; }
 .small + .receipt { margin-top: 12px; }
 .unknown { border: 2px dashed var(--line-strong); border-radius: var(--radius-s); padding: 12px 14px; display: flex; gap: 10px; font-size: var(--small); line-height: 1.45; }
 .scene .unknown { border-color: var(--on-sky-soft); margin-top: clamp(16px, 1.7vw, 22px); max-width: 54ch; }
-.maybe.small { display: flex; gap: 6px; align-items: flex-start; margin-top: 4px; }
+.maybe.small { display: flex; gap: 6px; align-items: flex-start; margin-top: 4px; text-wrap: pretty; }
 .notice { max-width: 54ch; margin-top: 20px; background: var(--paper); color: var(--ink); border-radius: 12px; padding: 13px 16px; line-height: 1.4; }
 .notice .do { margin-top: 12px; }
 .notice + .notice { margin-top: 10px; }
@@ -142,7 +142,7 @@ details.sources ul { padding: 2px 0 12px 1.9em; display: grid; gap: 8px; }
 .calls .reach { flex: 1 0 calc(100% - 58px); margin-left: 58px; font: 700 1.3125rem/1.1 var(--display); letter-spacing: -.02em; }
 .calls .reach a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; }
 .calls .reach .icon { width: 1em; height: 1em; }
-.calls .reach .now { background: var(--poppy); color: #0f2018; border-radius: 10px; padding: 0 12px; margin-right: 12px; text-decoration-color: currentColor; }
+.calls .reach .now { background: var(--poppy); color: #0f2018; border-radius: 10px; padding: .2em 12px; margin-right: 12px; text-decoration-color: currentColor; }
 .calls .reach .now:last-child { margin-right: 0; }
 .ground .calls li { border-color: var(--ground-line); }
 
@@ -425,8 +425,17 @@ h2 + p:not([class]) { margin-top: 10px; }
 .scene .field { border-color: var(--on-sky); }
 .field input { flex: 1; border: 0; background: none; outline: 0; font-size: 1.1875rem; min-height: 56px; }
 .field input::placeholder { color: var(--ink-soft); opacity: 1; }
+.field input:placeholder-shown { text-overflow: ellipsis; }   /* with large text the example is cut, and looks like all there is */
 .field input:focus-visible { outline: 0; box-shadow: none; }
 .field:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+/* A page where people type. A phone's keyboard hides half the screen, so what they look for has to show in the other half */
+/* The page keeps 24px free above what it scrolls to. 8 are enough here, or a cut line of the title shows. The box inside needs the same, or the page moves back when people tap it */
+.field:has(input) { scroll-margin-top: -16px; } .field input { scroll-margin-top: -14px; }
+@media (max-width: 50em), (max-height: 30em) {
+  .scene:has(.field input) .view { display: none; }
+  .hello .field:has(input) { margin-top: 12px; }
+  .scene:has(.field input) + .band { padding-top: 20px; }
+}
 .list > li { border-top: 1px solid var(--line); }
 .list > li:last-child { border-bottom: 1px solid var(--line); }
 .list .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 0; align-items: center; }
@@ -653,7 +662,8 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .weeks i.half { background: repeating-linear-gradient(-45deg, transparent 0 4px, CanvasText 4px 5px); box-shadow: inset 0 0 0 2px CanvasText; }
   .weeks i.yours, .weeks i.later { background: Highlight; }
   .weeks i { background: GrayText; } .weeks i.rest, .weeks i.none { background: none; } .bullets li::before, .speech::after { background: CanvasText; }
-  .btn, .chip, .dock, .live > *, .hit, .sos.loud, .notice, .big, .mine button, dialog, .call, .speech, .elsewhere { border: 2px solid; }
+  .btn, .chip, .dock, .live > *, .hit, .sos.loud, .notice, .big, .mine button, dialog, .call, .speech, .elsewhere, .calls .reach .now { border: 2px solid; }
+  .calls .reach .now { margin-bottom: .2em; }   /* high contrast paints a panel behind each word. With large text, the next number's would cover this edge */
   .weeks .days .is-today { outline: 2px solid; outline-offset: -2px; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {   /* a row opens softly, in browsers that can */
@@ -669,12 +679,12 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   :root { --say: 1.625rem; --h2: 1.5rem; --lead: 1.125rem; --body: 1rem; --small: .875rem; --gutter: 0px; --s6: 20px; --s7: 20px; --s8: 24px; --s9: 32px; }   /* fewer sheets: December to June on the first */
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   /* What only works on a screen stays off the paper: buttons that lead to a page, and what is folded away and isn't an answer */
-  .dock, .live, .top nav, .foot nav ul, .foot .cols > div + div, .btn:not([href^="tel:"], [href^="sms:"], [href^="mailto:"]), .do:not(:has([href^="tel:"], [href^="sms:"], [href^="mailto:"])), .big:not([href^="tel:"]), .weeks button, .no-print, .crumb, .jumps, .chip, .view, .street, .pick, dialog, .skip, .turn, .say .line .icon, .answers summary .icon, .gone:not([open]), .ground:has(.posters), .calls .more, .mine, .under .textlink { display: none !important; }
+  .dock, .live, .top nav, .foot nav ul, .foot .cols > div + div, .btn:not([href^="tel:"], [href^="sms:"], [href^="mailto:"]), .do:not(:has([href^="tel:"], [href^="sms:"], [href^="mailto:"])), .big:not([href^="tel:"]), .weeks button, .no-print, .crumb, .jumps, .chip, .view, .street, .pick, dialog, .field, .skip, .turn, .say .line .icon, .answers summary .icon, .gone:not([open]), .ground:has(.posters), .calls .more, .mine, .under .textlink { display: none !important; }
   .scene, .serves, .ground, .foot, .print { background: none; color: var(--ink); --on-sky: var(--ink); --on-sky-soft: var(--ink-soft); --ground: var(--paper); --on-ground: var(--ink); --on-ground-soft: var(--ink-soft); --ground-line: var(--line); --print: var(--paper); --on-print: var(--ink); --on-print-soft: var(--ink-soft); --print-line: var(--line-strong); }
   .btn, .stop, .big { background: none; color: inherit; }
   /* Nobody taps paper, so nothing needs the height of a fingertip */
   .btn, .list .act, .say a.line, .offs button, details.sources summary, .under > p, .calls .reach a, .call .hours a { min-height: 0 !important; }
-  .btn { padding: 5px 14px; } .list .row, .answers .row { min-height: 0; padding-block: 8px; } .answers .more { padding-bottom: 14px; } .calls .reach a { padding-block: 2px; }
+  .btn { padding: 5px 14px; } .calls .reach .now { padding-block: 2px; } .list .row, .answers .row { min-height: 0; padding-block: 8px; } .answers .more { padding-bottom: 14px; } .calls .reach a { padding-block: 2px; }
   .big, .big.second { padding: 0; font-size: 1.75rem; box-shadow: none; } .ring { margin-top: 10px; }
   h2, h3:not(.need), h4:not(.need), .route h3 + p, .serves .lead { break-after: avoid; break-inside: avoid; }   /* the name of a row leads only its own row, not the next one */
   .top { padding-block: 0 4px; } .brand { min-height: 0; } .home .hello, .low .hello { padding-block: 8px 0; } .say { max-width: none; }

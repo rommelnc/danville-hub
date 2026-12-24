@@ -77,7 +77,7 @@ export const SOURCES = {
 /** Phone numbers used in more than one place, or only inside a guide. The others are in CALLS. No other file has any. */
 export const TEL = {
   crisis: "988", violence: "1-800-799-7233", child: "1-800-422-4453", poison: "1-800-222-1222", pge: "1-800-743-5000",
-  building: "(925) 314-3330", inspector: "(925) 314-3333", townhall: "(925) 314-3388", sanramon: "(925) 973-2574", county: "(925) 655-2700",
+  building: "(925) 314-3330", inspector: "(925) 314-3333", townhall: "(925) 314-3388", sanramon: "(925) 973-2580", county: "(925) 655-2700",
   sewerplans: "(925) 229-7371", schoolfee: "(925) 552-2944", republic: "(925) 685-4711", aci: "(925) 380-9480", ebmud: "1-866-403-2683",
   attendance: "(925) 855-7598", alamo: "(925) 855-4800",
 };

@@ -299,8 +299,9 @@ Class names are in [`design.css`](../../packages/design/design.css). The
 | What to ask | `speech` | Questions to read aloud on the phone | Questions |
 | Who to call | `calls` | Offices and numbers | Need, office, number, source, closings, doubts |
 | Names or questions | `list`, `jobs` | Schools, places, pages; questions people ask | A name that says it all, and where it leads |
+| Box to type in | `field`, `field as` | The search, or a list that gets shorter while people type. `field as` is a link that looks like one and leads to such a page. On a phone the hills step aside by themselves, because the keyboard hides half the screen. When a script scrolls the box into view, as the list of schools does on a tap, it stops 8 pixels under the edge | What to type, or an example |
 | Times | `bells`, `hours` | When each grade gets out, when an office is open | Times, and which days they cover |
-| Call to action | `big`, `btn`, `btn quiet` | `big` once at the top of a page. One `btn` in each step; the second choice is `quiet`. The number beside a doubt turns quiet by itself when the step has a button of its own | A verb |
+| Call to action | `big`, `btn`, `btn quiet` | `big` once at the top of a page. One `btn` in each step; the second choice is `quiet`. The number beside a doubt turns quiet by itself when the step has a button of its own, and so does every button after the first in "Not inside the town?" | A verb, with its icon when it calls (`icon-phone`), texts (`icon-text`) or writes (`icon-mail`) |
 | Open now | `state`, `state shut` | Whether an office is open. A green dot, or an empty ring | Its hours |
 | Project | `print`, `ticks`, `verdict`, `lanes` | Choices that change the answer, on blueprint | The rules behind the choices |
 | Days | `d off`, `d half`, `d test` | A calendar. Always with its key | Dates |
