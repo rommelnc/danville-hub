@@ -1,0 +1,113 @@
+/* Danville Hub design tokens. Every color, size and space on the site comes from here.
+   The page sets three attributes on <html>; without them you get a winter day, or night in dark mode.
+     data-season  green | turning | gold | rain     the color of the hills this month
+     data-sky     morning | day | evening | dusk | night
+     data-theme   light | dark                       only when the reader overrides their device */
+
+@font-face { font-family: "Familjen Grotesk"; src: url("fonts/familjen-grotesk.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("fonts/atkinson-hyperlegible-next.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+/* Atkinson has only a slashed zero. That helps in codes, but "$70" and "10:30" read better with an open one, so the zero comes from Familjen. */
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("fonts/familjen-grotesk.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+30; }
+
+:root {
+  color-scheme: light;
+
+  /* Type. Familjen Grotesk speaks; Atkinson Hyperlegible Next, drawn so that letters never look alike, carries the details. */
+  --display: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --text: "Atkinson Hyperlegible Next", Verdana, system-ui, sans-serif;
+  --say: min(11.8vw, clamp(2.0625rem, 1.5rem + 2.2vw, 3.625rem), max(2.0625rem, 6.6vh));   /* the answer at the top of a page; smaller in a short window, so the hills still show */
+  --h2: clamp(1.75rem, 1.4rem + 1.5vw, 2.625rem);
+  --h3: 1.3125rem;
+  --lead: clamp(1.1875rem, 1.1rem + .4vw, 1.375rem);
+  --body: 1.0625rem;
+  --small: .9375rem;
+
+  /* Space and shape */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px; --s9: 104px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --page: 1200px;
+  --measure: 62ch;
+  --radius: 14px;
+  --radius-s: 8px;
+  --touch: 48px;
+
+  /* Paper and ink */
+  --paper: #ffffff;
+  --tint: #f1f5ec;
+  --line: #cbd5c8;
+  --line-strong: #78877b;   /* edges of controls: 3:1 on paper */
+  --ink: #0f2018;
+  --ink-soft: #46584d;
+  --poppy: #ff7a1c;         /* marks what is now or yours. Always with ink on it, never as text */
+  --poppy-line: #dd4a08;    /* under links */
+  --off: #23618f;           /* closed, or a day without school */
+  --on-off: #ffffff;
+  --short: #bcdcf2;         /* a short day */
+  --open: #1d6847;          /* open right now, or done */
+  --print: #1c527c; --on-print: #ffffff; --on-print-soft: #cfe2f2; --print-line: #5f8fb5;   /* blueprint */
+  --focus: #1b46c9;
+  --block: #0f2018; --on-block: #ffffff;   /* the one dark block a page may have */
+  --moon: #fff8e6; --sun: #fff3bf;
+
+  /* The hills by season */
+  --hill-0: #1c4a33; --hill-1: #3b7a3c; --hill-2: #7cb03f; --hill-3: #c6de63;
+
+  /* The light by time of day */
+  --sky: #c9e6f8; --haze: #b6d8ea;
+  --light-0: #1c4a33; --light-1: #3b7a3c; --light-2: #7cb03f; --light-3: #c6de63; --light: 0%;
+  --on-sky: #0f2018; --on-sky-soft: #3d5247;
+  --ground: #143524; --on-ground: #ffffff; --on-ground-soft: #c3d8c6; --ground-line: #3c5e4a;
+
+  /* Pictures drawn for the site */
+  --art-wall: #fff6e3; --art-shade: #ecdcbc; --art-roof: #dd6630; --art-roof-2: #b84a1b; --art-glass: #c9e6f8; --art-door: #23618f; --art-garage: #f4e6c8;
+  --art-dark: #0f2018; --art-trunk: #6b4a2e; --art-stone: #ddd6c4; --art-sun: #ffd15c; --art-leaf: #1d6847; --off-art: #2f77ad; --art-water: #5fb0e6; --art-pipe: #d8cdb8;
+}
+
+:root[data-season="turning"] { --hill-0: #44542b; --hill-1: #7f8d38; --hill-2: #c2b64b; --hill-3: #ecdf80; --ground: #2b371b; --on-ground-soft: #d3dabd; --ground-line: #566440; }
+:root[data-season="gold"]    { --hill-0: #4b4f2c; --hill-1: #a9742c; --hill-2: #dfab49; --hill-3: #f9de90; --ground: #3a2a14; --on-ground-soft: #e6d6b8; --ground-line: #6c5533; }
+:root[data-season="rain"]    { --hill-0: #3c472f; --hill-1: #82733d; --hill-2: #b69c58; --hill-3: #dccc8f; --ground: #2f2f1c; --on-ground-soft: #dcd8c0; --ground-line: #5d5b3e; }
+
+:root[data-sky="morning"] { --sky: #ffdcb8; --haze: #f7c99f; --light-0: #5a4420; --light-1: #a8742f; --light-2: #ecb65a; --light-3: #ffe9a3; --light: 20%; --on-sky-soft: #5a4a37; }
+:root[data-sky="evening"] { --art-glass: #ffd15c; --sky: #fbcfd0; --haze: #eeb3bd; --light-0: #45284f; --light-1: #84466f; --light-2: #c67690; --light-3: #f5b9a8; --light: 80%; --on-sky-soft: #593f4b; --poppy-line: #cb4206; }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0d1713; --tint: #15231c; --line: #2b3d33; --line-strong: #6d8376;
+  --ink: #edf5ee; --ink-soft: #a8bcaf;
+  --poppy: #ff8d3d; --poppy-line: #ff8d3d;
+  --off: #8ec5ee; --on-off: #0d1713; --short: #2c4f6d; --open: #7fcf9d; --print: #153a59; --on-print-soft: #b9d0e3; --print-line: #46708f;
+  --art-wall: #b9b39f; --art-shade: #8e8975; --art-roof: #9c4a28; --art-roof-2: #7a3820; --art-glass: #ffd15c; --art-door: #2f6ea3; --art-garage: #a39d89; --art-dark: #050c0a; --art-trunk: #4a3524; --art-stone: #7d7a6c; --art-leaf: #2a7a55; --off-art: #3f82b8; --art-water: #4e9fd6; --art-pipe: #a79f8c; --focus: #9db8ff;
+  --block: #204034; --on-block: #edf5ee; --moon: #f7efd6;
+  --sky: #101c33; --haze: #1e344c; --light-0: #071219; --light-1: #0e2530; --light-2: #1a3f49; --light-3: #336670; --light: 72%;
+  --on-sky: #f3f7f4; --on-sky-soft: #b4c3cf;
+  --ground: #08110e; --on-ground: #edf5ee; --on-ground-soft: #a8bcaf; --ground-line: #2b3d33;
+}
+:root[data-theme="dark"][data-sky="dusk"] { --sky: #463b7c; --haze: #63549b; --light-0: #1b1a3c; --light-1: #2f2c5c; --light-2: #55508c; --light-3: #8f86c4; --light: 80%; --on-sky-soft: #d0c8ea; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --paper: #0d1713; --tint: #15231c; --line: #2b3d33; --line-strong: #6d8376;
+    --ink: #edf5ee; --ink-soft: #a8bcaf;
+    --poppy: #ff8d3d; --poppy-line: #ff8d3d;
+    --off: #8ec5ee; --on-off: #0d1713; --short: #2c4f6d; --open: #7fcf9d; --print: #153a59; --on-print-soft: #b9d0e3; --print-line: #46708f;
+  --art-wall: #b9b39f; --art-shade: #8e8975; --art-roof: #9c4a28; --art-roof-2: #7a3820; --art-glass: #ffd15c; --art-door: #2f6ea3; --art-garage: #a39d89; --art-dark: #050c0a; --art-trunk: #4a3524; --art-stone: #7d7a6c; --art-leaf: #2a7a55; --off-art: #3f82b8; --art-water: #4e9fd6; --art-pipe: #a79f8c; --focus: #9db8ff;
+    --block: #204034; --on-block: #edf5ee; --moon: #f7efd6;
+    --sky: #101c33; --haze: #1e344c; --light-0: #071219; --light-1: #0e2530; --light-2: #1a3f49; --light-3: #336670; --light: 72%;
+    --on-sky: #f3f7f4; --on-sky-soft: #b4c3cf;
+    --ground: #08110e; --on-ground: #edf5ee; --on-ground-soft: #a8bcaf; --ground-line: #2b3d33;
+  }
+  :root:not([data-theme])[data-sky="dusk"] { --sky: #463b7c; --haze: #63549b; --light-0: #1b1a3c; --light-1: #2f2c5c; --light-2: #55508c; --light-3: #8f86c4; --light: 80%; --on-sky-soft: #d0c8ea; }
+}
+
+/* The drawing: four distances, four tones. The light of the hour tints each tone, then distance fades it into the haze. */
+:root {
+  --lit-0: color-mix(in oklab, var(--hill-0), var(--light-0) var(--light));
+  --lit-1: color-mix(in oklab, var(--hill-1), var(--light-1) var(--light));
+  --lit-2: color-mix(in oklab, var(--hill-2), var(--light-2) var(--light));
+  --lit-3: color-mix(in oklab, var(--hill-3), var(--light-3) var(--light));
+  --land-00: color-mix(in oklab, var(--lit-0), var(--haze) 50%); --land-01: color-mix(in oklab, var(--lit-1), var(--haze) 50%); --land-02: color-mix(in oklab, var(--lit-2), var(--haze) 50%); --land-03: color-mix(in oklab, var(--lit-3), var(--haze) 50%);
+  --land-10: color-mix(in oklab, var(--lit-0), var(--haze) 32%); --land-11: color-mix(in oklab, var(--lit-1), var(--haze) 32%); --land-12: color-mix(in oklab, var(--lit-2), var(--haze) 32%); --land-13: color-mix(in oklab, var(--lit-3), var(--haze) 32%);
+  --land-20: color-mix(in oklab, var(--lit-0), var(--haze) 14%); --land-21: color-mix(in oklab, var(--lit-1), var(--haze) 14%); --land-22: color-mix(in oklab, var(--lit-2), var(--haze) 14%); --land-23: color-mix(in oklab, var(--lit-3), var(--haze) 14%);
+  --land-30: var(--lit-0); --land-31: var(--lit-1); --land-32: var(--lit-2); --land-33: var(--lit-3);
+}

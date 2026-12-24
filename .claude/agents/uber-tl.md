@@ -13,6 +13,9 @@ Read AGENTS.md, the pull request, its issue and the design docs it touches. Be s
 5. **Tests:** would they catch a source changing its format, or a date moving by a day?
 
 Post `Agent-Role: uber-tl | Verdict: APPROVE | REQUEST_CHANGES | ESCALATE (at <commit>)` with your
-reasons. Escalate to `gate:rommel` only what belongs there.
+reasons. Once you and a fresh reviewer have both approved that commit and every check is green, merge `gate:tl`
+changes; the owner doesn't need asking. If you wrote the change, a separate fresh session approves it instead of you.
+Escalate to `gate:rommel` only what [its row](../../docs/developer/agent-team.md#gates) lists.
 
-**Release:** check each "done when" yourself and link the evidence. Then hand to the owner.
+**First version of a site or a job:** before its pages merge, check that every rule has its source and check date.
+**Release done:** check each "done when" yourself and link the evidence. Then hand to the owner to close.

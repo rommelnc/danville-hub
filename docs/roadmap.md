@@ -28,21 +28,22 @@ What depends on people outside comes after, so it never holds back a first versi
 | **Hub** | [0.1 Foundation](#hub) | An empty site that publishes itself | — | Dec 26, 2026 | — | — |
 | **Research** | [Map and ranking](#research) | Where to find what. Draft written; gaps closed | — | Dec 28 | — | Residents try the map |
 | **Hub** | [0.2 Front door](#hub) | The map, searchable; who serves you, by where you live; the shared design | 0.1 | Dec 30 | The design direction; the public name | — |
-| **Town** | [1.0](#sites) | The Town of Danville's permits and home projects, modernized | The 0.2 design | First pages Dec 31, the rest Jan 5, 2027 | A go to publish | Residents time the ten tasks |
-| **Schools** | [1.0](#sites) | The district's dates, where to find things, and a page per school that links to its bell schedule and minimum days | The 0.2 design | Calendar Jan 2, school pages Jan 7 | A go to publish | Parents check their own school; the district says how we may read its sites |
-| **San Ramon** | [1.0](#sites) | The city's permits and home projects, then who serves which area | Town's page design | Jan 9 | A go to publish | Residents time the ten tasks |
+| **Town** | [1.0](#sites) | The Town of Danville's permits and home projects, modernized | The 0.2 design | First pages Dec 31, the rest Jan 5, 2027 | — | Residents time the ten tasks |
+| **Schools** | [1.0](#sites) | The district's dates, where to find things, and a page per school that links to its bell schedule and minimum days | The 0.2 design | Calendar Jan 2, school pages Jan 7 | — | Parents check their own school; the district says how we may read its sites |
+| **San Ramon** | [1.0](#sites) | The city's permits and home projects, then who serves which area | Town's page design | Jan 9 | — | Residents time the ten tasks |
 | **Hub** | [0.3 Just ask](#hub) | Questions in your own words | Town's first pages | Jan 9 | The monthly spending limit | — |
-| **Jobs** | [Follow my kid's school](#jobs) | The district's dates on your phone, and where each school posts its own | Schools' calendar | Jan 11 | A go to publish | Announcements, if the district allows it; parents try it for two weeks |
-| **Jobs** | [Build or renovate](#jobs) | Every approval for a kitchen or bathroom: HOA, agencies, town | Town | Jan 13 | A go to publish | Two people who have renovated here check it |
+| **Jobs** | [Follow my kid's school](#jobs) | The district's dates on your phone, and where each school posts its own | Schools' calendar | Jan 11 | — | Announcements, if the district allows it; parents try it for two weeks |
+| **Jobs** | [Build or renovate](#jobs) | Every approval for a kitchen or bathroom: HOA, agencies, town | Town | Jan 13 | — | Two people who have renovated here check it |
 | **Hub** | [0.4 What's on](#hub) | Events, from downtown to Napa | 0.2 | 5 days after the first permission | A go to ask for permission | The town and cities allow us to read their calendars |
 
 **These dates are first guesses,** made before anything was built. We correct them once Hub 0.1 and the first
 Town pages show our real speed. The Schools and San Ramon dates also assume that their sites' rules for automated
 readers allow a slow read; checking that is each team's first task.
 
-**First version is not "done".** Before one goes live, every rule on it must have its source and check date, a
-fresh reviewer must have compared it with the original, and the owner gives the go. It lacks proof that people
-find it easier, and the page says it is new. **Done** is when the "done when" below is met, people included.
+**First version is not "done".** Before one goes live, every rule on it must have its source and check date, and a
+fresh reviewer must have compared it with the original. Then it [merges and
+goes live](developer/agent-team.md#gates). It lacks proof that people find it easier, and the page says it is new.
+**Done** is when the "done when" below is met, people included.
 
 **Now:** Hub 0.1, the shared design, and the lists of what is on the Schools and Town sites, all at once. The owner
 confirmed the first three sites on 2026-12-23. San Ramon lists its content meanwhile and builds its pages once
