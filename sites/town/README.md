@@ -42,6 +42,10 @@ list of what exists, not permit advice.
   [three](https://www.danville.ca.gov/352/Green-Building-Resources),
   [four](https://www.danville.ca.gov/495/Go-Green)). Two zoning maps have different links,
   and neither has an upload date. Two housing application forms have nearly the same name.
+- **Two pages differ on retaining walls.** The Permit Center lists a permit for walls taller than 4 feet,
+  measured from the bottom of the footing. The
+  [retaining wall page](https://www.danville.ca.gov/508/Retaining-Wall-Permit) says more than three feet of
+  soil. The town has to say which applies; we should not guess.
 - **The Permit Center page does not mention HOAs.** Homeowners in an association need its rules too.
 
 ## Pages by question
