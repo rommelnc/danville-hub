@@ -11,6 +11,7 @@ test('every page says it is unofficial, when it was published, and sets its sky 
     const page = readFileSync(join(outDir, file), 'utf8');
     expect(page, file).toContain('is an unofficial volunteer site');
     expect(page, file).toContain('<b>Danville Hub</b><small>Unofficial');
+    expect(page, file).toMatch(/<nav id="menu"[^]*\/school\/all\/">Find your school<\/a>[^]*<\/nav>/);
     // Not a module: those wait for the whole page, and the sky would change color in front of the reader.
     expect(page, file).toMatch(/<script>[^<]*prefers-color-scheme[^]*<\/head>/);
     const [, published] = /Last published <time datetime="([^"]+)"/.exec(page) ?? [];

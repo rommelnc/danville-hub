@@ -45,7 +45,7 @@ const SMALL = new Set(
   ).split(' '),
 );
 /** Words that only help to choose between two good matches. */
-const SOFT = new Set('again back call contact day days first last late missing next no number numbers off out over phone still telephone yet'.split(' '));
+const SOFT = new Set('again back call contact day days find first last late missing next no number numbers off out over phone still telephone yet'.split(' '));
 /** Words so general that they can't make a match on their own: "post office" is not the town office. */
 const GENERAL = new Set(
   (
