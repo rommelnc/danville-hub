@@ -85,6 +85,8 @@ a.num { white-space: normal; display: inline-block; max-width: 100%; }   /* so a
 .hills svg { position: absolute; bottom: 0; left: var(--at); height: var(--h); width: var(--w); transform: translateX(calc(var(--px) * -100%)); }
 .view .orb { position: absolute; height: calc(var(--h) * .15); width: auto; aspect-ratio: 1; left: calc(var(--at) + (var(--x) - var(--px)) * var(--w)); bottom: calc(var(--h) * var(--y)); transform: translate(-50%, 50%); }
 .orb.moon { fill: var(--moon); } .orb.sun { fill: var(--sun); } .orb.high { display: none; }
+/* A device set to dark has night all day, where the sun would pass for a full moon. */
+:root[data-sky="night"] .orb.sun { display: none; }
 .view .peak { position: absolute; left: var(--at); bottom: calc(var(--h) * (1 - var(--py))); padding: 0 0 5px 7px; border-left: 2px solid currentColor; font-size: .875rem; line-height: 1.1; min-height: 26px; }
 .home .hello { padding-top: clamp(16px, 3.4vh, 40px); position: relative; z-index: 1; }
 .home .view { margin-top: -10px; }

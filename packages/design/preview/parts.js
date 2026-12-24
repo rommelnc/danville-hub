@@ -65,7 +65,7 @@ function orbs() {
     return `<svg class="orb ${name}${y > 1 ? " high" : ""}" viewBox="-10 -10 20 20" style="--x:${x.toFixed(3)};--y:${y.toFixed(3)}">${shape}</svg>`;
   };
   const r = (Math.abs(1 - 2 * moon.lit) * 10).toFixed(2), bulge = moon.lit > 0.5 ? 1 : 0;
-  const lit = `<path d="M0-10A10 10 0 0 1 0 10A${r} 10 0 0 ${bulge} 0-10z"${moon.growing ? "" : ' transform="scale(-1 1)"'}/>`;
+  const lit = `<path d="M0-10A10 10 0 0 1 0 10A${r} 10 0 0 ${bulge} 0-10z" transform="rotate(${(moon.turn - 90).toFixed()})"/>`;
   return draw("sun", sun, '<circle r="10"/>') + (moon.lit > 0.03 ? draw("moon", moon, lit) : "");
 }
 /** kind: "home" is tall with the summit named; "low" is for every other page, with the poster of its topic. */
