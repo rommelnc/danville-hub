@@ -40,9 +40,9 @@ What depends on people outside comes after, so it never holds back a first versi
 Town pages show our real speed. The Schools and San Ramon dates also assume that their sites' rules for automated
 readers allow a slow read; checking that is each team's first task.
 
-**First version is not "done".** Before one goes live, every rule on it must have its source and check date, a
-fresh reviewer must have compared it with the original. Then it [merges and goes
-live](developer/agent-team.md#gates). It lacks proof that people find it easier, and the page says it is new.
+**First version is not "done".** Before one goes live, every rule on it must have its source and check date, and a
+fresh reviewer must have compared it with the original. Then it [merges and
+goes live](developer/agent-team.md#gates). It lacks proof that people find it easier, and the page says it is new.
 **Done** is when the "done when" below is met, people included.
 
 **Now:** Hub 0.1, the shared design, and the lists of what is on the Schools and Town sites, all at once. The owner
