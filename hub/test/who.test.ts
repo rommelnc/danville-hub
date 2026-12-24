@@ -3,6 +3,7 @@ import { loadContent } from '@danville-hub/content';
 import { expect, test } from 'vitest';
 import { looseFacts } from '../../packages/content/src/loose-facts.ts';
 import { dial, phoneText } from '../src/phone.ts';
+import { cardFacts } from '../src/search/cards.ts';
 import { townIds, uses, whoToCall } from '../src/who/list.ts';
 import { offices } from '../src/who/offices.ts';
 
@@ -64,8 +65,8 @@ test('no number, date or time is typed into the list', () => {
   }
 });
 
-test('every fact is on a list', () => {
-  const used = new Set(offices.flatMap(uses));
+test('every fact is on a list or on a danger card', () => {
+  const used = new Set([...offices.flatMap(uses), ...cardFacts]);
   expect([...content.facts.keys()].filter((name) => !used.has(name))).toEqual([]);
 });
 

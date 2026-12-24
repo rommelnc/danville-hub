@@ -356,3 +356,51 @@ library-new-year:
   on: 2027-01-01
   source: library-holidays
   checked: 2026-12-23
+
+# What to do on each danger card in the search (hub/src/search/cards.ts). Ready to read as whole sentences.
+crisis-steps:
+  kind: rule
+  text: "Call or text 988, the Suicide and Crisis Lifeline. It’s free, and someone answers day and night."
+  source: crisis-line
+  checked: 2026-12-24
+crisis-spanish:
+  kind: rule
+  text: "En español: llame al 988 y presione 2, o envíe la palabra AYUDA al 988."
+  source: crisis-line-spanish
+  checked: 2026-12-24
+violence-steps:
+  kind: rule
+  text: "The National Domestic Violence Hotline answers day and night."
+  source: federal-hotlines
+  section: "Support for domestic violence survivors"
+  checked: 2026-12-24
+gas-steps:
+  kind: rule
+  text: "Don’t use your phone, a light switch or your car until you’re a safe distance away. Then call 911, and after that PG&E."
+  source: pge-gas-safety
+  section: "What to do if you suspect a gas leak"
+  checked: 2026-12-24
+carbon-monoxide-steps:
+  kind: rule
+  text: "Get everyone into fresh air, then call 911. Don’t go back in until the emergency crew says you can."
+  source: carbon-monoxide
+  section: "What should you do when the CO alarm sounds?"
+  checked: 2026-12-24
+line-steps:
+  kind: rule
+  text: "If you’re in a car or at home, stay inside. Call 911, then PG&E."
+  source: pge-electric-safety
+  section: "Top of the page"
+  checked: 2026-12-24
+fire-steps:
+  kind: rule
+  text: "Get out, then call 911. If you can’t get out, close the door, call 911 and say where you are."
+  source: home-fires
+  section: "During a fire"
+  checked: 2026-12-24
+poison-steps:
+  kind: rule
+  text: "If they collapsed, have a seizure, have trouble breathing or won’t wake up, call 911. If not, call Poison Help right away, even if they seem fine."
+  source: poison-help
+  section: "For a poison emergency"
+  checked: 2026-12-24

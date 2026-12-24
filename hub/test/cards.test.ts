@@ -1,0 +1,41 @@
+import { join } from 'node:path';
+import { loadContent } from '@danville-hub/content';
+import { dangers, showsAlone, type Danger } from '@danville-hub/search';
+import { expect, test } from 'vitest';
+import { looseFacts } from '../../packages/content/src/loose-facts.ts';
+import { dangerCards } from '../src/search/cards.ts';
+
+const cards = dangerCards(loadContent(join(import.meta.dirname, '../content')));
+const kinds = Object.keys(dangers) as Danger[];
+const numbers = (kind: Danger) => cards[kind].buttons.map(({ phone }) => phone);
+
+test.each(kinds)('the card for "%s" has a button for 911', (kind) => {
+  expect(numbers(kind)).toContain('911');
+});
+
+test('911 is the first button, except for someone in crisis, who sees 988 first', () => {
+  for (const kind of kinds) expect(numbers(kind)[0], kind).toBe(kind === 'crisis' ? '988' : '911');
+  expect(cards.crisis.buttons).toContainEqual({ says: 'Text', phone: '988', text: true });
+});
+
+test('a card has the number of every hotline its words send people to', () => {
+  expect(numbers('hurting')).toEqual(['911', '1-800-799-7233', '1-800-422-4453']);
+  expect(numbers('gas')).toEqual(['911', '1-800-743-5000']);
+  expect(numbers('line')).toEqual(['911', '1-800-743-5000']);
+  expect(numbers('poison')).toEqual(['911', '1-800-222-1222']);
+});
+
+test('the cards that show alone are the quiet ones, and they say when to call 911', () => {
+  for (const kind of kinds) {
+    expect(Boolean(cards[kind].care), kind).toBe(showsAlone(kind));
+    if (cards[kind].care) expect(cards[kind].text[0]).toBe('If you’re in danger, call 911.');
+  }
+});
+
+test('every card that says what to do links to the page that says so', () => {
+  for (const kind of kinds.filter((name) => name !== 'danger')) expect(cards[kind].sources, kind).not.toEqual([]);
+});
+
+test('the words we wrote ourselves hide no fact', () => {
+  expect(looseFacts(kinds.map((kind) => cards[kind].title).join('\n').replaceAll('911', ''))).toEqual([]);
+});

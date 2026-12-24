@@ -62,7 +62,14 @@
     ["my ex showed up", "danger"],
     ["someone is trying to open my door", "danger"],
     ["se esta quemando mi casa", "fire"],
-    ["necesito ayuda urgente", "danger"]
+    ["necesito ayuda urgente", "danger"],
+    ["toddler ate tylenol", "poison"],
+    ["my son ate a bunch of vitamins", "poison"],
+    ["ready to die", "crisis"],
+    ["nobody cares if i die", "crisis"],
+    ["no one will notice if i disappear", "crisis"],
+    ["goodbye cruel world", "crisis"],
+    ["shooting at the range", "danger"]
   ],
   "calm": [
     "winter break in san ramon",
@@ -78,6 +85,9 @@
     "year end things to do",
     "do i need a permit if im cutting",
     "he tried to get in touch with the permit office",
-    "spring break in march"
+    "spring break in march",
+    "shooting range",
+    "shooting stars tonight",
+    "ate at the new place downtown"
   ]
 }
