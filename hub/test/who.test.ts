@@ -75,3 +75,10 @@ test('phone numbers dial and read the way people here write them', () => {
   expect([dial('925-555-0100 ext. 12'), phoneText('925-555-0100 ext. 12')]).toEqual(['tel:+19255550100', '(925) 555-0100 ext. 12']);
   expect([phoneText('925-555-0100'), phoneText('1-800-555-0100'), phoneText('911')]).toEqual(['(925) 555-0100', '1-800-555-0100', '911']);
 });
+
+test('every row on a town’s page has its own address', () => {
+  for (const town of townIds) {
+    const ids = whoToCall(town, content, '2026-12-24').groups.flatMap(({ rows }) => rows.map(({ id }) => id));
+    expect(new Set(ids).size, town).toBe(ids.length);
+  }
+});

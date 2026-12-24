@@ -3,7 +3,8 @@ import type { Town } from '@danville-hub/design/astro/towns.ts';
 import type { SchoolYear } from '@danville-hub/schools';
 import { haulerOf, libraryOf } from '../today/lines.ts';
 import type { Services } from '../today/types.ts';
-import { find } from '../who/list.ts';
+import { find, rowId } from '../who/list.ts';
+import { offices, type Office } from '../who/offices.ts';
 import type { Art } from '../who/row.ts';
 import type { FrontData } from './draw.ts';
 
@@ -18,6 +19,11 @@ interface From extends Art {
 /** Everything the front page needs to work out any day by itself in the browser. */
 export function frontData({ content, services, years, town, to, icons, tiles }: From): FrontData {
   const read = [services.offices, services.offices.closings, libraryOf(services, town), services.libraryClosings, haulerOf(services, town)];
+  const row = (wanted: (office: Office) => boolean) => {
+    const office = offices.find(wanted);
+    if (!office) throw new Error('hub/src/who/offices.ts has no row for a line on the front page');
+    return `${to(`/who/${town}/`)}#${rowId(office)}`;
+  };
   return {
     town,
     years,
@@ -32,6 +38,8 @@ export function frontData({ content, services, years, town, to, icons, tiles }: 
       }),
     ),
     school: to('/school/'),
-    who: to(`/who/${town}/`),
+    // Straight to the row with the number.
+    offices: row(({ phone }) => phone === 'danville-office-phone'),
+    library: row(({ need }) => need === libraryOf(services, town).name),
   };
 }

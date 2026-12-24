@@ -86,8 +86,15 @@ towns.addEventListener('close', () => {
 });
 towns.addEventListener('click', (event) => {
   const target = event.target as Element;
-  const town = target.closest<HTMLElement>('a[data-town]')?.dataset.town;
-  if (town) remember('town', town);
+  const link = target.closest<HTMLAnchorElement>('a[data-town]');
+  if (link) {
+    remember('town', link.dataset.town!);
+    // In place of this list, so that Back skips it. A new tab opens as usual.
+    if (!(event.metaKey || event.ctrlKey || event.shiftKey)) {
+      event.preventDefault();
+      location.replace(link.href);
+    }
+  }
   if (target === towns || target.closest('.close')) {
     event.preventDefault();
     towns.close();

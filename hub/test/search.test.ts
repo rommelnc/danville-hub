@@ -165,6 +165,19 @@ describe('what people look for', () => {
     expect(first('alamo creek')).not.toBe('Alamo'); // it isn't in Alamo
   });
 
+  test('what school families look for leads to the page that has it', () => {
+    for (const words of ['school lunch menu', 'grades', 'school bus', 'school forms', 'enroll my kid', 'infinite campus', 'volunteer at school', 'almuerzo escolar', 'inscribir a mi hijo']) {
+      expect(look(words).html, words).toContain('/school/find/"');
+    }
+    for (const words of ['bullying', 'my kid is being bullied', 'mi hijo sufre bullying']) expect(look(words).html, words).toContain('/school/find/#report-bullying-or-a-threat"');
+    // It covers many things, so it stays out of the way unless every word fits.
+    for (const words of ['school', 'grading permit', 'permit form', 'boundary fence', 'kid didnt get off the bus', 'trip and fall', 'meals for seniors', 'expired medication', 'medication', 'urgent care', 'elder care', 'food bank', 'register to vote', 'matricula del carro'])
+      expect(look(words).html, words).not.toContain('/school/find/');
+    expect(look('grading permit').html).toContain('Building permit');
+    expect(look('boundary fence').html).toContain('What you can build');
+    for (const words of ['counselor', 'i need a counselor', 'need a counselor for my kid']) expect(look(words).html, words).not.toContain('/school/find/');
+  });
+
   test('a closing leaves once it is over', () => {
     const closed = 'Closed December 25 to January 3';
     expect(look('building permit').lines).toContain(closed);
