@@ -20,8 +20,9 @@ flowchart TD
 ## Teams
 
 One team per sub-project. Each has its own active release, issues, label and folder, so teams
-rarely touch the same files. The hub is one site: a team's pages go in `hub/src/pages/<its path>/`, which that team
-owns too, and it adds its own line to `hub/src/site.ts`. The rest of `hub/` is the Hub team's.
+rarely touch the same files. The hub is one site, so a team's pages are built in `hub/src/pages/`, in the folder that team owns:
+`school/` is the Schools team's, `home-projects/` the Town team's, and everything else the Hub team's. A new folder
+there is agreed with the Uber TL first and added here.
 
 | Team | Owns | Label | Folder | Starts |
 |---|---|---|---|---|
@@ -31,6 +32,8 @@ owns too, and it adds its own line to `hub/src/site.ts`. The rest of `hub/` is t
 | **Jobs** | Use cases that combine sites | `project:jobs` | `jobs/` | When the sites it needs are live |
 
 **A new site team is a copy:** a folder, a label, a milestone and a thread. Nothing else changes.
+
+**The shared menu,** `hub/src/site.ts`: each team adds its own line, always `gate:tl`.
 
 **Between teams:** a team asks for a change in someone else's folder with an issue on that team's
 label. Changes to the shared design or data shape are always `gate:tl`.
@@ -92,7 +95,8 @@ let's see how it goes"). There is one place to look, and work goes on when the o
   Uber TL, not to another reviewer. When the Uber TL thread wrote the change, a new agent in that role decides.
 - **Who presses the merge button:** for `gate:auto`, the thread that asked for the review, only on the commit the
   verdict approves, with every check green and no review still asking for changes. For `gate:tl`, and for
-  `gate:rommel` after the owner's quoted yes, only the Uber TL thread. The design thread never merges.
+  `gate:rommel` after the owner's quoted yes, only the Uber TL thread. The design thread never merges:
+  the Uber TL thread does it for its changes, whatever the gate.
 - **When the Uber TL thread wrote the change,** a new agent in the Uber TL role approves it as well as the fresh
   reviewer. They are never the same agent.
 - **Between threads,** work is handed over on a GitHub issue or pull request, with a message to say it is there.
@@ -137,8 +141,8 @@ new public pages, which go live on merge. The owner can end the rule at any time
 
 | Gate | For | Who lets it merge |
 |---|---|---|
-| `gate:auto` | Work inside [what one team owns](#teams): pages, tests, contained fixes | The team's reviewer, by approving it |
-| `gate:tl` | Shared design, data shape, dependencies, workflows, a new kind of source, every page of a site's or a job's first version, anything across teams | Uber TL |
+| `gate:auto` | Work inside [what one team owns](#teams): pages, tests, contained fixes | The team's reviewer, by approving it. The thread that asked merges |
+| `gate:tl` | Shared design, the shared menu, data shape, dependencies, workflows, a new kind of source, every page of a site's or a job's first version, anything across teams | Uber TL |
 | `gate:rommel` | The public name, anything that costs money, contact with anyone outside, a change to the look the owner picked, which sites to do and in what order, and anything that loosens the gates, the merge rule, the fresh-reviewer rule or the required checks, wherever it is written | Owner, in their own words |
 
 If more than one gate fits, the strictest applies. After the owner's yes, quoted on the pull request, the Uber TL
