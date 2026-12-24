@@ -4,6 +4,9 @@
  */
 export const mainPages = [] as const satisfies readonly MainPage[];
 
+/** What a page can pass as `current`. A name that isn't in the list fails the type check. */
+export type MainPageId = (typeof mainPages)[number]['id'];
+
 interface MainPage {
   /** What a page passes as `current`. */
   id: string;

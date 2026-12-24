@@ -3,42 +3,38 @@
 export type Season = 'green' | 'turning' | 'gold' | 'rain';
 export type Sky = 'morning' | 'day' | 'evening' | 'dusk' | 'night';
 
-const clock = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/Los_Angeles',
-  year: 'numeric',
-  month: 'numeric',
-  day: 'numeric',
-  hour: 'numeric',
-  minute: 'numeric',
-  hourCycle: 'h23',
-});
-
-function here(now: Date) {
+/**
+ * The season and the sky at this moment. `dark`: the reader's device is set to dark.
+ * Page.astro copies this function into the page as text, so it can't use anything outside itself.
+ */
+export function lightAt(now: Date, dark: boolean): { season: Season; sky: Sky } {
+  const clock = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles',
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: 'numeric',
+    hourCycle: 'h23',
+  });
   const part = Object.fromEntries(clock.formatToParts(now).map(({ type, value }) => [type, Number(value)]));
-  const { year, month, day, hour, minute } = part as Record<'year' | 'month' | 'day' | 'hour' | 'minute', number>;
+  const { year, month, day, minute, ...rest } = part as Record<'year' | 'month' | 'day' | 'hour' | 'minute', number>;
+  const hour = rest.hour + minute / 60;
   /** How far the valley's clock is ahead of UTC, in hours: -8, or -7 in summer. */
-  const offset = Math.round((Date.UTC(year, month - 1, day, hour, minute) - now.getTime()) / 36e5);
+  const offset = Math.round((Date.UTC(year, month - 1, day, rest.hour, minute) - now.getTime()) / 36e5);
   const dayOfYear = (Date.UTC(year, month - 1, day) - Date.UTC(year, 0, 1)) / 864e5;
-  return { month, hour: hour + minute / 60, offset, dayOfYear };
-}
 
-export function seasonOf(now: Date): Season {
-  const { month } = here(now);
-  if (month === 5) return 'turning';
-  if (month === 11) return 'rain';
-  return month === 12 || month < 5 ? 'green' : 'gold';
-}
+  const season = month === 5 ? 'turning' : month === 11 ? 'rain' : month === 12 || month < 5 ? 'green' : 'gold';
 
-/** `dark`: the reader's device is set to dark. */
-export function skyOf(now: Date, dark: boolean): Sky {
-  const { hour, offset, dayOfYear } = here(now);
   const tilt = ((-23.44 * Math.PI) / 180) * Math.cos(((2 * Math.PI) / 365) * (dayOfYear + 10));
   const halfDay = (Math.acos(-Math.tan((37.8 * Math.PI) / 180) * Math.tan(tilt)) / Math.PI) * 12;
   const noon = 12.13 + offset + 8;
   const rise = noon - halfDay;
   const set = noon + halfDay;
-
-  if (dark) return hour > set - 1.5 && hour < set + 0.75 ? 'dusk' : 'night';
-  if (hour > rise - 1 && hour < rise + 2) return 'morning';
-  return hour >= rise + 2 && hour <= set - 1.5 ? 'day' : 'evening';
+  if (dark) return { season, sky: hour > set - 1.5 && hour < set + 0.75 ? 'dusk' : 'night' };
+  if (hour > rise - 1 && hour < rise + 2) return { season, sky: 'morning' };
+  return { season, sky: hour >= rise + 2 && hour <= set - 1.5 ? 'day' : 'evening' };
 }
+
+export const seasonOf = (now: Date): Season => lightAt(now, false).season;
+export const skyOf = (now: Date, dark: boolean): Sky => lightAt(now, dark).sky;

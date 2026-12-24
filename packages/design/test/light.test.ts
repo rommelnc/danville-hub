@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { seasonOf, skyOf } from '../astro/light.ts';
+import { lightAt, seasonOf, skyOf } from '../astro/light.ts';
 import { TOWNS } from '../preview/data.js';
 import * as preview from '../preview/today.js';
 import { towns } from '../astro/towns.ts';
@@ -13,6 +13,12 @@ test('the light matches the preview at every hour of the year', () => {
       expect(skyOf(now, dark), `${day} ${clock}`).toBe(preview.skyOf(day, Number(clock.slice(0, 2)), dark));
     }
   }
+});
+
+test('the light works as text copied into a page, with nothing around it', () => {
+  const copy = new Function(`return (${lightAt})`)() as typeof lightAt;
+  const now = new Date('2026-12-25T01:30:00Z');
+  expect(copy(now, false)).toEqual({ season: 'green', sky: 'evening' });
 });
 
 test('every town has the view the designer drew', () => {

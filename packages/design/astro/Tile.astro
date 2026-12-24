@@ -1,12 +1,14 @@
 ---
 /** A small poster from art/tiles.svg, by its name there without "tile-". `poster` is the large one at the top of a page. */
 import tiles from '../art/tiles.svg?url&no-inline';
+import drawings from '../art/tiles.svg?raw';
 
 interface Props {
   name: string;
   poster?: boolean;
 }
 const { name, poster = false } = Astro.props;
+if (!drawings.includes(`id="tile-${name}"`)) throw new Error(`art/tiles.svg has no "tile-${name}"`);
 ---
 
 <svg class:list={['tile', { poster }]} viewBox="0 0 44 44" aria-hidden="true"><use href={`${tiles}#tile-${name}`}></use></svg>

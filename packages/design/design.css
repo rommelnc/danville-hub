@@ -487,6 +487,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
 .dock { position: fixed; z-index: 20; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(420px, calc(100% - 32px)); border-radius: 29px; background: var(--ink); color: var(--paper); display: flex; box-shadow: 0 0 0 2px var(--paper), 0 10px 30px rgb(6 16 12 / .28); }
 .dock > * { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 6px 22px; font-weight: 600; font-size: 1.0625rem; border-radius: 29px; text-decoration: none; }
 .dock > :first-child { flex: 1; }
+.dock:has(> :only-child) { width: auto; }
 .dock > * + * { padding-left: 18px; gap: 9px; border-radius: 0 29px 29px 0; box-shadow: -1px 0 0 color-mix(in oklab, var(--ink), var(--paper) 34%); }
 .dock > :hover { text-decoration: underline; text-decoration-color: var(--poppy); text-decoration-thickness: 2px; text-underline-offset: .22em; }
 .dock > :focus-visible { outline-color: var(--paper); outline-offset: -6px; box-shadow: none; }
