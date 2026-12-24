@@ -550,9 +550,15 @@ street-inspection:
   checked: 2026-12-23
 street-notice-form:
   kind: duration
-  text: "at least 48 hours before you start"
+  text: "at least 48 hours before you start, and again before you go back to work after a stop"
   source: street-form
-  section: "Page 1"
+  section: "Page 2, item A"
+  checked: 2026-12-23
+dig-phone:
+  kind: phone
+  phone: 800-227-2600
+  source: street-form
+  section: "Page 2, item F"
   checked: 2026-12-23
 street-email:
   kind: email

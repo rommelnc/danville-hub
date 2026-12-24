@@ -87,9 +87,11 @@ originals: [permit-center, accessory-sheet, retaining-drawing, fence-sheet, tree
 
   The work has to be inspected. The town's page says to {{street-notice}}.
 
-  > The town's [permit form](source:street-form), which is older, says to phone {{street-inspection}} {{street-notice-form}}. Follow the permit you're given, or ask which one counts.
+  > The town's [permit form](source:street-form) doesn't mention the email. It says to phone {{street-inspection}} {{street-notice-form}}. Ask if you need both.
 
   {{street-phone}} {{street-email}}
+
+  Before you dig there, the form also says to phone Underground Service Alert, {{dig-phone}}.
 
 ## Walls and roof
 
