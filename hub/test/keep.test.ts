@@ -44,19 +44,20 @@ const put = (page: Page) => page.getByRole('button', { name: 'Put it on your fro
 const remove = (page: Page) => page.getByRole('button', { name: 'Remove Alamo Elementary' });
 const wait = (page: Page) => page.waitForTimeout(550);
 
+const OTHER = 'Your school shows at the top of this site, but only to people who use this browser on this device.';
 test('people keep a school, see it on the front page, and take it away again', async () => {
   const page = await open(await reader());
   expect(await title(page)).toBe('Your school? Keep it one tap away');
   expect(await page.locator('#keep summary > .icon.full').count()).toBe(0);
   await page.click('#keep summary');
-  expect(await inside(page)).toBe('Put it on your front page It shows at the top of this site, but only to people who use this device.');
+  expect(await inside(page)).toBe(`Put it on your front page ${OTHER}`);
 
   await put(page).click();
   expect(await kept(page)).toBe('["alamo-elementary"]');
   expect(await title(page)).toBe('On your front page');
   expect(await focused(page)).toBe('On your front page');
   expect(await page.locator('#keep summary > .icon.full').count()).toBe(1);
-  expect(await inside(page)).toBe('See your front page It shows at the top of this site, but only to people who use this device. Remove');
+  expect(await inside(page)).toBe(`See your front page ${OTHER} Remove`);
 
   await wait(page);
   await page.getByRole('link', { name: 'See your front page' }).click();
@@ -108,14 +109,45 @@ test('a second tap within half a second does nothing', async () => {
   expect(await kept(page)).toBeNull();
 });
 
-const WHO = 'It shows at the top, but only to people who use this device.';
+const WHO = 'Your school shows at the top, but only to people who use this browser on this device. The browser may forget it after a week without a';
 test.each([
-  ['iPhone', `For an icon that stays, find Share in your browser, then tap Add to Home Screen. Or on this site: Put it on your front page ${WHO} This browser may forget it after a week without a tap on this site.`],
-  ['Mac Safari', `For a shortcut that stays, bookmark this page. Or on this site: Put it on your front page ${WHO} This browser may forget it after a week without a click on this site.`],
-] as const)('on %s, what stays comes first, and the week is there', async (like, words) => {
+  ['iPhone', 'For an icon that stays, find Share in your browser, then tap Add to Home Screen. It opens this page.', 'tap on this site.'],
+  ['Mac Safari', 'For a shortcut that stays, bookmark this page.', 'click on this site.'],
+] as const)('on %s, what stays comes first, and the week is there', async (like, stays, week) => {
   const page = await open(await reader({ like }));
   await page.click('#keep summary');
-  expect(await inside(page)).toBe(words);
+  expect(await inside(page)).toBe(`${stays} Or on this site: Put it on your front page ${WHO} ${week}`);
+  await put(page).click();
+  expect(await inside(page)).toBe(`${stays} On this site: See your front page ${WHO} ${week} Remove`);
+});
+
+test('when the browser won’t keep the school after all, the row says so, and people can try again', async () => {
+  const page = await open(await reader());
+  await page.click('#keep summary');
+  // Full, but not closed: the row is there, and only the school doesn't fit.
+  await page.evaluate(() => {
+    const store = Storage.prototype.setItem;
+    Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); };
+    Object.assign(window, { makeRoom: () => (Storage.prototype.setItem = store) });
+  });
+  await put(page).click();
+  expect(await inside(page)).toBe('Put it on your front page This browser didn’t let us keep it.');
+  expect(await title(page)).toBe('Your school? Keep it one tap away');
+  await page.evaluate('makeRoom()');
+  await put(page).click();
+  expect(await kept(page)).toBe('["alamo-elementary"]');
+  expect(await inside(page)).toBe(`See your front page ${OTHER} Remove`);
+});
+
+test('a kept school that we don’t know doesn’t count as one', async () => {
+  const context = await reader();
+  await context.addInitScript(() => localStorage.setItem('schools', '["no-such-school"]'));
+  expect(await title(await open(context))).toBe('Your school? Keep it one tap away');
+});
+
+test('the row starts hidden, for a browser too old for its script', async () => {
+  const html = await (await fetch(`${site.origin}${BASE}${ALAMO}`)).text();
+  expect(html).toMatch(/<details[^>]* id="keep"[^>]* hidden/);
 });
 
 test('there is no row where it would be of no use', async () => {

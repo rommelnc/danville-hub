@@ -95,17 +95,18 @@ test('a family with only high schools starts with their days, and a link that na
 });
 
 test('on the day of the build, the line, the grades and their sentence are there before the page’s own scripts run, and nothing moves after', async () => {
-  // Before 3 p.m. and after. That day the sentence for TK to 8th grade is longer than the one for high school.
-  for (const moment of ['2027-03-17T07:00:00-07:00', '2027-03-17T16:00:00-07:00']) {
+  // Before 3 p.m. and after, and with an address that says more. That day the sentence for TK to 8th grade is longer than the one for high school.
+  const [before, after] = ['2027-03-17T07:00:00-07:00', '2027-03-17T16:00:00-07:00'];
+  for (const [moment, search, level] of [[before, ''], [after, ''], [before, '?from=x'], [before, '?grades=high', 'high'], [before, '?grades=tk8', 'tk8']] as const) {
     const sentences = [];
     for (const school of [HIGH, ALAMO]) {
       const context = await family(moment, [school], conferences);
       const early = await context.newPage();
       await early.route('**/*.js', () => {}); // they never come
-      await early.goto(`${conferences.origin}${BASE}school/`, { waitUntil: 'commit' });
+      await early.goto(`${conferences.origin}${BASE}school/${search}`, { waitUntil: 'commit' });
       await early.locator('footer').waitFor({ state: 'attached' });
       const page = await context.newPage();
-      await page.goto(`${conferences.origin}${BASE}school/`);
+      await page.goto(`${conferences.origin}${BASE}school/${search}`);
       const look = async (page: Page) => {
         await page.evaluate(() => document.fonts.ready);
         return {
@@ -117,12 +118,12 @@ test('on the day of the build, the line, the grades and their sentence are there
         };
       };
       const seen = await look(early);
-      expect(seen, `${school}, ${moment}`).toEqual(await look(page));
-      expect(seen).toMatchObject({ grades: school === HIGH ? 'high' : 'tk8', box: false });
+      expect(seen, `${school}, ${moment}, ${search}`).toEqual(await look(page));
+      expect(seen).toMatchObject({ grades: level ?? (school === HIGH ? 'high' : 'tk8'), box: false });
       expect(seen.sentence).toContain(moment.includes('T07') ? 'today' : 'tomorrow');
       sentences.push(seen);
     }
-    expect(sentences[0]!.tops).not.toEqual(sentences[1]!.tops);
+    if (!level) expect(sentences[0]!.tops).not.toEqual(sentences[1]!.tops);
   }
 });
 
