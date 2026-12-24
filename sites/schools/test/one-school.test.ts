@@ -40,14 +40,29 @@ describe('what to do when a kid is sick', () => {
 
   test('never gives a number we doubt without the doubt', () => {
     expect(schools.filter((school) => school.gap && oneSchool(school).phone).map(({ id }) => id)).toEqual(['del-amigo-high', 'venture-independent-study']);
-    expect(page('venture-independent-study')).toMatchObject({ phone: '925-479-1212', sure: undefined });
-    expect(page('bella-vista-elementary').sure).toBe('925-659-5899');
+    expect(page('venture-independent-study')).toMatchObject({ phone: '925-479-1212', summary: 'Kid sick? Call the attendance line.' });
+    expect(page('del-amigo-high').summary).not.toMatch(/\d/);
+    expect(page('bella-vista-elementary').summary).toBe('Kid sick? Call the attendance line. (925) 659-5899.');
+    expect(page('creekside-elementary').summary).toBe('Kid sick? Try the office. (925) 314-2000.');
   });
 
   test('says what happens with no reason, or after too long', () => {
     expect(page('country-club-elementary').rules).toHaveLength(2);
     expect(page('alamo-elementary').rules).toEqual(["If you don't give a reason, the absence counts as unexcused."]);
     expect(page('bella-vista-elementary').rules).toEqual([]);
+    expect(page('windemere-ranch-middle').rules).toEqual([
+      "If you don't give a reason, the absence counts as unexcused.",
+      'Tell the school within 48 hours, or the absence is changed to a "cut."',
+      "Another of the school's pages says within two school days of your kid's return.",
+    ]);
+  });
+
+  // Each list was read on the schools' own pages. One that is missing here would look like a school without the rule.
+  test('gives the rule at every school that states it', () => {
+    const say = (words: RegExp) => schools.filter((school) => oneSchool(school).rules.some((rule) => words.test(rule))).map(({ id }) => id.replace(/-(elementary|middle|high)$/, '')).sort();
+    expect(say(/counts as unexcused/)).toEqual(['alamo', 'country-club', 'golden-view', 'john-baldwin', 'los-cerros', 'montevideo', 'neil-armstrong', 'quail-run', 'rancho-romero', 'stone-valley', 'walt-disney', 'windemere-ranch']);
+    expect(say(/ 48 hours/)).toEqual(['coyote-creek', 'sycamore-valley', 'windemere-ranch']);
+    expect(say(/^Tell the school within two (school )?days/)).toEqual(['california', 'charlotte-wood', 'country-club', 'diablo-vista', 'golden-view', 'john-baldwin', 'live-oak', 'los-cerros', 'montevideo', 'neil-armstrong', 'quail-run', 'rancho-romero', 'san-ramon-valley', 'stone-valley', 'twin-creeks', 'walt-disney']);
   });
 
   test('turns a phone menu into rows', () => {
