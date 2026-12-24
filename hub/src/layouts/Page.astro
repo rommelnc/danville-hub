@@ -128,7 +128,13 @@ const setLight = `{
         <nav id="menu" aria-label="All pages">
           <ul>
             <li><a href={to('/')}>Front page</a></li>
-            {mainPages.map(({ name, path }) => <li><a href={to(path)}>{name}</a></li>)}
+            {mainPages.map(({ id, name, path }) => (
+              <>
+                <li><a href={to(path)}>{name}</a></li>
+                {/* Too long for the top bar, and what families look for when they are lost. */}
+                {id === 'school' && <li><a href={to('/school/all/')}>Find your school</a></li>}
+              </>
+            ))}
             <li><a href={to(searchPath)}>Search</a></li>
             <li><a href="https://github.com/rommelnc/danville-hub">How this site is made</a></li>
           </ul>

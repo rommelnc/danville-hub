@@ -223,3 +223,11 @@ test('a device that turns from dark to light has no sun behind words', async () 
   await expect.poll(() => page.evaluate(() => document.documentElement.dataset.sky)).toBe('morning');
   await expect.poll(() => sun.isVisible()).toBe(false);
 });
+
+test('"Find your school" is a job of its own in every town, and leads to the list', async () => {
+  for (const town of ['danville', 'san-ramon', 'alamo', 'blackhawk', 'diablo']) {
+    const page = await visit('2027-01-05T08:00:00-08:00', `${town}/`);
+    const job = page.locator('a', { has: page.locator('b', { hasText: /^Find your school$/ }) });
+    expect(await job.getAttribute('href'), town).toBe(`${BASE}school/all/`);
+  }
+});
