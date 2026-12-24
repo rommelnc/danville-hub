@@ -204,6 +204,9 @@ export function afterThat({ years, services }: Known, { day, town }: Now): Later
     ...(town === 'danville' ? from(closedDays(offices.hours, offices.closings), 'Town offices are closed') : []),
     ...from(closedDays(libraryOf(services, town).hours, libraryClosings), 'Libraries are closed'),
   ];
+  // A holiday no list of theirs tells us about. Next to "Libraries are closed", saying nothing would read as "open".
+  const unknown = (on: Day) => (town === 'danville' ? hoursOn(offices.hours, offices.closings, on) && sure(offices.closings, on) === 'unsure' : !weekend(on) && holiday(on));
+  const theirs = town === 'danville' ? 'town' : town === 'san-ramon' ? 'city' : 'county';
   const found = new Map<Day, Later>();
   for (const { from: on, through, what, more } of all.sort((x, y) => (x.from < y.from ? -1 : x.from > y.from ? 1 : 0))) {
     if (on <= end) continue;
@@ -211,5 +214,7 @@ export function afterThat({ years, services }: Known, { day, town }: Now): Later
     if (first) first.more = sentences([first.more, what]);
     else found.set(on, { from: on, what, more: sentences([on === through ? nameOf(on) : `Through ${long(through)}`, more]) });
   }
-  return [...found.values()].slice(0, 3);
+  const next = [...found.values()].slice(0, 3);
+  for (const one of next) if (unknown(one.from)) one.more = sentences([one.more, `We don’t know about ${theirs} offices`]);
+  return next;
 }

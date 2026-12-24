@@ -60,8 +60,23 @@ test('the town someone picks opens the next time, and each town keeps its own ad
   await page.waitForURL('**/san-ramon/');
   expect(await page.isVisible('#elsewhere')).toBe(false);
   await page.goto(`${site.origin}${BASE}danville/`);
-  expect(await page.innerText('.serves h2')).toContain('Danville');
   expect(await page.isVisible('#elsewhere')).toBe(true);
+  await page.click('.chip[href="#towns"]');
+  await page.click('#towns a[data-town="danville"]');
+  await page.waitForURL(`**${BASE}danville/`);
+  await page.goto(`${site.origin}${BASE}`);
+  expect(await page.innerText('.serves h2')).toContain('Danville');
+  expect(page.url()).toBe(`${site.origin}${BASE}`);
+});
+
+test('Back after picking a town goes to the page before, not to the list', async () => {
+  const page = await visit('2026-12-24T09:00:00-08:00', 'danville/');
+  await page.click('.chip[href="#towns"]');
+  await page.click('#towns a[data-town="alamo"]');
+  await page.waitForURL('**/alamo/');
+  await page.goBack();
+  await page.waitForURL(`${site.origin}${BASE}danville/`);
+  expect(await page.isVisible('#towns')).toBe(false);
 });
 
 test('Back, Escape and the close button all close "Where’s home?", and stay on the page', async () => {
@@ -78,7 +93,7 @@ test('Back, Escape and the close button all close "Where’s home?", and stay on
 
 test('a line about an office leads to its number', async () => {
   const page = await visit('2027-01-18T09:00:00-08:00');
-  for (const [words, number] of [['town offices', '(925) 314-3330'], ['Libraries', '(925) 314-3750']] as const) {
+  for (const [words, number] of [['town offices', '(925) 314-3388'], ['Libraries', '(925) 314-3750']] as const) {
     await page.goto(`${site.origin}${BASE}danville/`);
     await page.locator('#answer a', { hasText: words }).click();
     await page.waitForURL('**/who/danville/#*');
