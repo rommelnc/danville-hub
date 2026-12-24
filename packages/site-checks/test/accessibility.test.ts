@@ -1,4 +1,6 @@
-import { expect, test } from 'vitest';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { expect, onTestFinished, test } from 'vitest';
 import { checkAccessibility } from '../src/accessibility.ts';
 import { html, site } from './site.ts';
 
@@ -31,6 +33,33 @@ test('reports a problem that only shows on a wide screen', async () => {
 test('reports a problem inside a closed section', async () => {
   const page = html('<details><summary>More</summary><img src="a.svg"></details>');
   expect(await check(page)).toContain('image-alt');
+});
+
+test('reports a problem in every section of an accordion', async () => {
+  const section = (id: string) => `<details name="a"><summary>${id}</summary><img id="${id}" src="a.svg"></details>`;
+  const found = await check(html(section('first') + section('last')), { 'a.svg': '<svg xmlns="http://www.w3.org/2000/svg"/>' });
+  expect(found).toContain('id="first"');
+  expect(found).toContain('id="last"');
+});
+
+test('never contacts other websites, so one that is down fails nothing', async () => {
+  const requests: string[] = [];
+  const outside = createServer((request, response) => {
+    requests.push(request.url!);
+    response.writeHead(503).end();
+  });
+  await new Promise<void>((done) => outside.listen(0, '127.0.0.1', done));
+  onTestFinished(() => void outside.close());
+  const { port } = outside.address() as AddressInfo;
+  expect(await check(html(`<img src="http://127.0.0.1:${port}/a.png" alt="A map">`))).toBe('');
+  expect(requests).toEqual([]);
+});
+
+test('names the right page when several are checked at once', async () => {
+  const more = Object.fromEntries(Array.from({ length: 8 }, (_, i) => [`p${i}/index.html`, html('<p>Text</p>')]));
+  more['p5/index.html'] = html('<img src="/hub/no.png">');
+  const problems = await checkAccessibility(site({ 'index.html': html(''), ...more }), '/hub/');
+  expect(new Set(problems.map(({ page }) => page))).toEqual(new Set(['p5/index.html']));
 });
 
 test('reports a file that only a stylesheet asks for and is missing', async () => {
