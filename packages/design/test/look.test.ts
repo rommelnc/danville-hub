@@ -232,6 +232,19 @@ describe('the finished pages in examples/', () => {
       onlyInPreview: ['Another school? This preview has one sample page. The plan is a page like this for each of the district’s 36 schools.'],
     });
   });
+
+  test('place.html writes to the address the preview writes to', () => {
+    const mail = (html: string) => each(html, /href="mailto:([^"]+)"/g);
+    expect(mail(page('place.html')).length).toBeGreaterThan(0);
+    expect(mail(page('place.html'))).toEqual(mail(pageOneSchool().body));
+  });
+
+  test('list.html says an office is closed for as long as the preview does', () => {
+    const until = (html: string, phone: string) => html.split('<li').filter((row) => row.includes(phone)).flatMap((row) => each(row, /class="state shut">([^<]+)</g));
+    const [closed] = until(page('list.html'), '(925) 552-5500');
+    expect(closed).toMatch(/^Closed until /);
+    expect(until(pageWho().body, '(925) 552-5500').map((text) => text.replaceAll('\u00a0', ' '))).toContain(closed);
+  });
 });
 
 test('every class a page uses has its rule', () => {
