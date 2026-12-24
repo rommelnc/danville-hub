@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitest/config';
 
 /** Tests that read the built hub. They share one build. */
-const built = ['hub/test/{site,search-page,front-page}.test.ts'];
+const built = ['hub/test/{site,search-page,front-page,find-your-school}.test.ts'];
 
 export default defineConfig({
   test: {

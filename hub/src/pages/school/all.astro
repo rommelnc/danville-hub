@@ -8,6 +8,8 @@ import Page from '../../layouts/Page.astro';
 import { to } from '../../site.ts';
 
 const { schools } = loadSchools(join(import.meta.env.HUB_CONTENT, '../../sites/schools'));
+/** The district's own page that says which school an address goes to. */
+const LOCATOR = 'https://www.schoolsitelocator.com/apps/sanramon/';
 const groups = [
   { id: 'elementary', title: 'Elementary schools', link: 'Elementary', levels: ['elementary'] },
   { id: 'middle', title: 'Middle schools', link: 'Middle', levels: ['middle'] },
@@ -16,7 +18,7 @@ const groups = [
 ---
 
 <Page
-  title="All 36 public schools in the San Ramon Valley"
+  title="Find your school: 36 public schools in the San Ramon Valley"
   description="Pick your school to report a sick day, call the office, or find its bell schedule."
   current="school"
   view="short"
@@ -24,20 +26,31 @@ const groups = [
   <Fragment slot="sky">
     <Tile name="pack" poster />
     <a class="crumb" href={to('/school/')}><Icon name="back" />School year</a>
-    <div class="say" id="answer" tabindex="-1"><h1><b>All {schools.length} public schools</b> in the valley.</h1></div>
+    <div class="say" id="answer" tabindex="-1"><h1><b>Find your school.</b></h1> <p>All {schools.length} public schools in the valley.</p></div>
+    <label class="field" id="find">
+      <Icon name="search" /><span class="sr">Type your school’s name or its town</span>
+      <input type="search" id="name" placeholder="Type its name or town" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+    </label>
     <nav class="jumps" aria-label="On this page">{groups.map(({ id, link }) => <a href={`#${id}`}>{link}</a>)}</nav>
   </Fragment>
 
   <section class="band">
     <div class="wrap">
-      <p class="soft">Each page has who to tell when your kid is sick, how to reach the office, and the bell schedule.</p>
+      <p class="sr" role="status" id="found"></p>
+      <div class="unknown" id="none" hidden>
+        <Icon name="ask" />
+        <div>
+          <p>No school here fits that. This list has the district’s {schools.length} public schools.</p>
+          <p><a class="btn quiet" href={LOCATOR}>Look up your address</a></p>
+        </div>
+      </div>
       {
         groups.map(({ id, title, schools }) => (
-          <section class="area" id={id}>
+          <section class="area" id={id} data-group>
             <h2>{title}</h2>
             <ul class="list two">
               {schools.map(({ id, name, town }) => (
-                <li>
+                <li data-name={name} data-town={town}>
                   <a class="row" href={to(`/school/${id}/`)}><span class="need">{name.replace(/ (Elementary|Middle)$/, '')}</span><span class="to">{town}</span><span class="act">Open<Icon name="go" /></span></a>
                 </li>
               ))}
@@ -45,9 +58,10 @@ const groups = [
           </section>
         ))
       }
-      <section class="area">
+      <section class="area" id="more">
+        <p class="soft">Each school’s page has who to tell when your kid is sick, how to reach the office, and the bell schedule.</p>
         <h2>Not sure which is yours?</h2>
-        <p class="do"><a class="btn quiet" href="https://www.schoolsitelocator.com/apps/sanramon/">Look up your address</a></p>
+        <p class="do"><a class="btn quiet" href={LOCATOR}>Look up your address</a></p>
       </section>
       <p class="receipt from">
         <Icon name="source" />
@@ -58,8 +72,71 @@ const groups = [
     </div>
   </section>
 </Page>
+<script>
+  import { pickSchools } from '@danville-hub/schools/pick.ts';
+
+  const get = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const box = get<HTMLInputElement>('name');
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-name]')].map((row) => ({ row, name: row.dataset.name!, town: row.dataset.town! }));
+  const groups = document.querySelectorAll<HTMLElement>('[data-group]');
+
+  /** Shows the schools that fit what is in the box. */
+  function look() {
+    const typed = box.value.trim() !== '';
+    const fits = pickSchools(box.value, rows);
+    const shown = new Set(fits.map(({ row }) => row));
+    for (const { row } of rows) row.hidden = !shown.has(row);
+    for (const group of groups) group.hidden = !group.querySelector('li:not([hidden])');
+    get('none').hidden = fits.length > 0;
+    get('more').hidden = fits.length === 0; // it offers the same button
+    get('found').textContent = !typed ? '' : fits.length === 1 ? `1 school: ${fits[0]!.name}` : `${fits.length || 'No'} schools`;
+  }
+
+  look(); // some browsers bring the page back with its words
+  box.addEventListener('input', look);
+  // A phone's keyboard hides half the screen: the box goes to the top, and the schools show right under it.
+  box.addEventListener('focus', () => {
+    if (matchMedia('(max-width: 50em)').matches) get('find').scrollIntoView({ block: 'start' });
+  });
+  // Enter puts the keyboard away, so the whole screen shows the schools that are left.
+  box.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.isComposing) box.blur();
+  });
+  // A link to a group works while the list is narrowed too.
+  document.querySelector('.jumps')!.addEventListener('click', () => {
+    box.value = '';
+    look();
+  });
+</script>
 <style is:global>
-  .wrap > p + .area {
-    margin-top: 32px;
+  /* While someone types on a phone, the keyboard takes half the screen. The schools have to show in the other half. */
+  @media (max-width: 50em) {
+    .scene .view {
+      display: none;
+    }
+    .hello .field {
+      margin-top: 12px;
+    }
+    .scene + .band {
+      padding-top: 20px;
+    }
+  }
+  @media (scripting: none) {
+    #find {
+      display: none;
+    }
+  }
+  #find {
+    scroll-margin-top: 12px;
+  }
+  /* The first group on show starts at the top, whichever it is. */
+  .area[data-group]:not(.area[data-group]:not([hidden]) ~ *) {
+    margin-top: 0;
+  }
+  #more .soft {
+    margin-bottom: 32px;
+  }
+  #none .btn {
+    margin-top: 12px;
   }
 </style>

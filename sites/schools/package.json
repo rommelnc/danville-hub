@@ -9,6 +9,7 @@
     "./schools.yaml": "./schools.yaml",
     "./view.ts": "./page/view.ts",
     "./days.ts": "./src/days.ts",
+    "./pick.ts": "./src/pick.ts",
     "./school-day.ts": "./src/school-day.ts",
     "./words.ts": "./src/words.ts"
   },

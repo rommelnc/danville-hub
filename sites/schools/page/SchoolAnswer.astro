@@ -11,6 +11,10 @@ const { years, today } = view;
 ---
 
 <style is:global>
+  /* It says what to do, so it has the full ink, not the softer one of an example. */
+  #find {
+    color: var(--ink);
+  }
   @media (scripting: none) {
     #pick {
       display: none;
@@ -52,6 +56,7 @@ const { years, today } = view;
   </fieldset>
 </div>
 <div id="stale" set:html={staleHtml(view)} />
+<a class="field as" id="find" href="all/"><Icon name="search" /><span>Find your school</span></a>
 <nav class="jumps" aria-label="More about school"><a href="all/">Report a sick day</a><a href="find/">Grades, menus, forms</a></nav>
 <details class="sources">
   <summary>
