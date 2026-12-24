@@ -48,6 +48,14 @@ const json = JSON.stringify(data).replaceAll('<', '\\u003c');
   #hits {
     scroll-margin-top: 20px;
   }
+  #old {
+    margin-bottom: 18px;
+  }
+  /* The note about closings is for the offices, dates and answers above it, and never comes after a danger card. */
+  #hits:not(:has(.calls, .plain, .hit)) + .unknown,
+  #hits:has([role='alert']) + .unknown {
+    display: none;
+  }
   #hits + .receipt {
     margin-top: 24px;
   }

@@ -68,6 +68,20 @@ describe('danger', () => {
 });
 
 describe('what people look for', () => {
+  test('the water company’s words don’t push out who else can help', () => {
+    for (const town of ['danville', 'san-ramon', 'alamo'] as const) {
+      const offices = (words: string) => searchOn('2026-12-24', town)(words).found.groups.flatMap(({ kind, items }) => (kind === 'offices' ? items.map(({ title }) => title) : []));
+      expect(offices('broken water main')[0], town).toMatch(/^Water/);
+      expect(offices('broken toilet'), town).toContain('Sewer spilling or backing up');
+      expect(offices('broken sewer pipe')[0], town).toMatch(/^Sewer/);
+      expect(offices('broken gas pipe')[0], town).toBe('You smell gas');
+      expect(offices('broken water heater')[0], town).toBe('Building permit');
+      expect(offices('main number').join(), town).not.toContain('Water');
+    }
+    expect(look('main number').html).toContain('Town of Danville, main office');
+    expect(searchOn('2026-12-24', 'san-ramon')('broken cart').html).toContain('Garbage pickup');
+  });
+
   test.each([
     ['broken water main', 'Water'],
     ['trash', 'Garbage pickup'],

@@ -9,11 +9,12 @@ const built = todayHere();
 
 <div class="unknown" data-from={addDays(built, 3)} hidden>
   <Icon name="ask" />
-  <p>We last updated this page on {shortDay(built)}, so a closing may be missing. Call before you go.</p>
+  <p>We last updated this page on {shortDay(built)}, {built.slice(0, 4)}, so a closing may be missing. Call an office before you visit.</p>
 </div>
 
 <style>
   div {
+    max-width: 46rem;
     margin-block: 18px;
   }
 </style>
