@@ -5,14 +5,17 @@ import { serve } from '../../packages/site-checks/src/serve.ts';
 
 const BASE = '/danville-hub/';
 let site: Awaited<ReturnType<typeof serve>>;
+let conferences: typeof site;
 let browser: Browser;
 beforeAll(async () => {
   site = await serve(inject('built').dir, BASE);
+  conferences = await serve(inject('builtOnConferences'), BASE);
   browser = await chromium.launch();
 }, 60_000);
 afterAll(async () => {
   await browser?.close();
   site?.close();
+  conferences?.close();
 });
 
 const ALAMO = 'alamo-elementary';
@@ -21,13 +24,13 @@ const HIGH = 'san-ramon-valley-high';
 const SCHOOL_MORNING = '2027-01-12T07:00:00-08:00';
 const FRIDAY_AFTERNOON = '2027-02-12T16:00:00-08:00';
 
-/** Someone on a phone at this moment, who kept these schools. */
-async function family(moment: string, schools: string[], options: Parameters<Browser['newContext']>[0] = {}): Promise<BrowserContext> {
-  const context = await browser.newContext({ viewport: { width: 390, height: 664 }, ...options });
+/** Someone on a phone at this moment, who kept these schools. `from` is the hub of another day. */
+async function family(moment: string, schools: string[], from = site): Promise<BrowserContext> {
+  const context = await browser.newContext({ viewport: { width: 390, height: 664 } });
   onTestFinished(() => context.close());
   await context.clock.setFixedTime(new Date(moment));
   const page = await context.newPage();
-  await page.goto(`${site.origin}${BASE}404.html`);
+  await page.goto(`${from.origin}${BASE}404.html`);
   await page.evaluate((value) => localStorage.setItem('schools', value), JSON.stringify(schools));
   await page.close();
   return context;
@@ -91,21 +94,44 @@ test('a family with only high schools starts with their days, and a link that na
   expect(await grades(page)).toBe('tk8');
 });
 
-test('the line and the grades are there before the page’s own scripts run, and nothing moves after', async () => {
-  const context = await family(new Date().toISOString(), [HIGH]);
-  const early = await context.newPage();
-  await early.route('**/*.js', () => {}); // they never come
-  await early.goto(`${site.origin}${BASE}school/`, { waitUntil: 'commit' });
-  await early.locator('#pick').waitFor({ state: 'attached' });
-  await early.locator('footer').waitFor({ state: 'attached' });
-  expect(await early.locator('.kept .chip').count()).toBe(1);
-  expect(await box(early).isVisible()).toBe(false);
-  expect(await grades(early)).toBe('high');
-  await early.evaluate(() => document.fonts.ready);
-  const top = (page: Page) => page.evaluate(() => ['.kept', '#pick'].map((part) => Math.round(document.querySelector(part)!.getBoundingClientRect().top)));
-  const page = await open(context);
-  await page.evaluate(() => document.fonts.ready);
-  expect(await top(page)).toEqual(await top(early));
+test('on the day of the build, the line, the grades and their sentence are there before the page’s own scripts run, and nothing moves after', async () => {
+  // Before 3 p.m. and after. That day the sentence for TK to 8th grade is longer than the one for high school.
+  for (const moment of ['2027-03-17T07:00:00-07:00', '2027-03-17T16:00:00-07:00']) {
+    const sentences = [];
+    for (const school of [HIGH, ALAMO]) {
+      const context = await family(moment, [school], conferences);
+      const early = await context.newPage();
+      await early.route('**/*.js', () => {}); // they never come
+      await early.goto(`${conferences.origin}${BASE}school/`, { waitUntil: 'commit' });
+      await early.locator('footer').waitFor({ state: 'attached' });
+      const page = await context.newPage();
+      await page.goto(`${conferences.origin}${BASE}school/`);
+      const look = async (page: Page) => {
+        await page.evaluate(() => document.fonts.ready);
+        return {
+          sentence: await page.locator('#answer').innerText(), // empty while it is hidden
+          line: await line(page),
+          box: await box(page).isVisible(),
+          grades: await grades(page),
+          tops: await page.evaluate(() => ['.kept', '#pick'].map((part) => Math.round(document.querySelector(part)!.getBoundingClientRect().top))),
+        };
+      };
+      const seen = await look(early);
+      expect(seen, `${school}, ${moment}`).toEqual(await look(page));
+      expect(seen).toMatchObject({ grades: school === HIGH ? 'high' : 'tk8', box: false });
+      expect(seen.sentence).toContain(moment.includes('T07') ? 'today' : 'tomorrow');
+      sentences.push(seen);
+    }
+    expect(sentences[0]!.tops).not.toEqual(sentences[1]!.tops);
+  }
+});
+
+test('a page built on another day hides its sentence and the line until the page’s own script comes', async () => {
+  const page = await (await family('2027-03-18T07:00:00-07:00', [HIGH], conferences)).newPage();
+  await page.route('**/*.js', () => {});
+  await page.goto(`${conferences.origin}${BASE}school/`, { waitUntil: 'commit' });
+  await page.locator('#pick').waitFor({ state: 'attached' });
+  for (const part of ['#answer', '.kept']) expect(await page.locator(part).isVisible(), part).toBe(false);
 });
 
 test('after going back, a school kept or forgotten in between is right', async () => {
@@ -126,6 +152,7 @@ test('after going back, a school kept or forgotten in between is right', async (
 
 test('it doesn’t print', async () => {
   const page = await open(await family(SCHOOL_MORNING, [ALAMO]));
+  expect(await page.locator('.kept').isVisible()).toBe(true);
   await page.emulateMedia({ media: 'print' });
   expect(await page.locator('.kept').isVisible()).toBe(false);
   expect(await box(page).isVisible()).toBe(false);

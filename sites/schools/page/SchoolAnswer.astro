@@ -4,12 +4,18 @@
 // <html data-grades="high"> starts with the high school's days.
 import Icon from '@danville-hub/design/astro/Icon.astro';
 import Tile from '@danville-hub/design/astro/Tile.astro';
+import { add } from '../src/days.ts';
 import { answerHtml, checkedOn, staleHtml } from '../src/page.ts';
+import type { Level } from '../src/school-day.ts';
 import { LEVELS } from '../src/words.ts';
 import { SUMMER } from '../src/summer.ts';
 import { AREA, view } from './view.ts';
 
 const { years, today } = view;
+// What the page's own script will say on the day of the build, before 3 p.m. and after, for both grades.
+const ready = Object.fromEntries(
+  [today, add(today, 1)].map((asked) => [asked, Object.fromEntries((Object.keys(LEVELS) as Level[]).map((level) => [level, answerHtml({ ...view, asked, level, live: true })]))]),
+);
 ---
 
 <style is:global>
@@ -33,16 +39,20 @@ const { years, today } = view;
 <p class="when">San Ramon Valley public schools</p>
 <div class="say" id="answer" tabindex="-1" data-built={today} set:html={answerHtml(view)} />
 <slot />
-<script is:inline>
-  // A page built on another day opens with that day's answer. Hide it until the script below has today's, and show it
-  // anyway if that script never comes: the date is in the sentence.
+<script is:inline data-ready={JSON.stringify(ready)}>
+  // On the day of the build, put the right sentence in before anything is drawn: sentences differ in length, and what is
+  // below them would move. A page built on another day, or a link to a day or grades, hides the sentence until the page's
+  // own script has the right one, and shows it anyway if that script never comes: the date is in the sentence.
   {
     const answer = document.getElementById('answer');
-    const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format();
+    const pacific = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' });
     const show = (visibility) => {
       for (const part of [answer, answer.parentElement.querySelector('.kept')]) if (part) part.style.visibility = visibility;
     };
-    if (day !== answer.dataset.built || location.search || document.documentElement.dataset.grades) {
+    if (pacific.format() === answer.dataset.built && !location.search) {
+      const opens = pacific.format(Date.now() + 9 * 36e5); // opensOn in days.ts
+      answer.innerHTML = JSON.parse(document.currentScript.dataset.ready)[opens][document.documentElement.dataset.grades ?? 'tk8'];
+    } else {
       show('hidden');
       setTimeout(show, 4000, '');
     }
