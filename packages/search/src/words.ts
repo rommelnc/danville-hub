@@ -8,6 +8,8 @@ export interface Item {
   names?: string;
   /** Everyday words that only point to it, some in Spanish. */
   also?: string;
+  /** Words that fit it, but say too little to bring it up by themselves: "student" for bullying. */
+  helps?: string;
   /** Whose it is: "Republic Services". */
   who?: string;
   /** Wins a tie. */
@@ -94,6 +96,7 @@ export function typo(a: string, b: string): boolean {
 interface Words {
   title: Set<string>;
   also: Set<string>;
+  helps: Set<string>;
   all: string[];
 }
 const known = new WeakMap<Item, Words>();
@@ -103,11 +106,15 @@ function wordsOf(item: Item): Words {
   if (!words) {
     const title = split(`${item.title} ${item.names ?? ''}`);
     const also = split(`${item.also ?? ''} ${item.who ?? ''}`);
-    words = { title: new Set(title.map(stem)), also: new Set(also.map(stem)), all: [...title, ...also] };
+    const helps = split(item.helps ?? '');
+    words = { title: new Set(title.map(stem)), also: new Set(also.map(stem)), helps: new Set(helps.map(stem)), all: [...title, ...also] };
     known.set(item, words);
   }
   return words;
 }
+
+/** How much a word in `helps` counts: less than any other. */
+const HELPS = 0.5;
 
 /** `typing`: the last word may be unfinished, so "gar" finds garbage. */
 export function find<T extends Item>(items: readonly T[], text: string, typing = false): Match<T> {
@@ -117,11 +124,12 @@ export function find<T extends Item>(items: readonly T[], text: string, typing =
   if (words.length === 0) return { items: [], totals: [], sure: false, near: false, fixed, words: 0 };
 
   const has = (item: T, word: string, i: number): number => {
-    const { title, also, all } = wordsOf(item);
+    const { title, also, helps, all } = wordsOf(item);
     const forms = [word, `${words[i - 1] ?? ' '}${word}`, `${word}${words[i + 1] ?? ' '}`].map(stem); // "street light" is "streetlight" too
     if (forms.some((form) => title.has(form))) return 3;
     if (forms.some((form) => also.has(form))) return 2;
-    return typing && i === words.length - 1 && word.length > 1 && all.some((other) => other.startsWith(word)) ? 1 : 0;
+    if (typing && i === words.length - 1 && word.length > 1 && all.some((other) => other.startsWith(word))) return 1;
+    return helps.has(stem(word)) ? HELPS : 0;
   };
   const isStrange = (word: string, i: number) => !items.some((item) => has(item, word, i));
   if (words.some(isStrange)) {
@@ -137,7 +145,7 @@ export function find<T extends Item>(items: readonly T[], text: string, typing =
     const scores = words.map((word, i) => has(item, word, i));
     const { title, also } = wordsOf(item);
     // "This weekend" says nothing about building noise, though the item lists the word.
-    const strong = words.some((word, i) => scores[i] && !GENERAL.has(stem(word)));
+    const strong = words.some((word, i) => scores[i] && !GENERAL.has(stem(word)) && scores[i] !== HELPS);
     const helped = soft.filter((word) => title.has(stem(word)) || also.has(stem(word))).length;
     return {
       item,
