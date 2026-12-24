@@ -165,9 +165,9 @@ rancho-romero-elementary-home:
   url: https://rres.srvusd.net/
   official: true
 rancho-romero-elementary-absences:
-  title: "Attendance Procedures"
+  title: "Universal Attendance Messaging (PDF)"
   publisher: "Rancho Romero Elementary School"
-  url: https://rres.srvusd.net/School-Info/School-Resources/Attendance-Procedures/
+  url: https://rres.srvusd.net/documents/MainBlocks/RR-Elementary-Universal-Attendance-Messaging.pdf
   official: true
 sycamore-valley-elementary-home:
   title: "Sycamore Valley Elementary School"
@@ -328,6 +328,11 @@ california-high-absences:
   title: "Attendance Office"
   publisher: "California High School"
   url: https://chs.srvusd.net/School-Info/Departments/Attendance-Office/
+  official: true
+california-high-handbook:
+  title: "Student Handbook 2026-27 (PDF)"
+  publisher: "California High School"
+  url: https://d16k74nzx9emoe.cloudfront.net/c9738789-f584-4a20-80dc-f4f02d992c4b/Student%20Handbook%2026-27.pdf
   official: true
 california-high-bells:
   title: "California High School 2026-27 Bell Schedule (PDF)"

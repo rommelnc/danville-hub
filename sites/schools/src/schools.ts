@@ -25,18 +25,24 @@ export interface School extends z.infer<typeof school> {
   facts: Map<string, Fact>;
 }
 
-/** Every school with its facts, in the district's order. Throws if a file is wrong or a fact belongs to no school. */
-export function loadSchools(): { schools: School[]; sources: Map<string, Source> } {
-  const { facts, sources, problems } = loadContent(fileURLToPath(new URL('../content', import.meta.url)));
-  if (problems.length > 0) throw new Error(`sites/schools/content:\n${problems.join('\n')}`);
+type Listed = Omit<School, 'facts'>;
 
-  const list = z.record(z.string(), school).parse(parse(readFileSync(new URL('../schools.yaml', import.meta.url), 'utf8')));
-  const schools = Object.entries(list).map(([id, details]): School => ({ id, ...details, facts: new Map() }));
+/** Gives each school its facts. Throws if one belongs to no school, or cites another school's page. */
+export function giveFacts(list: readonly Listed[], facts: ReadonlyMap<string, Fact>): School[] {
+  const schools = list.map((listed): School => ({ ...listed, facts: new Map() }));
   for (const [name, fact] of facts) {
     const owner = schools.find(({ id }) => name.startsWith(`${id}-`));
     if (!owner) throw new Error(`facts.yaml: ${name} doesn't start with the name of a school in schools.yaml`);
     if (!fact.source.startsWith(`${owner.id}-`)) throw new Error(`facts.yaml: ${name} has another school's source`);
     owner.facts.set(name.slice(owner.id.length + 1), fact);
   }
-  return { schools, sources };
+  return schools;
+}
+
+/** Every school with its facts, in the district's order. Throws if anything in the files can't be right. */
+export function loadSchools(): { schools: School[]; sources: Map<string, Source> } {
+  const { facts, sources, problems } = loadContent(fileURLToPath(new URL('../content', import.meta.url)));
+  if (problems.length > 0) throw new Error(`sites/schools/content:\n${problems.join('\n')}`);
+  const list = z.record(z.string(), school).parse(parse(readFileSync(new URL('../schools.yaml', import.meta.url), 'utf8')));
+  return { schools: giveFacts(Object.entries(list).map(([id, details]) => ({ id, ...details })), facts), sources };
 }

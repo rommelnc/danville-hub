@@ -50,11 +50,16 @@ calendar and bell schedule pages of the district's 36 schools. This is a list of
   [board page](https://www.srvusd.net/About-Us/Board-of-Education/General-Information/index.html) links
   its president's name to another trustee's profile. The "Board Members" address forwards to the home page.
 - **Schools report absences differently.** Read December 24, 2026. 32 of the 36 give a phone number and
-  Coyote Creek takes email only. Eight also take reports in the parent portal. California, Monte Vista,
-  San Ramon Valley and Dougherty Valley high schools split families by last name. Creekside, Greenbrook
+  Coyote Creek takes email only. Eight also take reports in the parent portal. California, Dougherty Valley,
+  Monte Vista and San Ramon Valley high schools split families by last name. Creekside, Greenbrook
   and Tassajara Hills keep theirs in a Google document or behind a button, so we can't say.
-- **Two schools' own pages disagree about office hours.** John Baldwin says 8 a.m. and 7:30 a.m. Dougherty
-  Valley says 7:30 a.m. to 4 p.m. and, on its contact page, 7:45 a.m. to 4:15 p.m.
+- **Nine schools give a way to report, but not what to say,** on the pages we could read: Bella Vista, Montair,
+  Vista Grande, Iron Horse, Pine Valley, Dougherty Valley, Monte Vista, Del Amigo and Venture.
+- **Three schools' own pages disagree about office hours.** John Baldwin says 8 a.m. and 7:30 a.m. Monte Vista
+  says 7 a.m. and 7:30 a.m. Dougherty Valley says 7:30 a.m. to 4 p.m. and, on its contact page,
+  7:45 a.m. to 4:15 p.m.
+- **California High gives two ways to call.** Its handbook has one number for every absence, and its attendance page
+  a line for each group of last names.
 - **Two schools' home pages give the office's number for attendance.** Del Amigo's contact page and an old
   Venture file each give a line of their own.
 - **The site menu offers older course catalogs.** It links the

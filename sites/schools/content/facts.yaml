@@ -1,6 +1,6 @@
 # Each school's office, how to report an absence, and its bell times where its own page gives them.
 # Role lines and addresses only: never a person's name or email. schools.yaml says what we could not find.
-# Bell times are for the 2026-27 school year. "Regular" is Monday, Tuesday, Thursday and Friday.
+# Bell times are for the 2026-27 school year, unless a note says otherwise. "Regular" is Monday, Tuesday, Thursday and Friday.
 
 # Alamo Elementary
 alamo-elementary-office-phone:
@@ -77,7 +77,7 @@ alamo-elementary-bell-minimum-afternoon-tk:
   text: "9:30 a.m. to noon"
   source: alamo-elementary-bells
   checked: 2026-12-24
-  note: "The first and last days of school can be different."
+  note: "The first day of school is different."
 alamo-elementary-bell-minimum-grades-1-to-5:
   kind: hours
   text: "8 a.m. to noon"
@@ -432,6 +432,7 @@ live-oak-elementary-bell-starts:
   text: "8 a.m., or 9 a.m. for some kindergarten classes"
   source: live-oak-elementary-absences
   checked: 2026-12-24
+  note: "The page gives no school year for this time."
 
 # Montair Elementary
 montair-elementary-office-phone:
@@ -599,11 +600,16 @@ rancho-romero-elementary-office-address:
 rancho-romero-elementary-absence-phone:
   kind: phone
   phone: "925-855-5799"
-  source: rancho-romero-elementary-home
+  source: rancho-romero-elementary-absences
+  checked: 2026-12-24
+rancho-romero-elementary-absence-email:
+  kind: email
+  email: "RROffice-Staff@srvusd.net"
+  source: rancho-romero-elementary-absences
   checked: 2026-12-24
 rancho-romero-elementary-absence-say:
   kind: rule
-  text: "your child's symptoms, briefly, if they are ill"
+  text: "your child's full name, with the last name spelled, and grade, the reason, the dates, and your name and how you are related"
   source: rancho-romero-elementary-absences
   checked: 2026-12-24
 
@@ -814,21 +820,25 @@ walt-disney-elementary-bell-regular-morning-tk:
   text: "8 to 11:30 a.m."
   source: walt-disney-elementary-bells-tk-k
   checked: 2026-12-24
+  note: "The file is titled \"Sample\"."
 walt-disney-elementary-bell-regular-afternoon-tk:
   kind: hours
   text: "11:30 a.m. to 3 p.m."
   source: walt-disney-elementary-bells-tk-k
   checked: 2026-12-24
+  note: "The file is titled \"Sample\"."
 walt-disney-elementary-bell-regular-kindergarten:
   kind: hours
   text: "8 to 11:30 a.m. for early birds, or 9 a.m. to 12:30 p.m. for late birds"
   source: walt-disney-elementary-bells-tk-k
   checked: 2026-12-24
+  note: "The file is titled \"Sample\"."
 walt-disney-elementary-bell-regular-grade-1:
   kind: hours
   text: "8 a.m. to 1:50 p.m. for early birds, or 8:40 a.m. to 2:30 p.m. for late birds"
   source: walt-disney-elementary-bells
   checked: 2026-12-24
+  note: "The file is titled \"Sample\"."
 walt-disney-elementary-bell-regular-grades-2-to-5:
   kind: hours
   text: "8 a.m. to 2:30 p.m."
@@ -840,28 +850,31 @@ walt-disney-elementary-bell-wednesday-tk-and-kindergarten:
   text: "8 to 11:30 a.m."
   source: walt-disney-elementary-bells-tk-k
   checked: 2026-12-24
+  note: "The file is titled \"Sample\"."
 walt-disney-elementary-bell-wednesday-grades-1-to-5:
   kind: hours
   text: "8 a.m. to 12:50 p.m."
   source: walt-disney-elementary-bells
   checked: 2026-12-24
+  note: "The file is titled \"Sample\"."
 walt-disney-elementary-bell-minimum-morning-tk-and-kindergarten:
   kind: hours
   text: "8 to 10:30 a.m."
   source: walt-disney-elementary-bells-tk-k
   checked: 2026-12-24
-  note: "The first day of school ends earlier."
+  note: "The first day of school ends earlier. The file is titled \"Sample\"."
 walt-disney-elementary-bell-minimum-afternoon-tk:
   kind: hours
   text: "9:30 a.m. to noon"
   source: walt-disney-elementary-bells-tk-k
   checked: 2026-12-24
-  note: "The first and last days of school can be different."
+  note: "The first and last days of school can be different. The file is titled \"Sample\"."
 walt-disney-elementary-bell-minimum-grades-1-to-5:
   kind: hours
   text: "8 a.m. to noon"
   source: walt-disney-elementary-bells
   checked: 2026-12-24
+  note: "The file is titled \"Sample\"."
 
 # Charlotte Wood Middle
 charlotte-wood-middle-office-phone:
@@ -902,6 +915,7 @@ charlotte-wood-middle-bell-starts:
   text: "8:15 a.m., or 9:30 a.m. on Wednesday"
   source: charlotte-wood-middle-bells
   checked: 2026-12-24
+  note: "The page gives no school year for this time."
 
 # Diablo Vista Middle
 diablo-vista-middle-office-phone:
@@ -935,7 +949,7 @@ diablo-vista-middle-absence-email:
 diablo-vista-middle-absence-online:
   kind: rule
   text: "you can report an absence in the Infinite Campus parent portal"
-  source: diablo-vista-middle-absences
+  source: diablo-vista-middle-policy
   checked: 2026-12-24
   note: "The school prefers this way."
 diablo-vista-middle-absence-say:
@@ -1019,7 +1033,6 @@ iron-horse-middle-absence-online:
   text: "you can report an absence in the Infinite Campus parent portal"
   source: iron-horse-middle-absences
   checked: 2026-12-24
-  note: "The school prefers this way."
 
 # Los Cerros Middle
 los-cerros-middle-office-phone:
@@ -1207,6 +1220,19 @@ california-high-absence-phone-s-to-z:
   source: california-high-absences
   checked: 2026-12-24
   note: "For last names S to Z."
+california-high-absence-phone:
+  kind: phone
+  phone: "925-803-3200"
+  source: california-high-handbook
+  section: "Attendance, \"To report an absence\""
+  checked: 2026-12-24
+  note: "Open day and night. This is also the office's number. The attendance page gives a line for each group of last names."
+california-high-absence-say:
+  kind: rule
+  text: "the date, your child's first and last name, with the last name spelled, the reason, and who you are"
+  source: california-high-handbook
+  section: "Attendance, \"To report an absence\""
+  checked: 2026-12-24
 california-high-bell-regular:
   kind: hours
   text: "8:30 a.m. to 2:40 p.m., or to 3:45 p.m. with a B period"
@@ -1272,6 +1298,11 @@ monte-vista-high-office-address:
   text: "3131 Stone Valley Road, Danville, CA 94526"
   source: monte-vista-high-home
   section: "Contact Information"
+  checked: 2026-12-24
+monte-vista-high-office-hours-attendance-page:
+  kind: hours
+  text: "7:30 a.m. to 4 p.m. on school days"
+  source: monte-vista-high-absences
   checked: 2026-12-24
 monte-vista-high-absence-phone-a-to-l:
   kind: phone

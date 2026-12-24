@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { loadSchools } from '../src/index.ts';
+import { giveFacts, loadSchools } from '../src/index.ts';
 
 const { schools, sources } = loadSchools();
 const named = schools.map((school) => [school.name, school] as const);
@@ -26,9 +26,18 @@ test.each(named)('%s: has its office, and how to report an absence or why we can
 // This repository is public. A school's attendance address is fine, and a person's is not.
 test.each(named)('%s: gives no one’s own email address', (_, { facts }) => {
   for (const fact of facts.values()) {
-    if (fact.kind === 'email') expect(fact.email).toMatch(/^[a-z]+-?(attend|attendance)@srvusd\.net$/i);
+    if (fact.kind === 'email') expect(fact.email).toMatch(/^([a-z]+-?(attend|attendance)|rroffice-staff)@srvusd\.net$/i);
     else expect(JSON.stringify(fact)).not.toContain('@');
   }
+});
+
+test('refuses a fact that belongs to no school, or that cites another school', () => {
+  const alamo = { ...schools[0]!, facts: undefined };
+  const fact = schools[0]!.facts.get('office-phone')!;
+  expect(giveFacts([alamo], new Map([['alamo-elementary-office-phone', fact]]))[0]!.facts.get('office-phone')).toBe(fact);
+  expect(() => giveFacts([alamo], new Map([['bella-vista-elementary-office-phone', fact]]))).toThrow("doesn't start with");
+  const wrong = { ...fact, source: 'bella-vista-elementary-home' };
+  expect(() => giveFacts([alamo], new Map([['alamo-elementary-office-phone', wrong]]))).toThrow("another school's source");
 });
 
 test('links only to the schools’ own sites and files, with nothing about who shared them', () => {
