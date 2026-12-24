@@ -1,0 +1,19 @@
+---
+/** Under rows that show closings. They are as fresh as the last build, which runs every night, so this shows when it stopped. */
+import { todayHere } from '@danville-hub/content';
+import Icon from '@danville-hub/design/astro/Icon.astro';
+import { addDays, shortDay } from './list.ts';
+
+const built = todayHere();
+---
+
+<div class="unknown" data-from={addDays(built, 3)} hidden>
+  <Icon name="ask" />
+  <p>We last updated this page on {shortDay(built)}, so a closing may be missing. Call before you go.</p>
+</div>
+
+<style>
+  div {
+    margin-block: 18px;
+  }
+</style>

@@ -116,3 +116,14 @@ test('without scripts it still answers, and offers nothing that can’t work', a
   await page.click('.chip[href="#towns"]');
   expect(await page.isVisible('#towns a[data-town="alamo"]')).toBe(true);
 });
+
+test('pages with closings say so when the nightly build has stopped', async () => {
+  const words = 'so a closing may be missing. Call before you go.';
+  const built = Date.now();
+  for (const path of ['danville/', 'who/', 'who/danville/', 'search/']) {
+    const fresh = await visit(new Date(built).toISOString(), path);
+    expect(await fresh.getByText(words).filter({ visible: true }).count(), path).toBe(0);
+    const late = await visit(new Date(built + 4 * 864e5).toISOString(), path);
+    expect(await late.getByText(words).filter({ visible: true }).count(), path).toBe(1);
+  }
+});
