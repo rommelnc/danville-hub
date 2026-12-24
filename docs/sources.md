@@ -20,6 +20,7 @@ checked again before it is published.
 | [District instructional calendar](https://www.srvusd.net/District/Instructional-Calendar/index.html) | School year dates, 2026-27 to 2028-29 | PDFs, a few a year. Enter by hand, then test against the PDF | Schools | Readable |
 | [Town noise ordinance](https://www.danville.ca.gov/DocumentCenter/View/3946/Noise-Ordinance-PDF?bidId=) and [municipal code](https://codelibrary.amlegal.com/codes/danvilleca/latest/danville_ca/0-0-0-1377) | Noise hours, permits | By hand | Town | Readable. The code's site notes it may lag new laws |
 | [Town Permit Center](https://danville.ca.gov/498/Commercial) and [questions](https://danville.ca.gov/m/faq?cat=32) | Permits, checklists, hours | By hand | Town, building | Readable |
+| [Town website](https://www.danville.ca.gov/) | About 320 pages; permit forms and guides | Pages, one every 10 seconds. Its [robots.txt](https://www.danville.ca.gov/robots.txt) closes search and calendar feeds to every robot. For AI readers it names, it also closes the calendar, news, bids and questions. See [the list](../sites/town/README.md) | Town, building | Readable, except the closed areas |
 | HOA records: state filings, county recorder | Contacts, main rules | By hand; links | Building | To test |
 | [District A-Z](https://www.srvusd.net/A-Z/) | 36 school sites, bell schedules, menus | Links, by hand | Schools | Readable |
 | School sites | Minimum days and school events. The district says these are only on school sites | Varies by school | Schools | To test |
