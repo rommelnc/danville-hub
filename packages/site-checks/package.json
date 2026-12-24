@@ -1,0 +1,20 @@
+{
+  "name": "@danville-hub/site-checks",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "site-checks": "src/cli.ts"
+  },
+  "scripts": {
+    "types": "tsc"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "node-html-parser": "9.0.23",
+    "playwright": "1.63.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "6.0.3"
+  }
+}
