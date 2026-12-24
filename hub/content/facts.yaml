@@ -331,13 +331,28 @@ ebmud-danville-covers:
   checked: 2026-12-23
 dsrsd-hours:
   kind: hours
-  text: "Monday to Friday, 9 a.m. to 4 p.m."
+  text: "Monday to Friday, 9 a.m. to 4 p.m., except holidays"
   source: dsrsd-contact
   section: "Phone hours"
   checked: 2026-12-23
-library-closed:
+library-christmas:
   kind: date
   on: 2026-12-24
   until: 2026-12-25
+  source: library-holidays
+  checked: 2026-12-23
+library-early-day:
+  kind: date
+  on: 2026-12-31
+  source: library-holidays
+  checked: 2026-12-23
+library-early-time:
+  kind: hours
+  text: "5 p.m."
+  source: library-holidays
+  checked: 2026-12-23
+library-new-year:
+  kind: date
+  on: 2027-01-01
   source: library-holidays
   checked: 2026-12-23

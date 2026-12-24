@@ -3,7 +3,7 @@ import { loadContent } from '@danville-hub/content';
 import { expect, test } from 'vitest';
 import { looseFacts } from '../../packages/content/src/loose-facts.ts';
 import { dial, phoneText } from '../src/phone.ts';
-import { townIds, whoToCall } from '../src/who/list.ts';
+import { townIds, uses, whoToCall } from '../src/who/list.ts';
 import { offices } from '../src/who/offices.ts';
 
 const content = loadContent(join(import.meta.dirname, '../content'));
@@ -46,9 +46,16 @@ test('a list counts as old when its oldest fact is more than 90 days old', () =>
 });
 
 test('a closing shows until its last day, then goes away', () => {
-  const closed = (today: string) => rows('danville', today).find(({ need }) => need === 'Building permit')?.closed?.text;
-  expect(closed('2027-01-03')).toBe('Closed December 25 to January 3');
-  expect(closed('2027-01-04')).toBeUndefined();
+  const closed = (today: string) => rows('danville', today).find(({ need }) => need === 'Building permit')?.closed.map(({ text }) => text);
+  expect(closed('2027-01-03')).toEqual(['Closed December 25 to January 3']);
+  expect(closed('2027-01-04')).toEqual([]);
+});
+
+test('the libraries show every closing still ahead, and the day they close early', () => {
+  const closed = (today: string) => rows('san-ramon', today).find(({ need }) => need === 'San Ramon Library')?.closed.map(({ text }) => text);
+  expect(closed('2026-12-25')).toEqual(['Closed December 24 to December 25', 'Closes at 5 p.m. on December 31', 'Closed January 1']);
+  expect(closed('2026-12-31')).toEqual(['Closes at 5 p.m. on December 31', 'Closed January 1']);
+  expect(closed('2027-01-02')).toEqual([]);
 });
 
 test('no number, date or time is typed into the list', () => {
@@ -58,7 +65,7 @@ test('no number, date or time is typed into the list', () => {
 });
 
 test('every fact is on a list', () => {
-  const used = new Set(offices.flatMap(({ phone, covers, where, hours, closed }) => [phone, covers, where, hours, closed]));
+  const used = new Set(offices.flatMap(uses));
   expect([...content.facts.keys()].filter((name) => !used.has(name))).toEqual([]);
 });
 

@@ -8,13 +8,13 @@ import { townIds } from '../who/list.ts';
 
 <Page
   title="Local information that is easier to find"
-  description="An unofficial guide to public information in the San Ramon Valley. The first page says who to call in each town."
+  description="An unofficial guide to public information in the San Ramon Valley. You can look up who to call in each town, and the days with no school."
   view="home"
 >
   <Fragment slot="sky">
     <div class="say" id="answer" tabindex="-1">
       <h1>We’re making local information <b>easier to find</b>.</h1>
-      <p>The first page is <b>who to call</b>.</p>
+      <p>You can now look up <b>who to call</b>, and the <a href={to('/school/')}>days with no school</a>.</p>
     </div>
   </Fragment>
   <section class="band">
@@ -29,8 +29,8 @@ import { townIds } from '../who/list.ts';
     <div class="wrap">
       <h2>What’s coming</h2>
       <p class="lead">
-        Plain answers from the public sites that serve Danville and nearby: permits and home projects, and
-        school days. Each one will link to the official page it comes from.
+        Plain answers from the public sites that serve Danville and nearby: permits and home
+        projects, and more about school. Each one will link to the official page it comes from.
       </p>
       <p class="do">
         <a href="https://github.com/rommelnc/danville-hub/blob/main/docs/roadmap.md">See what we plan to build and when</a>

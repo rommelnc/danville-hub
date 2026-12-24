@@ -58,7 +58,7 @@ const checkedOn = `${shortDay(checked)}, ${checked.slice(0, 4)}`;
                   <div class="who">
                     <p class="org">{need}</p>
                     <p class="soft"><a href={page.url}>{who}</a></p>
-                    {closed && <p class="state shut" data-until={closed.until}>{closed.text}</p>}
+                    {closed.map(({ text, until }) => <p class="state shut" data-until={until}>{text}</p>)}
                     {[where, hours, note].map((words) => words && <p class="soft">{words}</p>)}
                     {unsure && <p class="maybe small"><Icon name="ask" /><span>{unsure}</span></p>}
                   </div>
@@ -79,8 +79,8 @@ const checkedOn = `${shortDay(checked)}, ${checked.slice(0, 4)}`;
       <p class="receipt from">
         <Icon name="source" />
         <span>
-          We read each number on the office’s own page. The oldest check was on {checkedOn}. Tap an office’s name to open its
-          official page. Know one we’re missing? <a href="https://github.com/rommelnc/danville-hub/issues/new/choose">Tell
+          We read each number on an official page. The oldest check was on {checkedOn}. Tap the name under a need to open an
+          official page about it. Know one we’re missing? <a href="https://github.com/rommelnc/danville-hub/issues/new/choose">Tell
           us</a>. The form is on GitHub and needs a free account.
         </span>
       </p>

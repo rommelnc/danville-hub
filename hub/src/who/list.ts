@@ -9,7 +9,8 @@ export interface Row extends Pick<Office, 'need' | 'who' | 'tile' | 'emergency' 
   page: Source;
   where?: string;
   hours?: string;
-  closed?: { text: string; until: string };
+  /** Each closing still ahead, and the last day it matters. */
+  closed: { text: string; until: string }[];
 }
 
 export interface TownList {
@@ -21,8 +22,12 @@ export interface TownList {
   oldFrom: string;
 }
 
-const uses = (office: Office) =>
-  [office.phone, office.covers, office.where, office.hours, office.closed].filter((name) => name !== undefined);
+type Closing = NonNullable<Office['closed']>[number];
+
+/** The names of every fact an office's row rests on. */
+export const uses = (office: Office) =>
+  [office.phone, office.covers, office.where, office.hours, ...(office.closed ?? []).flatMap(closingFacts)].filter((name) => name !== undefined);
+export const closingFacts = (closing: Closing) => (typeof closing === 'string' ? [closing] : [closing.early, closing.at]);
 
 /** Who to call in one town. `today` drops closings that are over. */
 export function whoToCall(town: Town, content: Content, today: string): TownList {
@@ -52,13 +57,17 @@ function row(office: Office, { facts, sources }: Content, today: string): Row {
     page: find(sources, page),
     where: text(office.where),
     hours: text(office.hours),
-    closed: office.closed ? closing(find(facts, office.closed), today) : undefined,
+    closed: (office.closed ?? []).map((closing) => closingText(closing, facts)).filter(({ until }) => until >= today),
   };
 }
 
-function closing(fact: Fact, today: string): Row['closed'] {
-  if (fact.kind !== 'date' || !fact.until) throw new Error('"closed" needs a date fact with its last day');
-  return fact.until < today ? undefined : { text: `Closed ${shortDay(fact.on)} to ${shortDay(fact.until)}`, until: fact.until };
+function closingText(closing: Closing, facts: Content['facts']): Row['closed'][number] {
+  const early = typeof closing !== 'string';
+  const day = find(facts, early ? closing.early : closing);
+  if (day.kind !== 'date') throw new Error('"closed" needs a date fact');
+  const until = day.until ?? day.on;
+  if (early) return { text: `Closes at ${factText(find(facts, closing.at))} on ${shortDay(day.on)}`, until };
+  return { text: `Closed ${shortDay(day.on)}${day.until ? ` to ${shortDay(day.until)}` : ''}`, until };
 }
 
 export function find<T>(records: Map<string, T>, name: string): T {
