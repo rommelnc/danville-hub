@@ -135,6 +135,7 @@ details.sources ul { padding: 2px 0 12px 1.9em; display: grid; gap: 8px; }
 .calls .reach a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; }
 .calls .reach .icon { width: 1em; height: 1em; }
 .calls .reach .now { background: var(--poppy); color: #0f2018; border-radius: 10px; padding: 0 12px; margin-right: 12px; text-decoration-color: currentColor; }
+.calls .reach .now:last-child { margin-right: 0; }
 .ground .calls li { border-color: var(--ground-line); }
 
 /* Who serves your home: the house, what runs to it, and who runs it */

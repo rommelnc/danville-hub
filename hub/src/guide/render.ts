@@ -1,5 +1,6 @@
 import { factText, pageAt, STALE_AFTER_DAYS, type Content, type Fact, type Page } from '@danville-hub/content';
 import type { List, ListItem, Nodes, Paragraph, RootContent } from 'mdast';
+import { dial, phoneText } from '../phone.ts';
 
 /** Everything the words need from around them. */
 export interface Around {
@@ -334,12 +335,6 @@ function walk(nodes: readonly Nodes[], see: (node: Nodes) => void): void {
 function icon(name: string, { icons }: Around): string {
   return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="${icons}#icon-${name}"/></svg>`;
 }
-
-const dial = (phone: string) => {
-  const digits = phone.replace(/ ext\..*$/, '').replaceAll('-', '');
-  return `tel:${digits.length === 3 ? digits : `+${digits.length === 10 ? '1' : ''}${digits}`}`;
-};
-const phoneText = (phone: string) => phone.replace(/^(\d{3})-(\d{3}-\d{4})/, '($1) $2');
 
 function dateText(day: string, today: string, format: Intl.DateTimeFormatOptions): string {
   // The year only matters when the day is far away.

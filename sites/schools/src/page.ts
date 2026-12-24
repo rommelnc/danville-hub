@@ -38,15 +38,16 @@ export function staleHtml({ years, today, icons }: View): string {
 
 const KINDS = { off: 'off', short: 'half', summer: 'out' } as Record<string, string>;
 
-function cell({ years, today, asked, level }: View, day: Day): string {
+function cell({ years, today, asked, level, live }: View, day: Day): string {
   const s = schoolOn(years, day, level);
   const off = s.state === 'off';
+  const now = live && day === today; // a built page doesn't know what day it is read
   // Days off in a row are drawn as one bar, with round ends.
   const joins = (n: 1 | -1) => add(day, n).slice(0, 7) === day.slice(0, 7) && schoolOn(years, add(day, n), level).state === 'off';
-  const classes = ['d', KINDS[s.state] ?? ('finals' in s && s.finals && 'test'), day === today && 'now', off && !joins(-1) && 'l', off && !joins(1) && 'r'];
+  const classes = ['d', KINDS[s.state] ?? ('finals' in s && s.finals && 'test'), now && 'now', off && !joins(-1) && 'l', off && !joins(1) && 'r'];
   const words = { on: 'school', off: `no school${off ? `, ${s.why}` : ''}`, short: `short day${s.state === 'short' ? `, ${s.why}` : ''}`, summer: 'summer', weekend: '', unknown: '' }[s.state];
   const finals = 'finals' in s && s.finals ? ', finals' : '';
-  return `<td><button type="button" class="${classes.filter(Boolean).join(' ')}" data-day="${day}" tabindex="-1" aria-pressed="${day === asked}" aria-label="${long(day)}: ${words}${finals}${day === today ? ', today' : ''}"><span>${Number(day.slice(8))}</span></button></td>`;
+  return `<td><button type="button" class="${classes.filter(Boolean).join(' ')}" data-day="${day}" tabindex="-1" aria-pressed="${day === asked}" aria-label="${long(day)}: ${words}${finals}${now ? ', today' : ''}"><span>${Number(day.slice(8))}</span></button></td>`;
 }
 
 const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
@@ -106,15 +107,21 @@ export function datesHtml(view: View): string {
   return lists(view, now, 'h2') + (next ? fold(view, false, `Dates for ${yearName(next)}`, lists(view, next)) : '');
 }
 
-export function keyHtml({ level }: View): string {
-  const kinds = [['off l r', 'No school'], ['half', 'Short day'], ...(level === 'high' ? [['test', 'Finals']] : []), ['now', 'Today'], ['you', 'The day you picked']];
+export function keyHtml({ level, live }: View): string {
+  const kinds = [['off l r', 'No school'], ['half', 'Short day'], ...(level === 'high' ? [['test', 'Finals']] : []), ...(live ? [['now', 'Today']] : []), ['you', 'The day you picked']];
   return kinds.map(([kind, name]) => `<li><span class="d ${kind}"></span>${name}</li>`).join('');
 }
 
 /** Under the key: what our words mean, and what we decided that the district doesn't say. */
 export const noteFor = (level: Level) =>
-  'The district calls a short day a “minimum day.” Schools can add their own, and those aren’t here.' +
-  (level === 'high' ? ' The district’s calendar doesn’t say which grades have finals. We show them for high school.' : '');
+  'The district calls a short day a “minimum day.” Schools can add their own, and those aren’t here. ' +
+  `The district’s calendar doesn’t say which grades have finals. We show them for high school${level === 'high' ? '' : ' only'}.`;
+
+/** The button to the PDF behind the school year on screen. */
+export function pdfHtml({ years, today, icons }: View): string {
+  const { year, source } = currentYear(years, today);
+  return `<a class="btn quiet" href="${source.url}">Open the district’s ${year.replace('-', '–')} calendar (PDF)${icon(icons, 'out')}</a>`;
+}
 
 export const titleFor = (level: Level) => `The school year for ${level === 'high' ? 'high school' : LEVELS.tk8}`;
 

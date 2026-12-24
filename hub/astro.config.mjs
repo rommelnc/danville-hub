@@ -6,7 +6,10 @@ export default defineConfig({
   base: '/danville-hub/',
   trailingSlash: 'always',
   vite: {
-    // Pages find the content folders of each site here, wherever the build puts their code.
-    define: { 'import.meta.env.SITES': JSON.stringify(join(import.meta.dirname, '../sites')) },
+    // The build moves the code, so pages can't find their content folders from where they are.
+    define: {
+      'import.meta.env.HUB_CONTENT': JSON.stringify(join(import.meta.dirname, 'content')),
+      'import.meta.env.SITES': JSON.stringify(join(import.meta.dirname, '../sites')),
+    },
   },
 });

@@ -1,7 +1,7 @@
 // What a tap changes on the school year page. Without scripts the page still answers for the day it was built.
 import type { SchoolYear } from '../src/calendar.ts';
 import { add, isWeekend, opensOn, pacificToday, type Day } from '../src/days.ts';
-import { answerHtml, checkedOn, datesHtml, keyHtml, noteFor, staleHtml, titleFor, yearsHtml, type View } from '../src/page.ts';
+import { answerHtml, checkedOn, datesHtml, keyHtml, noteFor, pdfHtml, staleHtml, titleFor, yearsHtml, type View } from '../src/page.ts';
 import type { Level } from '../src/school-day.ts';
 import { answerFor } from '../src/words.ts';
 
@@ -62,6 +62,7 @@ function everything() {
   get('year-title').textContent = titleFor(view.level);
   get('key').innerHTML = keyHtml(view);
   get('note').textContent = noteFor(view.level);
+  get('pdf').innerHTML = pdfHtml(view);
   get('stale').innerHTML = staleHtml(view);
   get('checked').textContent = checkedOn(view);
   year.innerHTML = yearsHtml(view);

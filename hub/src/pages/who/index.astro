@@ -1,0 +1,69 @@
+---
+import { factText, loadContent } from '@danville-hub/content';
+import Icon from '@danville-hub/design/astro/Icon.astro';
+import Tile from '@danville-hub/design/astro/Tile.astro';
+import { towns, type Town } from '@danville-hub/design/astro/towns.ts';
+import Page from '../../layouts/Page.astro';
+import { dial, phoneText } from '../../phone.ts';
+import { to } from '../../site.ts';
+import { find, townIds } from '../../who/list.ts';
+
+const about: Record<Town, string> = {
+  danville: 'Inside the town limits',
+  'san-ramon': 'The whole city',
+  alamo: 'Run by the county',
+  blackhawk: 'Run by the county',
+  diablo: 'Run by the county',
+};
+
+const { facts, sources } = loadContent(import.meta.env.HUB_CONTENT);
+const permits = factText(find(facts, 'county-permit-phone'));
+const sheriff = factText(find(facts, 'sheriff-phone'));
+const countyLand = find(sources, 'recyclesmart-area').url;
+const townOrCounty = find(sources, 'danville-permits').url;
+---
+
+<Page
+  title="Who to call where you live"
+  description="Pick Danville, San Ramon, Alamo, Blackhawk or Diablo to see who handles permits, water, sewer, garbage, police and more."
+  current="who"
+  view="short"
+>
+  <Fragment slot="sky">
+    <Tile name="phone" poster />
+    <a class="crumb" href={to('/')}><Icon name="back" />Front page</a>
+    <div class="say" id="answer" tabindex="-1"><h1><b>Who to call</b> depends on where you live.</h1></div>
+    <div class="ring"><a class="big" href="tel:911"><Icon name="phone" /><span>Emergency: 911</span></a></div>
+  </Fragment>
+
+  <section class="band">
+    <div class="wrap split even">
+      <section class="area">
+        <h2>Pick your town</h2>
+        <ul class="list">
+          {
+            townIds.map((town) => (
+              <li>
+                <a class="row" href={to(`/who/${town}/`)}>
+                  <span class="need">{towns[town].name}</span>
+                  <span class="to">{about[town]}</span>
+                  <span class="act">Open<Icon name="go" /></span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+      <div class="unknown">
+        <Icon name="ask" />
+        <p>
+          <b>Near Danville, but not sure you’re in it?</b> Some homes around the town are on <a href={countyLand}>county
+          land</a>, outside the town limits. The town’s <a href={townOrCounty}>permit page</a> answers “Is my Address under the Town of Danville
+          or the County of Contra Costa?” If it’s the county, call <a class="num" href={dial(permits)}>{phoneText(permits)}</a> about
+          building permits, and the sheriff at <a class="num" href={dial(sheriff)}>{phoneText(sheriff)}</a> when it’s not an
+          emergency.
+        </p>
+      </div>
+    </div>
+  </section>
+</Page>
