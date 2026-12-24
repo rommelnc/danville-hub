@@ -20,16 +20,20 @@ list of what exists, not permit advice.
   [retaining walls](https://www.danville.ca.gov/508/Retaining-Wall-Permit) (July 2020) and
   [construction parking](https://www.danville.ca.gov/513/Construction-Parking-Permits) (January 2020). Old
   doesn't always mean wrong.
-- **Two links on the Permit Center are broken.** Its "ADU Submittal Requirements"
-  [link](https://www.danville.ca.gov/DocumentCenter/View/4364/New-Single-Family-Dwelling-Submittal-Requirements-PDF),
-  for a second home on the lot, answers "not found". The current sheet
+- **On the Permit Center, second homes have no working apply link or requirements sheet.** The "ADU
+  Submittal Requirements" [link](https://www.danville.ca.gov/DocumentCenter/View/4364/New-Single-Family-Dwelling-Submittal-Requirements-PDF),
+  for a second home on the lot, answers "not found". The Apply link beside it fails too, because two
+  addresses run together. The current sheet
   [does open](https://www.danville.ca.gov/DocumentCenter/View/781/-New-Single-Family-Dwelling-PDF), from
-  [Learn More About ADUs](https://www.danville.ca.gov/1060/Learn-More-About-ADUs). One link to apply online
-  also fails, because two addresses run together.
+  [Learn More About ADUs](https://www.danville.ca.gov/1060/Learn-More-About-ADUs). We did not test every
+  apply link, so there may be more.
 - **One page is about a grant that has ended.** The
   [ADU Accelerator page](https://www.danville.ca.gov/1055/ADU-Accelerator-Program-for-Senate-Distr) still
-  invites cities to apply. The [page on accessory units](https://www.danville.ca.gov/718/Accessory-Dwelling-Units---ADUs)
-  says the program is over.
+  invites cities to apply. Its
+  [guidelines](https://www.danville.ca.gov/DocumentCenter/View/10963/2---SD7-ADU-Accelerator---Program-Guidelines)
+  gave rebates to homeowners who built second homes. The
+  [page on accessory units](https://www.danville.ca.gov/718/Accessory-Dwelling-Units---ADUs)
+  says the program is over, but people already approved can still send documents for their rebate.
 - **Outdoor dining rules change on January 3, 2027,** when a
   [permanent program](https://www.danville.ca.gov/795/Outdoor-Seating-and-Parklet-Program) begins. The
   temporary forms are still listed.
@@ -42,10 +46,14 @@ list of what exists, not permit advice.
   [three](https://www.danville.ca.gov/352/Green-Building-Resources),
   [four](https://www.danville.ca.gov/495/Go-Green)). Two zoning maps have different links,
   and neither has an upload date. Two housing application forms have nearly the same name.
-- **Two pages differ on retaining walls.** The Permit Center lists a permit for walls taller than 4 feet,
-  measured from the bottom of the footing. The
-  [retaining wall page](https://www.danville.ca.gov/508/Retaining-Wall-Permit) says more than three feet of
-  soil. The town has to say which applies; we should not guess.
+- **The retaining wall page disagrees with two other town sources.** The Permit Center lists a permit for
+  walls taller than 4 feet, measured from the bottom of the footing. The Town's
+  [drawing](https://www.danville.ca.gov/DocumentCenter/View/771/Retaining-Wall-PDF) (marked January 2025)
+  agrees. The [retaining wall page](https://www.danville.ca.gov/508/Retaining-Wall-Permit), last changed in
+  July 2020, says more than three feet of soil. A lower wall can need a permit too: the drawing shows
+  permits for walls that hold back a slope or a vehicle's weight, or have a foundation close by. A fence on
+  top matters as well: it shows a fenced wall without a permit only up to 1 foot of wall and 6 feet in all.
+  The town has to confirm which height applies; we should not guess.
 - **The Permit Center page does not mention HOAs.** Homeowners in an association need its rules too.
 
 ## Pages by question
@@ -86,7 +94,8 @@ list of what exists, not permit advice.
   something changed, not that the page was checked.
 - Document dates come from the upload stamp the site puts in file names. 61 documents have none. A document
   can be older than its upload.
-- Documents were requested to see their date and whether they open. We did not read what they say.
+- Documents were requested to see their date and whether they open. We did not read
+  what they say, except the retaining wall drawing and the grant's guidelines and questions.
 - Seven pages about PACE lenders were not opened. Their titles and dates come from the page list.
 - Left out: police policy papers and project sheets for design awards. The questions section matters for
   permits, so someone should read it by hand.
