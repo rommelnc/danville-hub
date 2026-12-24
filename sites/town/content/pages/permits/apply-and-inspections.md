@@ -192,6 +192,10 @@ Some homes with a Danville address are on county land, and the county gives thei
 
 {{building-phone}}
 
-Everyone else asks the county or, in San Ramon, the city. This guide doesn't cover their rules.
+**On county land,** ask the county. This guide doesn't cover its rules, or San Ramon's.
 
-[County permit center](https://www.contracosta.ca.gov/4712/Contact-Location-Hours) [San Ramon Permit Center](https://www.sanramon.ca.gov/our_city/permit_center)
+[County permit center](https://www.contracosta.ca.gov/4712/Contact-Location-Hours)
+
+**In San Ramon,** ask the city. Its [Permit Center](source:san-ramon-permits) is open {{san-ramon-hours}}.
+
+{{san-ramon-phone}} {{san-ramon-email}}
