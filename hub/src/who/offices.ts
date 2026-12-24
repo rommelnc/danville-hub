@@ -23,6 +23,11 @@ export interface Office {
   hours?: string;
   /** Days it is shut on top of its usual hours, or closes early, in order. */
   closed?: readonly (string | { early: string; at: string })[];
+  /**
+   * A town, city or county office, which may be shut on a public holiday. listed: the town has a list of its closings
+   * (hub/content/services.yaml), so only the days after its end are in doubt. unlisted: we haven't found a list.
+   */
+  holidays?: 'listed' | 'unlisted';
   note?: string;
   /** What to do before or while you call. It has a source, so it is a fact, not a note. */
   steps?: string;
@@ -72,11 +77,11 @@ export const offices: readonly Office[] = [
   { area: 'Safety', tile: 'poison', need: 'Poison, or too much medicine', who: 'Poison Help', phone: 'poison-phone', steps: 'poison-first', also: 'control center swallowed pills overdose bleach mushroom' },
   { area: 'Safety', tile: 'phone', need: 'Emergency alerts on your phone', who: 'County Community Warning System', link: 'Sign up', source: 'county-alerts', also: 'evacuation evacuate wildfire siren warning alert text' },
 
-  { area: 'Your home', tile: 'house', need: 'Building permit', who: 'Town of Danville, Permit Center', phone: 'danville-permit-phone', closed: ['danville-closed'], towns: ['danville'], names: 'roof', also: BUILDING, rank: 'main' },
-  { area: 'Your home', tile: 'house', need: 'Building permit', who: 'City of San Ramon, Building', phone: 'san-ramon-permit-phone', towns: ['san-ramon'], names: 'roof', also: BUILDING, rank: 'main' },
-  { area: 'Your home', tile: 'house', need: 'Building permit', who: 'Contra Costa County, Permit Center', phone: 'county-permit-phone', towns: COUNTY, names: 'roof', also: `${BUILDING} ${PLANNING}`, rank: 'main' },
-  { area: 'Your home', tile: 'fence', need: 'What you can build, and where', who: 'Town of Danville, Planning', phone: 'danville-planning-phone', closed: ['danville-closed'], towns: ['danville'], names: 'planning', also: PLANNING },
-  { area: 'Your home', tile: 'fence', need: 'What you can build, and where', who: 'City of San Ramon, Planning', phone: 'san-ramon-planning-phone', towns: ['san-ramon'], names: 'planning', also: PLANNING },
+  { area: 'Your home', tile: 'house', need: 'Building permit', who: 'Town of Danville, Permit Center', phone: 'danville-permit-phone', closed: ['danville-closed'], holidays: 'listed', towns: ['danville'], names: 'roof', also: BUILDING, rank: 'main' },
+  { area: 'Your home', tile: 'house', need: 'Building permit', who: 'City of San Ramon, Building', phone: 'san-ramon-permit-phone', holidays: 'unlisted', towns: ['san-ramon'], names: 'roof', also: BUILDING, rank: 'main' },
+  { area: 'Your home', tile: 'house', need: 'Building permit', who: 'Contra Costa County, Permit Center', phone: 'county-permit-phone', holidays: 'unlisted', towns: COUNTY, names: 'roof', also: `${BUILDING} ${PLANNING}`, rank: 'main' },
+  { area: 'Your home', tile: 'fence', need: 'What you can build, and where', who: 'Town of Danville, Planning', phone: 'danville-planning-phone', closed: ['danville-closed'], holidays: 'listed', towns: ['danville'], names: 'planning', also: PLANNING },
+  { area: 'Your home', tile: 'fence', need: 'What you can build, and where', who: 'City of San Ramon, Planning', phone: 'san-ramon-planning-phone', holidays: 'unlisted', towns: ['san-ramon'], names: 'planning', also: PLANNING },
   { area: 'Your home', tile: 'water', need: 'Water', who: 'EBMUD', phone: 'ebmud-phone', covers: 'ebmud-danville-covers', note: 'For a broken water main or fire hydrant, call at any hour.', towns: ['danville'], also: WATER, rank: 'main' },
   { area: 'Your home', tile: 'water', need: 'Water', who: 'EBMUD', phone: 'ebmud-phone', covers: 'ebmud-covers', note: 'For a broken water main or fire hydrant, call at any hour.', towns: COUNTY, also: WATER, rank: 'main' },
   { area: 'Your home', tile: 'water', need: 'Water, in Dougherty Valley', who: 'Dublin San Ramon Services District', phone: 'dsrsd-phone', covers: 'dsrsd-water-covers', towns: ['san-ramon'], also: `${WATER} dsrsd`, rank: 'main' },
@@ -104,12 +109,12 @@ export const offices: readonly Office[] = [
   { area: 'School and library', tile: 'book', need: 'San Ramon Library', who: 'Contra Costa County Library', phone: 'san-ramon-library-phone', where: 'san-ramon-library-place', closed: LIBRARY_CLOSED, towns: ['san-ramon'], also: BOOKS, rank: 'main' },
   { area: 'School and library', tile: 'book', need: 'Dougherty Station Library', who: 'Contra Costa County Library', phone: 'dougherty-library-phone', where: 'dougherty-library-place', closed: LIBRARY_CLOSED, towns: ['san-ramon'], also: BOOKS },
 
-  { area: 'Around town', tile: 'cone', need: 'Pothole or broken streetlight', who: 'Town of Danville, Maintenance', phone: 'danville-streets-phone', closed: ['danville-closed'], towns: ['danville'], also: STREETS },
-  { area: 'Around town', tile: 'cone', need: 'Pothole, broken light or graffiti', who: 'City of San Ramon, Public Works', phone: 'san-ramon-streets-phone', towns: ['san-ramon'], also: STREETS },
-  { area: 'Around town', tile: 'cone', need: 'Pothole on a county road', who: 'Contra Costa County, Public Works', phone: 'county-roads-phone', towns: COUNTY, also: STREETS },
+  { area: 'Around town', tile: 'cone', need: 'Pothole or broken streetlight', who: 'Town of Danville, Maintenance', phone: 'danville-streets-phone', closed: ['danville-closed'], holidays: 'listed', towns: ['danville'], also: STREETS },
+  { area: 'Around town', tile: 'cone', need: 'Pothole, broken light or graffiti', who: 'City of San Ramon, Public Works', phone: 'san-ramon-streets-phone', holidays: 'unlisted', towns: ['san-ramon'], also: STREETS },
+  { area: 'Around town', tile: 'cone', need: 'Pothole on a county road', who: 'Contra Costa County, Public Works', phone: 'county-roads-phone', holidays: 'unlisted', towns: COUNTY, also: STREETS },
   { area: 'Around town', tile: 'paw', need: 'Lost or stray animal', who: 'County Animal Services', link: 'What to do', source: 'county-animals', covers: 'animals-covers', also: 'dog cat pet found injured deer bird raccoon dead coyote shelter abuse cruelty perro gato' },
   { area: 'Around town', tile: 'bug', need: 'Mosquitoes, rats and ticks', who: 'Mosquito and Vector Control', phone: 'mosquito-phone', note: 'No extra charge for people who live in the county.', also: 'mouse mice rodent pest bug insect ratas ratones mosquitos' },
-  { area: 'Around town', tile: 'pool', need: 'Classes, camps and renting a room', who: 'Town of Danville, Recreation', phone: 'danville-recreation-phone', closed: ['danville-closed'], towns: ['danville'], also: 'swim swimming pool lesson lessons summer class sports activity activities park party rent hall community center' },
-  { area: 'Around town', tile: 'tower', need: 'Anything else at the town', who: 'Town of Danville, main office', phone: 'danville-office-phone', where: 'danville-office-place', closed: ['danville-closed'], towns: ['danville'], also: 'city hall office council mayor event park hours open', rank: 'fallback' },
-  { area: 'Around town', tile: 'tower', need: 'Anything else at the city', who: 'City of San Ramon', phone: 'san-ramon-city-phone', towns: ['san-ramon'], also: 'town hall office council mayor event park classes camp', rank: 'fallback' },
+  { area: 'Around town', tile: 'pool', need: 'Classes, camps and renting a room', who: 'Town of Danville, Recreation', phone: 'danville-recreation-phone', closed: ['danville-closed'], holidays: 'listed', towns: ['danville'], also: 'swim swimming pool lesson lessons summer class sports activity activities park party rent hall community center' },
+  { area: 'Around town', tile: 'tower', need: 'Anything else at the town', who: 'Town of Danville, main office', phone: 'danville-office-phone', where: 'danville-office-place', closed: ['danville-closed'], holidays: 'listed', towns: ['danville'], also: 'city hall office council mayor event park hours open', rank: 'fallback' },
+  { area: 'Around town', tile: 'tower', need: 'Anything else at the city', who: 'City of San Ramon', phone: 'san-ramon-city-phone', holidays: 'unlisted', towns: ['san-ramon'], also: 'town hall office council mayor event park classes camp', rank: 'fallback' },
 ];

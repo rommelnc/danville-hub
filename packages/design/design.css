@@ -597,6 +597,8 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .split > :first-child:has(.outline) { position: static; align-self: stretch; }
   .outline { display: block; position: sticky; top: 24px; margin-top: 28px; max-width: 400px; }
   .calls { grid-template-columns: 1fr 1fr; column-gap: 56px; }
+  .split .calls { grid-template-columns: minmax(0, 1fr); }
+  .split > .area + .area { margin-top: 0; }
   .serves .calls li:nth-child(2) { border-top: 0; }
   .serves > .wrap { padding-top: var(--s9); }
   .street { margin-top: -3vw; }

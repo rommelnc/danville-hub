@@ -53,7 +53,7 @@ export function searchData({ content, services, years, schoolList, towns, today 
     towns: Object.fromEntries(townIds.map((id) => [id, towns[id].name])) as Record<Town, string>,
     offices: offices.map((office) => {
       const { names, also, rank, area, towns } = office;
-      return { ...rowFor(office, content, today), names, also, rank, area, towns };
+      return { ...rowFor(office, content, today, town.closings), names, also, rank, area, towns };
     }),
     cards: dangerCards(content),
     services,

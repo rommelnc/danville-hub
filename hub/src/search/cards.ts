@@ -49,7 +49,7 @@ const plans: Record<Danger, Plan> = {
     buttons: [NOW, { says: 'Sexual assault', phone: 'assault-phone' }, { says: 'Child abuse', phone: 'child-phone' }, { says: 'Domestic violence', phone: 'violence-phone' }],
   },
   trafficking: {
-    title: 'Are you or someone forced into work or sex?',
+    title: 'Forced to work, or to have sex?',
     care: true,
     text: [IN_DANGER, 'trafficking-steps'],
     buttons: [NOW, { says: 'Human trafficking', phone: 'trafficking-phone' }, { says: 'Text HELP to', phone: 'trafficking-text', text: 'HELP' }, { says: 'Child abuse', phone: 'child-phone' }],
