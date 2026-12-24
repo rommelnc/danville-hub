@@ -6,7 +6,12 @@ const get = (id: string) => document.getElementById(id)!;
 const names = JSON.parse(get('names').textContent!) as Names;
 forgetUnknownSchools(names.schools);
 const items = () => itemsFrom(townKept(), garbageDayKept(), schoolsKept(), names);
-const title = () => (get('answer').querySelector('h1')!.innerHTML = sentence(items()));
+/** What the page says is kept. */
+let shown = JSON.stringify(items());
+function title() {
+  shown = JSON.stringify(items());
+  get('answer').querySelector('h1')!.innerHTML = sentence(items());
+}
 
 /** Words in the place of a button, which can take the focus. That says them aloud, too. */
 function say(button: Element, tag: string, className: string, words: string): HTMLElement {
@@ -44,9 +49,18 @@ get('kept').addEventListener('click', (event) => {
   title();
 });
 
-// A page that comes back with Back is as it was. It opens anew.
-addEventListener('pageshow', (event) => {
-  if (!event.persisted) return;
+/** The page as if it opened now. */
+function anew() {
+  const inside = get('kept').contains(document.activeElement);
   get('kept').innerHTML = rowsHtml(items(), names);
   title();
+  if (inside) get('answer').focus({ preventScroll: true }); // what had the focus is gone
+}
+// A page that comes back with Back is as it was.
+addEventListener('pageshow', (event) => {
+  if (event.persisted) anew();
 });
+// And in another tab or window, something may have been picked or forgotten. If not, what someone just did here stays on the page.
+const follow = () => JSON.stringify(items()) !== shown && anew();
+addEventListener('storage', follow);
+document.addEventListener('visibilitychange', () => document.hidden || follow());

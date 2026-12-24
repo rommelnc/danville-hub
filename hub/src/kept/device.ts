@@ -7,7 +7,8 @@
  *   schools  the ids of their schools, in the order they kept them: ["alamo-elementary"]
  *
  * A page can be older or newer than what it finds, and people can change it by hand. So whoever reads a town, a day or
- * a school checks that it is one we know, and skips it if not.
+ * a school checks that it is one we know, and skips it if not. The front page and /device/ also drop a school we don't
+ * know, because its id alone would still count as a school.
  *
  * Some browsers refuse to keep anything, for example in a private window. Then nothing is kept, and nothing breaks.
  */
