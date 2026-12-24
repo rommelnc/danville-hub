@@ -1,32 +1,36 @@
 # Where school families find things: one row for each need, in the words people use.
-# "say" names a district fact in content/facts.yaml, and "phone" the start of two: <phone>-phone and <phone>-hours.
-# A row leads to "page" on this site, to "url", or to "phone". "source" is the district page that sends people there.
+# "short" is the short answer beside the name, in four words or fewer, and "where" the small line under it.
+# "say" and "more" name district facts in content/facts.yaml, and "phone" the start of two: <phone>-phone and <phone>-hours.
+# A row leads to "page" on this site, to "url", or to "phone". With "more", it opens in place first, and "act" is its button.
+# In "more", the words before a colon are bold: put the date there.
+# "source" is the district page that sends people there.
 # "tip" is our own advice, not the district's. "doubt" names a fact that says why the row could be wrong.
+# Words with a date say when they stop being true: "until" is their last day, and "from" the first. A test checks each one.
 - id: week
   title: "Every week"
-  link: "Every week"
+  tile: cal
   places:
     - need: "Grades and schedules"
       where: "Infinite Campus, the parent portal"
       url: https://srvusd.infinitecampus.org/campus/portal/parents/sanRamon.jsp
-      act: "Sign in"
+      short: "Sign in"
       source: campus
     - need: "Messages from your school"
       where: "ParentSquare"
       url: https://www.parentsquare.com/
-      act: "Sign in"
+      short: "Sign in"
       source: messages
     - need: "Lunch menus"
       where: "Nutrislice"
       say: meals-free
       url: https://srvusd.nutrislice.com/
-      act: "Open"
       source: menus
     - need: "Pay for a second meal, or milk"
-      where: "Paid online, ahead of time"
-      say: meals-more
+      short: "$4 to $6"
+      where: "Milk, 50 cents"
+      more: [meals-more, meals-pay]
+      act: "Sign in to pay"
       url: https://family.titank12.com/
-      act: "Sign in"
       source: meals
     - need: "Days off and short days"
       where: "This site"
@@ -41,7 +45,7 @@
       doubt: technology-doubt
 - id: help
   title: "Sick days and help"
-  link: "Sick days and help"
+  tile: ask
   places:
     - need: "Report a sick day"
       where: "Pick your school"
@@ -49,48 +53,47 @@
     - need: "Too sick for school?"
       where: "The district's guide, by symptom"
       url: https://www.srvusd.net/Departments/Educational-Services/Student-Services/Health-Services/Illness-Guidelines/
-      act: "Open"
       source: illness
     - need: "Medicine at school"
-      say: medicine-form
+      short: "A form every year"
+      more: [medicine-form]
+      act: "See medicine forms"
       url: https://www.srvusd.net/Departments/Educational-Services/Student-Services/Health-Services/Medication-Administration/
-      act: "Open"
       source: medicine
     - need: "A problem at school"
-      say: concerns-first
+      short: "Teacher first"
+      more: [concerns-first]
+      act: "See who to ask"
       url: https://www.srvusd.net/District/Contact-Information-and-Help-with-School-Site-Issues-and-Concerns/
-      act: "Open"
       source: concerns
     - need: "Report bullying or a threat"
-      where: "CareLine"
-      say: careline-about
+      short: "No name needed"
       tip: "In danger now? Call 911"
+      more: [careline-about]
+      act: "Report on CareLine"
       url: https://mobile.catapultems.com/san-ramonusd/Sites
-      act: "Open"
       source: careline
     - need: "A counselor for your kid"
       say: counselors
       url: https://www.srvusd.net/Departments/Educational-Services/Student-Services/Social-Emotional-Wellness/
-      act: "Open"
       source: wellness
     - need: "Your school's social worker"
       where: "The district's list"
       url: https://www.srvusd.net/Departments/Educational-Services/Student-Services/Social-Work-Services/
-      act: "Open"
       source: social-work
 - id: getting-there
-  title: "Getting there, and after school"
-  link: "Buses and care"
+  title: "Buses and child care"
+  tile: bus
   places:
     - need: "A bus to school"
-      say: buses-regular
+      short: "No regular district buses"
+      more: [buses-regular]
+      act: "Check TRAFFIX buses"
       url: https://www.ridetraffix.com/
-      act: "Open"
       source: buses
     - need: "Care before and after school"
       say: child-care-where
       url: https://www.srvusd.net/Departments/Educational-Services/Enrollment-Info/Child-Care/
-      act: "Open"
       source: child-care
     - need: "A bus for special education"
       where: "School district bus dispatch"
@@ -98,43 +101,78 @@
       tile: bus
       phone: buses
 - id: forms
-  title: "Enrolling, moving and forms"
-  link: "Enrolling, forms"
+  title: "Enrolling and forms"
+  tile: permit
   places:
     - need: "Which school goes with my address?"
       where: "School Site Locator"
       say: locator-full
       url: https://www.schoolsitelocator.com/apps/sanramon/
-      act: "Look it up"
+      short: "Look it up"
       source: locator
     - need: "Enroll a kid"
-      say: enrollment-dates
+      short: "Sign-up is open"
+      where:
+        - text: "Grades 1 to 12 for 2027-28: from February 1"
+          until: 2027-01-31
+      more:
+        - say: enrollment-this-year
+          until: 2027-06-03
+        - say: enrollment-young
+          until: 2027-01-31
+        - say: enrollment-soon
+          until: 2027-01-31
+        - say: enrollment-all
+          from: 2027-02-01
+      act: "See how to enroll"
       url: https://www.srvusd.net/Departments/Educational-Services/Enrollment-Info/Enrollment/
-      act: "Open"
       source: enrollment
     - need: "Ask for another school"
-      say: transfers-dates
+      short:
+        - text: "By May 1, 2027"
+          until: 2027-05-01
+        - text: "Closed for 2027-28"
+          from: 2027-05-02
+      where:
+        - text: "Sooner to get priority"
+          until: 2027-02-15
+        - text: "TK to grade 4: by March 6 to get priority"
+          from: 2027-02-16
+          until: 2027-03-06
+      more:
+        - say: transfers-older
+          until: 2027-02-15
+        - say: transfers-younger
+          until: 2027-03-06
+        - say: transfers-last
+          until: 2027-05-01
+        - say: transfers-closed
+          from: 2027-05-02
+        - transfers-who
+      act: "See dates and forms"
       url: https://www.srvusd.net/Departments/Educational-Services/Enrollment-Info/School-Transfers/
-      act: "Open"
       source: transfers
     - need: "You moved"
-      say: address-days
+      short: { say: address-days }
+      say: address-who
       url: https://www.srvusd.net/Departments/Educational-Services/Enrollment-Info/How-to-Change-Your-Address/
-      act: "Open"
       source: address
     - need: "Time off for a trip"
-      where: "Called \"independent study\""
-      say: trips-notice
+      short: "5 school days ahead"
+      where: "10 school days for longer trips"
+      more: [trips-name, trips-notice]
+      act: "See how to ask"
       url: https://www.srvusd.net/Departments/Educational-Services/Enrollment-Info/Independent-Study/
-      act: "Open"
       source: trips
     - need: "Join a high school team"
-      say: sports-physical
+      short: "Needs a physical"
+      more: [sports-physical]
+      act: "See how to sign up"
       url: https://www.srvusd.net/Students-and-Families/Resources/Athletics/Athlete-Registration/
-      act: "Open"
       source: sports
     - need: "Volunteer at school"
-      say: volunteers-steps
+      short: "Fingerprints first"
+      more: [volunteers-steps]
+      act: "See volunteer steps"
       url: https://www.srvusd.net/Students-and-Families/Volunteer-Requirements/
-      act: "Open"
       source: volunteers
