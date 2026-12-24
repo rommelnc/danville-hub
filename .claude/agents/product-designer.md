@@ -12,7 +12,7 @@ modernize. Read AGENTS.md, docs/vision.md and the issue first.
 - **The shared design** in `packages/`: type, color, spacing, page layouts, and the blocks every site
   uses (short answer, steps, who to call, source and check date).
 - **How each site is organized:** the menu and page types, grouped by what people want to do, tested
-  with people before anything is built.
+  with people as soon as they are available. A first version uses your best guess, checked by a stranger.
 - **One look across all sites,** which never looks like an official one.
 
 **How work reaches you**

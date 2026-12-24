@@ -23,6 +23,10 @@ its own team, and two or three run in parallel, starting with the ones people ne
 | 10. **Keep it right** | Watch the official pages for changes. Each change opens an issue for review | A site that stays true |
 | 11. **Offer it** | Show the owner the before and after, and give them what they can use | A better original |
 
+**A first version doesn't wait for people.** It uses our best guess at the top tasks (step 2) and the menu (step 5),
+checked by a fresh reviewer. Residents time the old and the new site (steps 3 and 9) and test the menu as soon as
+they can, and the site isn't done until they have.
+
 ## How much we rewrite
 
 A town site can hold thousands of pages and documents. We **list all of them, rewrite the ones
