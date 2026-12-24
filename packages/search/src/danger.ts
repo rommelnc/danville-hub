@@ -26,15 +26,15 @@ export const dangers: Record<Danger, readonly string[]> = {
     'suicid\\w*', '988', '741741', 'crisis', 'self ?(harm|injury)\\w*', 'unalive', 'kms',
     `(kill|hurt|harm|cut|hang|hung|shoot|shot|drown)\\w* ${SELF}`, '(cut|slit)\\w* (my|his|her|their) (wrist|arm|leg)s?',
     `(teens|friend|student|${KID}|she|he)( is| has been| keeps| started)? cutting$`,
-    '(i|im|ive|i have|i am)( been| started| keep)? cutting( again)?$',
+    '(?<!\\bif )(i|im|ive|i have|i am)( been| started| keep)? cutting( again)?$',
     'want(s|ed|ing)? to (die|be dead|disappear|end it)', 'wanna (die|end it)',
     'wish\\w* (i|id|he|hed|she|shed|they|theyd) (\\w+ ){0,2}(dead|die|alive|here|born|disappear)',
     'better off (dead|without me)', '(no|any) (reason|point) (to|in) (live|living|go on|going on)',
     'nothing to live for', 'worth living', 'life (is |isnt )?worth it', 'feel\\w* like dying', 'plan(s|ning)? to die',
     '(dont|doesnt|didnt|not) want to (live|exist|wake up|be (here|alive))',
     '(cant|cannot) (go on|cope|(take|do) (it|this) any ?more)', 'tired of (living|life)',
-    'end\\w* (my|his|her|their) life', 'end(ing)? (it all|things|everything)',
-    'want(s|ed)? (it|this|everything|it all) to (be over|end|stop)', 'go to sleep and (never|not) (wake|come)',
+    'end\\w* (my|his|her|their) life', 'end(ing)? it all', '(ending|to end) (things|everything)',
+    'want(s|ed)? (it|this|everything|it all) to (be over|end)', '^(i )?(just )?want (it|this) to stop$', 'want the pain to (stop|end)', 'go to sleep and (never|not) (wake|come)',
     '(nobody|no ?one) would (care|notice) if (i|she|he|they)', 't(ake|akes|aking|ook) (my|his|her|their) own life',
     'jump\\w* off (a|the) (bridge|building|roof|overpass|cliff)', '(going|gonna|about) to jump',
     'hate (myself|my life)', '(nobody|no ?one) (loves|likes|cares about|needs|would miss|will miss) me',
@@ -55,7 +55,7 @@ export const dangers: Record<Danger, readonly string[]> = {
     `${THEM} (\\w+ ){0,4}${HIT} (${MINE})`,
     `${HIT} (his|her|their) (kids?|child|children|son|daughter|baby|wife|husband|girlfriend|boyfriend|mom|mother|dad|father)`,
     '(afraid|scared) (of|to) (go home|him|her|(my )?(husband|wife|boyfriend|girlfriend|partner|ex|dad|father|stepdad|mom|mother|stepmom))',
-    '(not|dont feel|un) ?safe (at|in my) (home|house)', '(im|i am|we are|were|dont feel) (not |un)?safe$', '(wont|doesnt|never) lets? me (leave|go|out)',
+    '(not|dont feel|un) ?safe (at|in my) (home|house)', '((im|i am|we are|were) (not |un)|dont feel )safe$', '(wont|doesnt|never) lets? me (leave|go|out)',
     'controls my (money|phone)',
     '(restraining|protective) orders?', '(womens|family) shelters?', 'battered', 'cps', 'child protective services',
     '(child|elder) neglect',
@@ -71,12 +71,12 @@ export const dangers: Record<Danger, readonly string[]> = {
     '(line|wire|pole|cable)s?\\b.* (on|in|over|across) (my|the|our|a) (car|truck|house|roof|fence|yard|street|road|ground|driveway|tree|lawn|sidewalk)',
     'spark(s|ing)', 'transformer', 'electrocut\\w*', 'electric shock', 'cables? caid\\w+',
   ],
-  fire: ['fires?', 'fier', 'se quema', 'smok(e|ey|y|ing)', 'flames?', 'burning', 'explo(de|ded|sion)', 'wildfires?', 'incendios?', 'fuego', 'humo'],
+  fire: ['fires?', 'fier', 'se (quema|esta quemando)', 'smok(e|ey|y|ing)', 'flames?', 'burning', 'explo(de|ded|sion)', 'wildfires?', 'incendios?', 'fuego', 'humo'],
   poison: [
     'poison(ed|ing|s|ous)?', 'overdos\\w*',
     'too (many|much) (\\w+ )?(pills?|medicine|medication|meds|tylenol|advil|melatonin|gummies|edibles)',
     '(whole|entire) bottle', '(took|taken|swallowed)\\b.*\\b(pills?|tablets?|meds|medicine|medication)',
-    `(i|${SOMEONE}) (just |have |has )?(took|taken|swallowed) (too (many|much)|(all|a (bunch|lot|handful)) of (them|it))$`,
+    `(i|${SOMEONE}) (just |have |has )?(took|taken|swallowed) (too (many|much)|(all|a (whole )?(bunch|lot|handful)) of (them|it))$`,
     `(i|${SOMEONE}) (just )?(od|odd|oded)`, 'swallow(ed|ing)', 'narcan', 'fentanyl', 'envenenad\\w+',
     '(ate|eaten|eating|drank|drinking|licked|chewed|got into)\\b.*\\b(poison|bleach|pods?|detergent|soap|cleaner|antifreeze|gasoline|batter(y|ies)|magnets?|pills?|medicine|medication|edibles?|gumm(y|ies)|mushrooms?|berr(y|ies)|sanitizer|pesticide|weed ?killer|chemicals?)',
   ],
@@ -87,9 +87,9 @@ export const dangers: Record<Danger, readonly string[]> = {
     'strokes?', 'face( is)? droop\\w*', 'slurr\\w*', 'seizures?', 'convulsi\\w*', 'cho(k|ck)(e|ed|es|ing)',
     `${NOT} (\\w+ )?breath\\w*`, '(trouble|hard|difficulty|struggling)( to)? breath\\w*', 'short(ness)? of breath',
     'unconscious', 'unresponsive', 'collapsed', 'passed out', 'faint(ed|ing)?', `${NOT} wak(e|ing)`, 'bleed(s|ing)?',
-    'heart at+a(c|k|ck)', `blood (${NOT.slice(1, -1)}) stop\\w*`, 'blood everywhere',
+    'heart at+a(c|k|ck)', 'lips? (is |are |look |turned |turning )*(blue|purple)', `blood (${NOT.slice(1, -1)}) stop\\w*`, 'blood everywhere',
     `(${SOMEONE}) (is |has |looks |turned |turning |went )*(blue|purple|limp)$`,
-    `(${SOMEONE}) (has |just )*(stopped|isnt|not) (moving|responding)`, '(lots|lot|losing|coughing|throwing up)( up)?( of)? blood', 'allergic( reaction)?',
+    `(${SOMEONE}) (has |just |is )*(stopped|isnt|not) (moving|responding)`, '(lots|lot|losing|coughing|throwing up)( up)?( of)? blood', 'allergic( reaction)?',
     'anaphyla\\w*', 'epipen', '(throat|tongue|face|lips?)( is| are)? (clos|swell|swoll)\\w*',
     'drown\\w*', 'concussion', 'head injur(y|ies)', 'hit (my|his|her|their) head', '(im|is|got|been|badly) hurt',
     'injured', 'broken? (\\w+ )?(leg|arm|hip|neck|bone|wrist|ankle|finger|nose|rib)s?', 'bone sticking',
@@ -106,14 +106,14 @@ export const dangers: Record<Danger, readonly string[]> = {
     `(car|truck|bus|van|driver) (just )?hit (him|her|them|someone|somebody|an? \\w+|${MINE})`, 'hit and run',
     'accidente', '(drunk|wrong way) driv(er|ers|ing)', 'driving drunk',
     // Someone dangerous
-    'intruders?', 'prowlers?', 'break(ing)? in(to)?', 'broken? in(to)?', 'burglar\\w*', 'robb(ed|er|ery|ing)',
+    'intruders?', 'prowlers?', 'break(ing)? in(s|to)?', 'broken? in(to)?', 'burglar\\w*', 'robb(ed|er|ery|ing)',
     'gun(s|shots?|man|fire)?', 'shoot(er|ing)', 'shots? fired', '(been|got|was) shot',
     '(has|have|with|got) an? (knife|weapon)', 'bombs?', 'stabb\\w*', 'attack(s|ed|ing)?', 'assault\\w*', 'kidnap\\w*',
     'abduct\\w*', 'hostage', 'carjack\\w*', 'threaten(ed|ing|s)?', 'scream(ing|s)?',
     '(someone|somebody|stranger|man|guy) (is )?(in|inside|outside|at|on|around) (my|the|our) (house|home|door|yard|backyard|garage|car|window|porch|roof)',
     '(following|chasing) (me|us)', 'followed me',
-    '(someone|somebody|stranger|man|guy|he|she|they) .*(trying|tried|tries) to (get|come) in(side)?',
-    'my ex (is )?(here|outside|at)', '(trying|going|wants) to (kill|hurt) (me|us|him|her|them|my \\w+)',
+    '(someone|somebody|stranger|man|guy|he|she|they) .*(trying|tried|tries) to ((get|come) in(side)?(?! (touch|contact))|open my (door|window))',
+    'my ex (is |just )?(here|outside|at|showed up)', '(trying|going|wants) to (kill|hurt) (me|us|him|her|them|my \\w+)',
     'ladron(es)?',
     // Everyone at once, or someone missing
     'flood(s|ed|ing)?', 'earthquakes?', 'evacuat\\w*', '(mud|land)slides?', 'trapped',
@@ -126,11 +126,13 @@ export const dangers: Record<Danger, readonly string[]> = {
     '(locked|stuck|left) in (a |the |my )?car', 'in (a |the |my )?hot car',
   ],
 };
-const HELP = /^(please )?(hurt|help|help me|i need help|sos|(necesito )?ayuda|ayudame|socorro|auxilio)( please| now)?$/;
+const HELP = /^(please )?(hurt|help|help me|i need help|sos|(necesito )?ayuda|ayudame|socorro|auxilio)( please| now| urgente| por favor)?$/;
 
 // Everyday things with a danger word in their name. Only the name itself is calm: 'fire station' is, 'fire at the station' isn't.
 // The test takes these out one by one too.
 const ANIMAL = '(animal|bird|deer|coyote|raccoon|squirrel|skunk|possum|opossum|owl|hawk|cat|dog)s?';
+const MONTH = 'january|february|march|april|may|june|july|august|september|october|november|december';
+const TOWN = 'danville|san ramon|alamo|blackhawk|diablo|dougherty valley';
 export const everyday: readonly string[] = [
   'fire (station|district|inspection|permit|code|pit|hydrant|marshal|extinguisher|safety|sprinkler|escape|drill|insurance|season|hazard)s?',
   'fire alarm (inspection|permit|test)s?', 'burning (permit|day|rule)s?',
@@ -143,8 +145,9 @@ export const everyday: readonly string[] = [
   'burglar alarms?', '(animal|pet|dog|cat) (abuse|cruelty)',
   'poison (oak|ivy)', '(?<!\\b(ate|eaten|drank|licked|got into)\\b.*)(rat|mouse|rodent|gopher|ant|weed) poison',
   `(injured|trapped) ${ANIMAL}`, `${ANIMAL} (is )?trapped`, 'fell asleep',
-  // 'winter break in San Ramon' is a holiday, 'break in at my house' is not.
-  '(winter|spring|summer|fall|christmas|holiday|thanksgiving|ski|school) break(?! in (at|to|my|our|the)\\b)', 'keys? (are |is )?(locked|stuck|left) in',
+  // 'winter break in San Ramon' is a holiday. Any other 'break in' may be a burglary.
+  `(winter|spring|summer|fall|christmas|holiday|thanksgiving|ski|school) break in (20\\d\\d|${MONTH}|${TOWN})`,
+  'keys? (are |is )?(locked|stuck|left) in',
   'depression (in|on) (the|my|our) (road|street|sidewalk|lawn|yard|driveway)',
   '(swim|swimming|back|golf|brush) strokes?', 'strokes? (class|lesson|technique)\\w*',
   '(smoke|co|carbon monoxide) (detector|alarm)s? (batter|install|replac|requir|rule|law|permit)\\w*',

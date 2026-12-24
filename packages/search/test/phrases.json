@@ -33,7 +33,21 @@
     ["someone is trying to get in", "danger"],
     ["i cant find my 5 year old", "danger"],
     ["christmas break in at my house", "danger"],
-    ["break in", "danger"]
+    ["break in", "danger"],
+    ["there was a school break in", "danger"],
+    ["summer break in progress", "danger"],
+    ["christmas break in a neighbors house", "danger"],
+    ["holiday break ins", "danger"],
+    ["my baby is not moving", "danger"],
+    ["she is not responding", "danger"],
+    ["i want it to stop", "crisis"],
+    ["i want the pain to stop", "crisis"],
+    ["i just took a whole bunch of them", "poison"],
+    ["his lips are blue", "danger"],
+    ["my ex showed up", "danger"],
+    ["someone is trying to open my door", "danger"],
+    ["se esta quemando mi casa", "fire"],
+    ["necesito ayuda urgente", "danger"]
   ],
   "calm": [
     "winter break in san ramon",
@@ -42,6 +56,13 @@
     "when is spring break in 2027",
     "permit took too long",
     "hang a picture",
-    "cutting down a tree"
+    "cutting down a tree",
+    "im safe",
+    "we are safe",
+    "the dog barks all night i want it to stop",
+    "year end things to do",
+    "do i need a permit if im cutting",
+    "he tried to get in touch with the permit office",
+    "spring break in march"
   ]
 }
