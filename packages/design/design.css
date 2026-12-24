@@ -643,19 +643,23 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
 }
 @media print {   /* white paper: the big fills go, their light words turn to ink, and the small marks print as drawn */
   @page { margin: .5in; }
-  :root { --say: 2rem; --h2: 1.5rem; --lead: 1.125rem; --body: 1rem; --small: .875rem; --gutter: 0px; --s7: 28px; --s8: 36px; --s9: 44px; }   /* fewer sheets, with December to June on the first */
+  :root { --say: 1.75rem; --h2: 1.5rem; --lead: 1.125rem; --body: 1rem; --small: .875rem; --gutter: 0px; --s7: 28px; --s8: 36px; --s9: 44px; }   /* fewer sheets, with December to June on the first */
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   /* What only works on a screen stays off the paper, and so does what is folded away and isn't an answer */
-  .dock, .top nav, .foot nav ul, .foot .btn, .foot .cols > div + div, .crumb, .jumps, .chip, .view, .street, .pick, dialog, .skip, .turn, .answers summary .icon, .gone:not([open]) { display: none !important; }
+  .dock, .live, .top nav, .foot nav ul, .foot .btn, .foot .cols > div + div, .btn[href^="#"], .crumb, .jumps, .chip, .view, .street, .pick, dialog, .skip, .turn, .answers summary .icon, .gone:not([open]) { display: none !important; }
   .scene, .serves, .ground, .foot, .print { background: none; color: var(--ink); --on-sky: var(--ink); --on-sky-soft: var(--ink-soft); --ground: var(--paper); --on-ground: var(--ink); --on-ground-soft: var(--ink-soft); --ground-line: var(--line); --print: var(--paper); --on-print: var(--ink); --on-print-soft: var(--ink-soft); --print-line: var(--line-strong); }
   .btn, .stop, .big { background: none; color: inherit; }
   .big { box-shadow: inset 0 0 0 2px; }
   h2, h3, .route h3 + p { break-after: avoid; }
+  .call h2, .foot h2 { font-size: var(--h2); }
   .top { padding-top: 0; }
   .poster ~ .say { padding-right: 60px; }   /* with the link back gone, the first line is beside the poster */
   .offs button, details.sources summary { min-height: 0; }
   .year { gap: 14px; margin-top: 14px; }
+  .d { height: 2rem; }
+  .d.now::before, .d[aria-pressed="true"]::before { width: 1.875rem; height: 1.875rem; }
   .foot { padding-block: var(--s6) 0; } .foot .cols { gap: var(--s4); }
-  .month, .weeks, .unknown, .call, .elsewhere, .calls li, .list li, .offs li, .foot .cols > div { break-inside: avoid; }
+  .month, .weeks, .unknown, .notice, .speech, .call, .elsewhere, li, .foot .cols > div { break-inside: avoid; }
+  .route > li { break-inside: auto; }   /* a step can be longer than a sheet */
   .answers details::details-content { content-visibility: visible; }   /* on paper, every row is open */
 }

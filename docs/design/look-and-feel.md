@@ -492,9 +492,10 @@ next, a new thing pops into the kitchen drawing. With "reduce motion" on, nothin
 - **High contrast:** blue becomes solid, short days are filled below their number, the day in the answer takes
   the device's own highlight color, buttons get borders.
 - **On paper** it's always light, even from a dark phone. The sky and the other big fills go, and the small marks
-  keep their colors. Rows with a short answer are open. What only works on a screen stays off the paper, and so do
-  the months and the next school year that are folded away. No month, office, doubt or shaded box is cut in two,
-  and December to June fit on the first sheet.
+  keep their colors. Rows with a short answer are open, and the folded list of sources prints as one line with its
+  date. Menus, arrows that open things, anything that floats, and buttons that only move around the page stay off the
+  paper, and so do folded months and the next school year. No month, office, doubt or shaded box is cut in two, and
+  December to June fit on the first sheet.
 
 ## A page is done when
 
