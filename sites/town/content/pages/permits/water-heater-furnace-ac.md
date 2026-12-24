@@ -30,8 +30,8 @@ that the old gas line may be too small: {{tankless-gas}}. The heater also needs 
 ## The steps
 
 1. **Decide who gets the permit.** The town doesn't say who usually applies. You or your contractor can. If the permit is in your name as the builder, the town calls you an
-   "owner-builder", and you are legally responsible for the work. Its form warns that {{owner-hurt}}. It also says
-   {{owner-employer}}, and that {{owner-risk}}.
+   "owner-builder", and you are legally responsible for the work. Its form warns that {{owner-hurt}}. It also
+   says that {{owner-employer}}. But {{owner-risk}}.
 2. **Apply,** online or at the counter. [How to apply, wait and get inspected](apply-and-inspections.md).
 3. **Check the place for a new air conditioner.** Outside, {{ac-distance}}.
 4. **Put it in,** with the town's list beside you. Noisy work is allowed {{work-hours}}.

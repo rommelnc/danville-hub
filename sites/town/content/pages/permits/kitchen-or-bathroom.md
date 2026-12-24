@@ -71,8 +71,8 @@ don't enlarge the house or change its structure, ask which ones you can leave ou
 ## Who usually does this
 
 The town doesn't say who usually applies. You or your contractor can. If the permit is in your name as the builder, the town calls you an
-"owner-builder", and you are legally responsible for the work. Its form warns that {{owner-hurt}}. It also says
-{{owner-employer}}, and that {{owner-risk}}.
+"owner-builder", and you are legally responsible for the work. Its form warns that {{owner-hurt}}. It also
+says that {{owner-employer}}. But {{owner-risk}}.
 
 ## Who to ask
 

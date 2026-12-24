@@ -577,7 +577,7 @@ owner-hurt:
   checked: 2026-12-23
 owner-employer:
   kind: rule
-  text: "hiring someone without a contractor's license for work worth $500 or more can make you their employer, with taxes and insurance to pay"
+  text: "if your whole project is worth $500 or more, labor and materials included, hiring anyone without a contractor's license can make you their employer, with taxes and insurance to pay"
   source: owner-builder
   section: "Items 5 and 6"
   checked: 2026-12-23

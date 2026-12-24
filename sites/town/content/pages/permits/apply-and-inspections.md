@@ -11,8 +11,8 @@ The steps every project shares. This is for homes inside the town limits. Not su
 ## Before you apply
 
 - **Decide who applies,** you or your contractor. If the permit is in your name as the builder, the town calls you an
-  "owner-builder", and you are legally responsible for the work. Its form warns that {{owner-hurt}}. It also says
-  {{owner-employer}}, and that {{owner-risk}}. You can
+  "owner-builder", and you are legally responsible for the work. Its form warns that {{owner-hurt}}. It also
+  says that {{owner-employer}}. But {{owner-risk}}. You can
   [check a contractor's license](https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx) with the state.
 - **Get other approvals that go first.** Ask your HOA, if you have one. Some projects need the sewer district's stamp before
   you apply: additions, decks, covered patios, and sinks or toilets that are added, moved or taken out are on the Permit Center's list, among others.
