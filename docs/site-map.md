@@ -88,7 +88,9 @@ the district are still close.
   documents. One application link is broken: two addresses are stuck together.
 - **It shows two sets of hours** without explaining the difference. Friday ends at noon in one and at
   1 p.m. in the other.
-- **It doesn't mention HOAs or how long review takes.**
+- **The permit page doesn't mention HOAs or how long review takes.** The times are on a separate
+  [status page](https://www.danville.ca.gov/1128/Permitting-Process-Status-Explained), and set prices are in the
+  [fee schedule](https://www.danville.ca.gov/DocumentCenter/View/836/Master-Fee-Schedule-PDF).
 
 **City of San Ramon**
 
