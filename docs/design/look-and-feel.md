@@ -511,11 +511,11 @@ next, a new thing pops into the kitchen drawing. With "reduce motion" on, nothin
   height of a fingertip, and the end of the page is a few small lines. The front page takes two sheets, and December to
   June fit on the calendar's first. A school's page can fit on one, once what only leads elsewhere has `no-print`.
 - **Printed larger, it still reads.** People who can't read small print at 125% or more, or have large text set. Then
-  everything stands in one column. A date, a phone number or an email address never breaks: nobody can tap paper, so
-  they copy it by hand.
-- **What belongs together stays on one sheet, as long as it fits on one:** a month, an office, an answer with its number
-  to call and its source, and prices with their total and the source they share. A step or a long list runs on to the
-  next sheet. Even then, no sheet starts with a number to call, and none ends with a doubt.
+  everything stands in one column. A day stays on one line with its month. A phone number or an email address never
+  breaks: nobody can tap paper, so they copy it by hand.
+- **What belongs together stays on one sheet, as long as it fits on one:** a month, an office, a shaded box, an answer
+  with its number to call and its source, and prices with their total. A step, a long list, and what comes after a total
+  run on to the next sheet. Even then, no sheet starts with a number to call, and none ends with a doubt.
 
 ![Three printed sheets side by side: the front page on two, and a school's page on one](look-and-feel/paper.webp)
 

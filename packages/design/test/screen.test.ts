@@ -399,6 +399,16 @@ describe('on paper', () => {
     expect(dates!.last.up).toBeGreaterThan(first!.first.up);
   });
 
+  test.each([1, 1.25])('the shaded box stands on one sheet at a scale of %d, wherever that sheet ends', async (scale) => {
+    expect(await parted(await open('place.html'), '.call', '.copy', { scale })).toEqual([]);
+  });
+
+  test('in a shaded box that is longer than a sheet, the doubt, the office’s number and the source stay with their words', async () => {
+    const page = await open('place.html');
+    await page.$eval('.call .unknown', (doubt) => doubt.insertAdjacentHTML('afterend', '<p>If it’s late in the day, call the office.</p>'));
+    expect(await parted(page, '.call', '.copy > .unknown, .copy > .unknown ~ *', { scale: 1.5, taller: 'h2' })).toEqual([]);
+  });
+
   test('the shaded box fills its two columns, also with a doubt in place of its list', async () => {
     const page = await open('place.html', { width: 1280 });
     await page.$$eval('.call > :not(h2, .unknown, .hours, .receipt)', (parts) => parts.forEach((part) => part.remove()));

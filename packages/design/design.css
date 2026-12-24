@@ -700,10 +700,10 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .foot { break-inside: avoid; margin-top: 12px; padding-block: 6px 0; border-top: 1px solid var(--line); font-size: .8125rem; line-height: 1.4; }
   .foot .cols, .foot .cols > div, .foot nav, .foot h2, .foot p { display: inline; margin: 0; }
   .foot h2, .foot .small { font-size: inherit; } .foot h2 { letter-spacing: -.01em; } .foot h2::after { content: ". "; } .foot nav::before { content: " "; }
-  .month, .weeks, .unknown, .notice, .speech, .elsewhere, .hours, .bells, .bullets, li, .answers details { break-inside: avoid; }
+  .month, .weeks, .unknown, .notice, .speech, .call, .elsewhere, .hours, .bells, .bullets, li, .answers details { break-inside: avoid; }
   .route > li { break-inside: auto; }   /* a step can be longer than a sheet */
-  /* No sheet starts with a number to call or a source, and none ends with a doubt */
-  .do, .receipt { break-before: avoid; } .unknown:not(.call *) { break-after: avoid; }
+  /* No sheet starts with a number to call or a source, and none ends with a doubt. A column of the shaded box can */
+  .do, .receipt { break-before: avoid; } .call .hours { break-before: avoid-page; } .unknown { break-after: avoid-page; }
   /* Prices stay with their total, and with the source they share. A total lets go of the rows after it when a price before it has a source */
   .answers > li:has(~ .total), .answers:has(+ .receipt) > li:not(:has(.receipt), li:has(.receipt) ~ .total):has(+ li) { break-after: avoid; }
   .answers:has(+ .receipt) { display: contents; } * + .answers:has(+ .receipt) > li:first-child { margin-top: 16px; }   /* the source of a long list finds a better place to break only in its own box */
