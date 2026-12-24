@@ -8,7 +8,7 @@
 import type { Town } from '@danville-hub/design/astro/towns.ts';
 import type { SchoolYear } from '@danville-hub/schools';
 import { add, daysBetween, weekday, type Day } from '@danville-hub/schools/days.ts';
-import { nextSchoolDay, schoolOn } from '@danville-hub/schools/school-day.ts';
+import { isSchoolDay, nextSchoolDay, schoolOn } from '@danville-hub/schools/school-day.ts';
 import { long, reason } from '@danville-hub/schools/words.ts';
 import { and, clock, holiday, hoursOn, inside, nameOf, nextOpen, sure, when } from './days.ts';
 import { pickup, type GarbageDay } from './garbage.ts';
@@ -86,6 +86,12 @@ function schoolLine(years: SchoolYear[], day: Day, hour: number): Line {
   if (daysBetween(day, back) === 1) return line(`${b('No school today')}. Students are ${b('back tomorrow')}.`);
   return line(`${b(`No school until ${long(back)}`)}.`);
 }
+
+/**
+ * Whether a kid could be missing school: there is school today, or tomorrow. After 3 p.m. today's is over, as in the line about
+ * school. That line can be about the next day off instead, on an ordinary school morning too.
+ */
+export const schoolSoon = (years: SchoolYear[], day: Day, hour: number) => (hour < 15 && isSchoolDay(years, day)) || isSchoolDay(years, add(day, 1));
 
 /** Only Danville's offices, around a closing on their own list or a public holiday past its end. We haven't found a list for the others. */
 function officesLine({ offices }: Services, { day, hour, town }: Now): Line | undefined {

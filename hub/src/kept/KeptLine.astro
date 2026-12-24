@@ -1,0 +1,42 @@
+---
+/**
+ * The line with a family's own schools. Put it right after #answer, the big sentence. A script in the page itself adds the line
+ * while the page is being read, so it is there from the first moment. The page's own script then calls showKept(), from
+ * line.ts, whenever the day, the hour or what is kept may have changed.
+ */
+import icons from '@danville-hub/design/art/icons.svg?url&no-inline';
+import type { SchoolYear } from '@danville-hub/schools';
+import { to } from '../site.ts';
+import { schoolSoon } from '../today/lines.ts';
+import { schoolsKept } from './device.ts';
+import { keptHtml, type KeptLine } from './line.ts';
+
+interface Props {
+  schools: readonly { id: string; name: string }[];
+  years: SchoolYear[];
+  /** The day of this build. */
+  today: string;
+  /** Ends the line with "Another school", which leads to the list. */
+  another?: boolean;
+}
+const { schools, years, today, another = false } = Astro.props;
+const data: KeptLine = {
+  names: Object.fromEntries(schools.map(({ id, name }) => [id, name])),
+  root: to('/school/'),
+  icons,
+  built: today,
+  soon: [schoolSoon(years, today, 0), schoolSoon(years, today, 15)],
+  another: another ? to('/school/all/') : undefined,
+};
+// On a page built another day, #answer waits for today's lines before it shows, and so does this one.
+const first = `{
+  const data = JSON.parse(document.getElementById('kept-data').textContent);
+  const now = (part) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', ...part }).format();
+  const late = now({ hour: 'numeric', hourCycle: 'h23' }) >= 15;
+  const answer = document.getElementById('answer');
+  answer.insertAdjacentHTML('afterend', (${keptHtml})((${schoolsKept})(), data, now({}) === data.built && data.soon[late ? 1 : 0]));
+}`;
+---
+
+<script is:inline type="application/json" id="kept-data" set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />
+<script is:inline set:html={first} />

@@ -2,31 +2,22 @@
 import { pacificToday } from '@danville-hub/schools/days.ts';
 import { long } from '@danville-hub/schools/words.ts';
 import { isGarbageDay, laterHtml, linesHtml, rowWords, sourcesHtml, staleHtml, weeksHtml, type FrontData, type Moment } from './draw.ts';
+import { garbageDayKept, keepGarbageDay, keepTown, townKept } from '../kept/device.ts';
+import { showKept } from '../kept/line.ts';
+import { schoolSoon } from '../today/lines.ts';
 import { drawSky } from './sky.ts';
 
 const get = (id: string) => document.getElementById(id)!;
 const data = JSON.parse(get('front-data').textContent!) as FrontData;
 
-let kept: string | null = null;
-/** Private windows can refuse to remember. Then it lasts for this visit. */
-function remember(name: string, value: string) {
-  try {
-    localStorage.setItem(name, value);
-  } catch {
-    // Only this visit, then.
-  }
-}
-try {
-  kept = localStorage.getItem('bin');
-} catch {
-  // Nothing was kept.
-}
+// Private windows can refuse to keep it. Then it lasts for this visit.
+let bin = garbageDayKept();
 
 const hourFormat = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' });
 function moment(): Moment {
   const part = Object.fromEntries(hourFormat.formatToParts(new Date()).map(({ type, value }) => [type, Number(value)]));
-  const bin = Number(kept);
-  return { day: pacificToday(), hour: part.hour! + part.minute! / 60, garbageDay: isGarbageDay(bin) ? bin : undefined };
+  const mine = Number(bin);
+  return { day: pacificToday(), hour: part.hour! + part.minute! / 60, garbageDay: isGarbageDay(mine) ? mine : undefined };
 }
 
 const shown: Record<string, string> = {};
@@ -39,6 +30,7 @@ function draw() {
   const now = moment();
   put('when', long(now.day));
   put('answer', linesHtml(data, now));
+  showKept(get('answer'), schoolSoon(data.years, now.day, now.hour));
   put('stale', staleHtml(data, now));
   put('sources', sourcesHtml(data, now));
   put('weeks', weeksHtml(data, now));
@@ -51,15 +43,19 @@ function draw() {
 
 draw();
 get('answer').style.visibility = '';
+// A page that comes back with Back is as it was, and a school may be kept or forgotten since.
+addEventListener('pageshow', (event) => {
+  if (event.persisted) draw();
+});
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) draw();
 });
 
 get('weeks').addEventListener('click', (event) => {
-  const bin = (event.target as Element).closest<HTMLElement>('[data-bin]')?.dataset.bin;
-  if (bin === undefined) return;
-  kept = bin;
-  remember('bin', bin);
+  const picked = (event.target as Element).closest<HTMLElement>('[data-bin]')?.dataset.bin;
+  if (picked === undefined) return;
+  bin = picked;
+  keepGarbageDay(bin);
   draw();
   // The button they pressed is gone, so say what it did.
   get('picked').textContent = isGarbageDay(Number(bin)) ? `Garbage: ${rowWords(data, moment(), 'Garbage')}` : 'Pick your garbage day';
@@ -91,7 +87,7 @@ towns.addEventListener('click', (event) => {
   const target = event.target as Element;
   const link = target.closest<HTMLAnchorElement>('a[data-town]');
   if (link) {
-    remember('town', link.dataset.town!);
+    keepTown(link.dataset.town!);
     // In place of this list, so that Back skips it. A new tab opens as usual.
     if (!(event.metaKey || event.ctrlKey || event.shiftKey)) {
       event.preventDefault();
@@ -106,9 +102,5 @@ towns.addEventListener('click', (event) => {
 if (open()) towns.showModal();
 
 // Someone who picked this town knows it, and the top bar still names it.
-try {
-  const elsewhere = get('elsewhere');
-  elsewhere.hidden = localStorage.getItem('town') === elsewhere.dataset.town;
-} catch {
-  // Nothing was picked.
-}
+const elsewhere = get('elsewhere');
+elsewhere.hidden = townKept() === elsewhere.dataset.town;
