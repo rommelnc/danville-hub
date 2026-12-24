@@ -154,3 +154,71 @@ describe('when the nightly build has stopped', () => {
     expect(await page.isVisible('#hits .calls')).toBe(true);
   });
 });
+
+test('the moon rises behind the hills on Christmas Eve, and nothing is drawn when nothing is there', async () => {
+  const page = await visit('2026-12-24T12:00:00-08:00', 'danville/');
+  const orbs = page.locator('.orb:visible');
+  expect(await orbs.count()).toBe(0);
+  await page.clock.setFixedTime(new Date('2026-12-24T18:00:00-08:00'));
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  expect(await orbs.count()).toBe(1);
+  expect(await orbs.getAttribute('class')).toBe('orb moon');
+});
+
+test('the sun steps out of the picture when words or the edge of the screen would cut it', async () => {
+  const page = await visit('2027-06-30T06:20:00-07:00', 'danville/');
+  const sun = page.locator('.orb.sun');
+  expect(await sun.count()).toBe(1);
+  expect(await sun.isVisible()).toBe(false); // past the edge of a phone
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect.poll(() => sun.isVisible()).toBe(true);
+  await page.evaluate(() => {
+    const { left, top } = document.querySelector('.orb.sun')!.getBoundingClientRect();
+    const words = Object.assign(document.createElement('p'), { textContent: 'Words' });
+    words.style.cssText = `position: absolute; left: ${left}px; top: ${top}px`;
+    document.querySelector('.scene')!.append(words);
+  });
+  await page.setViewportSize({ width: 1281, height: 800 });
+  await expect.poll(() => sun.isVisible()).toBe(false);
+});
+
+test('the moon steps out when the top of the page would cut it', async () => {
+  const page = await visit('2027-06-30T04:00:00-07:00', 'danville/');
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  const moon = page.locator('.orb.moon');
+  expect(await moon.count()).toBe(1);
+  await expect.poll(() => moon.isVisible()).toBe(false);
+});
+
+test('a device set to dark has a moon and no sun', async () => {
+  const page = await visit('2027-06-19T07:00:00-07:00', 'diablo/');
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const sun = page.locator('.orb.sun');
+  await expect.poll(() => sun.isVisible()).toBe(true);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect.poll(() => sun.isVisible()).toBe(false);
+  await page.clock.setFixedTime(new Date('2026-12-24T18:00:00-08:00'));
+  await page.goto(`${site.origin}${BASE}danville/`);
+  await expect.poll(() => page.locator('.orb.moon').isVisible()).toBe(true);
+});
+
+test('a page left open overnight gets the sky of the morning', async () => {
+  const page = await visit('2027-06-18T21:00:00-07:00', 'diablo/');
+  const sky = () => page.evaluate(() => document.documentElement.dataset.sky);
+  expect(await sky()).toBe('evening');
+  await page.clock.setFixedTime(new Date('2027-06-19T07:00:00-07:00'));
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  expect(await sky()).toBe('morning');
+});
+
+test('a device that turns from dark to light has no sun behind words', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, colorScheme: 'dark' });
+  onTestFinished(() => page.close());
+  await page.clock.setFixedTime(new Date('2027-06-18T06:40:00-07:00'));
+  await page.goto(`${site.origin}${BASE}alamo/`);
+  const sun = page.locator('.orb.sun');
+  expect(await sun.count()).toBe(1);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect.poll(() => page.evaluate(() => document.documentElement.dataset.sky)).toBe('morning');
+  await expect.poll(() => sun.isVisible()).toBe(false);
+});

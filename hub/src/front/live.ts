@@ -1,6 +1,7 @@
 // Keeps the front page on today, adds the hour, and marks the reader's garbage day. What they pick stays on this device.
 import { pacificToday } from '@danville-hub/schools/days.ts';
 import { isGarbageDay, laterHtml, linesHtml, rowWords, sourcesHtml, staleHtml, weeksHtml, type FrontData, type Moment } from './draw.ts';
+import { drawSky } from './sky.ts';
 
 const get = (id: string) => document.getElementById(id)!;
 const data = JSON.parse(get('front-data').textContent!) as FrontData;
@@ -44,6 +45,7 @@ function draw() {
   for (const mine of document.querySelectorAll<HTMLElement>('.mine')) mine.hidden = false;
   for (const over of document.querySelectorAll<HTMLElement>('.serves [data-until]')) if (over.dataset.until! < now.day) over.remove();
   for (const old of document.querySelectorAll<HTMLElement>('.serves [data-from]')) if (old.dataset.from! <= now.day) old.hidden = false;
+  drawSky();
 }
 
 draw();
