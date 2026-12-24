@@ -101,18 +101,19 @@ history.scrollRestoration = "manual";
 
 // ---------- The answer that follows you ----------
 // On long pages with choices, the result stays in reach at the bottom while the real one is off screen.
+// It leaves when the footer arrives, because nothing can scroll out from under it there.
 let watcher, bar = null;
 function follow(options) {
   watcher?.disconnect(); bar = options; live.hidden = true; dock.classList.remove("away");
   if (!options) return;
-  const seen = new Map(), zone = $(options.zone), of = $(options.of);
+  const seen = new Map(), zone = $(options.zone), of = $(options.of), end = $(".foot");
   if (!zone || !of) return;
   watcher = new IntersectionObserver((entries) => {
     entries.forEach((e) => seen.set(e.target, e.isIntersecting));
-    live.hidden = !(seen.get(zone) && !seen.get(of));
+    live.hidden = !(seen.get(zone) && !seen.get(of) && !seen.get(end));
     dock.classList.toggle("away", !live.hidden);
   }, { rootMargin: "0px 0px -72px 0px" });
-  watcher.observe(zone); watcher.observe(of);
+  [zone, of, end].forEach((el) => watcher.observe(el));
   retell();
 }
 const retell = () => { if (bar) live.innerHTML = bar.html(); };
@@ -139,7 +140,7 @@ const reportSheet = (searched) => `<div class="inner">${head(searched ? "What we
 // ---------- Taps, keys and choices ----------
 function pickBin(day) {
   remember("bin", day);
-  $("#weeks").innerHTML = twoWeeks();
+  $("#weeks").innerHTML = twoWeeks().html;
   $(".home .say").innerHTML = sentence(T.todaysLines(state));
   $("#weeks [data-bin]")?.focus({ preventScroll: true });
 }

@@ -3,8 +3,8 @@
 import { CALLS, DATES, PLACES, QUESTIONS, SAMPLE, SCHOOLS, TOWNS } from "./data.js";
 import { ours, state, town } from "./state.js";
 import * as T from "./today.js";
-import { AI, crumb, esc, icon, out, receipt, scene, tile, unknown } from "./parts.js";
-import { alertFor } from "./alerts.js";
+import { AI, crumb, dial, esc, icon, out, receipt, scene, tile, unknown } from "./parts.js";
+import { UNSURE, alertFor } from "./alerts.js";
 import { typedDate } from "./dates.js";
 import { find, meaning, split } from "./words.js";
 import { answerFor, answerForBreak, answerForWeek } from "./school.js";
@@ -83,7 +83,7 @@ export function search(text, { typing = false } = {}) {
   if (named) return { html: alert.html + card([`We haven’t written ${named}’s page yet.`, "For now, the district can point you to the right desk there."]) + calledFor("", ours(CALLS).filter((c) => /^(Schools|Grades|Messages)/.test(c.need))) };
 
   const place = placeIn(text), here = place?.key ?? state.town, moved = place && place.key !== state.town;
-  const asks = ours(QUESTIONS, here), calls = ours(CALLS, here).filter((c) => !alert.html || !c.first), dates = ours(DATES, here), forPlace = moved ? titled(place.name) : "";
+  const asks = ours(QUESTIONS, here), calls = ours(CALLS, here).filter((c) => !alert.html || !(c.first || (c.tel && alert.html.includes(dial(c.tel))))), dates = ours(DATES, here), forPlace = moved ? titled(place.name) : "";
   const alone = place && !meaning(place.rest).words.length;
   const us = /^\s*(who are you\b|(are you|is this) (the|a|an|with|from|part|run|official|real|legit)\b(?!.*\b(open|road|street|permit)\b))/i.test(text);   // "are you the town of Danville?"
   if (us) return { html: alert.html + list("This site", SITE.map(siteRow)), go: alert.html ? "" : "#about" };
@@ -99,7 +99,7 @@ export function search(text, { typing = false } = {}) {
     const left = meaning(asked.rest.replace(new RegExp(school, "gi"), " ").replace(open, " ")).words, onDay = asked.day ? dates.filter((e) => e.from <= asked.day && asked.day <= (e.to ?? e.from)) : [];
     if (!left.length) {
       if (asked.week) return { html: html + card(answerForWeek(asked.week)), go: "" };
-      if (asked.off) return { html: html + card(answerForBreak(asked.off), `<p><a href="#school">See the whole year</a></p>`), go: "#school" };
+      if (asked.off) return { html: html + card(answerForBreak(asked.off, asked.year), `<p><a href="#school">See the whole year</a></p>`), go: "#school" };
       const known = T.schoolOn(asked.day).state !== "unknown";
       return { html: html + card(answerFor(asked.day, grade), known ? `<p><a href="#school-${asked.day}">See the whole year</a></p>` : "") + (onDay.length && !school.test(asked.rest) ? alsoThen("Also that day", onDay) : ""), go: known && !html ? `#school-${asked.day}` : "" };
     }
@@ -125,11 +125,12 @@ export function search(text, { typing = false } = {}) {
     const to = first.href ?? (first.q ? "#" + first.id : "");
     return { html: html + (exact.length ? "" : `<p class="close-by">Did you mean <b>${best.fixed}</b>?</p>`) + kept.map(([items, draw]) => draw(items)).join(""), go: exact.length && !html && !moved && (count === 1 || ahead) ? to : "" };
   }
-  if (alert.html) return { html };   // beside an alert, a guess is only in the way
-  if (groups.length) return { html: html + `<p class="close-by">We don’t have exactly that. This is the closest:</p>` + groups.slice(0, 2).map(([hit, draw]) => draw(hit.items.slice(0, 2))).join("") };
+  if (alert.html) return { html: html + groups.filter(([hit]) => hit.near).slice(0, 1).map(([hit, draw]) => draw(hit.items.slice(0, 2))).join("") };   // beside an alert, a wild guess is only in the way
+  // From here on we may have missed what someone means, so help comes first
+  if (groups.length) return { html: html + UNSURE + `<p class="close-by">We don’t have exactly that. This is the closest:</p>` + groups.slice(0, 2).map(([hit, draw]) => draw(hit.items.slice(0, 2))).join("") };
   if (html) return { html };
   const main = calls.filter((c) => /^(Anything else|Schools)/.test(c.need));
-  return { html: `<div class="hit"><strong>We don’t have that yet.</strong><p>We won’t guess. <button class="textlink" data-open="report" data-text="${esc(text)}">Tell us what you were looking for</button>, and we’ll try to add it.</p></div>${main.length ? calledFor("", main, "You could also try") : ""}${list("Or look here", [row("#who", "Everyone you can call", town().name, "phone")])}` };
+  return { html: UNSURE + `<div class="hit"><strong>We don’t have that yet.</strong><p>We won’t guess. <button class="textlink" data-open="report" data-text="${esc(text)}">Tell us what you were looking for</button>, and we’ll try to add it.</p></div>${main.length ? calledFor("", main, "You could also try") : ""}${list("Or look here", [row("#who", "Everyone you can call", town().name, "phone")])}` };
 }
 const askRow = (q) => row("#" + q.id, q.q, told(q)[0]);
 const calledFor = (name, calls, title = `Who to call${name ? ` for ${name}` : ""}`) => `<h2>${title}</h2><ul class="calls">${calls.map(callRow).join("")}</ul>`;

@@ -1,12 +1,12 @@
 // The front page: what is different now, what you came to do, the next two weeks, and who serves your home.
-import { CALLS, CLOSED, DATES, MOVED, OFF, SHORT, TREES, YEAR } from "./data.js";
+import { CALLS, CLOSED, DATES, GARBAGE, OFF, SHORT, TREES, YEAR } from "./data.js";
 import { isCounty, ours, state, town } from "./state.js";
 import * as T from "./today.js";
 import { and, capital, icon, receipt, scene, sources, tile } from "./parts.js";
 import { callRow } from "./who.js";
 
 const NUMBERS = "zero one two three four five six seven eight nine ten eleven twelve".split(" ");
-const JOBS = [["#school", "See if there’s school", "pack"], ["#alamo-elementary", "My kid is sick", "thermo", "Alamo Elementary for now"], ["#kitchen", "Remodel a kitchen", "kitchen"], ["#who", "Find who to call", "phone"], ["#ask", "Ask something else", "ask"]];
+const JOBS = [["#school", "See if there’s school", "pack"], ["#alamo-elementary", "My kid is sick", "thermo", "Sample: Alamo Elementary"], ["#kitchen", "Remodel a kitchen", "kitchen"], ["#who", "Find who to call", "phone"], ["#ask", "Ask something else", "ask"]];
 
 /** The big sentence. Each line starts with the tile of the service it is about, and leads to the page that says more. */
 export const sentence = (lines) => lines.map((l, i) => {
@@ -15,21 +15,21 @@ export const sentence = (lines) => lines.map((l, i) => {
 }).join("");
 
 export function pageHome() {
-  const lines = T.todaysLines(state), calls = ours(CALLS).filter((c) => c.front);
+  const lines = T.todaysLines(state), weeks = twoWeeks(), calls = ours(CALLS).filter((c) => c.front);
   const offices = new Set(calls.filter((c) => !c.instead).map((c) => c.who.split(",")[0])).size;
   const serves = isCounty() ? `${town().name === "Near Danville" ? "These neighborhoods have" : `${town().name} has`} no town hall, so permits come from the county.`
     : `The ${town().kind} handles permits, police and parks. Almost everything else is someone else.`;
   return { title: "Danville Hub", body: scene("home", "#today", `
       <p class="when">${T.long(state.day)}</p>
       <div class="say">${sentence(lines)}</div>
-      <div class="under">${sources(lines.map((l) => l.src).filter(Boolean))}${state.picked ? "" : `<p>This is for ${town().name}. <button class="textlink" data-open="places">Live somewhere else?</button></p>`}</div>`) + `
+      <div class="under">${sources([...lines.map((l) => l.src).filter(Boolean), ...weeks.from])}${state.picked ? "" : `<p>This is for ${town().name}. <button class="textlink" data-open="places">Live somewhere else?</button></p>`}</div>`) + `
     <section class="ground"><div class="wrap">
       <h2>What do you need to do?</h2>
       <ul class="posters">${JOBS.map(([href, name, pic, note]) => `<li><a href="${href}">${tile(pic)}<span><b>${name}</b>${note ? `<small>${note}</small>` : ""}</span>${icon("go")}</a></li>`).join("")}</ul>
     </div></section>
     <section class="band" id="two-weeks"><div class="wrap">
       <h2>The next two weeks</h2>
-      <div id="weeks">${twoWeeks()}</div>
+      <div id="weeks">${weeks.html}</div>
       <h3 class="then">After that</h3>
       <ul class="dates">${later(T.add(state.day, 13)).map((e) => `<li><p class="day"><small>${T.say(e.from, { month: "short" })}</small>${+e.from.slice(8)}</p><div><h3>${e.what}</h3><p class="soft small">${e.to && e.to !== e.from ? `Through ${T.long(e.to)}` : T.say(e.from, { weekday: "long" })}${e.more ? `. ${e.more}` : ""}</p></div></li>`).join("")}</ul>
     </div></section>
@@ -58,7 +58,8 @@ function later(after) {
 }
 
 /** Two weeks at a glance. Each row says it in words; the bar beside it shows the same thing.
-    Blue is closed, half blue is a short day, orange is your day to put something out, dashed is unknown. */
+    Blue is closed, half blue is a short day, orange is your day to put something out, dashed is unknown.
+    from: where the rows come from. */
 export function twoWeeks() {
   const days = Array.from({ length: 14 }, (_, i) => T.add(state.day, i)), end = days[13];
   const within = (d, from, to = from) => d >= from && d <= to, weekend = (d) => [0, 6].includes(T.weekday(d));
@@ -94,14 +95,16 @@ export function twoWeeks() {
     (d) => (T.sure("library", d) === "closed" ? "off" : early[d] ? "half" : T.weekday(d) === 0 ? "rest" : ""), "library");
 
   // Garbage: your own day once you tell us, otherwise a way to tell us
-  const hauler = state.town === "san-ramon" ? "aci" : "republic", moved = MOVED.filter((d) => days.includes(d)), treeWeek = TREES;
+  const hauler = T.hauler(state.town), moved = GARBAGE[hauler].moved.filter((d) => days.includes(d)), treeWeek = TREES;
   if (state.bin) {
-    const mine = []; for (let d = state.day; d <= end;) { const p = T.pickup(d, state.bin).day; if (p <= end) mine.push(p); d = T.add(p, 1); }
-    row("Garbage", `${capital(and(mine.map((d) => T.say(d, { weekday: "short", month: "short", day: "numeric" }))))}. <button class="textlink" data-bin="0">Change my day</button>`, (d) => (mine.includes(d) ? "yours" : "none"), hauler);
+    const mine = []; for (let d = state.day; d <= end;) { const p = T.pickup(d, state.bin, state.town); if (p.day <= end) mine.push(p); d = T.add(p.day, 1); }
+    const doubt = mine.find((p) => p.unsure)?.unsure, on = (d) => mine.find((p) => p.day === d);
+    row("Garbage", `${capital(and(mine.map((p) => T.say(p.day, { weekday: "short", month: "short", day: "numeric" }))))}. ${doubt ? `Their page doesn’t say if ${doubt} changes it. ` : ""}<button class="textlink" data-bin="0">Change my day</button>`, (d) => (on(d) ? (on(d).unsure ? "unknown" : "yours") : "none"), hauler);
     const tree = T.add(treeWeek[0], state.bin - 1);   // yours can fall just after these two weeks, and then the bar points on
     if (tree >= state.day && state.day >= "2026-12-20") row("Holiday tree", `Out ${T.long(tree)}, with the garbage`, (d) => (d === tree ? "yours" : tree > end && d === end ? "later" : "none"), hauler);
   } else {
-    row("Garbage", `${moved.length ? `Friday’s comes on Saturday${moved.length > 1 ? ", both weeks" : ""}` : "No change that we know of"}. <span class="mine">Tell us your day and we’ll mark it: <span>${[1, 2, 3, 4, 5].map((n) => `<button data-bin="${n}">${"Mon Tue Wed Thu Fri".split(" ")[n - 1]}</button>`).join("")}</span></span>`,
+    const fridays = moved.every((d) => T.weekday(d) === 5);
+    row("Garbage", `${!moved.length ? "No change that we know of" : fridays ? `Friday’s comes on Saturday${moved.length > 1 ? ", both weeks" : ""}` : `${and(moved.map((d) => `${T.say(d, { weekday: "long" })}’s`))} comes a day late`}. <span class="mine">Tell us your day and we’ll mark it: <span>${[1, 2, 3, 4, 5].map((n) => `<button data-bin="${n}">${"Mon Tue Wed Thu Fri".split(" ")[n - 1]}</button>`).join("")}</span></span>`,
       (d) => (moved.includes(T.add(d, -1)) ? "yours" : moved.includes(d) ? "off" : T.weekday(d) === 0 ? "rest" : ""), hauler);
     if (within(treeWeek[0], state.day, end) || within(state.day, ...treeWeek)) row("Holiday trees", `Out on your garbage day, ${T.short(treeWeek[0])} to 8`, (d) => (within(d, ...treeWeek) ? "yours" : "none"), hauler);
   }
@@ -111,7 +114,7 @@ export function twoWeeks() {
     days.forEach((d, i) => { const k = kind(d), last = parts.at(-1); if (last?.k === k && !(k === "yours" && state.bin)) last.n++; else parts.push({ k, i, n: 1 }); });
     return parts.map((p) => `<i${p.k ? ` class="${p.k}"` : ""} style="grid-column:${p.i + 1}/span ${p.n}"></i>`).join("");
   };
-  return `<div class="weeks"><div class="days" aria-hidden="true">${days.map((d, i) => `<span class="${weekend(d) ? "rest" : ""}${i === 0 ? " is-today" : ""}"><small>${T.say(d, { weekday: "narrow" })}</small>${+d.slice(8)}</span>`).join("")}</div>
+  return { from, html: `<div class="weeks"><div class="days" aria-hidden="true">${days.map((d, i) => `<span class="${weekend(d) ? "rest" : ""}${i === 0 ? " is-today" : ""}"><small>${T.say(d, { weekday: "narrow" })}</small>${+d.slice(8)}</span>`).join("")}</div>
     <ul>${rows.map((r) => `<li><h3>${r.name}</h3><p>${r.words}</p><div class="bar" aria-hidden="true">${bar(r.kind)}</div></li>`).join("")}</ul></div>
-    ${receipt([...new Set(from)])}`;
+    ${receipt([...new Set(from)])}` };
 }

@@ -1,6 +1,6 @@
 // What is different today: the rules behind the big sentence, the sky and "is there school".
 // Days are "YYYY-MM-DD" strings in Pacific time, so comparing two days is comparing two strings.
-import { OFF, SHORT, FINALS, YEAR, CLOSED, LIBRARIES, MOVED, TREES } from "./data.js";
+import { OFF, SHORT, FINALS, YEAR, CLOSED, GARBAGE, LIBRARIES, TREES } from "./data.js";
 
 const at = (day) => new Date(day + "T12:00:00Z");
 export const add = (day, n) => { const d = at(day); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
@@ -12,8 +12,8 @@ const glue = (text) => text.replace(/ (\d+)$/, "\u00a0$1");
 export const long = (day) => glue(say(day, { weekday: "long", month: "long", day: "numeric" }));
 export const plain = (day) => glue(say(day, { month: "long", day: "numeric" }));
 export const short = (day) => glue(say(day, { month: "short", day: "numeric" }));
-/** With the year, for a day far from this school year. */
-export const dated = (day) => (day < YEAR.known || day > "2027-12-31" ? say(day, { weekday: "long", month: "long", day: "numeric", year: "numeric" }) : long(day));
+/** With the year, for a day outside this school year. */
+export const dated = (day) => (day < YEAR.known || day > YEAR.next ? say(day, { weekday: "long", month: "long", day: "numeric", year: "numeric" }) : long(day));
 const inside = (list, day) => list.find(([from, to]) => from <= day && day <= to);
 
 export function pacificNow() {
@@ -77,11 +77,15 @@ export function nextOff({ day }) {
   return [`${from === to ? long(from) : `${long(from)}`}.`, `${from === to ? `It’s ${reason(why)}.` : `${why} is ${span(from, to)}.`} Students are back ${long(nextSchoolDay(to))}.${inBreak ? " We didn’t count the break you’re in now." : ""}`];
 }
 
-/** The next pickup for someone with this garbage day (1 Monday to 5 Friday), on or after a day. */
-export function pickup(day, bin) {
+/** Who picks up the garbage. */
+export const hauler = (town) => (town === "san-ramon" ? "aci" : "republic");
+/** The next pickup for someone with this garbage day (1 Monday to 5 Friday), on or after a day. moved: a holiday makes it
+    a day late. unsure: the holiday it falls on, when the company's page doesn't say what happens then. */
+export function pickup(day, bin, town = "danville") {
+  const { moved, unsure, through } = GARBAGE[hauler(town)];
   for (let i = -1; ; i++) {
-    const usual = add(day, i), moved = MOVED.includes(usual);
-    if (weekday(usual) === bin && (moved ? add(usual, 1) : usual) >= day) return { day: moved ? add(usual, 1) : usual, moved };
+    const usual = add(day, i), late = moved.includes(usual), comes = late ? add(usual, 1) : usual;
+    if (weekday(usual) === bin && comes >= day) return { day: comes, moved: late, unsure: unsure.includes(usual) || usual > through ? holiday(usual) : "" };
   }
 }
 
@@ -151,7 +155,7 @@ function officesLine(day, hour, town) {
 
 const clock = (h) => `${h > 12 ? h - 12 : h}`;
 /** The library for this town, and the hours it really keeps on a day: [10, 20], or 0 when it's closed. */
-function library(town) {
+export function library(town) {
   const lib = LIBRARIES[town] ?? LIBRARIES.danville;
   const hours = (d) => { const usual = lib.hours[weekday(d)]; return !usual || sure("library", d) === "closed" ? 0 : [usual[0], CLOSED.library.early[d] ?? usual[1]]; };
   const nextOpen = (d) => { while (!hours(d) || sure("library", d) === "unsure") d = add(d, 1); return d; };
@@ -227,18 +231,18 @@ function libraryLine(day, hour, town) {
 }
 
 function garbageLines(day, hour, town, bin) {
-  const src = town === "san-ramon" ? "aci" : "republic", line = (html, news = true, tile = "bin") => ({ html, news, src, tile, to: tile === "tree" ? "#ask-holiday-tree" : news ? "#ask-holiday-garbage" : "#two-weeks" }), lines = [];
+  const src = hauler(town), line = (html, news = true, tile = "bin") => ({ html, news, src, tile, to: tile === "tree" ? "#ask-holiday-tree" : news ? "#ask-holiday-garbage" : "#two-weeks" }), lines = [];
   const [first, last] = TREES, trees = day >= add(first, -2) && day <= last;
   if (bin) {
-    const today = pickup(day, bin).day === day, next = pickup(today && hour >= 12 ? add(day, 1) : day, bin), n = daysTo(day, next.day), tree = trees && next.day >= first && next.day <= last;   // the pickup before that week doesn’t take trees
-    if (n === 1 && hour >= 15) return [{ ...line(`${b(`Garbage${tree ? " and the holiday tree go" : " goes"} out tonight`)}.`), first: true }];
-    if (n === 0) return [line(`${b("Garbage day is today")}${next.moved ? ", a day late" : tree ? ", and the holiday tree can go too" : ""}.`)];
-    if (next.moved && n && n < 6) return [line(`${b("Your garbage")} is picked up ${b(when(next.day, day))}, not Friday.`)];
+    const today = pickup(day, bin, town).day === day, next = pickup(today && hour >= 12 ? add(day, 1) : day, bin, town), n = daysTo(day, next.day), tree = trees && next.day >= first && next.day <= last;   // the pickup before that week doesn’t take trees
+    if (n === 1 && hour >= 15) return [{ ...line(next.unsure ? `${b("Garbage should go out tonight")}, even with ${next.unsure} tomorrow.` : `${b(`Garbage${tree ? " and the holiday tree go" : " goes"} out tonight`)}.`), first: true }];
+    if (n === 0) return [line(next.unsure ? `${b("Garbage day should be today")}, even on ${next.unsure}.` : `${b("Garbage day is today")}${next.moved ? ", a day late" : tree ? ", and the holiday tree can go too" : ""}.`)];
+    if (next.moved && n < 6) return [line(`${b("Your garbage")} is picked up ${b(when(next.day, day))}, not ${add(next.day, -1) === day ? "today" : say(add(next.day, -1), { weekday: "long" })}.`)];
     if (tree) return [line(`${b("Your holiday tree")} goes out ${b(when(next.day, day))}, with the garbage.`, true, "tree")];
-    return [line(`Your ${b(`next garbage day is ${when(next.day, day)}`)}.`, false)];
+    return [line(next.unsure ? `Your ${b(`next garbage day should be ${when(next.day, day)}`)}, even on ${next.unsure}.` : `Your ${b(`next garbage day is ${when(next.day, day)}`)}.`, false)];
   }
-  const moved = MOVED.map((d) => add(d, 1)).find((d) => daysTo(day, d) >= 0 && daysTo(day, d) < 6);
-  if (moved) lines.push(line(`${b("Friday’s garbage")} is picked up ${b(when(moved, day))}.`));
+  const moved = GARBAGE[src].moved.filter((d) => daysTo(day, add(d, 1)) >= 0 && daysTo(day, add(d, 1)) < 6), names = and(moved.map((d) => `${say(d, { weekday: "long" })}’s`));
+  if (moved.length) lines.push(line(`${b(`${names} garbage`)} ${moved.length > 1 ? `comes ${b("a day late")}` : `is picked up ${b(when(add(moved[0], 1), day))}`}.`));
   if (trees) lines.push(line(`${b("Holiday trees")} go out on ${b("your garbage day")} ${day < first ? "next" : "this"} week.`, true, "tree"));
   return lines;
 }

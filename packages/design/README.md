@@ -15,6 +15,7 @@ python3 -m http.server 8123 -d packages/design
 | <http://localhost:8123/examples/front.html> | A finished front page |
 | <http://localhost:8123/examples/topic.html> | A finished guide |
 | <http://localhost:8123/examples/list.html> | A finished list |
+| <http://localhost:8123/examples/place.html> | A finished page about one place |
 
 ## Make a page
 
@@ -33,10 +34,9 @@ python3 -m http.server 8123 -d packages/design
 | Ticks that change the answer, with a drawing and how the waits add up | `print`, `ticks`, `verdict`, `sums`, `lanes` | `#kitchen` |
 | The bar that follows you while you tick or pick | `live` | `#kitchen`, `#school` |
 | A calendar with its key | `pick`, `switch`, `key`, `year`, `d`, `offs` | `#school` |
-| One place: one large button, what to have ready, times | `ring`, `big`, `call`, `hours`, `bells` | `#alamo-elementary` |
 | An answer, and other questions | `reply`, `withside`, `jobs` | `#ask-hoa` |
 | Not written for this town | `elsewhere` | `#kitchen`, with San Ramon picked |
-| Search and its help cards | `sheet`, `sos`, `hit`, `urgent`, `care` | "Search or ask" |
+| Search and its help cards | `sheet`, `sos`, `loud`, `hit`, `urgent`, `care` | "Search or ask" |
 | Town list, menu, report | `places` | The town's name, "Menu", "Report a mistake" |
 
 ## What is here
@@ -45,7 +45,7 @@ python3 -m http.server 8123 -d packages/design
 |---|---|
 | `tokens.css` | Colors, sizes, fonts, the seasons and the light. Change a color here and nowhere else |
 | `design.css` | The blocks. Needs `tokens.css` first |
-| `examples/` | Three finished pages to copy from |
+| `examples/` | Four finished pages to copy from |
 | `fonts/` | Two typefaces, cut down to the letters we use, with their licenses |
 | `skylines/` | The view of Mount Diablo from each town. Colors come from the tokens |
 | `art/` | `tiles.svg`: the small posters. `icons.svg`: line drawings and the mark. `home.svg`: the house on the front page. `favicon.svg`: the browser tab. `share.png`: what a shared link shows |
@@ -56,8 +56,10 @@ python3 -m http.server 8123 -d packages/design
 **The preview is frozen** at what the official pages said on December 23, 2026. Nobody updates it, and no
 site reads from it. When a site team rebuilds one of its rules, that rule's tests move with it.
 
-**The tests can't tell if a fact is right.** They notice when two pages show different numbers for the same
-office, not when both are wrong. That takes a person, or the source steward, with the official page open.
+**The tests can't tell if a fact is right.** Every phone number is written once, in `preview/data.js`, and
+the finished front page and school page have to say what the preview works out from it. So a slip in a copy
+gets caught. A wrong fact in `data.js`, or in the steps of a guide, doesn't. That takes a person, or the
+source steward, with the official page open.
 
 ## Use it in a site
 
@@ -99,7 +101,7 @@ The site teams rebuild these in TypeScript. The tests come along.
 |---|---|
 | What is different today, how to say it, and what to say when we don't know | `today.js` |
 | Matching words, typing mistakes, "the closest" | `words.js`, `search.js` |
-| When to show 911, 988, the abuse hotlines or PG&E | `alerts.js` |
+| When to show 911, 988, Poison Help, the abuse hotlines or PG&E | `alerts.js` |
 | Dates people type | `dates.js` |
 | Where the sun and the moon are | `sky.js` |
 | Going back, sheets, the bar that follows you | `app.js` |

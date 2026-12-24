@@ -1,14 +1,25 @@
 // The look keeps its promises: words stand out in every light, every picture and source is there, and it stays light to load.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
-import { describe, expect, test } from 'vitest';
+import { beforeEach, describe, expect, test } from 'vitest';
+import { pageAbout } from '../preview/about.js';
 import { CALLS, CHECKED, DATES, QUESTIONS, SOURCES, TOWNS } from '../preview/data.js';
-import { stale } from '../preview/parts.js';
+import { pageHome } from '../preview/home.js';
+import { pageKitchen } from '../preview/kitchen.js';
+import { pageOneSchool } from '../preview/school.js';
+import { state } from '../preview/state.js';
 import { add } from '../preview/today.js';
+import { pageWho } from '../preview/who.js';
 
 const file = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url));
 const css = file('tokens.css').toString();
 const tiles = file('art/tiles.svg').toString();
+
+beforeEach(() => {
+  Object.assign(state, { day: '2026-12-24', hour: 9, town: 'danville', bin: 0, picked: false });
+});
+
+const PHONE = /\(\d{3}\) \d{3}-\d{4}|\b1-\d{3}-\d{3}-\d{4}\b/g;
 
 type Colors = Record<string, string>;
 const colorsIn = (rules: string): Colors =>
@@ -101,7 +112,7 @@ describe('the finished pages in examples/', () => {
   const each = (text: string, pattern: RegExp) => [...text.matchAll(pattern)].map((match) => match[1] ?? '');
 
   test('there is one of each kind', () => {
-    expect(pages).toEqual(['front.html', 'list.html', 'topic.html']);
+    expect(pages).toEqual(['front.html', 'list.html', 'place.html', 'topic.html']);
   });
 
   test.each(pages)('%s has a title, an answer for people who search, one big heading and no scripts', (name) => {
@@ -123,14 +134,48 @@ describe('the finished pages in examples/', () => {
     expect(missing).toEqual([]);
   });
 
-  test.each(pages)('%s calls the number it shows, and only numbers from the phone list', (name) => {
-    const listed = JSON.stringify(CALLS) + '(925) 314-3333';   // the town’s inspection line is only in the guides
+  test.each(pages)('%s calls the number it shows, and only numbers from data.js', (name) => {
     const calls = [...page(name).matchAll(/href="tel:\+1(\d{10})"[^>]*>(.*?)<\/a>/gs)].map(([, dialed, words = '']) => [dialed, words.replace(/<[^>]+>/g, '').trim()] as const);
     expect(calls.length).toBeGreaterThan(0);
-    for (const [dialed, shown] of calls) {
-      expect(shown.replace(/\D/g, '').slice(-10)).toBe(dialed);
-      expect(listed).toContain(shown);
-    }
+    for (const [dialed, shown] of calls) expect(shown.replace(/\D/g, '').slice(-10)).toBe(dialed);
+    expect((page(name).match(PHONE) ?? []).filter((number) => !file('preview/data.js').toString().includes(number))).toEqual([]);
+  });
+
+  test.each(pages)('%s names every source of the page in the folded list, and counts them right', (name) => {
+    const html = page(name), links = (part: string) => each(part, /<a href="([^"]+)"/g);
+    const folded = /<details class="sources">.*?<\/details>/s.exec(html)?.[0];
+    if (!folded) return expect(html, 'only a list may leave them out: every row there has its own').toContain('scene low short');
+    const under = [...html.matchAll(/<p class="receipt">.*?<\/p>/gs)].flatMap(([receipt]) => links(receipt));
+    expect(under.filter((link) => !links(folded).includes(link))).toEqual([]);
+    expect(folded).toContain(`<span>${links(folded).length} official sources, checked `);
+  });
+
+  test.each(pages)('%s says nothing to a search engine that isn’t on the page', (name) => {
+    const [description = ''] = each(page(name), /<meta name="description" content="([^"]+)">/g);
+    const body = page(name).split('<main>')[1]?.replace(/<[^>]+>/g, '') ?? '';
+    expect((description.match(/\$?\d[\d:,.()-]*\d|\$?\d/g) ?? []).filter((number) => !body.includes(number))).toEqual([]);
+  });
+
+  // The preview works these two out from the facts in data.js. So a wrong date, time or number in the finished page shows up here.
+  /** What stands between the tags, piece by piece. */
+  const pieces = (html: string) => html.replace(/<!--.*?-->/gs, '').replaceAll('&amp;', '&').split(/<[^>]+>/).map((text) => text.replace(/[\s\u00a0]+/g, ' ').trim()).filter(Boolean);
+  const differ = (name: string, preview: string) => {
+    const made = pieces(page(name).split('<main>')[1]?.split('</main>')[0] ?? ''), worked = pieces(preview);
+    return { onlyHere: made.filter((text) => !worked.includes(text)), onlyInPreview: worked.filter((text) => !made.includes(text)) };
+  };
+
+  test('front.html says what the preview works out for that day', () => {
+    expect(differ('front.html', pageHome().body)).toEqual({
+      onlyHere: ['Find your school'],
+      onlyInPreview: ['Sample: Alamo Elementary', 'Tell us your day and we’ll mark it:', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'],   // the days need a script
+    });
+  });
+
+  test('place.html says what the preview works out for that day', () => {
+    expect(differ('place.html', pageOneSchool().body)).toEqual({
+      onlyHere: ['All schools', 'Another school?', 'See all 36'],
+      onlyInPreview: ['Another school? This preview has one sample page. The plan is a page like this for each of the district’s 36 schools.'],
+    });
   });
 });
 
@@ -148,15 +193,52 @@ test('every fact names a source that is there', () => {
   expect(loose).toEqual([]);
 });
 
-test('a phone number is the same everywhere it is written', () => {
-  const written = (item: object) => JSON.stringify(item).match(/\(?\b\d{3}\)?[ -]\d{3}-\d{4}\b/g) ?? [];
-  const listed = new Set([...CALLS.flatMap(written), '(925) 314-3333']);   // the town’s inspection line is only in the guide
-  expect([...QUESTIONS, ...DATES].flatMap(written).filter((number) => !listed.has(number))).toEqual([]);
+test('a phone number is written once, in data.js, and nowhere else in the preview', () => {
+  const written = Object.fromEntries(readdirSync(new URL('../preview', import.meta.url)).map((name) => [name, file(`preview/${name}`).toString().match(PHONE) ?? []]));
+  const { 'data.js': listed = [], ...others } = written;
+  expect(listed).toHaveLength(new Set(listed).size);
+  expect(listed.length).toBeGreaterThan(20);
+  expect(Object.values(others).flat()).toEqual([]);
 });
 
-test('a page says so when its facts were last checked more than 90 days ago', () => {
-  expect(stale(add(CHECKED, 90))).toBe('');
-  expect(stale(add(CHECKED, 91))).toContain('class="unknown"');
+test('the folded list at the top of a page holds every source named further down', () => {
+  const links = (html: string) => [...html.matchAll(/<a href="([^"]+)"/g)].map(([, link]) => link);
+  for (const page of [pageHome, pageOneSchool]) {
+    for (const town of Object.keys(TOWNS)) {
+      for (const day of ['2026-12-24', '2027-01-21', '2027-02-14', '2027-07-14']) {
+        Object.assign(state, { town, day });
+        const { body } = page(), [folded = ''] = /<details class="sources">.*?<\/details>/s.exec(body) ?? [];
+        const under = [...body.matchAll(/<p class="receipt">.*?<\/p>/gs)].flatMap(([receipt]) => links(receipt));
+        expect(under.length).toBeGreaterThan(0);
+        expect(under.filter((link) => !links(folded).includes(link)), `${town}, ${day}`).toEqual([]);
+      }
+    }
+  }
+});
+
+describe('facts that get old', () => {
+  const pages = { pageHome, pageWho, pageKitchen, pageOneSchool }, OLD = 'We last checked this on';
+  const read = (page: (rest: string) => { body: string }, day: string) => {
+    state.day = day;
+    return page('').body.replaceAll('\u00a0', ' ');
+  };
+
+  test.each(Object.entries(pages))('%s says so when nobody has checked them for more than 90 days', (_name, page) => {
+    expect(read(page, add(CHECKED, 90))).not.toContain(OLD);
+    expect(read(page, add(CHECKED, 91))).toContain(`${OLD} December 23, 2026, so it may have changed.`);
+  });
+
+  test('the page about the site has no facts to check', () => {
+    expect(read(pageAbout, add(CHECKED, 91))).not.toContain(OLD);
+  });
+
+  test('a day from another year is written with its year, so an old one never looks new', () => {
+    const noYear = /(checked|page, on|this on) Dec(ember)? 23(?!, 2026)/i;
+    for (const page of Object.values(pages)) {
+      expect(read(page, '2026-12-24')).toMatch(noYear);
+      expect(read(page, '2027-12-24')).not.toMatch(noYear);
+    }
+  });
 });
 
 test('the first page stays under 150 KB', () => {

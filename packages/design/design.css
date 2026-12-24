@@ -2,7 +2,7 @@
    Breakpoints are in em on purpose: someone who reads with large text gets the roomier phone layout, even on a laptop. */
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding: 24px 0 96px; }   /* room for the bar at the bottom, so it never covers what the Tab key reaches */
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--body)/1.5 var(--text); overflow-x: clip; overflow-wrap: break-word; }
 h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; border: 0; }
 ul, ol { list-style: none; }
@@ -130,7 +130,7 @@ details.sources ul { padding: 2px 0 12px 1.9em; display: grid; gap: 8px; }
 .calls .state { font-size: var(--small); margin-top: 4px; }
 .calls .soft a { text-decoration-color: currentColor; text-decoration-thickness: 1px; }
 .calls .soft a:hover { text-decoration-color: var(--poppy-line); text-decoration-thickness: 2px; }
-.calls .reach { flex: 0 1 auto; margin-left: 58px; font: 700 1.3125rem/1.1 var(--display); letter-spacing: -.02em; }
+.calls .reach { flex: 1 0 calc(100% - 58px); margin-left: 58px; font: 700 1.3125rem/1.1 var(--display); letter-spacing: -.02em; }
 .calls .reach a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; }
 .calls .reach .icon { width: 1em; height: 1em; }
 .calls .reach .now { background: var(--poppy); color: #0f2018; border-radius: 10px; padding: 0 12px; margin-right: 12px; text-decoration-color: currentColor; }
@@ -305,7 +305,8 @@ h2 + p:not([class]) { margin-top: 10px; }
 .bullets li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
 
 .route .done .stop { background: var(--open); color: var(--paper); }
-.route .done h3 { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--ink-soft); }
+.route .done h3 { color: var(--ink-soft); }
+@media screen { .route .done > div > :not(h3, .org) { display: none; } }   /* a finished step folds to its title */
 .route .stop:hover { background: color-mix(in oklab, var(--ink), var(--paper) 22%); }
 .route .stop .icon { stroke-width: 3; }
 .route .unknown { margin-top: 12px; }
@@ -440,6 +441,10 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
 .sos { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 6px; color: var(--ink-soft); }
 .sos a { min-height: var(--touch); display: inline-flex; align-items: center; gap: .35em; text-decoration: none; }
 .sos b { color: var(--ink); text-decoration: underline; text-decoration-color: var(--poppy-line); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+/* When we aren't sure what someone means, that line moves into a box above our guesses */
+.sos.loud { margin-top: 14px; padding: 8px 20px; border-radius: var(--radius); box-shadow: inset 0 0 0 2px var(--poppy-line); color: var(--ink); }
+.sos.loud a { text-decoration: underline; }
+.inner:has(.sos.loud) > .sos { display: none; }
 .sheet h2 { font-size: 1.125rem; letter-spacing: -.015em; margin: 26px 0 8px; }
 .sheet .calls { margin-top: 0; grid-template-columns: minmax(0, 1fr); }
 .sheet .calls li:last-child, .sheet .list + h2 + .calls li:last-child { border-bottom: 1px solid var(--line); }
@@ -471,10 +476,11 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
 .dock.away { display: none; }
 .dock { transition: translate .25s ease-out; }
 .dock.down { translate: 0 96px; }
+.dock:focus-within { translate: none; }
 /* The answer that follows you down a long page */
 .live { position: fixed; z-index: 21; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(560px, calc(100% - 24px)); }
-.live > * { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 12px; width: 100%; min-height: 58px; padding: 9px 20px; border-radius: 22px; background: var(--ink); color: var(--paper); font-weight: 500; line-height: 1.3; text-decoration: none; box-shadow: 0 0 0 2px var(--paper), 0 10px 30px rgb(6 16 12 / .28); }
-.live b { font: 700 1.25rem/1.2 var(--display); letter-spacing: -.02em; }
+.live > * { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 12px; width: 100%; min-height: 58px; padding: 9px 20px; border-radius: 22px; background: var(--ink); color: var(--paper); font-weight: 500; line-height: 1.3; text-align: center; text-decoration: none; box-shadow: 0 0 0 2px var(--paper), 0 10px 30px rgb(6 16 12 / .28); }
+.live b { font: 700 1.125rem/1.2 var(--display); letter-spacing: -.02em; }
 .live .on { display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; font-weight: 700; text-decoration: underline; text-decoration-color: var(--poppy); text-decoration-thickness: 2px; text-underline-offset: .2em; }
 @keyframes up { from { opacity: 0; translate: 0 24px; } }
 .live:not([hidden]) { animation: up .25s ease-out both; }
@@ -504,7 +510,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .hours { grid-template-columns: minmax(0, 1fr); gap: 0; } .hours dd { margin-bottom: 10px; }
   .offs button { flex-wrap: wrap; padding-block: 8px; gap: 0 14px; }
 }
-@media (min-width: 30em) { .calls .reach { margin-left: auto; text-align: right; } .calls li { align-items: flex-start; } .calls .reach a { min-height: 48px; } }
+@media (min-width: 30em) { .live b { font-size: 1.25rem; } .calls .reach { flex: 0 1 auto; margin-left: auto; text-align: right; } .calls li { align-items: flex-start; } .calls .reach a { min-height: 48px; } }
 @media (min-width: 43.75em) {
   .street { --h: max(330px, 36.12vw); }
   .low .hello { padding-bottom: 8px; }
@@ -525,7 +531,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .orb.high { display: block; }
   .band { padding-block: var(--s9); }
   .ground { padding-block: var(--s8) var(--s9); }
-  .dates { grid-template-columns: repeat(3, 1fr); gap: 30px 36px; }
+  .dates { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 30px 36px; }
   .posters { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin-top: var(--s6); }
   .posters a { display: block; padding: 0; font-size: 1.5rem; }
   .posters .tile { width: 100%; height: auto; border-radius: 24px; margin-bottom: 16px; }

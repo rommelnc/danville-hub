@@ -91,7 +91,7 @@ describe('someone who told us their garbage day', () => {
 
   test('hears when a holiday moves it', () => {
     expect(read('2026-12-24', 9, 'danville', 5)).toContain('Your garbage is picked up Saturday, not Friday.');
-    expect(pickup('2026-12-24', 5)).toEqual({ day: '2026-12-26', moved: true });
+    expect(pickup('2026-12-24', 5)).toEqual({ day: '2026-12-26', moved: true, unsure: '' });
   });
 
   test('puts the holiday tree out in the week they collect trees, not a pickup too early', () => {
@@ -102,10 +102,29 @@ describe('someone who told us their garbage day', () => {
     expect(read('2027-01-08', 19, 'danville', 5).join(' ')).not.toContain('tree');
   });
 
+  // Danville’s hauler names two holidays that move a pickup, and closes its own office on five more. San Ramon’s names three.
+  test.each([
+    ['Danville: a holiday their page doesn’t mention, the evening before', '2027-02-14', 19, 'danville', 1, 'Garbage should go out tonight, even with Presidents’ Day tomorrow.'],
+    ['Danville: that same holiday', '2027-02-15', 9, 'danville', 1, 'Garbage day should be today, even on Presidents’ Day.'],
+    ['San Ramon: their page says it changes nothing', '2027-02-15', 9, 'san-ramon', 1, 'Garbage day is today.'],
+    ['San Ramon: Thanksgiving moves it', '2027-11-24', 19, 'san-ramon', 4, 'Your garbage is picked up Friday, not Thursday.'],
+    ['San Ramon: on Thanksgiving', '2027-11-25', 9, 'san-ramon', 4, 'Your garbage is picked up tomorrow, not today.'],
+    ['San Ramon: the day after Thanksgiving moves too', '2027-11-26', 9, 'san-ramon', 5, 'Your garbage is picked up tomorrow, not today.'],
+    ['Alamo: Thanksgiving, which their page doesn’t mention', '2027-11-25', 9, 'alamo', 4, 'Garbage day should be today, even on Thanksgiving.'],
+    ['Danville: a holiday past the end of their list', '2028-01-17', 9, 'danville', 1, 'Garbage day should be today, even on Martin Luther King Jr. Day.'],
+  ])('%s', (_name, day, hour, town, bin, line) => {
+    expect(read(day, hour, town, bin)).toContain(line);
+  });
+
   test('is told about next week once today’s truck has come', () => {
     expect(read('2027-01-21', 9, 'danville', 4)).toContain('Garbage day is today.');
     expect(read('2027-01-21', 19, 'danville', 4)).toContain('Your next garbage day is Thursday, January 28.');
   });
+});
+
+test('someone who has not told us their day hears about Thanksgiving only where it moves', () => {
+  expect(read('2027-11-23', 9, 'san-ramon')).toContain('Thursday’s and Friday’s garbage comes a day late.');
+  expect(read('2027-11-23', 9, 'danville').join(' ')).not.toMatch(/garbage/i);
 });
 
 // An office's list of closings ends somewhere. After that, a public holiday is a day we know nothing about.

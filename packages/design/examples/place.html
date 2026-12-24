@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<!-- A finished page about one place, to copy from. Plain HTML, no scripts. As the site would build it for Thursday,
+     December 24, 2026. The numbers in the comments are the ones in "One place", docs/design/look-and-feel.md.
+     Facts read on December 23, 2026. The school is the first of the district's 36 in the alphabet. -->
+<html lang="en" data-season="green">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The title says what the page is about. The description is the answer: it's what people see in a search or a shared link. -->
+  <title>Sick day at Alamo Elementary · Danville Hub</title>
+  <meta name="description" content="No school until Tuesday, January 5. For a sick day after that, leave a message at (925) 855-7598, at any hour. And when school lets out, by grade.">
+  <meta property="og:title" content="Sick day at Alamo Elementary">
+  <meta property="og:description" content="Who to tell, what to say, and when school lets out.">
+  <meta property="og:image" content="../art/share.png"><!-- On a site, the full address, https:// included -->
+  <link rel="icon" href="../art/favicon.svg">
+  <link rel="preload" href="../fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../design.css">
+</head>
+<body>
+<a class="skip" href="#answer">Skip to the answer</a>
+
+<main>
+  <header class="scene low">
+    <!-- The top bar. The same as in topic.html, which says how it works -->
+    <div class="wrap top">
+      <a class="brand" href="front.html">
+        <svg class="mark" viewBox="0 0 38 38" aria-hidden="true"><use href="../art/icons.svg#mark"/></svg>
+        <span><b>Danville Hub</b><small>Unofficial<span class="by">, by neighbors</span></small></span>
+      </a>
+      <nav aria-label="Main">
+        <a href="../index.html#school" aria-current="true">School</a>
+        <a href="../index.html#kitchen">Home projects</a>
+        <a href="../index.html#who">Who to call</a>
+      </nav>
+      <a class="chip search" href="../index.html#ask"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-search"/></svg>Search or ask</a>
+      <a class="chip" href="../index.html#today" aria-label="Your town: Danville. Change it">Danville<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-down"/></svg></a>
+    </div>
+
+    <div class="wrap hello">
+      <!-- 1. The poster, the way back to the list, and which place this is -->
+      <svg class="tile poster" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-thermo"/></svg>
+      <a class="crumb" href="list.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-back"/></svg>All schools</a>
+      <p class="when">Alamo Elementary School</p>
+
+      <!-- 2. The one thing people come for. While the place is shut for more than a day, that comes first. On a school day:
+           <h1><b>Kid sick?</b> Leave the school <b>a message</b>.</h1> <p><b>Say why</b>, or the day counts as <b>unexcused</b>.</p> -->
+      <div class="say" id="answer" tabindex="-1">
+        <h1><b>No school until Tuesday, January 5</b>.</h1>
+        <p><b>Kid sick</b> after that? Leave the school <b>a message</b>, and <b>say why</b>.</p>
+      </div>
+
+      <!-- 3. One large button for what works right now, and a second way. The line beside them says why this one -->
+      <div class="ring">
+        <a class="big" href="tel:+19258557598" aria-label="Call the attendance line, (925) 855-7598"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-phone"/></svg><span class="num">(925) 855-7598</span></a>
+        <a class="big second" href="mailto:AlamoAttendance@srvusd.net"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-mail"/></svg><span>Email instead</span></a>
+        <p class="state">It’s voicemail, so any hour works</p>
+      </div>
+
+      <!-- 4. Every source on the page, folded -->
+      <details class="sources">
+        <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span>3 official sources, checked Dec 23</span><span class="turn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-down"/></svg></span></summary>
+        <ul>
+          <li><a href="https://d16k74nzx9emoe.cloudfront.net/ed185d5e-e523-4646-bdff-a57c299fb094/2026-27%20Instructional%20Calendar%20Board%20Approved%203-5-24.pdf">School district calendar, 2026–27 (PDF)</a></li>
+          <li><a href="https://ales.srvusd.net/School-Info/School-Resources/Attendance-Information/index.html">Alamo Elementary, attendance</a></li>
+          <li><a href="https://ales.srvusd.net/School-Info/About-Us/Daily-Bell-Schedule/index.html">Alamo Elementary, bell schedule</a></li>
+        </ul>
+      </details>
+    </div>
+    <div class="view" style="--px:.655;--py:.233"><div class="hills" aria-hidden="true"><svg viewBox="0 0 1600 420"><use href="../skylines/danville.svg#skyline-danville"/></svg></div></div>
+  </header>
+
+  <!-- "split even" makes two equal columns on a wide screen -->
+  <section class="band"><div class="wrap split even">
+
+    <!-- 5. What they'll ask for, in a shaded box. Then the office: its number, hours and address -->
+    <div class="call">
+      <h2>Have this ready</h2>
+      <ul class="bullets">
+        <li>Your kid’s name, and their teacher’s</li>
+        <li>The day they’re out, and why. Without a reason it counts as unexcused</li>
+        <li>Your name, how you’re related, and your phone number</li>
+      </ul>
+      <p>Rather write? Email the same things to <a href="mailto:AlamoAttendance@srvusd.net">AlamoAttendance@srvusd.net</a>.</p>
+      <!-- Dashed, exactly where the doubt is -->
+      <div class="unknown"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-ask"/></svg><p>The school’s page doesn’t say by what time. If it’s late in the morning, call the office too.</p></div>
+      <dl class="hours">
+        <dt>Office</dt>
+        <dd><a class="num" href="tel:+19258554800">(925) 855-4800</a>, weekdays 7:30 to 4<span class="maybe small"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-ask"/></svg>The school’s page doesn’t say if anyone answers during the break.</span></dd>
+        <dt>Address</dt>
+        <dd>100 Wilson Road, Alamo 94507</dd>
+      </dl>
+    </div>
+
+    <!-- 6. Times. For a library or an office: "hours" with the week, then "dates" with the closings ahead, as in front.html -->
+    <div class="flow">
+      <h2>When school lets out</h2>
+      <div class="bells">
+          <section>
+            <h3>Most days</h3>
+            <dl>
+              <div><dt>TK</dt><dd>11:30</dd></div>
+              <div><dt>Kinder</dt><dd>11:30<small>or 12:30</small></dd></div>
+              <div><dt>1st</dt><dd>1:50<small>or 2:30</small></dd></div>
+              <div><dt>2nd to 5th</dt><dd>2:30</dd></div>
+            </dl>
+          </section>
+          <section>
+            <h3>Wednesdays</h3>
+            <dl>
+              <div><dt>TK</dt><dd>11:30</dd></div>
+              <div><dt>Kinder</dt><dd>11:30</dd></div>
+              <div><dt>1st</dt><dd>12:50</dd></div>
+              <div><dt>2nd to 5th</dt><dd>12:50</dd></div>
+            </dl>
+          </section>
+          <section>
+            <h3>Short days</h3>
+            <dl>
+              <div><dt>TK</dt><dd>10:30<small>or noon</small></dd></div>
+              <div><dt>Kinder</dt><dd>10:30</dd></div>
+              <div><dt>1st</dt><dd>Noon</dd></div>
+              <div><dt>2nd to 5th</dt><dd>Noon</dd></div>
+            </dl>
+          </section>
+      </div>
+      <p class="small soft">Two times? In kindergarten and 1st grade, half the class starts early and half starts late, and the teacher says which half is yours. In TK, noon is for the afternoon class. The school calls a short day a “minimum day.”</p>
+      <p class="receipt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span><a href="https://ales.srvusd.net/School-Info/About-Us/Daily-Bell-Schedule/index.html">Alamo Elementary, bell schedule</a>. Checked Dec 23</span></p>
+    </div>
+  </div></section>
+
+  <!-- 7. What else people ask this place about, and who has it. The arrow points out of the page for other sites, and on for ours -->
+  <section class="band"><div class="wrap split">
+    <div>
+      <h2>Where do I look for…</h2>
+      <p class="soft tip">Another school? <a href="list.html">See all 36</a>.</p>
+    </div>
+    <ul class="list">
+      <li><a class="row" href="https://srvusd.infinitecampus.org/campus/portal/parents/sanRamon.jsp"><span class="need">Grades and schedules</span><span class="to">Infinite Campus</span><span class="act">Sign in<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://srvusd.net/psq"><span class="need">Messages from teachers</span><span class="to">ParentSquare</span><span class="act">Sign in<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://www.srvusd.net/Departments/Business-Services/Child-Nutrition/Menus--Nutrition/index.html"><span class="need">Lunch menus</span><span class="to">School district</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://ales.srvusd.net/"><span class="need">Everything else about the school</span><span class="to">Its own site</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="../index.html#school"><span class="need">Days off</span><span class="to">This site</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-go"/></svg></span></a></li>
+    </ul>
+  </div></section>
+</main>
+
+<!-- The footer and the bottom bar. The same as in topic.html -->
+<footer class="foot"><div class="wrap cols">
+  <div>
+    <h2>Made by neighbors, not by the town</h2>
+    <p>Danville Hub is an unofficial volunteer site. AI reads the official pages and puts them in plain words. It can be wrong, so every answer links to its page. Open it before you count on it.</p>
+    <p><a class="btn quiet" href="https://github.com/rommelnc/danville-hub/issues/new/choose">Report a mistake</a></p>
+  </div>
+  <div>
+    <h2>That’s your real view</h2>
+    <p>The hills are Mount Diablo as you see it from Danville, worked out from public elevation maps and drawn about twice as tall, so they show on a phone. They turn green after the rains and gold in summer. The sky follows the sun, and when the moon is in view, it’s in the right place too.</p>
+    <p class="small soft">Terrain: 3DEP data courtesy of the U.S. Geological Survey, by way of Terrain Tiles.</p>
+  </div>
+  <nav id="menu" aria-label="All pages"><ul>
+    <li><a href="front.html">Today</a></li>
+    <li><a href="list.html">School</a></li>
+    <li><a href="topic.html">Home projects</a></li>
+    <li><a href="../index.html#who">Who to call</a></li>
+    <li><a href="../index.html#ask">Ask</a></li>
+    <li><a href="../index.html#about">About this site</a></li>
+  </ul></nav>
+</div></footer>
+
+<nav class="dock" aria-label="Search and menu">
+  <a href="../index.html#ask"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-search"/></svg>Search or ask</a>
+  <a href="#menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-menu"/></svg>Menu</a>
+</nav>
+</body>
+</html>

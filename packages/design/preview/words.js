@@ -3,7 +3,7 @@
 // Words that say nothing about the subject; words that only help to choose between two good matches;
 // and words so general that they can’t make a match on their own ("post office" is not the town office).
 const SMALL = new Set("a about after all an and any anything are ask at be been by can come comes coming could did do does for from get gets getting give go goes going had has have having hello help here hi how i if in info information into is it its just kid kids child children know like look looking me my near need needs new not now of old on or our please put question rid should so some someone somewhere son daughter tell thank thanks that the their them there these they thing things this those to today tomorrow tonight up us want was we were what whats when where wheres which who whom whos why will with would yes yesterday you your".split(" "));
-const SOFT = new Set("again back day days first last late next no off out over still yet".split(" "));
+const SOFT = new Set("again back call contact day days first last late missing next no number numbers off out over phone still telephone yet".split(" "));
 const GENERAL = new Set("address building card center city community county district early high home hour hours house license line morning night number numbers office offices open people phone public report saturday school service services station street sunday time town valley weekend weekends".split(" ").map((w) => stem(w)));
 
 const clean = (text) => text.toLowerCase().replace(/pg ?(&|and) ?e\b/g, "pge").normalize("NFD").replace(/[\u0300-\u036f’']/g, "");
@@ -39,7 +39,7 @@ function wordsOf(item) {
 }
 
 /** The best matches first. typing: the last word may be unfinished, so "gar" finds garbage.
-    sure: every word was found. totals: how well each one fits. fixed: what we took the words to be, when a letter was off. */
+    sure: every word was found. near: most were. totals: how well each one fits. fixed: what we took the words to be, when a letter was off. */
 export function find(items, text, { typing = false } = {}) {
   let { words, soft } = meaning(text), fixed = "";
   if (!words.length) return { items: [], sure: false, fixed };
@@ -62,5 +62,6 @@ export function find(items, text, { typing = false } = {}) {
   });
   const sure = scored.some((x) => x.found === words.length && x.fits), enough = sure ? words.length : Math.ceil(words.length / 2);
   const kept = scored.filter((x) => x.found >= enough && (sure ? x.fits : x.strong)).sort((x, y) => y.found - x.found || y.total - x.total || !!y.item.front - !!x.item.front);
-  return { items: kept.map((x) => x.item), totals: kept.map((x) => x.total), sure, fixed, words: words.length + soft.length };
+  const near = kept.length > 0 && kept[0].found > 1 && kept[0].found >= 0.7 * words.length;
+  return { items: kept.map((x) => x.item), totals: kept.map((x) => x.total), sure, near, fixed, words: words.length + soft.length };
 }

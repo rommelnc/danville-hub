@@ -40,19 +40,20 @@ and a danger typed into the search.*
 **Try it.** Run `python3 -m http.server 8123 -d packages/design` and open <http://localhost:8123>. The gray
 bar at the top changes the day and the light; it isn't part of the design.
 
-**Build from it.** Three finished pages are ready to copy, in plain HTML: [the front
-page](../../packages/design/examples/front.html), [a guide](../../packages/design/examples/topic.html) and
-[a list](../../packages/design/examples/list.html). Their comments use the numbers below. For anything they
-leave out, the preview is the reference. The [README](../../packages/design/README.md) says how to use the
-styles, fonts and drawings in a site. All facts in these pages are samples, read on December 23, 2026: take
-yours from the official sources, never from here.
+**Build from it.** Four finished pages are ready to copy, in plain HTML: [the front
+page](../../packages/design/examples/front.html), [a guide](../../packages/design/examples/topic.html), [a
+list](../../packages/design/examples/list.html) and [one place](../../packages/design/examples/place.html).
+Their comments use the numbers below. For anything they leave out, the preview is the reference. The
+[README](../../packages/design/README.md) says how to use the styles, fonts and drawings in a site. All
+facts in these pages are samples, read on December 23, 2026: take yours from the official sources, never
+from here.
 
 ### Who comes, and what they read first
 
 | Who | Comes to | Lands on | Reads first |
 |---|---|---|---|
 | A parent at 7 a.m. | Know if there's school | Front page | "No school until Tuesday, January 5." |
-| A parent with a sick child | Report it | One school | "Kid sick? Leave the school a message." and the number |
+| A parent with a sick child | Report it | One school | "Kid sick? Leave the school a message." and the number. During a break, when school is back |
 | Someone planning a kitchen | Learn what it takes | Guide | "Yes, a kitchen remodel needs a permit in Danville." |
 | Someone with a broken streetlight | Reach the right office | Who to call | The office and its number |
 | Someone who smells gas | Get help | Search | "Smell gas? Leave now." |
@@ -63,7 +64,8 @@ yours from the official sources, never from here.
 2. **The bold words are true on their own.** People skim. "**No school** until **January 5**" tells them the
    opposite of what it says, so "until", "back" and "closed" are always bold too: "**No school until January
    5**".
-3. **Sources stay with the answer:** which page says so, linked, and the day we checked it.
+3. **Sources stay with the answer:** which page says so, linked, and the day we checked it. The folded list
+   at the top holds every source on the page, and the number beside it counts them.
 4. **Dashed means not sure.** When we don't know, or two official pages disagree, we say so in a dashed box.
 5. **"Unofficial" is under the name on every page.** No official seal, logo, flag, photo or colors.
 6. **Every answer has its own address,** with the town in it. A shared link shows the next person the same
@@ -115,8 +117,9 @@ It answers the seven questions in [the use cases](../use-cases.md#what-every-gui
    these.
 7. **How the waits add up.** Solid is the least an office says, dashed is the most.
 8. **The steps, in order.** Number, title, who does it, the two or three facts you need, what to do, the
-   button, the source. Tapping the number marks the step as done. "Do this first" is on the first one only.
-   A dotted line leads out of a step that may not apply.
+   button, the source. Tapping the number marks the step as done and folds it to its title, so a long guide
+   gets shorter as you go. "Do this first" is on the first one only. A dotted line leads out of a step that
+   may not apply.
 9. **What to ask on the phone,** in a speech bubble, in words you can read aloud, with a button to copy
    them.
 10. **Not sure,** dashed, exactly where the doubt is.
@@ -135,18 +138,35 @@ town, and, on a page's first versions, "This page is new".
 4. **Links to the groups,** when there are more than eight rows.
 5. **Rows.** The poster, what you need in your own words, then the office, linked to the page the number
    came from. The number is the biggest thing in the row. On a wide screen the rows stand in two columns.
-6. **Closed until…** when an office is shut for longer than a night.
+6. **Closed until…** when an office is shut for longer than a night. Always with the date: "Closed until
+   Tuesday" could be this week's or next week's.
 7. **What we're not sure of,** with the dashed icon.
 8. **One receipt for the list,** and a way to tell us what's missing.
 
 **Which list?** Offices with a number use `calls`. Names that open something use `list`. Questions use
 `jobs`. The [finished list](../../packages/design/examples/list.html) shows the first two.
 
+### One place (a school, a library, an office)
+
+![One school's page on a phone, cut into three columns, with its parts numbered](look-and-feel/one.webp)
+
+1. **Back link, poster, and the name of the place,** small. The big sentence is for what people came to do.
+2. **The big sentence.** The one thing most people come for. While the place is shut for more than a day,
+   when it opens again comes first: "No school until Tuesday, January 5."
+3. **One large button for what works right now,** and a second way beside it. A voicemail box works at any
+   hour. An office's phone gives way to email while the office is closed. The line next to them says which:
+   "It's voicemail, so any hour works", or "Open until 5".
+4. **Sources** for the whole page.
+5. **Have this ready.** What they'll ask you for, in a shaded box. Then the office: number, hours, address.
+6. **Times.** For a school, when each grade gets out (`bells`). For a library or an office, the week
+   (`hours`), then its next closings (`dates`).
+7. **Where do I look for…** What else people ask this place about, and who has it. Its own site is always
+   one of them.
+
 ### Pages made from the same parts
 
 | Page | What changes |
 |---|---|
-| **One place** (a school, a library, an office) | The big sentence is the one thing people come for. Then one large button for what works right now, and a second way under it. A voicemail box works at any hour; an office's phone gives way to email while it's closed. Then a shaded box, "Have this ready", and where everything else is. [Picture](look-and-feel/one.webp) |
 | **A calendar** (the school year) | The sentence answers for the day you pick. Arrows, a date box and the year below all change it. The day picked is orange, today has a ring |
 | **An answer** (`/ask/…`) | The question is small, the answer is the big sentence. Below: one paragraph, what we're not sure of, one button, "Where this comes from", then other questions |
 | **About** | Who makes it, where answers come from, what it isn't, and what this device remembers |
@@ -195,6 +215,7 @@ Class names are in [`design.css`](../../packages/design/design.css). The
 | Not sure | `unknown`, `fact unsure`, `maybe` | A gap, or two sources that disagree | What we don't know, and who would |
 | Posters | `posters` | Up to five ways into the site | A tile, the words people use for the job |
 | Two weeks | `weeks` | What is different, day by day | Closings and moved days |
+| Next dates | `dates` | Up to three days worth knowing: days off, or an office's closings | A date, what happens, the weekday |
 | Steps | `route`, `outline` | Anything done in order. `outline` is the short list beside them on a wide screen | For each: title, who, facts, what to do, source |
 | Facts | `facts`, `fact` | Hours, limits and formats, two or three to a step | Short facts |
 | What to ask | `speech` | Questions to read aloud on the phone | Questions |
@@ -207,7 +228,7 @@ Class names are in [`design.css`](../../packages/design/design.css). The
 | Days | `d off`, `d half`, `d test` | A calendar. Always with its key | Dates |
 | Notice | `notice` | A question we need answered before the page is right for you | — |
 | Sheet | `sheet`, `places` | Search, menu, towns and reports, over the page | — |
-| Help | `sos`, `hit urgent`, `hit care` | 911 and 988, always under the search box, and the cards for danger | Nothing else on the card |
+| Help | `sos`, `sos loud`, `hit urgent`, `hit care` | 911 and 988: under the search box, in a box of their own when we aren't sure, and on the cards for danger | Nothing else on the card |
 
 ## Words
 
@@ -238,6 +259,10 @@ published December tells us nothing about a holiday in January.
 In the two weeks, a day we don't know is dashed. Hours can also change by the month: the town's permit
 counter closes early on the second Thursday. Whoever keeps a list adds the next year before it runs out.
 
+**Garbage follows the same rule,** with a list for each company, because they differ: Thanksgiving moves the
+trucks in San Ramon, and Danville's company doesn't say. On a holiday its page doesn't mention, the line
+says "should": "Garbage day should be today, even on Presidents' Day." The two weeks say why.
+
 [`today.test.ts`](../../packages/design/test/today.test.ts) holds the exact lines for the days that are easy
 to get wrong.
 
@@ -253,8 +278,9 @@ to get wrong.
 | About the AI | AI reads the official pages and puts them in plain words. It can be wrong, so every answer links to its page. Open it before you count on it. |
 | Search box | Search or ask. *Inside it:* Try "trash" or "jan 15" |
 | Town | Where's home? *Then a list, with a note under each:* Inside the town limits · The whole city · Run by the county. *Below it:* "Near Danville" is for homes with a Danville address outside the town limits. The county handles their permits. |
-| Closed office | Closed until Monday, January 4 |
-| Under the search box, always | Emergency: 911 · In crisis: 988 |
+| Closed office | Closed until Monday, January 4. *The day before it opens:* Closed until tomorrow |
+| A day from another year | Checked Dec 23, 2026 |
+| Under the search box, always | Emergency: 911 · In crisis: 988. *Above a guess, in a box:* In danger? Call 911 · In crisis? Call or text 988 |
 | Report | Report a mistake. *Then:* What's wrong here? · Tell us in your own words · Your email, if you'd like an answer · Please leave out names and anything private. · Send |
 | Forget | Forget all of it |
 
@@ -268,11 +294,12 @@ marks.
 | When | What people see |
 |---|---|
 | Nothing is different today | "School today, as usual. The next day off is Monday, February 15." On a weekend, "An ordinary Sunday." Then the basics |
-| Nothing matches the search | "We don't have that yet. We won't guess. Tell us what you were looking for, and we'll try to add it." Then who to call |
-| Something close matches | "We don't have exactly that. This is the closest:" |
+| Nothing matches the search | 911 and 988 first. Then "We don't have that yet. We won't guess. Tell us what you were looking for, and we'll try to add it.", and who to call |
+| Something close matches | 911 and 988 first. Then "We don't have exactly that. This is the closest:" |
+| A year we haven't read ("christmas 2027") | "We don't know about Saturday, December 25, 2027. We haven't read that school calendar yet." |
 | A letter is off | "Did you mean garbage?" and its results |
 | A page isn't written for this town | Who to ask there, their number and hours, and "Read the Danville guide anyway" |
-| A fact hasn't been checked in 90 days | Dashed box under the answer: "We last checked this on October 2, so it may have changed. Open the official page before you count on it." |
+| A fact hasn't been checked in 90 days | On every page with facts, the front page too, a dashed box under the answer: "We last checked this on October 2, so it may have changed. Open the official page before you count on it." A day from another year is written with its year |
 | A source couldn't be read | The last good answer, its real check date, and the same dashed box |
 | A list of closings has run out | [What we know, and no more](#open-closed-and-days-we-dont-know) |
 | A date is past | The line or question goes away by itself. Every dated fact has an end |
@@ -293,19 +320,28 @@ age. Each town has its own pages (`/danville/…`, `/san-ramon/…`), so nothing
 
 One box for a word, a date, a place or a whole question. The rules, in order:
 
-1. **Danger first.** Gas, smoke, fallen power lines, carbon monoxide, someone hurt: what to do now, and the
-   number, before any result. Someone who may hurt themselves, or is being hurt, sees who to call and
-   nothing else. No list of words catches everything, so 911 and 988 stay under the box whatever people
-   type. This check runs on the reader's own device, before their words go anywhere or any AI is asked.
-2. **An answer only when every word that matters fits.** Otherwise "the closest", or an honest no.
-3. **A date gets the school answer,** then everything else different that day.
-4. **A place name switches the town** for that search, and offers to switch the site.
-5. **Enter opens a page only when one result is clearly right.** Otherwise it puts the keyboard away and
+1. **Danger first.** Gas, smoke, fallen power lines, carbon monoxide, poison, someone hurt: what to do now,
+   and the number, before any result. The longer danger words count with a wrong letter too. Someone who may
+   hurt themselves, or is being hurt, sees who to call and nothing else. This check runs on the reader's own
+   device, before their words go anywhere or any AI is asked.
+2. **No list of words catches everything.** So 911 and 988 stay under the box whatever people type, and when
+   we aren't sure what someone means, they come first, in a box of their own.
+3. **A false alarm costs little, a missed one a lot.** When in doubt, the card shows. What people asked for
+   still shows below it when it fits: "fire department phone number" gets both. Everyday names ("fire
+   station", "emergency vet") are on a list of their own and raise no alarm.
+4. **An answer only when every word that matters fits.** Otherwise "the closest", or an honest no.
+5. **A date gets the school answer,** then everything else different that day.
+6. **A place name switches the town** for that search, and offers to switch the site.
+7. **Enter opens a page only when one result is clearly right.** Otherwise it puts the keyboard away and
    shows the list.
-6. **Everyday words count:** trash, basura, "christmas tree", "my kid is sick", "3/18".
+8. **Everyday words count:** trash, basura, "christmas tree", "my kid is sick", "3/18".
 
-[`phrases.json`](../../packages/design/test/phrases.json) has 333 phrases from testing, with what each must
-show first, and the site's search has to pass it. Every phrase that fails a real person gets added.
+[`phrases.json`](../../packages/design/test/phrases.json) has 551 phrases from testing, with what each must
+show first, and the site's search has to pass it. Every line on the lists of dangers and everyday names has
+a phrase that fails without it. Every phrase that fails a real person gets added.
+
+**Danger words are in English, with the most common ones in Spanish.** In any other language, 911 and 988
+still come first, because the search isn't sure. More languages come later, with someone who speaks them.
 
 **With Pagefind.** The [architecture](architecture.md) picks Pagefind, which finds words in pages. It can't
 tell a danger, a date or a town, or say when it isn't sure. So these rules go first, over the answers and
@@ -360,7 +396,8 @@ next, a new thing pops into the kitchen drawing. With "reduce motion" on, nothin
 
 - **"Skip to the answer"** is the first stop. The answer is the page's only `h1`, so a screen reader gets
   there with one key.
-- **Focus** is a 3-pixel ring that shows on every background.
+- **Focus** is a 3-pixel ring that shows on every background. The bar at the bottom never covers it, and
+  comes back up when Tab reaches it.
 - **Sheets** are real dialogs. The cursor starts in the box, Escape and Back close them, and focus returns
   to where it was.
 - **The school year is one stop** for Tab. Arrows move by day and week and skip weekends. Each day says
@@ -432,7 +469,7 @@ next, a new thing pops into the kitchen drawing. With "reduce motion" on, nothin
 
 | Phase | Builds | Done when |
 |---|---|---|
-| 1. Shared look | Tokens, styles, fonts, drawings, three finished pages, preview, tests: this change | Someone new has reviewed it, and the owner has picked the look |
+| 1. Shared look | Tokens, styles, fonts, drawings, four finished pages, preview, tests: this change | Someone new has reviewed it, and the owner has picked the look |
 | 2. Shared blocks | The blocks above as Astro components in `packages/design`, with their states; the search rules in TypeScript | A page made only of blocks passes `npm run check`; search passes `phrases.json` |
 | 3. Front door | The front page for each town, who to call, search, About, wrong address (Hub 0.2) | It works on a real phone, and the owner gives the go |
 | 4. First pages | The kitchen guide (Town); the school year and a page for each school (Schools) | Every fact comes from that site's own files, with its source |
