@@ -1,0 +1,19 @@
+# Made up for the tests. Nothing here is a real rule.
+deck-permit:
+  kind: rule
+  text: a deck higher than 40 inches needs a permit
+  source: permit-page
+  section: Decks
+  checked: 2026-12-01
+permit-phone:
+  kind: phone
+  phone: 925-555-0100
+  source: permit-page
+  checked: 2026-12-01
+office-closed:
+  kind: date
+  on: 2026-12-24
+  until: 2027-01-01
+  source: permit-page
+  checked: 2026-12-01
+  note: Another page of the town gives different days.

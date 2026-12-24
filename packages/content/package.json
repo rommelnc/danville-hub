@@ -1,0 +1,22 @@
+{
+  "name": "@danville-hub/content",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "bin": {
+    "check-content": "src/cli.ts"
+  },
+  "scripts": {
+    "types": "tsc"
+  },
+  "devDependencies": {
+    "@types/mdast": "4.0.4",
+    "@types/node": "24.19.5",
+    "typescript": "6.0.3"
+  },
+  "dependencies": {
+    "mdast-util-from-markdown": "2.1.0",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  }
+}
