@@ -44,7 +44,7 @@ function cell({ years, today, asked, level, live }: View, day: Day): string {
   const now = live && day === today; // a built page doesn't know what day it is read
   // Days off in a row are drawn as one bar, with round ends.
   const joins = (n: 1 | -1) => add(day, n).slice(0, 7) === day.slice(0, 7) && schoolOn(years, add(day, n), level).state === 'off';
-  const classes = ['d', KINDS[s.state] ?? ('finals' in s && s.finals && 'test'), now && 'now', off && !joins(-1) && 'l', off && !joins(1) && 'r'];
+  const classes = ['d', KINDS[s.state], 'finals' in s && s.finals && 'test', now && 'now', off && !joins(-1) && 'l', off && !joins(1) && 'r'];
   const words = { on: 'school', off: `no school${off ? `, ${s.why}` : ''}`, short: `short day${s.state === 'short' ? `, ${s.why}` : ''}`, summer: 'summer', weekend: '', unknown: '' }[s.state];
   const finals = 'finals' in s && s.finals ? ', finals' : '';
   return `<td><button type="button" class="${classes.filter(Boolean).join(' ')}" data-day="${day}" tabindex="-1" aria-pressed="${day === asked}" aria-label="${long(day)}: ${words}${finals}${now ? ', today' : ''}"><span>${Number(day.slice(8))}</span></button></td>`;
@@ -108,7 +108,7 @@ export function datesHtml(view: View): string {
 }
 
 export function keyHtml({ level, live }: View): string {
-  const kinds = [['off l r', 'No school'], ['half', 'Short day'], ...(level === 'high' ? [['test', 'Finals']] : []), ...(live ? [['now', 'Today']] : []), ['you', 'The day you picked']];
+  const kinds = [['off l r', 'No school'], ['half', 'Short day'], ...(level === 'high' ? [['test', 'Finals']] : []), ...(live ? [['now', 'Today']] : []), ['you', 'The day in the answer']];
   return kinds.map(([kind, name]) => `<li><span class="d ${kind}"></span>${name}</li>`).join('');
 }
 

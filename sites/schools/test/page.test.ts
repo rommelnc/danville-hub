@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { loadCalendar, type Day, type Level } from '../src/index.ts';
+import { add, daysBetween, loadCalendar, weekday, type Day, type Level } from '../src/index.ts';
 import { answerHtml, checkedOn, datesHtml, keyHtml, noteFor, pdfHtml, staleHtml, yearsHtml, type View } from '../src/page.ts';
 
 const years = loadCalendar();
@@ -85,4 +85,13 @@ test('a built page doesn’t mark a day as today, because it can be read on anot
 test('the button opens the calendar of the school year on screen', () => {
   expect(pdfHtml(view('2027-06-03'))).toContain(years[0]!.source.url);
   expect(pdfHtml(view('2027-06-04'))).toContain(years[1]!.source.url);
+});
+
+test('every day of finals has its bar, on a short day too', () => {
+  const html = yearsHtml(view('2026-12-24', undefined, 'high'));
+  const shape = (date: Day) => /class="([^"]*)"/.exec(day(html, date))![1]!.split(' ');
+  const finals = years.flatMap((year) => year.finals).flatMap(({ from, through }) => Array.from({ length: daysBetween(from, through) + 1 }, (_, i) => add(from, i)));
+  expect(finals.length).toBeGreaterThan(6);
+  for (const date of finals) if (weekday(date) % 6 !== 0) expect(shape(date), date).toContain('test');
+  for (const last of ['2027-06-03', '2028-06-01']) expect(shape(last)).toEqual(expect.arrayContaining(['half', 'test']));
 });
