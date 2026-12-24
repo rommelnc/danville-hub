@@ -2,6 +2,7 @@
 import { loadContent } from '@danville-hub/content';
 import type { InferGetStaticPropsType } from 'astro';
 import Guide from '../../guide/Guide.astro';
+import { to } from '../../site.ts';
 
 /** Every page in sites/town/content, at the same path under /danville/. */
 export function getStaticPaths() {
@@ -12,12 +13,15 @@ export function getStaticPaths() {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { page, content } = Astro.props;
+const home = 'permits/do-i-need-one';
 ---
 
 <Guide
   page={page}
   content={content}
-  start={`${import.meta.env.BASE_URL}danville/`}
+  town="danville"
+  start={to('/danville/')}
+  back={page.path === home ? { name: 'Front page', address: to('/') } : { name: 'Home projects', address: to(`/danville/${home}/`) }}
   place={{
     question: 'Is your home inside Danville’s town limits?',
     note: 'Some homes with a Danville address are on county land, and the county gives their permits.',

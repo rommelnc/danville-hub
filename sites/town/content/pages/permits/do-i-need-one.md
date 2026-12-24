@@ -64,7 +64,7 @@ You need a separate permit for {{street-permit}}. A dumpster or a storage box th
 
 ### A fence
 
-> The [town's fence sheet](source:fence-sheet) gives heights and distances, but doesn't say if a fence needs a building permit. Ask Planning: {{planning-phone}}.
+> Right now, {{fence-gap}}. Ask Planning: {{planning-phone}}.
 
 ### Painting, floors and other light work
 
@@ -99,5 +99,5 @@ Some homes with a Danville address are on county land, and the county gives thei
 
 {{building-phone}}
 
-The town sends everyone else to the [county's map](https://gis.cccounty.us/Html5/index.html?viewer=CCMAP), so you can see
-that your home is on county land.
+If it's county land, the town points you to the [county's map](https://gis.cccounty.us/Html5/index.html?viewer=CCMAP). We haven't
+read the county's permit pages yet, so this guide may not fit your home.

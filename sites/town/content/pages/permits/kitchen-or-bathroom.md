@@ -40,20 +40,27 @@ You need more plans if you change the layout or the structure. The town's [check
 
    {{building-phone}}
 
-   > Most people don't know which kind they have, and the fee schedule doesn't say if the set price includes the review.
+   > The fee schedule doesn't say if the set price includes the review of your plans.
 
 2. ### Ask your HOA, if you have one
 
    *You*
 
-   An HOA has its own rules, and a permit doesn't replace its approval. The town's remodel checklists don't mention HOAs, so nobody there will remind you.
+   An HOA has its own rules, and a permit doesn't replace its approval. The town's remodel checklists don't mention HOAs.
 
 3. ### Decide who gets the permit
 
    *You, or your contractor*
 
-   The town doesn't say who usually applies. If the permit is in your name as the builder, the town calls you an "owner-builder", and you are legally responsible for the work. The
-   [town's form](source:owner-builder) warns that {{owner-hurt}}. It also says that {{owner-employer}}. But {{owner-risk}}. Before you hire anyone, [check a contractor's license](https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx).
+   The town doesn't say who usually applies. If the permit is in your name as the builder, the town calls you an "owner-builder", and you are legally responsible for the work.
+
+   The [town's form](source:owner-builder) for owner-builders says that:
+
+   - {{owner-hurt}}
+   - {{owner-employer}}
+   - {{owner-risk}}
+
+   Before you hire anyone, [check a contractor's license](https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx).
 
 4. ### Draw the plans
 
@@ -74,7 +81,7 @@ You need more plans if you change the layout or the structure. The town's [check
 
    *Whoever gets the permit*
 
-   - First look: {{first-look}}
+   - First look: the town aims for {{first-look}}
    - Then the review: {{review-time}}
 
    Apply online or at the counter. For the simple kind, choose "Interior Remodels" online. The review starts once you've paid for it. If they ask for changes, there is another round.
@@ -140,5 +147,5 @@ Some homes with a Danville address are on county land, and the county gives thei
 
 {{building-phone}}
 
-The town sends everyone else to the [county's map](https://gis.cccounty.us/Html5/index.html?viewer=CCMAP), so you can see
-that your home is on county land.
+If it's county land, the town points you to the [county's map](https://gis.cccounty.us/Html5/index.html?viewer=CCMAP). We haven't
+read the county's permit pages yet, so this guide may not fit your home.

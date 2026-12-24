@@ -2,7 +2,9 @@
  * The pages every page links to. Add yours here when it goes live, in this order: School, Home projects, Who to call.
  * Search and the town picker join the top bar and the phone bar when their pages exist (Hub 0.2).
  */
-export const mainPages = [] as const satisfies readonly MainPage[];
+export const mainPages = [
+  { id: 'home-projects', name: 'Home projects', path: '/danville/permits/do-i-need-one/' },
+] as const satisfies readonly MainPage[];
 
 interface MainPage {
   /** What a page passes as `current`. */

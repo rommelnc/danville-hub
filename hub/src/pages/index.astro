@@ -1,24 +1,41 @@
 ---
+import Icon from '@danville-hub/design/astro/Icon.astro';
 import Page from '../layouts/Page.astro';
+import { to } from '../site.ts';
+
+const guides = [
+  { name: 'Do I need a permit?', path: 'do-i-need-one' },
+  { name: 'Redo a kitchen or bathroom', path: 'kitchen-or-bathroom' },
+  { name: 'Replace a water heater, furnace or air conditioner', path: 'water-heater-furnace-ac' },
+  { name: 'Get a permit, step by step', path: 'apply-and-inspections' },
+] as const;
 ---
 
 <Page
   title="Local information that is easier to find"
-  description="An unofficial guide to public information in the San Ramon Valley. We are still building it, so there is nothing to use yet."
+  description="An unofficial guide to public information in the San Ramon Valley. The first guides are about permits for home projects in Danville."
   view="home"
 >
   <Fragment slot="sky">
     <div class="say" id="answer" tabindex="-1">
       <h1>We’re making local information <b>easier to find</b>.</h1>
-      <p>There is <b>nothing to use here yet</b>.</p>
+      <p>The first guides are for <b>home projects in Danville</b>.</p>
     </div>
   </Fragment>
   <section class="band">
     <div class="wrap">
+      <h2>Home projects in Danville</h2>
+      <ul class="jobs small-jobs">
+        {guides.map(({ name, path }) => <li><a href={to(`/danville/permits/${path}/`)}>{name}<Icon name="go" /></a></li>)}
+      </ul>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
       <h2>What’s coming</h2>
       <p class="lead">
-        Plain answers from the public sites that serve Danville and nearby: permits and home projects, school
-        days, and who to call. Each one will link to the official page it comes from.
+        More plain answers from the public sites that serve Danville and nearby: school days, who to call, and
+        more home projects. Each one will link to the official page it comes from.
       </p>
       <p>
         <a href="https://github.com/rommelnc/danville-hub/blob/main/docs/roadmap.md">See what we plan to build and when</a>

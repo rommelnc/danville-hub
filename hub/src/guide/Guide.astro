@@ -1,22 +1,27 @@
 ---
-import { loadContent, todayHere, type Page } from '@danville-hub/content';
-import icons from '../../../packages/design/art/icons.svg?url&no-inline';
-import tiles from '../../../packages/design/art/tiles.svg?url&no-inline';
-import Layout from '../layouts/Tmp.astro';
+import { todayHere, type Content, type Page as GuidePage } from '@danville-hub/content';
+import icons from '@danville-hub/design/art/icons.svg?url&no-inline';
+import Icon from '@danville-hub/design/astro/Icon.astro';
+import Tile from '@danville-hub/design/astro/Tile.astro';
+import type { Town } from '@danville-hub/design/astro/towns.ts';
+import Page from '../layouts/Page.astro';
 import { guide } from './render.ts';
 import './guide.css';
 
 /** A guide: the answer in the sky, then the steps, then everything else. The words come from a content folder. */
 interface Props {
-  page: Page;
-  content: ReturnType<typeof loadContent>;
+  page: GuidePage;
+  content: Content;
+  town: Town;
   /** Where the site's pages start, such as "/danville-hub/danville/". */
   start: string;
+  /** The page to go back to. */
+  back: { name: string; address: string };
   /** Who this is for, and where the others go. */
   place: { question: string; note: string };
 }
 
-const { page, content, start, place } = Astro.props;
+const { page, content, town, start, back, place } = Astro.props;
 const today = todayHere();
 const { answer, description, sources, official, checked, oldFrom, sections } = guide({
   content,
@@ -33,15 +38,16 @@ if (!first || first.until || !page.tile || !elsewhere) {
 const steps = sections.findIndex((section) => section.steps.length > 0);
 ---
 
-<Layout title={page.title} description={description} current="home-projects">
+<Page title={page.title} description={description} current="home-projects" town={town}>
   <Fragment slot="sky">
-    <svg class="tile poster" viewBox="0 0 44 44" aria-hidden="true"><use href={`${tiles}#tile-${page.tile}`}></use></svg>
+    <Tile name={page.tile} poster />
+    <a class="crumb" href={back.address}><Icon name="back" />{back.name}</a>
     <div class="say" id="answer" tabindex="-1">
       <h1 set:html={first.html} />
       {others.map((line) => <p data-until={line.until} set:html={line.html} />)}
     </div>
     <div class="unknown" data-from={oldFrom} hidden={today < oldFrom}>
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href={`${icons}#icon-ask`}></use></svg>
+      <Icon name="ask" />
       <p>We last checked this on {checked}, so it may have changed. Open the official page before you count on it.</p>
     </div>
     <div class="notice">
@@ -53,9 +59,9 @@ const steps = sections.findIndex((section) => section.steps.length > 0);
     </div>
     <details class="sources">
       <summary>
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href={`${icons}#icon-source`}></use></svg>
+        <Icon name="source" />
         <span>{sources.length} {official ? 'official ' : ''}sources, checked {checked}</span>
-        <span class="turn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href={`${icons}#icon-down`}></use></svg></span>
+        <span class="turn"><Icon name="down" /></span>
       </summary>
       <ul>{sources.map(({ title, url }) => <li><a href={url}>{title}</a></li>)}</ul>
     </details>
@@ -111,7 +117,7 @@ const steps = sections.findIndex((section) => section.steps.length > 0);
       </div>
     </div>
   </section>
-</Layout>
+</Page>
 
 <script>
   // An old copy of the page drops what is past, and says when its facts are old.

@@ -94,7 +94,7 @@ function step(item: ListItem, index: number, around: Around): Step {
   }
   const [facts] = rest;
   if (facts?.type === 'list' && !facts.ordered) {
-    html += `<div class="facts">${facts.children.map((fact) => `<span class="fact"${until([fact], around)}>${itemWords(fact, around)}</span>`).join('')}</div>`;
+    html += `<div class="facts">${facts.children.filter((fact) => !isPast(fact, around)).map((fact) => `<span class="fact"${until([fact], around)}><span>${itemWords(fact, around)}</span></span>`).join('')}</div>`;
     rest.shift();
   }
   html += blocks(rest, around) + receipt(item.children, around);
@@ -208,8 +208,10 @@ function words(text: string, around: Around): string {
   let from = 0;
   for (const found of text.matchAll(FACT)) {
     html += curly(escape(text.slice(from, found.index)));
-    html += factHtml(around.content.facts.get(found[1]!)!, around.today);
+    const fact = factHtml(around.content.facts.get(found[1]!)!, around.today);
     from = found.index + found[0].length;
+    // "…to 4 p.m." at the end of a sentence already has its period.
+    html += fact.endsWith('.') && text[from] === '.' ? fact.slice(0, -1) : fact;
   }
   return html + curly(escape(text.slice(from)));
 }
@@ -227,7 +229,7 @@ function factWords(fact: Fact, today: string): string {
 }
 
 function plain(text: string, { content, today }: Around): string {
-  return curlyText(text.replaceAll(FACT, (_, name: string) => factWords(content.facts.get(name)!, today)));
+  return curlyText(text.replaceAll(FACT, (_, name: string) => factWords(content.facts.get(name)!, today)).replaceAll('..', '.'));
 }
 
 /** Who says so, and when we checked: every source behind these words. */
@@ -244,8 +246,7 @@ function receipt(nodes: readonly Nodes[], around: Around): string {
     if (node.type === 'text') {
       for (const [, name] of node.value.matchAll(FACT)) {
         const fact = content.facts.get(name!)!;
-        // A phone number is there to be used. Its source is in the list at the top.
-        if (fact.kind !== 'phone' && fact.kind !== 'email') cite(fact.source, fact.section);
+        cite(fact.source, fact.section);
       }
     }
     if (node.type === 'link' && node.url.startsWith('source:')) cite(node.url.slice('source:'.length));

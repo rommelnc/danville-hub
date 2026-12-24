@@ -624,3 +624,8 @@ portal-names:
   text: "the town's pages call it Online Permit Center and Citizen Access Portal. Other pages say Online Permit Portal or Citizen Self Service. They are the same thing"
   source: online-permits
   checked: 2026-12-23
+fence-gap:
+  kind: rule
+  text: "the town's fence sheet gives heights and distances, but doesn't say if a fence needs a building permit"
+  source: fence-sheet
+  checked: 2026-12-23

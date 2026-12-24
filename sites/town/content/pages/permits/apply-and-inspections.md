@@ -16,12 +16,21 @@ originals: [permit-center, permit-status, online-permits, schedule-inspection, i
 
    *You, or your contractor*
 
-   If the permit is in your name as the builder, the town calls you an "owner-builder", and you are legally responsible for the work. The
-   [town's form](source:owner-builder) warns that {{owner-hurt}}. It also says that {{owner-employer}}. But {{owner-risk}}. Before you hire anyone, [check a contractor's license](https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx).
+   If the permit is in your name as the builder, the town calls you an "owner-builder", and you are legally responsible for the work.
+
+   The [town's form](source:owner-builder) for owner-builders says that:
+
+   - {{owner-hurt}}
+   - {{owner-employer}}
+   - {{owner-risk}}
+
+   Before you hire anyone, [check a contractor's license](https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx).
 
 2. ### Get the approvals that go first
 
    *You*
+
+   Check these before you apply:
 
    - **Your HOA,** if you have one.
    - **The sewer district,** for some projects. Additions, decks, covered patios, and sinks or toilets that are added, moved or taken out are on the [Permit Center's list](source:permit-center), among others.
@@ -52,7 +61,7 @@ originals: [permit-center, permit-status, online-permits, schedule-inspection, i
 
    *You and the town, in turns*
 
-   - First look: {{first-look}}
+   - First look: the town aims for {{first-look}}
    - Review of plans: {{review-time}}
 
    The status online says [whose turn it is](#what-the-status-means).
@@ -115,5 +124,5 @@ Some homes with a Danville address are on county land, and the county gives thei
 
 {{building-phone}}
 
-The town sends everyone else to the [county's map](https://gis.cccounty.us/Html5/index.html?viewer=CCMAP), so you can see
-that your home is on county land.
+If it's county land, the town points you to the [county's map](https://gis.cccounty.us/Html5/index.html?viewer=CCMAP). We haven't
+read the county's permit pages yet, so this guide may not fit your home.
