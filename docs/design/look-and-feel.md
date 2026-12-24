@@ -587,18 +587,22 @@ next, a new thing pops into the kitchen drawing. With "reduce motion" on, nothin
   of sources prints as one line with its date, but only on a page that names no source anywhere else.
 - **Paper is short.** Offices, the list of schools, the shaded boxes and the times when school lets out stand in two
   columns. Nothing keeps the height of a fingertip, lines stand closer together, and the end of the page is a few small
-  lines. But the words people read keep 12 points: many print because a screen is hard to read. The front page takes two
-  sheets, December to June fit on the calendar's first, and each school's page fits on one, once what only leads
-  elsewhere has `no-print`.
+  lines. The front page takes two sheets, December to June fit on the calendar's first, and a school's page fits on one,
+  once what only leads elsewhere has `no-print`. The longest of the 36 just fits. In a browser where it doesn't, its times
+  move to a second sheet together.
+- **Its letters are not small.** Many people print because a screen is hard to read. The words, numbers and times they
+  need have 12 points or more. Small print has 10½: labels, names of offices, closings, doubts, web addresses, sources
+  and notes. Only the letters over the days (almost 10) and the end of the page (9) are smaller.
 - **Printed larger, it still reads.** People who can't read small print at 125% or more, or have large text set. Then
   everything stands in one column. A day stays on one line with its month. A phone number or an email address never
   breaks: nobody can tap paper, so they copy it by hand.
-- **What belongs together stays on one sheet, as long as it fits on one:** a month, an office, a shaded box, a short
-  answer with its number to call and its source, prices with their total, and a line with the start of the list it leads
-  into. A step, a long list, and what comes after a total run on to the next sheet. So can an answer with four pieces or
-  more (a piece is a paragraph, a point in a list, the number or the source), with at least two of them on each sheet.
-  Even then, no sheet starts with a number to call, and none ends with a doubt. The end of the page takes the part before
-  it along to a new sheet, when that part is short enough to move.
+- **What belongs together stays on one sheet, as long as it fits on one:** a month, an office, a shaded box, the times
+  when school lets out with their notes, a short answer with its number to call and its source, prices with their total,
+  a line with the start of the list it leads into, and a step's number with its first words. A step, a long list, and
+  what comes after a total run on to the next sheet. So can an answer with four pieces or more (a piece is a paragraph, a
+  point in a list, the number or the source), with at least two of them on each sheet. Even then, no sheet starts with a
+  number to call, none ends with a doubt, and no source is cut in two. The end of the page never stands alone: it takes
+  the group before it along to a new sheet.
 
 ![Three printed sheets side by side: the start of the front page, the start of the offices to call in two columns, and a school's whole page](look-and-feel/paper.webp)
 

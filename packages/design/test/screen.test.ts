@@ -552,7 +552,7 @@ describe('on paper', () => {
   };
 
   test.each([
-    ['front.html', '.weeks'], ['place.html', '.hours'], ['place.html', '.bells'], ['place.html', '.bullets'],
+    ['front.html', '.weeks'], ['place.html', '.hours'], ['place.html', '.bells'], ['place.html', '.flow:has(.bells)'], ['place.html', '.bullets'],
     ['lookup.html', '#retaining-wall .unknown'], ['topic.html', '.notice'], ['topic.html', '.speech'], ['topic.html', '.elsewhere'],
     ['lookup.html', '#pool'], ['lookup.html', '#street'], ['topic.html', '.answers > .total'],
   ])('%s: %s stands on one sheet, wherever that sheet ends', async (name, block) => {
@@ -576,6 +576,18 @@ describe('on paper', () => {
     const page = await open('topic.html');
     await page.$eval('main', (main, list) => main.insertAdjacentHTML('beforeend', `<div class="leads"><p>Before.</p><p>Call before you buy anything, and ask:</p>${list}</div>`), list);
     expect(await parted(page, '.leads', `.copy > p:nth-of-type(2), .copy ${first}`)).toEqual([]);
+  });
+
+  test('a step that is longer than a sheet keeps its number and “Do this first” with its first words', async () => {
+    const page = await open('topic.html');
+    await page.$eval('.first ~ .receipt', (source) => source.insertAdjacentHTML('beforebegin', '<p>More to read</p>'.repeat(30)));
+    expect(await parted(page, '.route > li:has(.first)', '.copy > .stop, .copy .first, .copy h3, .copy .org')).toEqual([]);
+  });
+
+  test.each(['receipt', 'small soft from'])('a long line of sources (%s) is not cut in two', async (look) => {
+    const page = await open('topic.html');
+    await page.$eval('main', (main, { look, links }) => main.insertAdjacentHTML('beforeend', `<div class="said"><p>What the town says.</p><p class="${look}"><span>${links}Checked Dec 23</span></p></div>`), { look, links: '<a href="#">The town’s list of other agencies</a>, '.repeat(12) });
+    expect(await parted(page, '.said', '.copy > :last-child')).toEqual([]);
   });
 
   test('the list of days off stands on one sheet, wherever that sheet ends', async () => {
@@ -642,6 +654,8 @@ describe('on paper', () => {
   test.each([
     ['a name', '<div class="row"><h3 class="need">A row</h3><span class="fact">Yes</span></div>'],
     ['an answer of one line', '<details><summary class="row"><h3 class="need">A row</h3></summary><div class="more"><p>Yes.</p></div></details>'],
+    ['an answer with a button that doesn’t print', '<details><summary class="row"><h3 class="need">A row</h3></summary><div class="more"><p>Yes.</p><p class="do"><a class="btn quiet" href="#">Open the form</a></p></div></details>'],
+    ['an answer that ends with a doubt, and a line that doesn’t print', '<details><summary class="row"><h3 class="need">A row</h3></summary><div class="more"><div class="unknown"><p>We don’t know.</p></div><p class="no-print">Tap to see more.</p></div></details>'],
   ])('%s doesn’t hold a whole list together', async (_, row) => {
     const page = await open('topic.html');
     await page.$eval('main', (main, rows) => main.insertAdjacentHTML('beforeend', `<ul class="list answers rows">${rows}</ul>`), `<li>${row}</li>`.repeat(8));
@@ -658,6 +672,7 @@ describe('on paper', () => {
   test.each([
     ['a doubt, then the number', '<div class="unknown"><p>We don’t know.</p></div><p>They can tell.</p><p class="do"><a class="btn" href="tel:+1"><span>Call them</span></a></p><p class="receipt"><span>Their page</span></p>', ['.copy > *']],
     ['the number, then a doubt', '<p>They can tell.</p><p class="do"><a class="btn" href="tel:+1"><span>Call them</span></a></p><div class="unknown"><p>We don’t know.</p></div><p class="receipt"><span>Their page</span></p>', ['.copy > :nth-child(-n + 2)', '.copy > :nth-child(n + 3)']],
+    ['a doubt and a button that doesn’t print, then more', '<div class="unknown"><p>We don’t know.</p></div><p class="do"><a class="btn" href="#">Open the list</a></p><p>The office can tell.</p>', ['.copy > *']],
   ])('in a step with %s, no sheet starts with the number or the source, and none ends with the doubt', async (_, words, together) => {
     const page = await open('topic.html', { width: 1280 });
     await page.$eval('.route > li:last-child > div', (step, words) => step.insertAdjacentHTML('beforeend', `<div class="tied">${words}</div>`), words);
@@ -669,15 +684,19 @@ describe('on paper', () => {
     expect(await parted(page, '.foot', '.copy', { scale: 1.25 })).toEqual([]);
   });
 
-  test('the end of the page takes the part before it along, so it has no sheet of its own', async () => {
+  const more = '<p>More to read</p>', ask = '<h2>Who to ask</h2><p>The office.</p>';
+  test.each([
+    ['the part before it', `<section class="band"><div class="wrap">${more.repeat(8)}</div></section><section class="band last"><div class="wrap">${ask}</div></section>`],
+    ['the last group of a part longer than a sheet', `<section class="band"><div class="wrap"><div class="area">${more.repeat(40)}</div><div class="area last">${ask}</div></div></section>`],
+  ])('the end of the page takes %s along, so it has no sheet of its own', async (_, main) => {
     const page = await open('place.html', { width: 1280 });
-    await page.evaluate(() => {
+    await page.evaluate((main) => {
       const end = document.createElement('div'), foot = document.querySelector('.foot')!;
       end.className = 'end';
       foot.before(end);
-      end.innerHTML = `<main><section class="band"><div class="wrap">${'<p>More to read</p>'.repeat(8)}</div></section><section class="band last"><div class="wrap"><h2>Who to ask</h2><p>The office.</p></div></section></main>`;
+      end.innerHTML = `<main>${main}</main>`;
       end.append(foot);
-    });
+    }, main);
     expect(await parted(page, '.end', '.copy .last, .copy .foot')).toEqual([]);
   });
 
@@ -702,6 +721,12 @@ describe('on paper', () => {
     const page = await open('place.html');
     await page.$eval('.call .unknown', (doubt) => doubt.insertAdjacentHTML('afterend', '<p>If it’s late in the day, call the office.</p>'));
     expect(await parted(page, '.call', '.copy > .unknown, .copy > .unknown ~ *', { scale: 1.5, taller: 'h2' })).toEqual([]);
+  });
+
+  test.each([[1056, 2], [816, 1]])('groups of rows stand side by side on a sheet turned sideways, and one under the other on one that isn’t (%i wide)', async (width, columns) => {
+    const page = await open('lookup.html', { width });
+    await page.emulateMedia({ media: 'print' });
+    expect(new Set(await page.$$eval('.areas .area', (groups) => groups.map((group) => group.getBoundingClientRect().left))).size).toBe(columns);
   });
 
   test('the shaded box fills its two columns, also with a doubt in place of its list', async () => {
@@ -772,11 +797,33 @@ describe('on paper', () => {
     expect(useless).toEqual([]);
   });
 
+  test('a short answer stands at the very end of its row, where the screen has the arrow', async () => {
+    const page = await open('topic.html', { width: 1280 });
+    await page.emulateMedia({ media: 'print' });
+    const gaps = await page.$$eval('.answers .row > :is(.fact, .sum)', (ends) => ends.map((end) => Math.round(end.closest('li')!.getBoundingClientRect().right - end.getBoundingClientRect().right)));
+    expect(gaps.length).toBeGreaterThan(5);
+    expect(gaps.filter((gap) => gap !== 0)).toEqual([]);
+  });
+
   test('a button with a number prints without the frame of a button', async () => {
     const page = await open('topic.html', { width: 1280 });
     await page.emulateMedia({ media: 'print' });
     expect(await page.$$eval('.btn', (all) => all.filter((button) => button.checkVisibility()).map((button) => getComputedStyle(button).borderTopWidth))).toContain('0px');
     expect(await page.$$eval('.btn', (all) => all.filter((button) => button.checkVisibility() && getComputedStyle(button).borderTopWidth !== '0px').length)).toBe(0);
+  });
+
+  test.each(pages)('%s prints the words, numbers and times people need in 12 points or more, and only its small print smaller', async (name) => {
+    const page = await open(name, { width: 720 });
+    await page.$eval('main', (main) => main.insertAdjacentHTML('beforeend', '<div class="month"><p class="d"><span>24</span></p></div>'));
+    await page.emulateMedia({ media: 'print' });
+    const sizes = await page.$$eval('header *, main *', (all) => {
+      // Labels, names of offices, closings, doubts, sources and notes. A link without a number prints its address instead
+      const small = '.brand, .first, .fact, .asks, .days, .day, .bells dt, .need small, .org + .soft, .state, .unknown, .receipt, .from, .under, .small, .reach a[href^="http"]';
+      return all.filter((part) => part.checkVisibility() && [...part.childNodes].some((node) => node instanceof Text && node.nodeValue!.trim()))
+        .filter((part) => !part.closest(small)).map((part) => ({ says: part.textContent.trim().slice(0, 40), size: parseFloat(getComputedStyle(part).fontSize) }));
+    });
+    expect(sizes.length).toBeGreaterThan(5);
+    expect(sizes.filter(({ size }) => size < 16)).toEqual([]);
   });
 
   test.each([720, 576])('an office without a number prints its web address, inside its own column, at %i', async (width) => {
