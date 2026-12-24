@@ -325,6 +325,20 @@
     ["broken gas pipe", "gas"],
     ["burst gas main", "gas"],
     ["my whole family has headaches", "co"],
+    ["i hit a gas line", "gas"],
+    ["we broke the natural gas line", "gas"],
+    ["se rompió la tubería de gas", "gas"],
+    ["tubo de gas roto", "gas"],
+    ["toda la familia tiene dolor de cabeza", "co"],
+    ["mi familia está mareada", "co"],
+    ["mi esposo me sigue golpeando", "hurting"],
+    ["me quieren matar", "danger"],
+    ["un hombre me sigue gritando", "danger"],
+    ["alguien me viene siguiendo", "danger"],
+    ["entraron a mi casa", "danger"],
+    ["se metió alguien a la casa", "danger"],
+    ["hay un hombre con un arma", "danger"],
+    ["el estudiante tiene un arma", "danger"],
     ["the family is all dizzy", "co"]
   ],
   "calm": [
@@ -383,6 +397,12 @@
     "i heard flu shots at cvs are free",
     "mi carro no se mueve",
     "me siguen llegando facturas",
+    "me siguen cobrando la basura",
+    "mi familia tiene preguntas",
+    "turn off the gas line",
+    "selling my house has been a headache",
+    "donde afilar un cuchillo",
+    "entraron hormigas a mi casa",
     "alguien no me sigue",
     "sexual harassment policy at work"
   ]
