@@ -2,7 +2,7 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, onTestFinished, test } from 'vitest';
-import { factText, isStale, loadContent, todayHere } from '../src/index.ts';
+import { factText, isStale, loadContent, pageAt, todayHere } from '../src/index.ts';
 import { looseFacts } from '../src/loose-facts.ts';
 
 const EXAMPLE = join(import.meta.dirname, 'example');
@@ -56,6 +56,10 @@ test.each([
   ['a fact inside a fact', 'facts.yaml', 'needs a permit', 'needs {{permit-phone}}', /can't point to another fact/],
   ['a bare number excused as not a fact', 'pages/decks.md', '[K-12]', '["12", K-12]', /add the words around it/],
   ['HTML, which would hide text from the checks', 'pages/decks.md', '## Steps', '<p>Pay $50</p>', /not HTML/],
+  ['a number typed into the answer', 'pages/decks.md', 'title:', 'answer: ["It costs **$50**"]\ntitle:', /answer: "\$50" needs a source/],
+  ['an answer that uses an unknown fact', 'pages/decks.md', 'title:', 'answer: ["{{nope}}"]\ntitle:', /no fact is called "nope"/],
+  ['a link to an unknown source', 'pages/decks.md', 'https://town.example.org/questions/2026', 'source:nope', /no source is called "nope"/],
+  ['a link to a page that is not there', 'pages/decks.md', 'https://town.example.org/questions/2026', 'fences.md', /there is no page at fences.md/],
 ])('reports %s', (_name, file, from, to, message) => {
   expect(problemsAfter(file, from, to).join('\n')).toMatch(message);
 });
@@ -91,6 +95,11 @@ test('accepts the ways a phone number is written, and a bare link', () => {
     expect(problemsAfter('facts.yaml', '925-555-0100', phone)).toEqual([]);
   }
   expect(problemsAfter('pages/decks.md', '## Steps', '<https://town.example.org/498>')).toEqual([]);
+});
+
+test('a link finds the page next to it, or one folder up', () => {
+  expect(pageAt('permits/decks', 'fences.md')).toBe('permits/fences');
+  expect(pageAt('permits/decks', '../trees.md#fees')).toBe('trees');
 });
 
 test('a fact is stale after 90 days', () => {

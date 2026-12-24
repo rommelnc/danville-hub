@@ -1,0 +1,121 @@
+---
+import { loadContent, todayHere, type Page } from '@danville-hub/content';
+import icons from '../../../packages/design/art/icons.svg?url&no-inline';
+import tiles from '../../../packages/design/art/tiles.svg?url&no-inline';
+import Layout from '../layouts/Tmp.astro';
+import { guide } from './render.ts';
+import './guide.css';
+
+/** A guide: the answer in the sky, then the steps, then everything else. The words come from a content folder. */
+interface Props {
+  page: Page;
+  content: ReturnType<typeof loadContent>;
+  /** Where the site's pages start, such as "/danville-hub/danville/". */
+  start: string;
+  /** Who this is for, and where the others go. */
+  place: { question: string; note: string };
+}
+
+const { page, content, start, place } = Astro.props;
+const today = todayHere();
+const { answer, description, sources, official, checked, oldFrom, sections } = guide({
+  content,
+  page,
+  today,
+  icons,
+  address: (path) => `${start}${path}/`,
+});
+const [first, ...others] = answer;
+const elsewhere = sections.find(({ title }) => title.startsWith('Not inside'));
+if (!first || first.until || !page.tile || !elsewhere) {
+  throw new Error(`${page.path}: a guide needs an answer that starts without a date, a tile, and a last section called "Not inside the …?"`);
+}
+const steps = sections.findIndex((section) => section.steps.length > 0);
+---
+
+<Layout title={page.title} description={description} current="home-projects">
+  <Fragment slot="sky">
+    <svg class="tile poster" viewBox="0 0 44 44" aria-hidden="true"><use href={`${tiles}#tile-${page.tile}`}></use></svg>
+    <div class="say" id="answer" tabindex="-1">
+      <h1 set:html={first.html} />
+      {others.map((line) => <p data-until={line.until} set:html={line.html} />)}
+    </div>
+    <div class="unknown" data-from={oldFrom} hidden={today < oldFrom}>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href={`${icons}#icon-ask`}></use></svg>
+      <p>We last checked this on {checked}, so it may have changed. Open the official page before you count on it.</p>
+    </div>
+    <div class="notice">
+      <b>{place.question}</b> {place.note}
+      <p class="do">
+        <a class="btn" href={`#${sections[Math.max(steps, 0)]!.id}`}>Yes, inside</a>
+        <a class="btn quiet" href="#elsewhere">No, or not sure</a>
+      </p>
+    </div>
+    <details class="sources">
+      <summary>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href={`${icons}#icon-source`}></use></svg>
+        <span>{sources.length} {official ? 'official ' : ''}sources, checked {checked}</span>
+        <span class="turn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href={`${icons}#icon-down`}></use></svg></span>
+      </summary>
+      <ul>{sources.map(({ title, url }) => <li><a href={url}>{title}</a></li>)}</ul>
+    </details>
+  </Fragment>
+
+  {
+    sections.filter((section) => section !== elsewhere).map((section) => (
+      <section class="band">
+        <div class="wrap split">
+          <div>
+            <h2 id={section.id} set:html={section.title} />
+            {section.steps.length > 0 && (
+              <>
+                <Fragment set:html={section.html} />
+                <nav class="outline" aria-label="Steps">
+                  <ol>{section.steps.map(({ id, title }) => <li><a href={`#${id}`} set:html={title} /></li>)}</ol>
+                </nav>
+              </>
+            )}
+          </div>
+          {section.steps.length > 0 ? (
+            <ol class="route">
+              {section.steps.map(({ id, title, html }, index) => (
+                <li id={id}>
+                  <span class="stop" aria-hidden="true">{index + 1}</span>
+                  <div>
+                    {index === 0 && <p class="first">Do this first</p>}
+                    <h3 set:html={title} />
+                    <Fragment set:html={html} />
+                  </div>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <div class="prose" set:html={section.html} />
+          )}
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="band">
+    <div class="wrap split even">
+      <div class="elsewhere" id="elsewhere">
+        <h2 set:html={elsewhere.title} />
+        <Fragment set:html={elsewhere.html} />
+      </div>
+      <div>
+        <h2>This page is new</h2>
+        <p class="lead">
+          Something wrong or missing? <a href="https://github.com/rommelnc/danville-hub/issues/new/choose">Tell us</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // An old copy of the page drops what is past, and says when its facts are old.
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
+  for (const words of document.querySelectorAll<HTMLElement>('[data-until]')) if (words.dataset.until! < today) words.remove();
+  for (const box of document.querySelectorAll<HTMLElement>('[data-from]')) if (box.dataset.from! <= today) box.hidden = false;
+</script>

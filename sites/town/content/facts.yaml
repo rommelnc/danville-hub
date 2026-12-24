@@ -586,3 +586,41 @@ waste-plan:
   text: "a waste plan goes in with the application, and proof of what was recycled before the permit can be closed"
   source: debris
   checked: 2026-12-23
+review-most:
+  kind: duration
+  text: "up to 10 working days"
+  source: permit-status
+  section: "Applied"
+  checked: 2026-12-23
+structure-permit:
+  kind: rule
+  text: "changing the beams, posts or walls that hold the house up needs a permit"
+  source: permit-center
+  section: "Does my residential project/remodel require a construction permit?"
+  checked: 2026-12-23
+living-space-permit:
+  kind: rule
+  text: "an addition or a second home on the lot needs a permit"
+  source: permit-center
+  section: "Does my residential project/remodel require a construction permit?"
+  checked: 2026-12-23
+siding-permit:
+  kind: rule
+  text: "new siding takes a building permit application, and the town has a checklist for it"
+  source: siding-sheet
+  checked: 2026-12-23
+solar-check:
+  kind: rule
+  text: "most systems on a roof can use a faster online check. The installer does it"
+  source: solar-fast
+  checked: 2026-12-23
+new-plaster:
+  kind: rule
+  text: "new plaster counts as redoing it"
+  source: pool-remodel
+  checked: 2026-12-23
+portal-names:
+  kind: rule
+  text: "the town's pages call it Online Permit Center and Citizen Access Portal. Other pages say Online Permit Portal or Citizen Self Service. They are the same thing"
+  source: online-permits
+  checked: 2026-12-23
