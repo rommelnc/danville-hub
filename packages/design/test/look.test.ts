@@ -3,12 +3,12 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { beforeEach, describe, expect, test } from 'vitest';
 import { pageAbout } from '../preview/about.js';
-import { CALLS, CHECKED, DATES, QUESTIONS, SOURCES, TOWNS } from '../preview/data.js';
+import { CALLS, CHECKED, DATES, FINALS, QUESTIONS, SOURCES, TOWNS } from '../preview/data.js';
 import { pageHome } from '../preview/home.js';
 import { pageKitchen } from '../preview/kitchen.js';
-import { pageOneSchool } from '../preview/school.js';
+import { pageOneSchool, pageSchool } from '../preview/school.js';
 import { state } from '../preview/state.js';
-import { add } from '../preview/today.js';
+import { add, weekday } from '../preview/today.js';
 import { pageWho } from '../preview/who.js';
 
 const file = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url));
@@ -16,7 +16,7 @@ const css = file('tokens.css').toString();
 const tiles = file('art/tiles.svg').toString();
 
 beforeEach(() => {
-  Object.assign(state, { day: '2026-12-24', hour: 9, town: 'danville', bin: 0, picked: false });
+  Object.assign(state, { day: '2026-12-24', hour: 9, town: 'danville', bin: 0, picked: false, level: 'tk8' });
 });
 
 const PHONE = /\(\d{3}\) \d{3}-\d{4}|\b1-\d{3}-\d{3}-\d{4}\b/g;
@@ -294,6 +294,18 @@ describe('facts that get old', () => {
       expect(read(page, '2027-12-24')).not.toMatch(noYear);
     }
   });
+});
+
+test('every day of finals has its bar in the calendar, also when it is a short day', () => {
+  state.level = 'high';
+  const barred = [...pageSchool('2026-12-24').body.matchAll(/class="([^"]*)" data-day="([^"]+)"/g)].filter(([, names = '']) => names.split(' ').includes('test'));
+  const days = FINALS.flatMap(([from = '', to = '']) => {
+    const list = [];
+    for (let day = from; day <= to; day = add(day, 1)) if (![0, 6].includes(weekday(day))) list.push(day);
+    return list;
+  });
+  expect(barred.map(([, , day]) => day)).toEqual(days);
+  expect(barred.find(([, , day]) => day === '2027-06-03')?.[1]).toContain('half');
 });
 
 test('the first page stays under 150 KB', () => {

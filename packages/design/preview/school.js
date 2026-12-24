@@ -15,7 +15,7 @@ export function answerFor(d, level = state.level) {
   if (s.state === "off") return [`${past ? "There was <b>no school</b>" : "<b>No school</b>"} on <b>${name}</b>.`, `${past ? "It was" : "It’s"} ${T.reason(s.why)}.`, returns];
   if (s.state === "short") {
     const some = T.schoolOn(d, "high").state !== "short";   // a short day for the younger grades only
-    return [`A <b>short day</b> on <b>${name}</b>${some ? `, for <b>${LOWER}</b>` : ""}.`, `${s.why}.${some ? " High schools have a regular day." : ""} Your school’s own page has the time it lets out.`];
+    return [`A <b>short day</b> on <b>${name}</b>${some ? `, for <b>${LOWER}</b>` : ""}.`, `${s.why}${s.finals ? ", and finals" : ""}.${some ? " High schools have a regular day." : ""} Your school’s own page has the time it lets out.`];
   }
   const finals = T.schoolOn(d, "high").finals, others = level === "high" && T.schoolOn(d, "tk8").state === "short";
   return [`${past ? "There was" : "Yes, there’s"} <b>school</b> on <b>${name}</b>.`, past ? "" : finals && level !== "tk8" ? "High schools have finals, so their hours can be different." : others ? `It’s a short day for ${LOWER} only.` : "Your school can still have a short day of its own."];
@@ -80,8 +80,8 @@ function yearGrid(chosen) {
     const cell = (x) => {
       if (!mine(x)) return "<td></td>";
       const s = T.schoolOn(x, state.level), w = T.weekday(x), off = s.state === "off", neighbor = (n) => T.schoolOn(T.add(x, n), state.level).state === "off";
-      const cls = ["d", { off: "off", short: "half", summer: "out" }[s.state] ?? (s.finals && "test"), x === state.day && "now", off && (w === 1 || !neighbor(-1) || x.endsWith("-01")) && "l", off && (w === 5 || !neighbor(1) || !mine(T.add(x, 1))) && "r"].filter(Boolean);
-      const words = { on: s.finals ? "finals" : "school", off: `no school, ${s.why}`, short: `short day, ${s.why}`, summer: "summer" }[s.state];
+      const cls = ["d", { off: "off", short: "half", summer: "out" }[s.state], s.finals && "test", x === state.day && "now", off && (w === 1 || !neighbor(-1) || x.endsWith("-01")) && "l", off && (w === 5 || !neighbor(1) || !mine(T.add(x, 1))) && "r"].filter(Boolean);
+      const words = { on: "school", off: `no school, ${s.why}`, short: `short day, ${s.why}`, summer: "summer" }[s.state] + (s.finals ? ", finals" : "");
       return `<td><button class="${cls.join(" ")}" data-day="${x}" tabindex="-1" aria-pressed="${x === chosen}" aria-label="${T.long(x)}: ${words}${x === state.day ? ", today" : ""}"><span>${+x.slice(8)}</span></button></td>`;
     };
     let rows = "";

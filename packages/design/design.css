@@ -366,17 +366,18 @@ h2 + p:not([class]) { margin-top: 10px; }
 .d { width: 100%; height: 2.25rem; display: grid; place-items: center; font-size: .9375rem; font-variant-numeric: tabular-nums; position: relative; isolation: isolate; border-radius: 1.125rem; line-height: 1; }
 .d:hover { box-shadow: inset 0 0 0 2px var(--ink); }
 .d.out { color: var(--ink-soft); }
-.d.test::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: .875rem; border-bottom: 3px solid; border-radius: 2px; transform: translateX(-50%); }   /* a bar under the number: a ring would look like today's */
+.d.test::after { content: ""; position: absolute; left: 50%; bottom: .375rem; width: .875rem; border-bottom: 3px solid; border-radius: 2px; transform: translateX(-50%); }   /* a bar under the number: a ring would look like today's */
 .d.off { background: var(--off); color: var(--on-off); font-weight: 700; border-radius: 0; }
 .d.off.l { border-top-left-radius: 1.125rem; border-bottom-left-radius: 1.125rem; }
 .d.off.r { border-top-right-radius: 1.125rem; border-bottom-right-radius: 1.125rem; }
 .d.half { background: linear-gradient(var(--short), var(--short)) bottom / 100% 50% no-repeat; box-shadow: inset 0 0 0 2px var(--off); font-weight: 700; }
 /* Today has a ring around it. The day you picked is orange, like everything that is yours */
 .d.now::before, .d.you::before, .d[aria-pressed="true"]::before { content: ""; position: absolute; z-index: -1; top: 50%; left: 50%; width: 2.125rem; height: 2.125rem; transform: translate(-50%, -50%); border-radius: 50%; }
-.d.now { font-weight: 700; }
+.d.now, .d[aria-pressed="true"] { font-weight: 700; z-index: 1; }   /* the ring is wider than its day, so it goes over the next one */
+.d:focus-visible { z-index: 2; }
 .d.now::before { border: 2.5px solid currentColor; }
 .d.you::before, .d[aria-pressed="true"]::before { background: var(--poppy); border: 2.5px solid var(--ink); }
-.d[aria-pressed="true"] { color: #0f2018; font-weight: 700; }
+.d[aria-pressed="true"] { color: #0f2018; }
 .key { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: var(--small); margin: 18px 0 8px; }
 .key li { display: flex; align-items: center; gap: 9px; }
 .key .d { width: 26px; height: 26px; }
@@ -619,8 +620,9 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .d.off, .d.half, .d.you, .d[aria-pressed="true"], .switch input:checked + span, .weeks i, .lane i, .state::before, .key .d, .plan svg, .tile, .hills svg, .street svg, .orb { forced-color-adjust: none; }
   .d.off, .weeks i.off { background: CanvasText; color: Canvas; }
   .d.half { background: linear-gradient(CanvasText, CanvasText) bottom / 100% 28% no-repeat; color: CanvasText; box-shadow: inset 0 0 0 2px CanvasText; }   /* filled below the number, never behind it */
+  .d.half.test::after { border-color: Canvas; }
   .d.you, .d[aria-pressed="true"], .switch input:checked + span { color: HighlightText; }
-  .d.you::before, .d[aria-pressed="true"]::before, .switch input:checked + span { background: Highlight; border-color: CanvasText; }
+  .d.you::before, .d[aria-pressed="true"]::before, .switch input:checked + span { background: linear-gradient(Highlight, Highlight) Canvas; border-color: CanvasText; }   /* some highlights are see-through */
   .d.off[aria-pressed="true"]::before { border-color: Canvas; }
   .weeks i.half { background: repeating-linear-gradient(-45deg, transparent 0 4px, CanvasText 4px 5px); box-shadow: inset 0 0 0 2px CanvasText; }
   .weeks i.yours, .weeks i.later { background: Highlight; }
@@ -636,12 +638,19 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 @media print {   /* white paper: the big fills go, their light words turn to ink, and the small marks print as drawn */
+  @page { margin: .5in; }
+  :root { --say: 2rem; --h2: 1.5rem; --lead: 1.125rem; --body: 1rem; --small: .875rem; --gutter: 0px; --s7: 28px; --s8: 36px; --s9: 44px; }   /* fewer sheets, with December to June on the first */
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .dock, .top nav, .chip, .view, .pick, dialog, .skip, .answers summary .icon { display: none !important; }
-  .scene, .ground, .foot, .print { background: none; color: var(--ink); --ground: var(--paper); --on-ground: var(--ink); --on-ground-soft: var(--ink-soft); --ground-line: var(--line); --print: var(--paper); --on-print: var(--ink); --on-print-soft: var(--ink-soft); --print-line: var(--line-strong); }
+  /* What only works on a screen stays off the paper, and so does what is folded away and isn't an answer */
+  .dock, .top nav, .foot nav ul, .foot .btn, .foot .cols > div + div, .crumb, .jumps, .chip, .view, .street, .pick, dialog, .skip, .turn, .answers summary .icon, .gone:not([open]) { display: none !important; }
+  .scene, .serves, .ground, .foot, .print { background: none; color: var(--ink); --on-sky: var(--ink); --on-sky-soft: var(--ink-soft); --ground: var(--paper); --on-ground: var(--ink); --on-ground-soft: var(--ink-soft); --ground-line: var(--line); --print: var(--paper); --on-print: var(--ink); --on-print-soft: var(--ink-soft); --print-line: var(--line-strong); }
   .btn, .stop, .big { background: none; color: inherit; }
   .big { box-shadow: inset 0 0 0 2px; }
-  h2, h3 { break-after: avoid; }
-  .month { break-inside: avoid; }
+  h2, h3, .route h3 + p { break-after: avoid; }
+  .top { padding-top: 0; }
+  .offs button, details.sources summary { min-height: 0; }
+  .year { gap: 14px; margin-top: 14px; }
+  .foot { padding-block: var(--s6) 0; } .foot .cols { gap: var(--s4); }
+  .month, .weeks, .unknown, .call, .elsewhere, .calls li, .list li, .offs li, .foot .cols > div { break-inside: avoid; }
   .answers details::details-content { content-visibility: visible; }   /* on paper, every row is open */
 }
