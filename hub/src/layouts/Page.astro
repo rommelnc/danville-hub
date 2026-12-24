@@ -35,7 +35,7 @@ interface Props {
 }
 
 const { title, description, current, town = 'danville', view = 'low' } = Astro.props;
-const { name: townName, drawing, px, py } = towns[town];
+const { name: townName, drawing, px, py, view: seen } = towns[town];
 const published = new Date();
 const publishedHere = new Intl.DateTimeFormat('en-US', {
   dateStyle: 'long',
@@ -93,6 +93,7 @@ const setLight = `{
         </div>
         <div class="wrap hello"><slot name="sky" /></div>
         <div class="view" style={`--px:${px};--py:${py}`}>
+          {view === 'home' && <div id="orbs" aria-hidden="true" data-view={seen.join()}></div>}
           <div class="hills" aria-hidden="true"><svg viewBox="0 0 1600 420"><use href={drawing}></use></svg></div>
           {view === 'home' && <span class="peak">Mount Diablo</span>}
         </div>
@@ -115,7 +116,7 @@ const setLight = `{
           <p>
             The hills are Mount Diablo as you see it from {townName}, worked out from public elevation maps and
             drawn about twice as tall, so they show on a phone. They turn green after the rains and gold in
-            summer. The sky follows the sun.
+            summer. The sky follows the sun{view === 'home' && ', and when the moon is in view, it’s in the right place too'}.
           </p>
           <p class="small soft">
             Terrain: 3DEP data courtesy of the U.S. Geological Survey, by way of Terrain Tiles.

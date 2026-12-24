@@ -145,3 +145,30 @@ describe('when the nightly build has stopped', () => {
     expect(await page.isVisible('#hits .calls')).toBe(true);
   });
 });
+
+test('the moon rises behind the hills on Christmas Eve, and nothing is drawn when nothing is there', async () => {
+  const page = await visit('2026-12-24T12:00:00-08:00', 'danville/');
+  const orbs = page.locator('.orb:visible');
+  expect(await orbs.count()).toBe(0);
+  await page.clock.setFixedTime(new Date('2026-12-24T18:00:00-08:00'));
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  expect(await orbs.count()).toBe(1);
+  expect(await orbs.getAttribute('class')).toBe('orb moon');
+});
+
+test('the sun steps out of the picture when words or the edge of the screen would cut it', async () => {
+  const page = await visit('2027-06-30T06:20:00-07:00', 'danville/');
+  const sun = page.locator('.orb.sun');
+  expect(await sun.count()).toBe(1);
+  expect(await sun.isVisible()).toBe(false); // past the edge of a phone
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect.poll(() => sun.isVisible()).toBe(true);
+  await page.evaluate(() => {
+    const { left, top } = document.querySelector('.orb.sun')!.getBoundingClientRect();
+    const words = Object.assign(document.createElement('p'), { textContent: 'Words' });
+    words.style.cssText = `position: absolute; left: ${left}px; top: ${top}px`;
+    document.querySelector('.scene')!.append(words);
+  });
+  await page.setViewportSize({ width: 1281, height: 800 });
+  await expect.poll(() => sun.isVisible()).toBe(false);
+});
