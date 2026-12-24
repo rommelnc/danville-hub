@@ -179,3 +179,8 @@ san-ramon-holidays:
   publisher: City of San Ramon
   url: https://www.sanramon.ca.gov/our_city/holiday
   official: true
+san-ramon-december-news:
+  title: San Ramon news on the holiday closing
+  publisher: City of San Ramon
+  url: https://www.sanramon.ca.gov/news/what_s_new/news_info_december_22_2026
+  official: true

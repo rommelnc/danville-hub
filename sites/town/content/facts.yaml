@@ -782,13 +782,19 @@ san-ramon-hours:
   text: "Monday to Friday 8:30 a.m. to 5 p.m."
   source: san-ramon-permits
   checked: 2026-12-24
-san-ramon-christmas:
-  kind: date
-  on: 2026-12-25
+san-ramon-holiday-rule:
+  kind: rule
+  text: "closed on city holidays"
   source: san-ramon-holidays
   checked: 2026-12-24
-san-ramon-new-year:
+san-ramon-closing:
   kind: date
-  on: 2027-01-01
-  source: san-ramon-holidays
+  on: 2026-12-25
+  until: 2027-01-01
+  source: san-ramon-december-news
+  checked: 2026-12-24
+san-ramon-reopen:
+  kind: date
+  on: 2027-01-04
+  source: san-ramon-december-news
   checked: 2026-12-24
