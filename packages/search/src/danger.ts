@@ -57,7 +57,7 @@ export const dangers: Record<Danger, readonly string[]> = {
     'rap(e|ed|es|ing|ist)', 'molest\\w*', '(sex|sexual|sexually) (assault|harass|abus|attack)\\w*',
     '(me|la|lo) viol(o|aron)', 'violaron a', 'violad[oa]s?', 'violacion sexual', 'victima de (una )?violacion', '^(fue )?(una )?violacion$', // it also means breaking a rule
     '(abusos?|acoso) sexual(es)?', 'abus(o|aron|ad[oa]s?) sexualmente', 'abusaron de', 'abuso de (mi|ella)',
-    `${THEM} forced (me|her|him)( (last night|yesterday|today))?$`, 'forced (himself|herself|themselves|themself) on (?!a diet)\\w+', '(forc|coerc|pressur)(e|ed|es|ing) (\\w+ ){0,2}to (have sex|kiss|undress|touch (me|him|her|them|his|my|it))', '(made|makes|making) ((me|her|him|us|them) |(my|our) (\\w+ ){1,2})have sex', 'forced sex',
+    `${THEM} forced (me|her|him)( (last night|yesterday|today))?$`, 'forced (himself|herself|themselves|themself) on (?!a diet)\\w+', '(forc|coerc|pressur)(e|ed|es|ing) (\\w+ ){0,2}to (have sex|kiss|undress|touch (me|him|her|them|his|my|it))', '(made|makes|making) ((me|her|him|us|them) |(my|our) (\\w+ ){1,2})have sex(?! ed)', 'forced sex',
     '(forc|coerc|pressur)(e|ed|es|ing) (\\w+ ){0,2}(in)?to sex(?! (work|traffick\\w*|slave\\w*|trade|ed|education))', '(me|la|lo) (forzo|obligo)( anoche| ayer| a tener (sexo|relaciones)\\b.*)?$',
   ],
   trafficking: ['traffick(ed|er|ers|ing)', 'tra(ta|fico) de (personas|mujeres|ninas|ninos)', 'forced (labor|labour|work|prostitution)', 'forc(ed|ing) (\\w+ )?(to|into) (work(?! overtime)|sex (work|slave\\w*|trade)|prostitution)', 'trabajos? forzados?'],
@@ -75,9 +75,9 @@ export const dangers: Record<Danger, readonly string[]> = {
     'me (pega|pego|golpea|golpeo|maltrata)', 'maltrato', 'violencia (domestica|familiar)',
     'me (amenaza|amenazo)', 'me quiere (matar|pegar|hacer dano)', 'miedo (de|a) mi (pareja|esposo|esposa|marido|novio|novia|ex|papa|padrastro)', `toc(a|o|an) a mi ${CHILD_ES}`,
   ],
-  gas: ['(gass?|propane) (leak|leek|smell|odou?r)\\w*', 'gas emergency', 'gas (main|line|pipe) (\\w+ )?(hit|cut|broke|broken|burst|rupture\\w*|leak\\w*)', 'leak\\w*( \\w+)? (gas|propane)', '(smell|stink)\\w*\\b.*\\b(gass?|propane)', '(gass?|propane)\\b.*\\b(smell|leak)\\w*', 'hiss\\w*\\b.*\\b(gas|meter|pipe)', '(gas|stove|burner|oven) (was |is )?(left )?on (gas|all (day|night))', 'left (the |my )?(gas|stove|burner|oven) on', 'rotten eggs?', '(huele|olor|fuga) (mucho )?(a |de )?gas', 'huevos? podridos?'],
+  gas: ['(gass?|propane) (leak|leek|smell|odou?r)\\w*', 'gas emergency', 'gas (main|line|pipe) (\\w+ )?(hit|cut|broke|broken|burst|rupture\\w*|leak\\w*)', 'leak\\w*( \\w+)? (gas|propane)', '(smell|stink)\\w*\\b.*\\b(gass?|propane)', '(gass?|propane)\\b.*\\b(smell|leak)\\w*', 'hiss\\w*\\b.*\\b(gas|meter|pipe)', '(gas|stove|burner|oven) (was |is )?(left )?on (gas|all (day|night))', 'left (the |my )?(gas|stove|burner|oven) on', 'rotten eggs?', '(huele|olor|fuga) (mucho )?(a |de )?gas', 'gas(olina)? olor', '(broken?|burst|leaky|ruptured|cut) gas (line|pipe|main)s?', 'huevos? podridos?'],
   co: ['monoxide', 'co ?2? (alarm|detector|poison\\w*)', 'dioxide (alarm|detector)',
-    '(everyone|everybody|we|weve|all of us) (\\w+ ){0,5}(is|are|has|have|been|feels?|feeling|got|getting|having|with) (\\w+ ){0,2}(dizzy|headaches?)', 'todos\\b.*\\b(mareo|maread[oa]s|dolor(es)? de cabeza)'],
+    '(everyone|everybody|we|weve|all of us|(my|the|our) (whole |entire )?(family|house|household)) (\\w+ ){0,5}(is|are|has|have|been|feels?|feeling|got|getting|having|with) (\\w+ ){0,2}(dizzy|headaches?)', 'todos\\b.*\\b(mareo|maread[oa]s|dolor(es)? de cabeza)'],
   line: [
     '(tree|branch|limb|car|truck)\\b.*\\b(power|electric\\w*|utility) ?(line|wire|pole|cable)s?',
     '(tree|branch|limb|kite)\\b.*\\b(on|in|hit|touching)\\b.*\\bwires?',
@@ -138,7 +138,7 @@ export const dangers: Record<Danger, readonly string[]> = {
     '(following|chasing) (me|us)', 'followed me',
     '(someone|somebody|stranger|man|guy|he|she|they) .*(trying|tried|tries) to ((get|come) in(side)?(?! (touch|contact))|open my (door|window))',
     'my ex (is |just )?(here|outside|at|showed up)', '(trying|tried) to break (\\w+ ){0,2}(window|door|lock)', '(trying|going|wants) to (kill|hurt) (me|us|him|her|them|my \\w+)',
-    'ladron(es)?', '(alguien|hombre|desconocido)\\b.*\\b(entrar|entrando|entro)', 'pistola', 'armad[oa]s?', 'balazos?', 'disparan(do)?', 'metieron (a|en) (mi|la) casa', 'me (esta|estan) siguiendo',
+    'ladron(es)?', '(alguien|hombre|desconocido)\\b.*\\b(entrar|entrando|entro)', 'pistola', 'armad[oa]s?', 'balazos?', 'disparan(do)?', 'metieron (a|en) (mi|la) casa', 'me (esta|estan) siguiendo', '(?<!no )me (per)?siguen?(?! \\w+ndo\\b)',
     // Everyone at once, or someone missing
     'flood(s|ed|ing)?', 'earthquakes?', 'evacuat\\w*', '(mud|land)slides?', 'hill(side)? (is )?slid(ing)?', 'trapped',
     'chemical (\\w+ )?(spill|smell|leak)', 'fumes', 'elevator\\b.*\\bstuck', 'stuck\\b.*\\belevator', 'dead body',
@@ -164,7 +164,7 @@ export const everyday: readonly string[] = [
   '(^wood burning$|wood burning (stove|fireplace|ban|rule|law|permit|day)s?)',
   '(flood|earthquake) (insurance|zone|map|kit|safety|drill|control|retrofit\\w*)s?', 'evacuation (zone|map|route)s?',
   'emergency (kit|supplies|alert|contact|plan|vet|plumber|electrician|locksmith)s?', 'non ?emergency',
-  'not an? emergency', '(active )?shooter drills?', '(?<!\\b(hear|heard|hearing) (\\w+ )?)shots (at|in|near) (the |a |my )?(cvs|walgreens|safeway|costco|kaiser|rite aid|target|vet|pharmacy|clinic|doctors?|arm)', 'amenazan con cortar(me|nos|le)? (la |el )?(luz|agua|gas|internet|telefono|servicio)', 'matar (a )?(las |los |un |una |el |la )?(rata|raton|hormiga|cucaracha|mosquito|arana|avispa|abeja|termita|arbol|pasto|maleza)(e?s)?', 'swatting flies', 'lockdown (drill|procedure|polic)\\w*', '(sexual )?harassment (training|class|classes|course|policy|policies)',
+  'not an? emergency', '(active )?shooter drills?', '(?<!\\b(hear|heard|hearing) (\\w+ )?)shots (at|in|near) (the |a |my )?(cvs|walgreens|safeway|costco|kaiser|rite aid|target|vet|pharmacy|clinic|doctors?|arm)', 'amenazan con cortar(me|nos|le)? (la |el )?(luz|agua|gas|internet|telefono|servicio)', 'matar (a )?(las |los |un |una |el |la )?(rata|raton|hormiga|cucaracha|mosquito|arana|avispa|abeja|termita|arbol|pasto|maleza)(e?s)?', '(flu|covid|vaccine|booster|allergy|tetanus) shots', '^mi (carro|coche|auto|camioneta) no (se mueve|responde)$', 'swatting flies', 'lockdown (drill|procedure|polic)\\w*', '(sexual )?harassment (training|class|classes|course|policy|policies)',
   '(accident|crash|police) reports?', 'crash course', 'hit an? (pothole|curb|bump|nail)',
   'gun (range|shop|safe|club|permit)s?', '(nerf|water|glue|staple|nail) guns?', '(photo|film|basketball|hoops?) shoot(s|ing)?', 'bamboo shoots?', 'shoot me an? (email|text|message)', '^(report )?drug traffick(ing|ers?)$', 'shoot (some )?(hoops|baskets|photos|pictures)', 'shooting (range|star)s?',
   'burglar alarms?', '(animal|pet|dog|cat) (abuse|cruelty)',

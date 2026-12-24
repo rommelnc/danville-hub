@@ -61,8 +61,8 @@ const WATER_HELPS = 'broken burst main';
 const WATER = 'watermain hydrant leak leaking pipe bill meter pressure tap agua';
 const SEWER = 'sewage shower bathtub toilet drain sink clog clogged smell backup overflow plumbing';
 const GARBAGE = 'trash rubbish waste bulky couch sofa furniture mattress junk cleanup bin can cart green organics recycling compost truck missed late day picked collected collection dump holiday christmas tree basura';
-const CARTS = 'compost plastic glass battery batteries mattress food scraps garbage trash organics reciclaje';
-const HAZARD = 'hazard toxic poison battery batteries oil disposal dispose garbage dump';
+const CARTS = 'pilas compost plastic glass battery batteries mattress food scraps garbage trash organics reciclaje';
+const HAZARD = 'pilas pintura hazard toxic poison battery batteries oil disposal dispose garbage dump';
 const BOOKS = 'library book books card address location story reading hours open time biblioteca horario';
 const STREETS = 'bache storm drain clogged pothole streetlight light lamp sidewalk sign signal road street tree branch fallen broken repair fix graffiti calle';
 
@@ -73,7 +73,7 @@ export const offices: readonly Office[] = [
   { area: 'Safety', tile: 'beacon', need: 'The sheriff’s station in Alamo, when it’s not an emergency', who: 'County Sheriff, Valley Station', phone: 'valley-station-phone', towns: ['alamo', 'diablo'], also: 'police cop' },
   { area: 'Safety', tile: 'beacon', need: 'Blackhawk’s own police, when it’s not an emergency', who: 'Blackhawk Police, part of the sheriff’s office', phone: 'blackhawk-police-phone', covers: 'blackhawk-police-covers', towns: ['blackhawk'], also: POLICE },
   { area: 'Safety', tile: 'hydrant', need: 'Fire district, when it’s not an emergency', who: 'San Ramon Valley Fire', phone: 'fire-phone', covers: 'fire-covers', also: 'station department smoke alarm burn hydrant', rank: 'main' },
-  { area: 'Safety', tile: 'gas', need: 'You smell gas', who: 'PG&E says to call 911', phone: 'gas-smell-phone', steps: 'gas-first', also: 'leak odor natural pge', helps: 'broken burst pipe' },
+  { area: 'Safety', tile: 'gas', need: 'You smell gas', who: 'PG&E says to call 911', phone: 'gas-smell-phone', steps: 'gas-first', also: 'leak odor natural pge' },
   { area: 'Safety', tile: 'line', need: 'Power line on the ground', who: 'Call 911 first, then PG&E', phone: 'line-down-phone', emergency: true, steps: 'line-first', also: 'wire wires down downed fallen electricity pge' },
   { area: 'Safety', tile: 'care', need: 'Thinking about suicide, or in crisis', who: '988 Suicide and Crisis Lifeline, any hour', phone: 'crisis-phone', note: 'Call or text.', also: 'lifeline hotline counselor therapist' },
   { area: 'Safety', tile: 'care', need: 'A partner or someone at home is hurting you', who: 'National Domestic Violence Hotline, any hour', phone: 'violence-phone', also: 'hotline shelter husband wife abuse' },
