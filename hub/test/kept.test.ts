@@ -348,10 +348,15 @@ test('it follows what is picked in another tab, and otherwise leaves what someon
   expect(await page.evaluate(() => document.activeElement?.textContent)).toBe('Forgotten: Alamo Elementary');
   const front = await open(context);
   await front.getByRole('button', { name: 'Fri', exact: true }).click();
-  await comeBack();
+  // Without coming back to it, as when two windows stand side by side.
+  await page.getByRole('button', { name: 'Forget Friday, your garbage day', exact: true }).waitFor();
   expect(await title(page)).toBe('This device remembers your garbage day and your school.');
   expect(await rowsOf(page)).toEqual(['Friday Your garbage day Forget', 'Stone Valley Middle Your school Forget']);
   expect(await page.evaluate(() => document.activeElement?.id)).toBe('answer');
+  // A page that slept hears of nothing until someone comes back to it.
+  await page.evaluate(() => localStorage.removeItem('bin'));
+  await comeBack();
+  expect(await rowsOf(page)).toEqual(['Stone Valley Middle Your school Forget']);
 });
 
 test('its buttons don’t print', async () => {

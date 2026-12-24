@@ -60,7 +60,7 @@ function anew() {
 addEventListener('pageshow', (event) => {
   if (event.persisted) anew();
 });
-// And in another tab, something may have been picked or forgotten. If not, what someone just did here stays on the page.
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && JSON.stringify(items()) !== shown) anew();
-});
+// And in another tab or window, something may have been picked or forgotten. If not, what someone just did here stays on the page.
+const follow = () => JSON.stringify(items()) !== shown && anew();
+addEventListener('storage', follow);
+document.addEventListener('visibilitychange', () => document.hidden || follow());
