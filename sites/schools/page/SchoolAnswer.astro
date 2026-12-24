@@ -4,7 +4,7 @@ import Icon from '@danville-hub/design/astro/Icon.astro';
 import Tile from '@danville-hub/design/astro/Tile.astro';
 import { answerHtml, checkedOn, staleHtml } from '../src/page.ts';
 import { LEVELS } from '../src/words.ts';
-import { AREA, view } from './view.ts';
+import { AREA, SITES, view } from './view.ts';
 
 const { years, today } = view;
 ---
@@ -61,10 +61,11 @@ const { years, today } = view;
 <div id="stale" set:html={staleHtml(view)} />
 <details class="sources">
   <summary>
-    <Icon name="source" /><span>{years.length + 2} official sources, checked <span id="checked">{checkedOn(view)}</span></span><span class="turn"><Icon name="down" /></span>
+    <Icon name="source" /><span>{years.length + 3} official sources, checked <span id="checked">{checkedOn(view)}</span></span><span class="turn"><Icon name="down" /></span>
   </summary>
   <ul>
     {years.map(({ year, source }) => <li><a href={source.url}>School district calendar, {year.replace('-', '–')} (PDF)</a></li>)}
+    <li><a href={SITES}>S.I.T.E.S. program calendar, 2026–27 (PDF)</a></li>
     <li><a href={years[0]!.source.page}>The district’s page with every calendar</a></li>
     <li><a href={AREA}>The towns the district serves</a></li>
   </ul>

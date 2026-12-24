@@ -44,7 +44,7 @@ export function differences(ours: { year: string; url: string; dates: string }[]
 export async function read(url: string, pause = 5000): Promise<Uint8Array | null> {
   for (let attempt = 1; ; attempt++) {
     await wait(pause);
-    const response = await fetch(url, { headers: { 'User-Agent': 'danville-hub-reader/0.1 (+https://github.com/rommelnc/danville-hub)' } }).catch(() => undefined);
+    const response = await fetch(url, { headers: { 'User-Agent': 'danville-hub-reader/0.1 (+https://github.com/rommelnc/danville-hub)' }, signal: AbortSignal.timeout(60_000) }).catch(() => undefined);
     if (response?.ok) return new Uint8Array(await response.arrayBuffer());
     // Where the district keeps its PDFs, one that isn't there answers 403.
     if (response && [403, 404, 410].includes(response.status)) return null;
