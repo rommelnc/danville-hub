@@ -116,7 +116,7 @@ describe('the finished pages in examples/', () => {
   });
 
   test('lookup.html answers in every row before it opens, and names a source in every row that does', () => {
-    const rows = page('lookup.html').split('class="row"').slice(1);
+    const rows = page('lookup.html').split('class="row"').slice(1).map((row) => row.split('</details>')[0] ?? '');
     expect(rows.length).toBeGreaterThan(8);   // fewer don't need a page to look them up in
     for (const row of rows) {
       const name = /<span class="need">([^<]+)/.exec(row)?.[1];
@@ -128,6 +128,25 @@ describe('the finished pages in examples/', () => {
   test.each(pages)('%s says "Ask first" in a dashed frame, and frames nothing else that way beside a row', (name) => {
     const beside = each(page(name), /class="row">(.*?)<\/(?:summary|a|div)>/gs);
     for (const row of beside) expect(row.includes('fact unsure'), row).toBe(row.includes('>Ask first<'));
+  });
+
+  test.each(pages)('%s has a number to call beside every doubt, and says whose it is', (name) => {
+    const html = page(name);
+    const offices = [[/permit desk/i, '(925) 314-3330'], [/ask planning/i, '(925) 314-3310']] as const;
+    // A doubt stands in a row that opens, a step or a section. The number has to be in the same one.
+    const parts = html.split(/(?=<details>|<li id="step-|<section)/).filter((part) => part.includes('class="unknown"'));
+    for (const part of parts) {
+      expect(part, 'a doubt with nobody to ask').toContain('href="tel:');
+      for (const [office, number] of offices) if (office.test(part)) expect(part, 'another office’s number').toContain(number);
+    }
+    for (const button of each(html, /<a class="btn[^"]*" href="tel:[^>]*>(.*?)<\/a>/gs)) expect(button.replace(/<[^>]+>/g, '').replace(PHONE, '')).toMatch(/^[A-Z][a-z]+/);
+  });
+
+  test('topic.html tells people about an extra paper in the step where they hand it in', () => {
+    const [steps = '', after = ''] = page('topic.html').split(/<\/ol>\s*<\/div><\/section>/);
+    const extra = each(after, /<li id="([^"]+)"><details>\s*<summary class="row"><span class="need">[^<]+<\/span><span class="fact">An extra/g);
+    expect(extra.length).toBeGreaterThan(0);
+    for (const id of extra) expect(steps).toContain(`<a href="#${id}">`);
   });
 
   test.each(pages)('%s gives every row that opens an address of its own', (name) => {

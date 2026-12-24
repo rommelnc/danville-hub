@@ -92,6 +92,7 @@ svg { display: block; }
 .short .view { height: calc(var(--h) * .262); } .short .hills svg { bottom: calc(var(--h) * -.51); }   /* above a list, where the list is what matters */
 .crumb { font-weight: 600; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; min-height: 44px; margin-bottom: 6px; }
 .crumb:hover { text-decoration: underline; }
+.poster + .crumb { margin-right: 60px; }   /* the poster is in that corner */
 
 @keyframes rise { from { transform: translateY(var(--from, 60px)); } }
 .view .land { animation: rise .9s cubic-bezier(.2, .8, .2, 1) both; }
@@ -153,6 +154,7 @@ details.sources ul { padding: 2px 0 12px 1.9em; display: grid; gap: 8px; }
 /* What people came to do, as posters */
 .posters { display: grid; margin-top: var(--s4); }
 .posters a { display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 9px 0; font: 700 1.4375rem/1.12 var(--display); letter-spacing: -.03em; text-decoration: none; }
+.posters a > span { text-wrap: balance; }
 .posters small { display: block; font: 400 var(--small)/1.35 var(--text); letter-spacing: 0; color: var(--on-ground-soft); margin-top: 3px; }
 .posters .tile { width: 60px; height: 60px; border-radius: 15px; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
 .posters a:hover b { text-decoration: underline; text-decoration-color: var(--poppy); text-decoration-thickness: 3px; text-underline-offset: .16em; }
@@ -442,11 +444,14 @@ h2 + p:not([class]) { margin-top: 10px; }
 .answers .more > :first-child { margin-top: 0; }
 .answers .more > :is(.unknown, .bullets):first-child { margin-top: 4px; }
 .answers .more p, .answers .more .unknown { max-width: var(--measure); }
-.answers + .receipt { margin-top: 16px; }
+.answers + .receipt, .area > .do + .receipt { margin-top: 16px; }
+.answers > .total { border-top: 2px solid var(--ink); }   /* like the last line of a bill */
 .route .answers { margin-top: 16px; }
 /* Groups of them, each under its poster. Two columns on a wide screen */
 .areas { display: grid; gap: var(--s7); }
-.titled { display: flex; align-items: center; gap: 14px; }
+.titled { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; }
+.titled .asks { margin-left: auto; font-size: var(--small); color: var(--ink-soft); }   /* the question that the short answers below answer */
+.titled + p { margin-top: 12px; }
 .titled .tile { width: 52px; height: 52px; border-radius: 13px; }
 
 /* Where the page does not apply to you, or is not written yet */
@@ -535,6 +540,8 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .calls .reach .num, .offs .num, .route .num { white-space: normal; }
   .hours { grid-template-columns: minmax(0, 1fr); gap: 0; } .hours dd { margin-bottom: 10px; }
   .offs button { flex-wrap: wrap; padding-block: 8px; gap: 0 14px; }
+  .btn .num { white-space: normal; }
+  .dock .icon { display: none; }
 }
 @media (min-width: 30em) { .live b { font-size: 1.25rem; } .calls .reach { flex: 0 1 auto; margin-left: auto; text-align: right; } .calls li { align-items: flex-start; } .calls .reach a { min-height: 48px; } }
 @media (min-width: 43.75em) {
@@ -597,7 +604,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
 }
 /* A phone on its side has little height, so the bar becomes a button in the corner */
 @media (max-height: 30em) and (max-width: 62.4375em) {
-  .dock { left: auto; right: 16px; transform: none; width: auto; } .dock > * { min-height: 48px; }
+  .dock { left: auto; right: 16px; transform: none; width: auto; max-width: calc(100% - 32px); } .dock > * { min-height: 48px; }
 }
 /* High-contrast modes drop background colors. These marks are the colors, so they keep a shape or a pattern of their own */
 @media (forced-colors: active) {

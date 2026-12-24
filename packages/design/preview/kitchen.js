@@ -70,12 +70,14 @@ function steps() {
   const k = project(), list = [], pause = closing();
   const fact = (text, unsure) => `<span class="fact${unsure ? " unsure" : ""}">${unsure ? icon("ask") : ""}${text}</span>`;
   const bullets = (items) => `<ul class="bullets">${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
+  const call = (office, tel, cls = "btn") => `<a class="${cls}" href="${dial(tel)}">${icon("phone")}<span>${office} <span class="num">${tel}</span></span></a>`;
+  const desk = `Ask the permit desk: ${phone(TEL.building)}.`;
   const go = (key, words, more = "") => `<p class="do">${out(key, words + icon("out"), "btn")}${more}</p>`;
   const step = (id, title, who, facts, body, src, maybe) => list.push({ id, title, who, facts: facts.join(""), body, src, maybe });
 
   step("call", "Call the town before you pay for anything", "Town of Danville, Building", pause === "now" ? [fact(`Closed until ${T.when(T.add(TO, 1), state.day)}`)] : [fact("Mon to Thu 7:30 to noon and 1 to 4"), fact("Fri 7:30 to 1"), fact("Closes at 2 on the second Thursday of the month"), pause ? fact(`Closed ${T.short(FROM)} to ${T.short(TO)}`) : ""],
     `<p>One call can save you a round of drawings. Ask them:</p><ul class="speech" id="questions">${questions().map((q) => `<li>${q}</li>`).join("")}</ul>
-     <p class="do"><a class="btn" href="${dial(TEL.building)}">${icon("phone")}${TEL.building}</a><button class="btn quiet" data-copy="#questions">${icon("copy")}<span>Copy the questions</span></button></p>`, ["permits", ...(pause ? ["holidays"] : [])]);
+     <p class="do">${call("Permit desk", TEL.building)}<button class="btn quiet" data-copy="#questions">${icon("copy")}<span>Copy the questions</span></button></p>`, ["permits", ...(pause ? ["holidays"] : [])]);
   if (k.has("hoa")) step("hoa", "Ask your HOA for its rules", "Your HOA", [fact("Your HOA sets the time", true)],
     `<p>Do this before you pay for drawings too. By law your HOA needs a fair procedure with a deadline, an answer in writing, and a written reason if it says no.</p>`, ["hoalaw"], true);
   if (k.full) step("plans", "Get plans drawn", "You, or a designer you hire", [fact("3 paper sets, or a file online"), fact("Sheets 11 by 17 inches or larger")],
@@ -84,16 +86,16 @@ function steps() {
     `<p>Use a straight edge and keep it easy to read. Show:</p>${bullets(["The size of the room and the space around things", "Every wall, door and window", "The sink and each appliance, and which ones are new", "Outlets, lights, switches and the fan", "Your address, name and phone number", "The words “Like-For-Like Remodel”"])}${go("short", "Open the town’s checklist")}`, ["short"]);
   if (k.sewer) step("sewer", "Get the sewer district’s stamp", "Central San", [fact("At least 2 to 5 weeks"), fact("On paper only")],
     `<p>${k.has("move") ? "The town’s permit page says a sink or dishwasher that moves needs this stamp <b>before</b> they take your application." : "A bigger house needs this stamp <b>before</b> the town takes your application."} It’s the slowest office. They may charge a fee of their own, and they’ll contact you if so.</p>
-     ${k.has("move") && !k.bigger ? unknown("The town’s checklist says something else: a stamp for additions only. Get their answer when you call.") : ""}
-     <p>Drop off or mail your plans to 5019 Imhoff Place, Martinez 94553. The counter is open weekdays, 8 to 4.</p>${go("centralsan", "See what they need", `<a class="btn quiet" href="${dial(TEL.sewerplans)}">${icon("phone")}${TEL.sewerplans}</a>`)}`, ["centralsan", "sanphones", "permits", ...(k.bigger ? [] : ["full"])]);
+     ${k.has("move") && !k.bigger ? unknown(`The town’s checklist says something else: a stamp for additions only. ${desk}`) : ""}
+     <p>Drop off or mail your plans to 5019 Imhoff Place, Martinez 94553. The counter is open weekdays, 8 to 4.</p>${go("centralsan", "See what they need", call("Central San", TEL.sewerplans, "btn quiet"))}`, ["centralsan", "sanphones", "permits", ...(k.bigger ? [] : ["full"])]);
   step("apply", "Apply to the town", "Town of Danville, Building", [fact("Online or in person"), fact("They aim to look it over in 3 working days")],
-    `<p>If you have a contractor, let them apply. The town’s own form tells owners they can protect themselves that way. ${out("license", "Check their license")} first.</p>
+    `<p>If you have a contractor, let them apply. The town’s own form tells owners they can protect themselves that way. ${out("license", "Check their license")} first. If the permit is in your name, you also sign ${out("owner", "a form for owners")}, and the town doesn’t issue the permit without it.</p>
      <p>Online, you make an account${k.full ? "" : " and choose “Interior Remodels”"}. In person, go to 500 La Gonda Way when someone can check plans: Monday to Thursday 8 to 11:30 and 1 to 3:30, Friday 8 to noon.</p>
      ${go("portal", "Apply online")}`, ["process", "permits", "owner"]);
   step("bill", "Pay the first bill, so the review can start", "You", [fact(k.bigger ? "Priced by the value of the work" : k.wall ? `${PRICE}, or by value if the wall holds weight` : `${PRICE}, plus small fees`), fact("Then 5 or 10 working days, depending on the work")],
     `<p>Once they’ve looked it over, the town works out the fees. Nothing else happens until you pay. If the review asks for changes, you have 180 days to answer.</p>
      <p>${k.structure ? `The ${PRICE} price is only for kitchens where the structure stays the same${k.wall ? ", so it depends on your wall" : ""}.` : "That’s the town’s set price for a kitchen where the structure stays the same."} The small fees are for paperwork, planning and the state. On a $50,000 kitchen they come to about $70, plus $1 for each page. Paying by credit card adds 2.99%.</p>
-     ${k.bigger ? "" : unknown(`The town’s fee list doesn’t say whether the ${PRICE} covers the review, or how much of it comes first. Ask when you call.`)}`, ["process", "fees"]);
+     ${k.bigger ? "" : unknown(`The town’s fee list doesn’t say whether the ${PRICE} covers the review, or how much of it comes first. ${desk}`)}`, ["process", "fees"]);
   if (k.bigger) {
     step("fire", "Get the fire district’s approval", "San Ramon Valley Fire", [fact("About 3 weeks"), fact("Online")],
       `<p>Every addition needs it before the town can issue the permit. You don’t need it to apply, so do this while the town reads your plans.</p>${go("fire", "Send them your plans")}`, ["fire", "full"]);
@@ -110,7 +112,7 @@ function steps() {
     `<p>State rules say pipes, wires and framing can’t be closed up until the town has approved them. So this comes before the drywall.</p>
      ${looks.length ? `<p>Likely ones for your kitchen:</p>${bullets(looks)}` : ""}
      ${unknown(looks.length ? "We matched these to what you ticked. The town decides, and its phone line can list the codes." : "If you only swap things and no wall opens up, you may not need any. Ask when you pick up the permit.")}
-     <p class="do"><a class="btn" href="${dial(TEL.inspector)}">${icon("phone")}${TEL.inspector}</a></p>
+     <p class="do">${call("Inspections", TEL.inspector)}</p>
      <p>You’ll need the PIN from the top right of your inspection card. After 4 p.m. the day before, the town’s site shows a 2-hour window.</p>`, ["code", "inspections", ...(pause ? ["holidays"] : [])], !k.full);
   step("inspect", "Pass the last inspection", "Town of Danville, Building", [fact("Code 905, Building Final")],
     `<p>${k.bigger ? "The fire district signs off first. Then book" : "Book"} it the same way. Your permit isn’t finished until this one passes.</p>`, ["inspections", "process", ...(k.bigger ? ["full"] : [])]);
@@ -127,7 +129,7 @@ const route = (list) => list.map((s, i) => { const done = isDone(s); return `<li
 const inside = (visiting) => (visiting ? `<p class="notice"><b>This is Danville’s guide.</b> Your town is set to ${town().name}, so your permit comes from ${state.town === "san-ramon" ? "the city" : "the county"}. <a href="#kitchen">See who to ask</a></p>`
   : state.picked ? `<p class="limits">For homes inside the town limits. <button class="textlink" data-open="places">Not yours?</button></p>`
   : `<div class="notice"><b>Is your home inside Danville’s town limits?</b> Alamo Creek, Blackhawk and a few other places have Danville addresses, but the county gives their permits.
-      <p class="do"><button class="btn" data-town="danville">Yes, inside</button><button class="btn quiet" data-open="places">No, or not sure</button></p></div>`);
+      <p class="do"><button class="btn" data-town="danville">Yes, in town</button><button class="btn quiet" data-open="places">No, or not sure</button></p></div>`);
 
 /** Every source the steps name, folded under the answer. */
 const used = (list) => sources(["building", "fees", "process", "edges", ...list.flatMap((s) => s.src)]);

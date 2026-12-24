@@ -68,7 +68,8 @@ from here.
    5**".
 3. **Sources stay with the answer:** which page says so, linked, and the day we checked it. The folded list
    at the top holds every source on the page, and the number beside it counts them.
-4. **Dashed means not sure.** When we don't know, or two official pages disagree, we say so in a dashed box.
+4. **Dashed means not sure.** When we don't know, or two official pages disagree, we say so in a dashed box, and
+   put the office to ask and its number right beside it.
 5. **"Unofficial" is under the name on every page.** No official seal, logo, flag, photo or colors.
 6. **Every answer has its own address,** with the town in it. A shared link shows the next person the same
    thing.
@@ -110,8 +111,8 @@ It answers the seven questions in [the use cases](../use-cases.md#what-every-gui
 1. **Back link and the poster** of the subject.
 2. **Can I, and do I need a permit?** The big sentence, with the price, the time, and anything different
    this week.
-3. **Is this for my address?** A question until they answer it, then one quiet line. Someone in another town
-   sees who to ask there instead.
+3. **Is this for my address?** A question until they answer it, then one quiet line. "Yes, in town" leads to
+   what comes next. Someone in another town sees who to ask there instead.
 4. **Sources** for the whole page.
 5. **What are you changing?** For guides that depend on the project. Ticks change the drawing, the sentence
    and the steps. A guide without choices skips parts 5 to 7.
@@ -133,15 +134,20 @@ After the steps, a guide gets short. People have what they came for, so each thi
 row](#rows-with-a-short-answer):
 
 12. **How much,** line by line, when the big sentence can't hold it all. The amounts are large and stand in one
-    column. A price that needs explaining opens.
+    column. What everyone pays comes first and adds up to "In all", for an example that the page names. What only
+    some pay comes after it. A price that needs explaining opens.
 13. **More, if you need it.** One row for each case that only some people have: "A heater without a tank", "If
-    it takes a long time". A step can link to one: "The status online says whose turn it is".
+    it takes a long time".
 14. **Not inside the town?** Who to ask instead. On a page's first versions, "This page is new" comes last.
 
 **What stays open, and what goes in a row?** Everything most people need stays open: the steps, the prices, and
 before them any choice that decides the steps, like "Which kind is yours?" What only some people need goes in a
 row. So does a long list to come back to, like the ten things inspectors find wrong most often. If you aren't
 sure who needs it, leave it open.
+
+**When a case changes a step, the step says so.** If a case changes what people hand in, sign, pay or wait for, that
+step asks about it and links to its row: "Is the new heater one without a tank? Then you also hand in a plan."
+Otherwise people learn it after they have done the step.
 
 ### Look-up page
 
@@ -152,16 +158,20 @@ thing in mind and want its line, not the page.
 
 1. **Back link and the poster** of the question.
 2. **The answer for most cases,** and what it costs to get it wrong. Then anything different this week.
-3. **Links to the groups,** when there are more than eight rows. Then the town question and the sources, as in
-   a guide.
-4. **The rows,** in groups, each under its poster. A row says the thing in the reader's words and [the short
-   answer](#rows-with-a-short-answer). It opens for the rest, or leads to a guide if the thing has one.
-5. **What comes next,** in a shaded box: how to get the permit.
-6. **Not inside the town?** and "This page is new", as in a guide.
+3. **The town question,** as in a guide. "Yes, in town" leads to the links below it.
+4. **Links to the groups,** when there are more than eight rows. Then the sources.
+5. **The rows,** in groups, each under its poster. A row says the thing in the reader's words and [the short
+   answer](#rows-with-a-short-answer). It opens for the rest, or leads to a guide if the thing has one. The
+   question stands over the answers in a word, "Permit?", for people who jumped here and never saw the title.
+6. **Something else.** What to do when your thing isn't on the list, and who to ask.
+7. **What comes next,** in a shaded box: how to get the permit.
+8. **Not inside the town?** and "This page is new", as in a guide.
 
 **Group by what people know, never by the answer.** They know the fence is in the yard. They don't know yet if
-it needs a permit, so "These need one" and "These depend" would make them read every list. Within a group, what
-most people come for goes first.
+it needs a permit, so "These need one" and "These depend" would make them read every list. What most people come
+for goes first, both the groups and the rows in them. Things that have a guide of their own can go last, because
+people also find them from the front page and the search. No two names on a page use the same word for different
+things: "Inside the house", and "Yes, in town".
 
 ### Rows with a short answer
 
@@ -170,10 +180,11 @@ The same row serves a look-up, the prices and the special cases of a guide.
 | Part | How to write it |
 |---|---|
 | The name | The thing, in the reader's words, in six words or fewer. A second, smaller line only when they need it to know "is this me?" |
-| The short answer | Four words or fewer, and true on its own: "Yes", "Yes, $331", "Depends on size". A price is large, without a box |
-| **Ask first** | When we don't know, or two official pages disagree. Always these two words, in a dashed frame. Nothing else beside a row is dashed |
-| **Your turn** | Orange, when the reader has to act. Everything else is plain |
-| Inside | The rule, the doubt, one button, and the source. Start with the rule, not with the name again |
+| The short answer | Four words or fewer, and true on its own: "Yes", "Yes, $331". When several prices fit, give the lowest: "Yes, from $122". A price is large, without a box |
+| **When it depends** | Say on what, if people can tell for their own project: "Usually not if small", "If big or protected". Never only "It depends" |
+| **Ask first** | When we don't know, or two official pages disagree, even if most cases are clear. Always these two words, in a dashed frame. Nothing else beside a row is dashed |
+| **Your turn** | Orange, when the reader has to act before anything else happens. Everything else is plain: "The town's turn", "You can start" |
+| Inside | The rule, the doubt, a button, and the source. Start with the rule, not with the name again. A second button is quiet. A doubt always has the number of the office to ask |
 
 An arrow that points down opens the row in place. One that points right leads to another page. A row with no
 more to say has neither, and can't be pressed. Several can be open at once, so people can compare. Each has its
@@ -191,7 +202,8 @@ address still leads to the row and its short answer. On paper, every row is open
 5. **Rows.** The poster, what you need in your own words, then the office, linked to the page the number
    came from. The number is the biggest thing in the row. On a wide screen the rows stand in two columns.
 6. **Closed until…** when an office is shut for longer than a night. Always with the date: "Closed until
-   Tuesday" could be this week's or next week's.
+   Tuesday" could be this week's or next week's. A page that can't work out the day for each reader writes both
+   ends, "Closed December 25 to January 3", which stays true on an old copy.
 7. **What we're not sure of,** with the dashed icon.
 8. **One receipt for the list,** and a way to tell us what's missing.
 
@@ -240,7 +252,7 @@ The words stay the same. Two columns save scrolling, and the hills reach from ed
 |---|---|
 | Front page | The five posters in one row. In the two weeks, the words beside the bar. The phone numbers in two columns |
 | Guide | Left: the title, how the waits add up, and a list of the steps that stays in view. Right: the steps. After them, each title on the left and its rows on the right |
-| Look-up page | Whole groups, in two columns. The first ones on the left |
+| Look-up page | Whole groups, in two columns. The first ones on the left, "Something else" and what comes next on the right |
 | List of offices | Two columns, read across, so the most needed stay on top |
 | List of names | Down the first column from A, then down the second |
 | One place | Left: what to have ready. Right: times and dates |
@@ -276,8 +288,8 @@ Class names are in [`design.css`](../../packages/design/design.css). The
 | Next dates | `dates` | Up to three days worth knowing: days off, or an office's closings | A date, what happens, the weekday |
 | Steps | `route`, `outline` | Anything done in order. `outline` is the short list beside them on a wide screen | For each: title, who, facts, what to do, source |
 | Facts | `facts`, `fact`, `fact yours` | Hours, limits and formats, two or three to a step. `yours` is orange: "Your turn" | Short facts |
-| Rows with a short answer | `list answers`, `row`, `need`, `sum`, `more` | Look-ups, prices, and what only some people need | A name, an answer of four words or fewer, what to say inside, and its source |
-| Groups of rows | `areas`, `area`, `titled` | More than eight rows, each group under its poster | Two to four groups that follow what people already know |
+| Rows with a short answer | `list answers`, `row`, `need`, `sum`, `total`, `more` | Look-ups, prices, and what only some people need | A name, an answer of four words or fewer, what to say inside, and its source |
+| Groups of rows | `areas`, `area`, `titled`, `asks` | More than eight rows, each group under its poster. `asks` is the question over the answers | Two to four groups that follow what people already know |
 | What to ask | `speech` | Questions to read aloud on the phone | Questions |
 | Who to call | `calls` | Offices and numbers | Need, office, number, source, closings, doubts |
 | Names or questions | `list`, `jobs` | Schools, places, pages; questions people ask | A name that says it all, and where it leads |
@@ -342,14 +354,17 @@ to get wrong.
 | Town | Where's home? *Then a list, with a note under each:* Inside the town limits · The whole city · Run by the county. *Below it:* "Near Danville" is for homes with a Danville address outside the town limits. The county handles their permits. |
 | Closed office | Closed until Monday, January 4. *The day before it opens:* Closed until tomorrow |
 | A day from another year | Checked Dec 23, 2026 |
-| Beside a row | Yes · No · Yes, $331 · Depends on size. *When we don't know:* Ask first |
+| Beside a row | Yes · No · Yes, $331 · Usually not if small. *When we don't know:* Ask first |
+| The town question | Is your home inside Danville's town limits? *Then:* Yes, in town · No, or not sure |
+| Offices, on a phone button | Permit desk · Planning · Development Services · Inspections |
 | Under the search box, always | Emergency: 911 · In crisis: 988. *Above a guess, in a box:* In danger? Call 911 · In crisis? Call or text 988 |
 | Report | Report a mistake. *Then:* What's wrong here? · Tell us in your own words · Your email, if you'd like an answer · Please leave out names and anything private. · Send |
 | Forget | Forget all of it |
 
-Buttons start with a verb and say what happens: "Open the town's checklist", not "More". Phone buttons show
-the number. Write 7:30, 5, noon, and "p.m." only when it could be misread. Write $797, 2 to 5 weeks, TK–8.
-In running text, no abbreviations people wouldn't say aloud. "Your kid", not "your student". No exclamation
+Buttons start with a verb and say what happens: "Open the town's checklist", not "More". Phone buttons say
+whose number it is, then the number: "Planning (925) 314-3310". Two offices' numbers can differ by one
+digit. Write 7:30, 5, noon, and "p.m." only when it could be misread. Write $797, 2 to 5 weeks, TK–8. In
+running text, no abbreviations people wouldn't say aloud. "Your kid", not "your student". No exclamation
 marks.
 
 ## Empty, loading, old and broken
@@ -362,7 +377,7 @@ marks.
 | A year we haven't read ("christmas 2027") | "We don't know about Saturday, December 25, 2027. We haven't read that school calendar yet." |
 | A letter is off | "Did you mean garbage?" and its results |
 | A page isn't written for this town | Who to ask there, their number and hours, and "Read the Danville guide anyway" |
-| A fact hasn't been checked in 90 days | On every page with facts, the front page too, a dashed box under the answer: "We last checked this on October 2, so it may have changed. Open the official page before you count on it." A day from another year is written with its year |
+| A fact hasn't been checked in 90 days | On every page with facts, the front page too, a dashed box under the answer: "We last checked this on October 2, so it may have changed. Open the official page before you count on it." A day from another year is written with its year. When only one row or step has an old fact, the box goes in that row or step |
 | A source couldn't be read | The last good answer, its real check date, and the same dashed box |
 | A list of closings has run out | [What we know, and no more](#open-closed-and-days-we-dont-know) |
 | A date is past | The line or question goes away by itself. Every dated fact has an end |
@@ -479,8 +494,8 @@ next, a new thing pops into the kitchen drawing. With "reduce motion" on, nothin
 
 - [ ] A person who has never seen it finds the answer on the first screen of a phone.
 - [ ] Reading only the bold words tells the same story.
-- [ ] Every fact has its receipt, and every doubt its dashed box.
-- [ ] Nothing that most people need is inside a row that opens.
+- [ ] Every fact has its receipt. Every doubt has its dashed box, with the office to ask and its number.
+- [ ] Nothing that most people need is inside a row that opens, and no step leaves out a case that changes it.
 - [ ] It names the towns it covers, and tells the others who to ask.
 - [ ] It says when it's new, and lets people report a mistake.
 - [ ] Its title and description make sense to someone who sees only those.
@@ -500,7 +515,7 @@ next, a new thing pops into the kitchen drawing. With "reduce motion" on, nothin
   says so.
 - **D3. "Unofficial" goes at the top,** where people look, not only in the footer.
 - **D4. Gaps are part of the design.** Pages that hide what they don't know get trusted for the wrong
-  things.
+  things. A gap with nobody to ask is a dead end, so each one names an office and its number.
 - **D5. Search would rather say no.** A wrong answer about a permit costs more than an extra phone call.
 - **D6. No design library.** Plain styles and a few small scripts are lighter, last longer and are easier to
   hand to a town.
