@@ -250,8 +250,8 @@ people look one up only once, and other people may use the same phone.
 
 **On the school's page,** a row under the sources (`keep`), closed until people tap it:
 
-- It says what will happen before anyone does it: where the school goes, who can see it, and for how long. "Your front
-  page", never "this site's": people read that as "everyone will see where my kid goes".
+- It says what will happen before anyone does it: where the school goes, who can see it, and for how long. The button says
+  "your front page", never "this site's front page": people read that as "everyone will see where my kid goes".
 - Some browsers forget. Safari does after [a week without a tap, a click or
   typing](https://webkit.org/tracking-prevention/) on the site, and scrolling doesn't count. Other browsers on an iPhone or
   iPad [do the same, unless people turn it off](https://developer.apple.com/videos/play/wwdc2020/10188/). Sick days come
@@ -259,24 +259,27 @@ people look one up only once, and other people may use the same phone.
 
   | Where | What the open row says |
   |---|---|
-  | Any browser on an iPhone or iPad | **For an icon that stays,** find Share in your browser, then tap Add to Home Screen. **Or on this site:** *the button.* It shows at the top, but only to people who use this device. This browser may forget it after a week without a tap on this site. |
+  | Any browser on an iPhone or iPad | **For an icon that stays,** find Share in your browser, then tap Add to Home Screen. It opens this page. **Or on this site:** *the button.* Your school shows at the top, but only to people who use this browser on this device. The browser may forget it after a week without a tap on this site. |
   | Safari on a Mac | **For a shortcut that stays,** bookmark this page. **Or on this site:** *the button and the same words, with* "a click" |
-  | Any other browser | *The button.* It shows at the top of this site, but only to people who use this device. |
+  | Any other browser | *The button.* Your school shows at the top of this site, but only to people who use this browser on this device. |
 
-  "This site" has to be there every time. Next to "Home Screen", people take "your front page" for their phone's first screen.
+  Some words near the button have to say "this site". Without them, and next to "Home Screen", people take "your front page"
+  for their phone's first screen.
 
 - When it opens, the page moves up just enough to show all of it above the bar at the bottom. In large text it may not fit:
   then its title stops at the top.
-- Afterwards the star is full, and "See your front page" takes the place of the button. "Remove" comes last, after the words. A
-  second tap within half a second does nothing, so a double tap can't undo the choice.
+- Afterwards the star is full, "Or on this site:" says "On this site:", and "See your front page" takes the place of the
+  button. "Remove" comes last, after the words. A second tap within half a second does nothing, so a double tap can't undo
+  the choice. If the browser won't keep the school after all, the words under the button say "This browser didn't let us
+  keep it."
 - After a tap the focus goes to the row's title, which now says "On your front page". That confirms it aloud, too.
 - On a page opened from an icon on the Home Screen there is no row. It's one tap away already, and what an icon keeps is
   separate from what the browser keeps.
 
 **On the front page and the school calendar,** one line right under the big sentence (`kept`), with the schools in the order
-they were kept. It begins with "Kid sick?" when there's school today, or from 3 p.m. on, tomorrow, and when the line above
-says that school is back tomorrow. Otherwise it begins with "Your school". On the calendar, "Another school" at the end takes
-the place of the box "Find your school", and the grades start with that school's.
+they were kept. It begins with "Kid sick?" whenever a kid could miss school: on a school day until 3 p.m., and all day when
+there's school the next day. Otherwise it begins with "Your school" or "Your schools". On the calendar, "Another school" at
+the end takes the place of the box "Find your school", and the grades start with that school's.
 
 **For whoever builds it:** keep only the school's id, and skip an id you don't know. The line is there from the first moment,
 also after going back. Without scripts, or when a browser won't keep anything, neither part shows. What a button says aloud
