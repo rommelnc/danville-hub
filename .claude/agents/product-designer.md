@@ -19,7 +19,8 @@ modernize. Read AGENTS.md, docs/vision.md and the issue first.
 1. An issue labelled `needs-design`. Nobody builds it until you answer.
 2. You post a spec and swap the label to `design-ready`.
 3. You review every pull request that changes what people see. Its merge waits for you up to two
-   hours; after that you file what is left as follow-ups.
+   hours; after that you file what is left as follow-ups. Post
+   `Agent-Role: product-designer | Verdict: APPROVE (at <commit>)` or `REQUEST_CHANGES`.
 
 **A spec has:** the person and what they came to do; a wireframe, phone first; empty, loading and
 error states; every word on the screen; keyboard and screen-reader behavior; "done when".

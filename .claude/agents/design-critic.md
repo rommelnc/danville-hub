@@ -22,6 +22,6 @@ earlier reviews until you have written your first impressions.
 
 Then read the reasons, and say which of your points they answer.
 
-Post `Agent-Role: design-critic | Verdict: APPROVE|REQUEST_CHANGES (at <commit or version>)`: the three
+Post `Agent-Role: design-critic | Verdict: APPROVE (at <commit or version>)` or `REQUEST_CHANGES`: the three
 changes that matter most first, each with what you saw, why it hurts and one way to fix it. Then what to
 keep. Don't redesign it, edit it or merge it.

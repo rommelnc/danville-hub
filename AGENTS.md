@@ -6,7 +6,8 @@ Roles and gates: [docs/developer/agent-team.md](docs/developer/agent-team.md).
 ## Rules
 
 1. **Issue first.** Every pull request links an issue in your team's active milestone, and
-   carries that team's `project:` label. Stay in your team's folder.
+   carries that team's `project:` label. Stay in
+   [what your team owns](docs/developer/agent-team.md#teams).
 2. **One issue, one small pull request.** Bugs come with a test that fails before the fix.
 3. **Never invent a fact.** A rule, fee, date, time, place, price or phone number comes from a source you
    read, with its link. If you can't read the source, say so.
@@ -27,11 +28,11 @@ Roles and gates: [docs/developer/agent-team.md](docs/developer/agent-team.md).
     on top and may have context. Never review your own work. Merge only the commit that was reviewed.
     **The verdict goes on the pull request** as a comment, word for word, starting with
     `Agent-Role: <role> | Verdict: APPROVE (at <commit>)` or `REQUEST_CHANGES`. No verdict, no merge.
-13. **Merge once reviewed.** When a fresh reviewer has approved that commit and every check is green, whoever its
-    [gate](docs/developer/agent-team.md#gates) names merges it, without asking the owner. For `gate:auto`, the
-    team's thread may do it for the reviewer. Only `gate:rommel` waits: the public name, anything that costs money,
-    contact with anyone outside, a change to the look the owner picked, which sites come in what order, and
-    loosening these rules. If you are unsure, ask.
+13. **Merge once reviewed.** When a fresh reviewer has approved that commit, every check is green and no review still
+    asks for changes, whoever its [gate](docs/developer/agent-team.md#gates) names merges it, without asking the
+    owner. For `gate:auto` that is the thread that asked for the review. Only `gate:rommel` waits: the public name,
+    anything that costs money, contact with anyone outside, a change to the look the owner picked, which sites come
+    in what order, and loosening these rules. If you are unsure, ask.
 
 ## Build and test
 
@@ -55,7 +56,8 @@ To publish again, use **Run workflow** on `main`. Never re-run an old run: it wo
 **Where things are:** `hub/` is the site, `packages/design/` the shared look, `packages/content/` the shape of
 pages, facts and sources, and `packages/site-checks/` the link and accessibility checks.
 
-**Making a page?** Every site's pages are built in `hub/src/pages/`, so they share one menu and one link check. Its words and facts go in your site's content folder: [how to write one](docs/design/content.md).
+**Making a page?** Every site's pages are built in `hub/src/pages/`, in [your team's
+folder](docs/developer/agent-team.md#teams), so they share one menu and one link check. Its words and facts go in your site's content folder: [how to write one](docs/design/content.md).
 For the look, read [Look and feel](docs/design/look-and-feel.md), then copy the closest finished page from
 `packages/design/examples/`. Wrap it in `hub/src/layouts/Page.astro`, which brings the
 top bar, sky, footer and phone bar, and add a new main page to `hub/src/site.ts`.
