@@ -55,7 +55,9 @@ python3 -m http.server 8123 -d packages/design
 | `test/` | What must stay true: words, search, contrast, links, phone numbers, sources, weight |
 
 **The preview is frozen** at what the official pages said on December 23, 2026. Nobody updates it, and no
-site reads from it. When a site team rebuilds one of its rules, that rule's tests move with it.
+site reads from it. When a site team rebuilds one of its rules, that rule's tests move with it. The search
+rules are rebuilt in [`packages/search`](../search/src/search.ts): add new phrases to `test/phrases.json`, which both must
+pass.
 
 **The tests can't tell if a fact is right.** Every phone number is written once, in `preview/data.js`, and
 the finished front page and school page have to say what the preview works out from it. So a slip in a copy
