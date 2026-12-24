@@ -54,32 +54,31 @@ const broken = (page: Page, whole: string) => page.evaluate((pattern) => {
 test('until our letters arrive, what stands in for them is as wide and as high, so no line breaks anew', async () => {
   /** By typeface and weight: how wide all words of the finished pages are together, each text on one line, and how high the letters are together. */
   const measure = async (letters: boolean) => {
-    const sums: Record<string, [wide: number, high: number]> = {};
+    const sums: Record<string, { wide: number; high: number }> = {};
     for (const name of pages) {
       const page = await open(name, { letters });
       await page.addStyleTag({ content: 'main * { white-space: nowrap !important }' });
-      for (const [key, wide, high] of await page.evaluate(() => {
-        const found: [key: string, wide: number, high: number][] = [], texts = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT);
-        for (let node = texts.nextNode(); node; node = texts.nextNode()) {
-          if (!node.nodeValue!.trim() || !node.parentElement!.checkVisibility()) continue;
-          const { fontFamily, fontWeight } = getComputedStyle(node.parentElement!), range = document.createRange();
-          range.selectNodeContents(node);
-          const { width, height } = range.getBoundingClientRect();
-          found.push([`${fontFamily.match(/\w+/)![0]} ${fontWeight}`, width, height]);
-        }
-        return found;
-      })) {
-        const sum = (sums[key] ??= [0, 0]);
-        sum[0] += wide;
-        sum[1] += high;
-      }
+      // The height is read at the size people see, where it is a whole number of pixels. The width is read eight times as large:
+      // some browsers, GitHub's among them, round every letter to whole pixels, and in a few small words that adds up to over 1%.
+      for (const [what, zoom] of [['high', 1], ['wide', 8]] as const)
+        for (const [key, size] of await page.evaluate(([side, zoom]) => {
+          const main = document.querySelector('main')!, texts = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), found: [key: string, size: number][] = [];
+          main.style.zoom = String(zoom);
+          for (let node = texts.nextNode(); node; node = texts.nextNode()) {
+            if (!node.nodeValue!.trim() || !node.parentElement!.checkVisibility()) continue;
+            const { fontFamily, fontWeight } = getComputedStyle(node.parentElement!), range = document.createRange();
+            range.selectNodeContents(node);
+            found.push([`${fontFamily.match(/\w+/)![0]} ${fontWeight}`, range.getBoundingClientRect()[side]]);
+          }
+          return found;
+        }, [what === 'wide' ? 'width' : 'height', zoom] as const)) (sums[key] ??= { wide: 0, high: 0 })[what] += size;
     }
     return sums;
   };
   const [ours, standIns] = [await measure(true), await measure(false)];
   for (const [key, sizes] of Object.entries(ours))
-    for (const [i, what] of ['wide', 'high'].entries()) {
-      const percent = (100 * standIns[key]![i]!) / sizes[i]!;
+    for (const what of ['wide', 'high'] as const) {
+      const percent = (100 * standIns[key]![what]) / sizes[what];
       expect(Math.abs(percent - 100), `${key} is ${percent.toFixed(1)}% as ${what}: change its numbers in tokens.css`).toBeLessThan(1);
     }
   // Each has a line of its own in tokens.css. A new weight needs one too.
