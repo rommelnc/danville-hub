@@ -122,6 +122,8 @@ test('dated bullets, step facts and boxes go away, and leave nothing empty behin
 
 > Shut {{closed}}.
 
+{{desk}}
+
 1. ### Go
 
    *You*
@@ -152,6 +154,8 @@ test('a box looks inside its lists, and a list with only past lines goes away', 
 > Closed {{closed}}.
 >
 > - Shut {{closed}}
+
+{{desk}}
 `;
   const [before, after] = ['2027-01-01', '2027-01-02'].map((today) => read(body, today).sections[0]!.html);
   expect(before).toMatch(/<div class="unknown"><svg.*?<li>Always<\/li>/);
@@ -239,6 +243,9 @@ test.each([
   ['a long name', '- ### A fence that is behind the house\n\n  *Yes*\n', /six words or fewer/],
   ['a doubt with nobody to ask', '- ### Fence\n\n  *Ask first*\n\n  Call them.\n', /needs a phone number/],
   ['a dashed box with nobody to ask', '- ### Fence\n\n  *Yes*\n\n  > Maybe.\n', /needs a phone number/],
+  ['a dashed box in a step with nobody to ask', '1. ### Build\n\n   > Maybe.\n', /"Build" has a doubt, so it needs a phone number/],
+  ['a dashed box in plain text with nobody to ask', 'Words.\n\n> Maybe.\n', /needs a phone number/],
+  ['a dashed box whose only number is in a closed row', '1. ### Build\n\n   > Maybe.\n\n   - ### Fence\n\n     *Ask first*\n\n     {{line}}\n', /"Build" has a doubt/],
   ['an item without a title', '- ### Fence\n\n  *Yes*\n\n- Shed\n', /starts with a ### title/],
   ['a link that also holds words', '- ### [Fence](other.md)\n\n  *Yes*\n\n  More.\n', /can't hold more/],
   ['the same name twice', '- ### Fence\n\n  *Yes*\n\n- ### Fence\n\n  *No*\n', /share the address #fence/],

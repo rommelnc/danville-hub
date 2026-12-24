@@ -48,6 +48,8 @@ originals: [permit-center, permit-status, online-permits, schedule-inspection, i
 
    > **It isn't clear if you need the fire district's approval.** One town page says {{fire-all}}. Other pages ask for it only on some projects. Ask the permit desk.
 
+   {{building-phone}} {{fire-phone}}
+
 3. ### Fill in the application
 
    *Whoever applies*
@@ -67,6 +69,8 @@ originals: [permit-center, permit-status, online-permits, schedule-inspection, i
    **In person:** {{permit-office}}, {{counter-hours}}. It closes {{counter-early}}.
 
    > The Permit Center also lists "plan check hours", {{plan-check-hours}}, without saying what they are for. If you need someone to look at plans, call first.
+
+   {{building-phone}}
 
 5. ### If there's a bill, pay it
 
@@ -95,6 +99,8 @@ originals: [permit-center, permit-status, online-permits, schedule-inspection, i
 
    > Not sure which inspections your project needs? Ask the permit desk.
 
+   {{building-phone}}
+
 8. ### Check when the inspector is coming
 
    *You, or your contractor*
@@ -113,7 +119,7 @@ originals: [permit-center, permit-status, online-permits, schedule-inspection, i
 
 The words you see online, and whose turn it is. They are explained on the [town's page](source:permit-status).
 
-- ### Received in CAP (The town's online service. It aims to look within {{first-look}})
+- ### Received in CAP (CAP is the online service. The town aims to look within {{first-look}})
 
   *The town's turn*
 
@@ -133,7 +139,7 @@ The words you see online, and whose turn it is. They are explained on the [town'
 
   *Your turn*
 
-- ### Approved (Sign it in every spot, pay what is left, meet any last conditions. You can't start yet)
+- ### Approved (Sign the permit in every spot, pay what is left, meet any last conditions. You can't start yet)
 
   *Your turn*
 
@@ -147,7 +153,7 @@ The words you see online, and whose turn it is. They are explained on the [town'
 
   *{{lapse}}*
 
-  If you go {{lapse}} without answering comments, or without getting an approved permit issued, it's dropped and you lose the fees.
+  If you go {{lapse}} without answering the town's comments, your application is dropped. The same happens if your approved permit isn't issued within {{lapse}}. Either way, you lose the fees you paid.
 
 - ### Once it's issued
 

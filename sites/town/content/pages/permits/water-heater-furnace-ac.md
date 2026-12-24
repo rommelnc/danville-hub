@@ -41,11 +41,13 @@ originals: [permit-center, fee-schedule, water-heater, tankless, furnace-ac, sch
    - First look: the town aims for {{first-look}}
    - A review, if there is one: {{review-time}}
 
-   Apply online or at the counter. After the first look, the status online changes to "Invoiced" or "Approved". "Invoiced" means there is a bill, and {{pay-first}}. If something is missing, it says so. [See what each status means](apply-and-inspections.md#what-the-status-means).
+   Apply online or at the counter. After the first look, the status online changes to "Invoiced" or "Approved". "Invoiced" means there is a bill, and {{pay-first}}. If something is missing, the town tells you. [See what each status means](apply-and-inspections.md#what-the-status-means).
 
    **Is the new heater one without a tank?** Then you also hand in a plan. [See what it shows](#a-heater-without-a-tank).
 
-   > The town doesn't say whether a simple swap needs a review of plans.
+   > The town doesn't say whether a simple swap needs a review of plans. Ask the permit desk.
+
+   {{building-phone}}
 
    [See how to apply, wait and get inspected](apply-and-inspections.md)
 
@@ -61,7 +63,7 @@ originals: [permit-center, fee-schedule, water-heater, tankless, furnace-ac, sch
 
    *Town of Danville, Building*
 
-   The town's lists for [water heaters](#water-heater) and for [furnaces and air conditioners](#furnace-or-air-conditioner) both include a final inspection. Finish yours before you ask for it.
+   The town's lists for [water heaters](#water-heater) and for [furnaces and air conditioners](#furnace-or-air-conditioner) both include a final inspection. Finish everything on your list before you ask for it.
 
    Book {{inspection-cutoff}}. The phone line asks for a code:
 
@@ -73,6 +75,8 @@ originals: [permit-center, fee-schedule, water-heater, tankless, furnace-ac, sch
    {{inspection-phone}}
 
    > The town doesn't say which of these codes to use when the job is done. Ask the permit desk.
+
+   {{building-phone}}
 
 ## Check these before you book the final inspection
 
@@ -90,7 +94,7 @@ The town lists the problems its inspectors find most. This is a summary, so open
   - **Air:** {{heater-air}}. Also, {{heater-vent-air}}.
   - **Garage:** {{heater-floor}}.
   - **Attic:** {{heater-attic}}.
-  - There is an expansion tank, if your water system is a closed one. Not sure? A plumber can tell.
+  - An expansion tank is put in properly, if your closed water system needs one. Not sure? A plumber can tell.
 
   [Open the town's water heater list](source:water-heater)
 
@@ -149,7 +153,7 @@ The town lists the problems its inspectors find most. This is a summary, so open
 
   *An extra plan*
 
-  When you apply, you also hand in a plan that shows the gas meter, the heater and the pipe between them, with {{tankless-papers}}.
+  When you apply, you also hand in a plan that shows the gas meter, the heater and the pipe between them. Add {{tankless-papers}}.
 
   The town warns that the old gas line may be too small: {{tankless-gas}}. The heater also needs {{tankless-outlet}}.
 
@@ -159,9 +163,11 @@ The town lists the problems its inspectors find most. This is a summary, so open
 
   *Ask first*
 
-  > One town page says {{fire-all}}. The town's lists for these jobs don't mention it. Its name is San Ramon Valley Fire Protection District.
+  > One town page says {{fire-all}}. The town's lists for these jobs don't mention it.
 
-  {{building-phone}}
+  {{building-phone}} {{fire-phone}}
+
+  The fire district is the San Ramon Valley Fire Protection District.
 
 - ### Your HOA
 

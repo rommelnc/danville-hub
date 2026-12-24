@@ -35,7 +35,7 @@ originals: [permit-center, accessory-sheet, retaining-drawing, fence-sheet, tree
 
   Placement still counts: {{shed-place}}.
 
-  If yours needs a permit, it costs {{shed-fee}}. Small fees come on top.
+  The town's price for a permit is {{shed-fee}}. Small fees come on top.
 
 - ### Deck or patio cover
 
@@ -55,9 +55,9 @@ originals: [permit-center, accessory-sheet, retaining-drawing, fence-sheet, tree
 
   When a permit is needed, so are {{wall-engineer}}.
 
-  With a fence on top, the town's drawing shows no permit {{wall-with-fence}}.
+  With a fence on top, the town's drawing shows no permit {{wall-with-fence}}. For a taller wall with a fence, ask.
 
-  > For other walls with nothing pressing on them, the town's sources differ. Two say a permit is needed {{wall-drawing}}. Another says {{wall-page}}. Ask if yours is close.
+  > For walls with no fence and nothing pressing on them, the town's sources differ. Two say a permit is needed {{wall-drawing}}. Another says {{wall-page}}. Ask if yours is close.
 
   {{building-phone}}
 
@@ -77,13 +77,15 @@ originals: [permit-center, accessory-sheet, retaining-drawing, fence-sheet, tree
 
   *Yes*
 
-  You need one to build a pool, to redo one ({{pool-redo-fee}}) or to take one out ({{pool-removal-fee}}). Small fees come on top. Note that {{new-plaster}}.
+  You need one to build a pool, to redo one ({{pool-redo-fee}}) or to take out one that is in the ground ({{pool-removal-fee}}). Small fees come on top. Note that {{new-plaster}}.
 
 - ### Work near the street
 
   *Yes, a separate one*
 
   You need an "encroachment permit" for {{street-permit}}. A dumpster or a storage box there counts.
+
+  Once you have it, {{street-notice}}.
 
   {{street-phone}} {{street-email}}
 
@@ -103,7 +105,7 @@ originals: [permit-center, accessory-sheet, retaining-drawing, fence-sheet, tree
 
   *Yes, from {{lowest-permit}}*
 
-  {{doors-permit}}. It costs {{door-fee}}. Small fees come on top.
+  {{doors-permit}}. It costs {{door-fee}}. Small fees come on top. The fee schedule lists no price for other outside doors.
 
 - ### New roof
 

@@ -92,7 +92,7 @@ You need more plans if you change the layout or the structure. The town's [check
      - structural plans
      - a landscape plan
 
-     It lists more that depend on your job, such as electrical and plumbing plans. It isn't clear about some of these. [See which ones to ask about](#plans-for-a-full-remodel).
+     It lists more that depend on your job, such as electrical and plumbing plans. It isn't clear whether every remodel needs the plot plan and structural plans. [See which ones to ask about](#plans-for-a-full-remodel).
 
      [Open the full checklist](source:full-remodel)
 
@@ -103,7 +103,7 @@ You need more plans if you change the layout or the structure. The town's [check
    - First look: the town aims for {{first-look}}
    - Then the review: {{review-time}}
 
-   Apply online or at the counter. For the simple kind, choose "Interior Remodels" online. After the first look, the status online changes to "Invoiced" or "Approved". "Invoiced" means there is a bill, and {{pay-first}}. If something is missing, it says so. [See what each status means](apply-and-inspections.md#what-the-status-means). If they ask for changes, there is another round. The sewer and fire districts, and an HOA, take their own time.
+   Apply online or at the counter. For the simple kind, choose "Interior Remodels" online. After the first look, the status online changes to "Invoiced" or "Approved". "Invoiced" means there is a bill, and {{pay-first}}. If something is missing, the town tells you. [See what each status means](apply-and-inspections.md#what-the-status-means). If they ask for changes, there is another round. The sewer and fire districts, and an HOA, take their own time.
 
    [See how to apply, wait and get inspected](apply-and-inspections.md)
 
@@ -121,7 +121,9 @@ You need more plans if you change the layout or the structure. The town's [check
 
    {{inspection-phone}}
 
-   > The checklists don't say which inspections you need. Ask before you cover any new pipes or wires.
+   > The checklists don't say which inspections you need. Ask the permit desk before you cover any new pipes or wires.
+
+   {{building-phone}}
 
 ## How much
 
@@ -175,11 +177,11 @@ You need more plans if you change the layout or the structure. The town's [check
 
   *Ask first*
 
-  > The Permit Center says {{sewer-fixtures}}. The full checklist says {{sewer-additions}}. If a sink, toilet or shower moves, get the town's answer first.
+  > The Permit Center says {{sewer-fixtures}}. The full checklist says {{sewer-additions}}. If you add, move or take out a sink, toilet or shower, get the town's answer first.
 
   {{building-phone}}
 
-  Its name is [Central Contra Costa Sanitary District](https://www.centralsan.org/). Ask it how long its review takes.
+  The sewer district is the [Central Contra Costa Sanitary District](https://www.centralsan.org/). Ask it how long its review takes.
 
 - ### Fire district approval
 
@@ -187,9 +189,9 @@ You need more plans if you change the layout or the structure. The town's [check
 
   > One town page says {{fire-all}}. The [full checklist](source:full-remodel) asks for its approval letter only for additions.
 
-  {{building-phone}}
+  {{building-phone}} {{fire-phone}}
 
-  Its name is San Ramon Valley Fire Protection District. The checklist also says that {{sprinklers}}.
+  The fire district is the San Ramon Valley Fire Protection District. The checklist also says that {{sprinklers}}.
 
 - ### Plans for a full remodel
 
@@ -207,7 +209,7 @@ You need more plans if you change the layout or the structure. The town's [check
 
   *Before you apply*
 
-  For an addition, both town pages agree that the [sewer district](https://www.centralsan.org/) stamps the plans first. One of them is the [full checklist](source:full-remodel).
+  For an addition, the [Permit Center](source:permit-center) and the [full checklist](source:full-remodel) both say the [sewer district](https://www.centralsan.org/) stamps your plans before you apply.
 
 - ### Fire district
 
@@ -215,7 +217,9 @@ You need more plans if you change the layout or the structure. The town's [check
 
   {{fire-additions}}.
 
-- ### School district
+  {{fire-phone}}
+
+- ### School district (Large additions only)
 
   *{{school-fee}}*
 
@@ -223,7 +227,7 @@ You need more plans if you change the layout or the structure. The town's [check
 
   {{school-phone}}
 
-- ### Recycling
+- ### Recycling (If you add space)
 
   *{{debris-share}}*
 

@@ -139,6 +139,7 @@ answer](look-and-feel.md#rows-with-a-short-answer).
 | A title in `**bold**` | The last line of a bill |
 
 - **The build stops** when a short answer is missing or too long, or when a doubt has no phone number to ask.
+  A dashed box in a step or in plain text needs a number beside it too. The build can't tell if it is the right office's.
 - **`office: Permit desk`** on a phone fact names who answers, on its button.
 - **A page to look things up in** has a `lookup` in its header: `asks`, the question over the short answers, and
   `tiles`, the poster for each `##` title. The first groups go on the left of a wide screen. The last one says what

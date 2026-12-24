@@ -165,7 +165,7 @@ roof-fee:
   checked: 2026-12-23
 street-permit:
   kind: rule
-  text: "any work in the public right of way, which on most streets reaches about 10 feet in from the curb"
+  text: "any work in the public right of way, the public strip along the street. On most streets it reaches about 10 feet in from the curb"
   source: street-work
   checked: 2026-12-23
 kitchen-fee:
@@ -231,6 +231,12 @@ fire-additions:
   text: "an addition needs the fire district's approval before the permit is issued, and again before the final inspection"
   source: full-remodel
   section: "Page 1"
+  checked: 2026-12-23
+fire-phone:
+  kind: phone
+  phone: 925-838-6600
+  office: Fire district
+  source: agencies-page
   checked: 2026-12-23
 fire-all:
   kind: rule
@@ -427,7 +433,7 @@ tighter-hours:
   checked: 2026-12-23
 tankless-papers:
   kind: rule
-  text: "the size, length and material of the gas pipe, with the calculation behind it, and the maker's sheet for the model"
+  text: "the size, length and material of the gas pipe, the calculation behind them, and the maker's sheet for the model"
   source: tankless
   section: "Items 1 to 3"
   checked: 2026-12-23
@@ -530,6 +536,11 @@ tree-list:
   text: "six oaks (blue, California black, canyon live, coast live, interior live and valley), California bay, California buckeye, California sycamore, madrone, white alder and London plane"
   source: tree-rules
   section: "Protected trees"
+  checked: 2026-12-23
+street-notice:
+  kind: rule
+  text: "email Development Services at least 48 hours before the work starts, and again when it is done"
+  source: street-work
   checked: 2026-12-23
 street-email:
   kind: email

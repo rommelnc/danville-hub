@@ -98,6 +98,7 @@ function section(title: string, nodes: RootContent[], around: Around): Section {
   const tile = Object.entries(lookup?.tiles ?? {}).find(([name]) => curly(name) === strip(title))?.[1];
   const rows = rest.reduce((sum, node) => sum + (isRows(node) ? node.children.length : 0), 0);
   // A page to look things up in puts each group in a block of its own, so its parts need none.
+  if (lookup) askable(rest, title, around);
   const html = lookup ? blocks(rest, around) + receipt(rest, around) : areas(rest, around);
   return { id: slug(title), title, tile, rows, html, steps };
 }
@@ -116,6 +117,7 @@ function step(item: ListItem, index: number, around: Around): Step {
     if (now.length > 0) html += `<div class="facts"${untilAll(now, around)}>${now.map((fact) => `<span class="fact"${until([fact], around)}><span>${itemWords(fact, around)}</span></span>`).join('')}</div>`;
     rest.shift();
   }
+  askable(rest, heading?.type === 'heading' ? inline(heading.children, around) : '', around);
   html += blocks(rest, around) + receipt(item.children, around);
   return { id: `step-${index + 1}`, title: heading?.type === 'heading' ? inline(heading.children, around) : '', html };
 }
@@ -132,6 +134,7 @@ function areas(nodes: RootContent[], around: Around): string {
     .map((part) => {
       const [first, ...rest] = part;
       const title = first?.type === 'heading' ? `<h3>${inline(first.children, around)}</h3>` : '';
+      askable(part, title, around);
       return `<div class="part">${title}${blocks(title ? rest : part, around)}${receipt(part, around)}</div>`;
     })
     .join('');
@@ -190,8 +193,8 @@ function row(item: ListItem, around: Around): string {
   const words = strip(answer);
   if (words.split(/\s+/).length > 4) fail(`the short answer "${words}" is longer than four words`);
   const unsure = words === 'Ask first';
-  const doubt = unsure || rest.some((node) => node.type === 'blockquote' && node.children[0]?.type !== 'list');
-  if (doubt && !calls(rest, around)) fail(`the row "${title}" has a doubt, so it needs a phone number to ask`);
+  if (unsure && !calls(rest, around)) fail(`"${title}" has a doubt, so it needs a phone number to ask`);
+  askable(rest, title, around);
 
   const look = PRICE.test(words) ? 'sum' : unsure ? 'fact unsure' : words === 'Your turn' ? 'fact yours' : 'fact';
   const line =
@@ -207,6 +210,15 @@ function row(item: ListItem, around: Around): string {
     `<li ${id}><details><summary class="row">${line}${icon('down', around)}</summary>` +
     `<div class="more">${blocks(rest, around)}${receipt(item.children, around)}</div></details></li>`
   );
+}
+
+/** What we don't know comes with someone to ask, in the same step, row or part. */
+function askable(nodes: readonly Nodes[], title: string, around: Around): void {
+  const doubt = nodes.some((node) => node.type === 'blockquote' && node.children[0]?.type !== 'list');
+  // A number inside a row is closed until a tap, so it doesn't count for the text around it.
+  if (doubt && !calls(nodes.filter((node) => !isRows(node)), around)) {
+    throw new Error(`${around.page.path}: "${strip(title)}" has a doubt, so it needs a phone number to ask`);
+  }
 }
 
 /** Is there a number to call in here? */
