@@ -1,6 +1,7 @@
 // The finished front page in a browser, on days other than the one it was built on.
 import { chromium, type Browser, type Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, inject, onTestFinished, test } from 'vitest';
+import { towns } from '@danville-hub/design/astro/towns.ts';
 import { serve } from '../../packages/site-checks/src/serve.ts';
 
 const BASE = '/danville-hub/';
@@ -48,6 +49,14 @@ test('a garbage day is marked, kept for the next visit, and can be changed', asy
   await page.reload();
   await page.getByRole('button', { name: 'Change my day' }).click();
   expect(await page.getByRole('button', { name: 'Fri', exact: true }).isVisible()).toBe(true);
+});
+
+test('on paper, the page takes two sheets in every town, also with the notes for holidays', async () => {
+  for (const town of Object.keys(towns)) {
+    const page = await visit('2027-11-19T09:00:00-08:00', `${town}/`);
+    const sheets = (await page.pdf({ format: 'Letter' })).toString('latin1').match(/\/Type\s*\/Page\b/g);
+    expect(sheets, town).toHaveLength(2);
+  }
 });
 
 test('the town someone picks opens the next time, and each town keeps its own address', async () => {

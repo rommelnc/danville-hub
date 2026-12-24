@@ -667,7 +667,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   :root { --say: 1.625rem; --h2: 1.5rem; --lead: 1.125rem; --body: 1rem; --small: .875rem; --gutter: 0px; --s6: 20px; --s7: 20px; --s8: 24px; --s9: 32px; }   /* fewer sheets: December to June on the first */
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   /* What only works on a screen stays off the paper: buttons that lead to a page, and what is folded away and isn't an answer */
-  .dock, .live, .top nav, .foot nav ul, .foot .cols > div + div, .btn:not([href^="tel:"], [href^="sms:"], [href^="mailto:"]), .do:not(:has([href^="tel:"], [href^="sms:"], [href^="mailto:"])), .big:not([href^="tel:"]), .weeks button, .no-print, .crumb, .jumps, .chip, .view, .street, .pick, dialog, .skip, .turn, .say .line .icon, .answers summary .icon, .gone:not([open]), .ground:has(.posters), .mine, .under .textlink { display: none !important; }
+  .dock, .live, .top nav, .foot nav ul, .foot .cols > div + div, .btn:not([href^="tel:"], [href^="sms:"], [href^="mailto:"]), .do:not(:has([href^="tel:"], [href^="sms:"], [href^="mailto:"])), .big:not([href^="tel:"]), .weeks button, .no-print, .crumb, .jumps, .chip, .view, .street, .pick, dialog, .skip, .turn, .say .line .icon, .answers summary .icon, .gone:not([open]), .ground:has(.posters), .calls .more, .mine, .under .textlink { display: none !important; }
   .scene, .serves, .ground, .foot, .print { background: none; color: var(--ink); --on-sky: var(--ink); --on-sky-soft: var(--ink-soft); --ground: var(--paper); --on-ground: var(--ink); --on-ground-soft: var(--ink-soft); --ground-line: var(--line); --print: var(--paper); --on-print: var(--ink); --on-print-soft: var(--ink-soft); --print-line: var(--line-strong); }
   .btn, .stop, .big { background: none; color: inherit; }
   /* Nobody taps paper, so nothing needs the height of a fingertip */
@@ -684,7 +684,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .weeks { margin-top: 10px; } .weeks li { padding: 8px 0; } .weeks .days { position: static; }   /* on a phone it follows the reader, and would print over the bars */
   .dates { gap: 14px 20px; margin-top: 12px; } .then { margin-top: 18px; }
   .serves > .wrap { padding-top: 0; } .serves .ground { padding-block: 0; } .serves h2, .serves .lead { max-width: none; }
-  .calls { margin-top: 12px; } .calls li { align-items: flex-start; align-content: flex-start; padding: 9px 0; }
+  .calls { margin-top: 12px; } .calls li { align-items: flex-start; align-content: flex-start; padding: 8px 0; }
   .call, .elsewhere { padding: 14px 20px 16px; } .call h2 { font-size: var(--h2); margin-bottom: 8px; } .elsewhere p { margin: 8px 0; }
   .call .bullets { font-size: 1rem; margin-bottom: 10px; } .call .bullets li { margin-top: 3px; } .call .hours { margin-top: 12px; padding-top: 12px; }
   p a[href^="mailto:"]:not(.btn) { display: inline-block; max-width: 100%; }   /* people copy it by hand, so it never breaks at its hyphen */
@@ -708,8 +708,9 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .answers details::details-content { content-visibility: visible; }   /* on paper, every row is open */
 }
 @media print and (min-width: 43em) {   /* side by side, while the sheet has room for the reader's letters: printed at 125%, or in large text, everything stands in one column */
-  .weeks .days { margin-left: 51%; }
-  .weeks li { display: grid; grid-template-columns: 16% 31% minmax(0, 1fr); column-gap: 2%; align-items: center; } .weeks .bar { margin-top: 0; }
+  .weeks .days { margin-left: 56%; }
+  .weeks li { display: grid; grid-template-columns: 16% 36% minmax(0, 1fr); column-gap: 2%; align-items: center; } .weeks .bar { margin-top: 0; }
+  .weeks .bar, .weeks i:is(.off, .half, .yours, .unknown, .later) { height: 22px; }   /* as high as a day is wide, so a single day stays round */
   .dates { grid-template-columns: repeat(3, minmax(0, 1fr)); } .dates li { grid-template-columns: 50px 1fr; }
   .calls:has(> li + li) { grid-template-columns: 1fr 1fr; gap: 0 40px; } .serves .calls li:nth-child(2) { border-top: 0; } .serves { break-inside: avoid; }
   .calls .reach { flex: 1 0 calc(100% - 58px); margin-left: 58px; text-align: left; }
