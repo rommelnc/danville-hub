@@ -169,6 +169,11 @@ school-fee:
   publisher: San Ramon Valley Unified School District
   url: https://www.srvusd.net/Departments/Facilities/Development-Impact-Fees/index.html
   official: true
+county-permits:
+  title: County permit center
+  publisher: Contra Costa County, Conservation and Development
+  url: https://www.contracosta.ca.gov/4712/Contact-Location-Hours
+  official: true
 san-ramon-permits:
   title: San Ramon Permit Center
   publisher: City of San Ramon
