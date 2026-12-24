@@ -57,3 +57,12 @@ test.each([
   expect(Math.abs(moon.alt - alt)).toBeLessThan(1.1);
   expect(Math.abs(moon.az - az)).toBeLessThan(1.1);
 });
+
+/** The same library's places, a small step from the moon toward the sun. */
+test.each([
+  ['2027-08-29T05:00:00-07:00', -157.8],
+  ['2027-08-22T23:30:00-07:00', -123.1],
+  ['2027-03-11T08:00:00-08:00', 64.6],
+])('the moon’s lit side faces the sun, at %s', (time, turn) => {
+  expect(Math.abs(sunAndMoon(new Date(time)).moon.turn - turn)).toBeLessThan(1.5);
+});

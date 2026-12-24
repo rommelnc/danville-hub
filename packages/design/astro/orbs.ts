@@ -16,7 +16,7 @@ const LON = -122 * R;
 const ROWS = 420;
 
 /** The sun to a tenth of a degree or so, the moon to about one. Low-precision formulas from Meeus, "Astronomical Algorithms". */
-export function sunAndMoon(now: Date): { sun: Place; moon: Place & { /** 0 to 1 */ lit: number; growing: boolean } } {
+export function sunAndMoon(now: Date): { sun: Place; moon: Place & { /** 0 to 1 */ lit: number; /** Which way the sun is, in degrees clockwise from straight up. */ turn: number } } {
   const days = now.getTime() / 864e5 + 2440587.5 - 2451545;
   /** From a place among the stars to a place over the valley. */
   const over = (lon: number, lat: number): Place => {
@@ -34,10 +34,15 @@ export function sunAndMoon(now: Date): { sun: Place; moon: Place & { /** 0 to 1 
   const apart = R * (297.85 + 12.190749 * days);
   const moonLon = R * (218.316 + 13.176396 * days) + R * (6.289 * Math.sin(moonAt) + 1.274 * Math.sin(2 * apart - moonAt) + 0.658 * Math.sin(2 * apart));
   const moonLat = R * 5.128 * Math.sin(R * (93.272 + 13.22935 * days));
-  const ahead = ((((moonLon - sunLon) / R) % 360) + 360) % 360;
   const moon = over(moonLon, moonLat);
   moon.alt -= 0.95 * Math.cos(moon.alt * R); // it is so near that it stands lower from the ground than from the middle of the Earth
-  return { sun: over(sunLon, 0), moon: { ...moon, lit: (1 - Math.cos(ahead * R)) / 2, growing: ahead < 180 } };
+  const sun = over(sunLon, 0);
+  const between = (sun.az - moon.az) * R;
+  const turn = Math.atan2(
+    Math.cos(sun.alt * R) * Math.sin(between),
+    Math.sin(sun.alt * R) * Math.cos(moon.alt * R) - Math.cos(sun.alt * R) * Math.sin(moon.alt * R) * Math.cos(between),
+  ) / R;
+  return { sun, moon: { ...moon, lit: (1 - Math.cos(moonLon - sunLon)) / 2, turn } };
 }
 
 /** Drawn only when they are really in this view. High ones show on wide screens, beside the words. */
@@ -49,8 +54,8 @@ export function orbsHtml(now: Date, [left, across, eye, up]: View): string {
     if (alt < -1 || x < 0.02 || x > 0.97 || y > 2.3 || (y > 1 && x < 0.8)) return '';
     return `<svg class="orb ${name}${y > 1 ? ' high' : ''}" viewBox="-10 -10 20 20" style="--x:${x.toFixed(3)};--y:${y.toFixed(3)}">${shape}</svg>`;
   };
-  // The lit half is a half circle. The other edge is half an ellipse, bulging out past half moon.
+  // The lit half is a half circle, turned to face the sun. The other edge is half an ellipse, bulging out past half moon.
   const edge = `${(Math.abs(1 - 2 * moon.lit) * 10).toFixed(2)} 10 0 0 ${moon.lit > 0.5 ? 1 : 0}`;
-  const lit = `<path d="M0-10A10 10 0 0 1 0 10A${edge} 0-10z"${moon.growing ? '' : ' transform="scale(-1 1)"'}/>`;
+  const lit = `<path d="M0-10A10 10 0 0 1 0 10A${edge} 0-10z" transform="rotate(${(moon.turn - 90).toFixed()})"/>`;
   return draw('sun', sun, '<circle r="10"/>') + (moon.lit > 0.03 ? draw('moon', moon, lit) : '');
 }

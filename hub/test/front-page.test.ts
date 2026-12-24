@@ -180,3 +180,24 @@ test('the moon steps out when the top of the page would cut it', async () => {
   expect(await moon.count()).toBe(1);
   await expect.poll(() => moon.isVisible()).toBe(false);
 });
+
+test('a device set to dark has a moon and no sun', async () => {
+  const page = await visit('2027-06-19T07:00:00-07:00', 'diablo/');
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const sun = page.locator('.orb.sun');
+  await expect.poll(() => sun.isVisible()).toBe(true);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect.poll(() => sun.isVisible()).toBe(false);
+  await page.clock.setFixedTime(new Date('2026-12-24T18:00:00-08:00'));
+  await page.goto(`${site.origin}${BASE}danville/`);
+  await expect.poll(() => page.locator('.orb.moon').isVisible()).toBe(true);
+});
+
+test('a page left open overnight gets the sky of the morning', async () => {
+  const page = await visit('2027-06-18T21:00:00-07:00', 'diablo/');
+  const sky = () => page.evaluate(() => document.documentElement.dataset.sky);
+  expect(await sky()).toBe('evening');
+  await page.clock.setFixedTime(new Date('2027-06-19T07:00:00-07:00'));
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  expect(await sky()).toBe('morning');
+});

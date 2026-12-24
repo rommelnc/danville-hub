@@ -49,6 +49,7 @@ const setLight = `{
   const set = () => Object.assign(document.documentElement.dataset, (${lightAt})(new Date(), dark.matches));
   set();
   dark.addEventListener('change', set);
+  document.addEventListener('visibilitychange', set);
 }`;
 ---
 
