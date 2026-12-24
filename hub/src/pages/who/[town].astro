@@ -8,6 +8,8 @@ import { towns } from '@danville-hub/design/astro/towns.ts';
 import type { InferGetStaticPropsType } from 'astro';
 import Page from '../../layouts/Page.astro';
 import { to } from '../../site.ts';
+import { loadServices } from '../../today/services.ts';
+import LateBuild from '../../who/LateBuild.astro';
 import { shortDay, townIds, whoToCall } from '../../who/list.ts';
 import { areaLinks } from '../../who/offices.ts';
 import { officeRow } from '../../who/row.ts';
@@ -23,7 +25,7 @@ const { town, content } = Astro.props;
 const { name } = towns[town];
 const today = todayHere();
 const art = { icons, tiles };
-const { groups, sources, checked, oldFrom } = whoToCall(town, content, today);
+const { groups, sources, checked, oldFrom } = whoToCall(town, content, today, loadServices(import.meta.env.HUB_CONTENT, content.sources, today).offices.closings);
 const anchor = (area: string) => area.toLowerCase().replaceAll(' ', '-');
 const checkedOn = `${shortDay(checked)}, ${checked.slice(0, 4)}`;
 ---
@@ -44,6 +46,7 @@ const checkedOn = `${shortDay(checked)}, ${checked.slice(0, 4)}`;
       <Icon name="ask" />
       <p>We last checked this on {checkedOn}, so it may have changed. Open the official page before you count on it.</p>
     </div>
+    <LateBuild />
     <nav class="jumps" aria-label="On this page">
       {groups.map(({ area }) => <a href={`#${anchor(area)}`}>{areaLinks[area]}</a>)}
     </nav>

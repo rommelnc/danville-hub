@@ -98,7 +98,7 @@ export function catalogFor(data: SearchData, today: Day, { root, report }: { roo
   const { offices, services, years, cards, schools } = data;
   const hits = offices.map((row): OfficeHit => ({
     row,
-    title: row.need, who: row.who, names: row.names, also: row.also, phone: row.phone, emergency: row.emergency,
+    title: row.need, who: row.who, names: row.names, also: row.also, helps: row.helps, phone: row.phone, emergency: row.emergency,
     front: row.rank === 'main',
     safety: row.area === 'Safety',
     fallback: row.rank === 'fallback',

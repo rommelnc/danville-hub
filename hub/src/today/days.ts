@@ -1,6 +1,6 @@
 // How to say a day, and how sure we are about it.
 import { add, daysBetween, say, weekday, type Day } from '@danville-hub/schools/days.ts';
-import { long } from '@danville-hub/schools/words.ts';
+import { long, short } from '@danville-hub/schools/words.ts';
 import { WEEKDAYS, type Closings, type Hours, type Range } from './types.ts';
 
 export const inside = ({ from, through }: Range, day: Day) => from <= day && day <= through;
@@ -54,6 +54,10 @@ export function holiday(day: Day): string | undefined {
   if (month === 11 && on === 5 && date > 22 && date < 30) return 'the day after Thanksgiving';
   return FLOATING.find(([m, d, which]) => m === month && d === on && which === Math.ceil(date / 7))?.[3];
 }
+
+/** "Nov 25 and 26, which are holidays", or "Jan 18, a holiday". `name` writes a day: short unless told otherwise. */
+export const dayList = (days: Day[], name = short) => and(days.map((day, i) => (i > 0 && days[i - 1]!.slice(0, 7) === day.slice(0, 7) ? String(Number(day.slice(8))) : name(day))));
+export const holidays = (days: Day[], name = short) => `${dayList(days, name)}, ${days.length === 1 ? 'a holiday' : 'which are holidays'}`;
 
 /**
  * closed: the office's list says so. known: the list covers the day, and says nothing.

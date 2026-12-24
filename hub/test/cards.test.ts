@@ -30,7 +30,7 @@ test('a card has the number of every hotline its words send people to', () => {
 
 test('the cards for sexual assault and trafficking fit someone it happened to, and someone who saw it', () => {
   expect(cards.assault.title).toBe('Has someone hurt you, or a child?');
-  expect(cards.trafficking.title).toBe('Are you or someone forced into work or sex?');
+  expect(cards.trafficking.title).toBe('Forced to work, or to have sex?');
 });
 
 test('the button to text the trafficking hotline writes the word it needs', () => {

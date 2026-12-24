@@ -11,7 +11,7 @@ import { offices, type Office } from '../who/offices.ts';
 import { cardFacts, dangerCards, type Card } from './cards.ts';
 
 /** An office, for every town it serves, with the words that find it. */
-export interface Found extends Row, Pick<Office, 'names' | 'also' | 'rank' | 'area' | 'towns'> {}
+export interface Found extends Row, Pick<Office, 'names' | 'also' | 'helps' | 'rank' | 'area' | 'towns'> {}
 
 /** Everything the search needs in the browser, so that nothing anyone types has to leave it. */
 export interface SearchData {
@@ -52,8 +52,8 @@ export function searchData({ content, services, years, schoolList, towns, today 
   return {
     towns: Object.fromEntries(townIds.map((id) => [id, towns[id].name])) as Record<Town, string>,
     offices: offices.map((office) => {
-      const { names, also, rank, area, towns } = office;
-      return { ...rowFor(office, content, today), names, also, rank, area, towns };
+      const { names, also, helps, rank, area, towns } = office;
+      return { ...rowFor(office, content, today, town.closings), names, also, helps, rank, area, towns };
     }),
     cards: dangerCards(content),
     services,

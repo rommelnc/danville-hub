@@ -12,6 +12,7 @@ import { searchData } from '../search/data.ts';
 import { SOS, startHtml } from '../search/draw.ts';
 import { report, to } from '../site.ts';
 import { loadServices } from '../today/services.ts';
+import LateBuild from '../who/LateBuild.astro';
 import { shortDay, townIds } from '../who/list.ts';
 
 const today = todayHere();
@@ -47,7 +48,15 @@ const json = JSON.stringify(data).replaceAll('<', '\\u003c');
   #hits {
     scroll-margin-top: 20px;
   }
-  #hits + .receipt {
+  #old {
+    margin-bottom: 18px;
+  }
+  /* The note about closings is for the offices, dates and answers above it, and never comes after a danger card. */
+  #hits:not(:has(.calls, .plain, .hit)) + .unknown,
+  #hits:has([role='alert']) + .unknown {
+    display: none;
+  }
+  #hits ~ .receipt {
     margin-top: 24px;
   }
   #hits:focus {
@@ -125,6 +134,7 @@ const json = JSON.stringify(data).replaceAll('<', '\\u003c');
         <p>We last checked some of this on {shortDay(data.checked)}, {data.checked.slice(0, 4)}, so it may have changed. Open the official page before you count on it.</p>
       </div>
       <div id="hits" tabindex="-1" set:html={start} />
+      <LateBuild />
       <p class="receipt">What you type stays on this device. We don’t see it or keep it.</p>
     </div>
   </section>
@@ -132,5 +142,8 @@ const json = JSON.stringify(data).replaceAll('<', '\\u003c');
 </Page>
 
 <script>
+  import { tidy } from '../guide/after.ts';
   import '../search/box.ts';
+
+  tidy(document, new Date());
 </script>

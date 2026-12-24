@@ -6,7 +6,7 @@ import { add, say, weekday, type Day } from '@danville-hub/schools/days.ts';
 import type { SchoolYear } from '@danville-hub/schools';
 import { isSchoolDay, nextSchoolDay, schoolOn } from '@danville-hub/schools/school-day.ts';
 import { long, reason, short } from '@danville-hub/schools/words.ts';
-import { and, clock, holiday, hoursOn, inside, nameOf, sure } from '../today/days.ts';
+import { and, clock, dayList, holiday, holidays, hoursOn, inside, nameOf, sure } from '../today/days.ts';
 import { pickup } from '../today/garbage.ts';
 import { haulerOf, libraryOf, type Known, type Now } from '../today/lines.ts';
 import type { Closings, Hours, Range } from '../today/types.ts';
@@ -79,11 +79,6 @@ function schoolRow(years: SchoolYear[], days: Day[]): WeeksRow {
   const extra = last && last !== offs[0] && last.from === last.through && /work|training/.test(last.why) && `${long(last.from)}, is ${reason(last.why)}`;
   return row(sentences([`Off until ${long(back)}`, extra, ...dates(back, 'Then off')]));
 }
-
-/** "Nov 25 and 26, which are holidays", or "Jan 18, a holiday". */
-const dayList = (days: Day[]) => and(days.map((day, i) => (i > 0 && days[i - 1]!.slice(0, 7) === day.slice(0, 7) ? String(Number(day.slice(8))) : short(day))));
-const holidays = (days: Day[]) =>
-  `${dayList(days)}, ${days.length === 1 ? 'a holiday' : 'which are holidays'}`;
 
 /** An office with a list of closings. A public holiday that its list doesn't reach is dashed; the days around it are not. */
 function officeRow(name: string, hours: Hours, closings: Closings, days: Day[], sources: string[]): WeeksRow {

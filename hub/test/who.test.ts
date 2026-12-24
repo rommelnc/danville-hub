@@ -4,13 +4,16 @@ import { expect, test } from 'vitest';
 import { looseFacts } from '../../packages/content/src/loose-facts.ts';
 import { dial, phoneText } from '../src/phone.ts';
 import { cardFacts } from '../src/search/cards.ts';
+import { loadServices } from '../src/today/services.ts';
 import { townIds, uses, whoToCall } from '../src/who/list.ts';
 import { offices } from '../src/who/offices.ts';
+import { officeRow } from '../src/who/row.ts';
 
 const content = loadContent(join(import.meta.dirname, '../content'));
 const TODAY = '2026-12-24';
+const townList = loadServices(join(import.meta.dirname, '../content'), content.sources, TODAY).offices.closings;
 const rows = (town: (typeof townIds)[number], today = TODAY) =>
-  whoToCall(town, content, today).groups.flatMap((group) => group.rows);
+  whoToCall(town, content, today, townList).groups.flatMap((group) => group.rows);
 const whoDoes = (town: (typeof townIds)[number], need: string) =>
   rows(town).filter((row) => row.need.startsWith(need)).map((row) => row.who);
 
@@ -43,7 +46,7 @@ test('says so where nobody has confirmed the sewer agency', () => {
 test('a list counts as old when its oldest fact is more than 90 days old', () => {
   const facts = new Map([...content.facts].map(([name, fact]) => [name, { ...fact, checked: '2026-12-23' }]));
   facts.set('fire-phone', { ...facts.get('fire-phone')!, checked: '2026-12-01' });
-  expect(whoToCall('alamo', { ...content, facts }, TODAY)).toMatchObject({ checked: '2026-12-01', oldFrom: '2027-03-02' });
+  expect(whoToCall('alamo', { ...content, facts }, TODAY, townList)).toMatchObject({ checked: '2026-12-01', oldFrom: '2027-03-02' });
 });
 
 test('a closing shows until its last day, then goes away', () => {
@@ -58,6 +61,26 @@ test('the libraries show the next closings, and the day they close early', () =>
   expect(closed('2026-12-31')).toEqual(['Closes at 5 p.m. on December 31', 'Closed January 1', 'Closed January 17 and 18']);
   expect(closed('2027-01-02')).toEqual(['Closed January 17 and 18']);
   expect(closed('2027-01-19')).toEqual([]);
+});
+
+test('a town, city or county office says when we don’t know if it is open on a holiday', () => {
+  const doubt = (town: (typeof townIds)[number], today: string, need = 'Building permit') => rows(town, today).find((row) => row.need === need)?.doubt;
+  const january = { text: 'We don’t know if they’re open January 18, a holiday. Call before you go.', until: '2027-01-18' };
+  for (const town of townIds) expect(doubt(town, '2027-01-05'), town).toEqual(january);
+  expect(doubt('danville', '2027-01-18')).toEqual(january);
+  expect(doubt('danville', '2027-01-19')).toBeUndefined();
+  // The town's own list covers this year's end. We haven't found one for the city.
+  expect(doubt('danville', TODAY)).toBeUndefined();
+  expect(doubt('san-ramon', TODAY)?.text).toMatch(/^We don’t know if they’re open December 24, 25/);
+  // Nobody has to wonder about the police, or a company's phone line.
+  expect(doubt('danville', '2027-01-05', 'Power is out')).toBeUndefined();
+  const safety = offices.filter(({ area }) => area === 'Safety');
+  expect(safety.every(({ holidays }) => !holidays)).toBe(true);
+});
+
+test('an office’s words can’t break the page', () => {
+  const row = { ...rows('danville')[0]!, need: 'A <b> & "C"' };
+  expect(officeRow(row, TODAY, { icons: '', tiles: '' })).toContain('<p class="org">A &lt;b> &amp; &quot;C&quot;</p>');
 });
 
 test('no number, date or time is typed into the list', () => {
@@ -84,7 +107,7 @@ test('phone numbers dial and read the way people here write them', () => {
 
 test('every row on a town’s page has its own address', () => {
   for (const town of townIds) {
-    const ids = whoToCall(town, content, '2026-12-24').groups.flatMap(({ rows }) => rows.map(({ id }) => id));
+    const ids = whoToCall(town, content, '2026-12-24', townList).groups.flatMap(({ rows }) => rows.map(({ id }) => id));
     expect(new Set(ids).size, town).toBe(ids.length);
   }
 });
