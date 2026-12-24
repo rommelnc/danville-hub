@@ -404,3 +404,115 @@ venture-independent-study-absences:
   publisher: "Venture Independent Study"
   url: https://veis.srvusd.net/documents/Venture-Attendance-Procedures-22-23.pdf
   official: true
+
+# The school district's own pages, for find.yaml
+district-campus:
+  title: "Campus Parent/Guardian FAQ"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/Students-and-Families/Online-Services/Infinite-Campus-Info-Hub/Campus-ParentGuardian-FAQ/
+  official: true
+district-messages:
+  title: "ParentSquare"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/About-Us/Communications-and-Community-Relations/ParentSquare/
+  official: true
+district-menus:
+  title: "Menus & Nutrition"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/Departments/Business-Services/Child-Nutrition/Menus--Nutrition/
+  official: true
+district-meals:
+  title: "Student & Staff Meal Accounts"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/Departments/Business-Services/Child-Nutrition/Student--Staff-Meal-Accounts/
+  official: true
+district-illness:
+  title: "Illness Guidelines"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/Departments/Educational-Services/Student-Services/Health-Services/Illness-Guidelines/
+  official: true
+district-medicine:
+  title: "Medication Administration"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/Departments/Educational-Services/Student-Services/Health-Services/Medication-Administration/
+  official: true
+district-concerns:
+  title: "Contact Information and Help with School Site Issues and Concerns"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/District/Contact-Information-and-Help-with-School-Site-Issues-and-Concerns/
+  official: true
+district-careline:
+  title: "CareLine"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/District/CareLine/
+  official: true
+district-wellness:
+  title: "Social Emotional Wellness"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/Departments/Educational-Services/Student-Services/Social-Emotional-Wellness/
+  official: true
+district-social-work:
+  title: "Social Work Services"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/Departments/Educational-Services/Student-Services/Social-Work-Services/
+  official: true
+district-technology:
+  title: "Technology Support"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/Departments/Business-Services/Technology/Technology-Support-/
+  official: true
+district-buses:
+  title: "Transportation"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/Departments/Business-Services/Transportation/
+  official: true
+district-child-care:
+  title: "Child Care"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/Departments/Educational-Services/Enrollment-Info/Child-Care/
+  official: true
+district-locator:
+  title: "School Site Locator"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/Departments/Educational-Services/Enrollment-Info/School-Site-Locator/
+  official: true
+district-enrollment:
+  title: "Enrollment"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/Departments/Educational-Services/Enrollment-Info/Enrollment/
+  official: true
+district-address:
+  title: "How to Change Your Address"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/Departments/Educational-Services/Enrollment-Info/How-to-Change-Your-Address/
+  official: true
+district-transfers:
+  title: "School Transfers"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/Departments/Educational-Services/Enrollment-Info/School-Transfers/
+  official: true
+district-trips:
+  title: "Independent Study"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/Departments/Educational-Services/Enrollment-Info/Independent-Study/
+  official: true
+district-sports:
+  title: "Athlete Registration"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/Students-and-Families/Resources/Athletics/Athlete-Registration/
+  official: true
+district-volunteers:
+  title: "Volunteer Requirements"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/Students-and-Families/Volunteer-Requirements/
+  official: true
+district-volunteer-steps:
+  title: "Volunteer application process (PDF)"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://d16k74nzx9emoe.cloudfront.net/1c361a93-35ca-4aeb-b885-669f859e7cac/26-27%20vol%20process.pdf
+  official: true
+district-phone-list:
+  title: "Contact Us by District Department"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/District/Contact-Us-by-District-Department/
+  official: true

@@ -44,7 +44,7 @@ const clock = (text: string) => text.replaceAll("'", '’').replace(/"([^"]*)"/g
 const cap = (time: string) => time.replace('noon', 'Noon');
 const look = [
   ['Grades and schedules', 'Infinite Campus', PORTAL, 'Sign in'],
-  ['Messages from teachers', 'ParentSquare', 'https://srvusd.net/psq', 'Sign in'],
+  ['Messages from your school', 'ParentSquare', 'https://srvusd.net/psq', 'Sign in'],
   ['Lunch menus', 'School district', 'https://www.srvusd.net/Departments/Business-Services/Child-Nutrition/Menus--Nutrition/index.html', 'Open'],
   ['School events, and extra short days', 'Its own calendar', ownCalendar, 'Open'],
   ['Everything else about the school', 'Its own site', sources.get(`${school.id}-home`)!.url, 'Open'],
@@ -283,6 +283,9 @@ const look = [
               </li>
             ))
           }
+          <li>
+            <a class="row" href={to('/school/find/')}><span class="need">Buses, child care, forms and help</span><span class="to">This site</span><span class="act">Open<Icon name="go" /></span></a>
+          </li>
         </ul>
         <p class="soft from">This page is new. Something wrong or missing? <a href="https://github.com/rommelnc/danville-hub/issues/new/choose">Tell us</a> on GitHub, which needs a free account.</p>
       </div>

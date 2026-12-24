@@ -1467,3 +1467,113 @@ venture-independent-study-absence-phone:
   phone: "925-479-1212"
   source: venture-independent-study-absences
   checked: 2026-12-24
+
+# The school district
+district-meals-free:
+  kind: fee
+  text: "Every student can have one breakfast and one lunch free each school day."
+  source: district-meals
+  checked: 2026-12-24
+district-meals-more:
+  kind: fee
+  text: "Second breakfast, $4. Second lunch, $5.75 in elementary school and $6 in middle and high school. Milk, 50 cents."
+  source: district-meals
+  checked: 2026-12-24
+district-medicine-form:
+  kind: rule
+  text: "A new form every school year, and whenever the medicine changes, signed by you and the doctor's office. That includes medicine you buy without a prescription. An adult brings it in. Kids can't carry medicine, except an inhaler or epinephrine pen approved on the form."
+  source: district-medicine
+  checked: 2026-12-24
+district-concerns-first:
+  kind: rule
+  text: "Start with the teacher. Next, in elementary school, the principal. In middle and high school, a counselor or assistant principal, then the principal. After that, the district."
+  source: district-concerns
+  checked: 2026-12-24
+district-careline-about:
+  kind: rule
+  text: "Also for hate, discrimination or anything unsafe. You don't have to give your name."
+  source: district-careline
+  checked: 2026-12-24
+district-counselors:
+  kind: rule
+  text: "Counselors work at every level. The big high schools each have a wellness center with a social worker."
+  source: district-wellness
+  checked: 2026-12-24
+district-technology-phone:
+  kind: phone
+  phone: "925-824-1840"
+  source: district-technology
+  checked: 2026-12-24
+district-technology-hours:
+  kind: hours
+  text: "Monday to Friday, 7:30 a.m. to 4:30 p.m., except holidays"
+  source: district-technology
+  checked: 2026-12-24
+district-technology-doubt:
+  kind: rule
+  text: "The district's phone list says this number is for employees only. Its help desk page offers it to families too."
+  source: district-phone-list
+  section: "Computer Support"
+  checked: 2026-12-24
+district-buses-regular:
+  kind: rule
+  text: "The district doesn't run regular buses to and from school. Check on the TRAFFIX site whether your kid can ride."
+  source: district-buses
+  section: "General Education Transportation"
+  checked: 2026-12-24
+district-buses-special:
+  kind: rule
+  text: "Mainly for students whose special education plan (IEP) includes it."
+  source: district-buses
+  section: "Special Education Transportation"
+  checked: 2026-12-24
+district-buses-phone:
+  kind: phone
+  phone: "925-824-0264"
+  source: district-buses
+  checked: 2026-12-24
+district-buses-hours:
+  kind: hours
+  text: "Monday to Friday, 8 a.m. to 4 p.m."
+  source: district-buses
+  checked: 2026-12-24
+district-child-care-where:
+  kind: rule
+  text: "Every elementary school has it. The district lists who runs it at yours."
+  source: district-child-care
+  checked: 2026-12-24
+district-locator-full:
+  kind: rule
+  text: "A full school may not have room, even if you live in its area."
+  source: district-locator
+  checked: 2026-12-24
+district-enrollment-dates:
+  kind: rule
+  text: "For 2027-28, you can sign up for TK and kindergarten now, first come, first served for space. Grades 1 to 12 open February 1, 2027. For 2026-27, all grades can sign up."
+  source: district-enrollment
+  checked: 2026-12-24
+district-address-days:
+  kind: rule
+  text: "Tell the school office within 5 days of the move."
+  source: district-address
+  checked: 2026-12-24
+district-transfers-dates:
+  kind: rule
+  text: "For kids already in a district school. Ask for 2027-28 by May 1, 2027. To get priority, ask by February 15 for kids now in grades 5 to 11, or from February 1 to March 6 for TK to grade 4. A yes depends on space, and your kid then loses the place at the current school."
+  source: district-transfers
+  checked: 2026-12-24
+district-trips-notice:
+  kind: rule
+  text: "Ask at the school office five school days ahead for 1 to 9 days away. For 10 to 15 days, contact the principal ten school days ahead. The limit is 15 days a year."
+  source: district-trips
+  checked: 2026-12-24
+district-sports-physical:
+  kind: rule
+  text: "Sign up on AthleticClearance.com. You need a physical no more than a year old, with a doctor's office stamp."
+  source: district-sports
+  checked: 2026-12-24
+district-volunteers-steps:
+  kind: rule
+  text: "Fingerprints, a tuberculosis check and online training come first. There is a $25 fee, plus the cost of the fingerprints."
+  source: district-volunteer-steps
+  checked: 2026-12-24

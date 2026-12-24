@@ -59,7 +59,7 @@ const { years, today } = view;
   </fieldset>
 </div>
 <div id="stale" set:html={staleHtml(view)} />
-<nav class="jumps" aria-label="Your school"><a href="all/">Kid sick? Find your school</a></nav>
+<nav class="jumps" aria-label="More about school"><a href="all/">Report a sick day</a><a href="find/">Grades, menus, forms</a></nav>
 <details class="sources">
   <summary>
     <Icon name="source" /><span>{years.length + 3} official sources, checked <span id="checked">{checkedOn(view)}</span></span><span class="turn"><Icon name="down" /></span>
