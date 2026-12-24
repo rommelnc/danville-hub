@@ -38,6 +38,9 @@ jobs:
       - name: Tests
         run: npm test
         timeout-minutes: 3
+      - name: Facts and sources
+        run: npm run check:content
+        timeout-minutes: 1
       - name: Build
         run: npm run build
         timeout-minutes: 3

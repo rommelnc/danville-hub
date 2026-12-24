@@ -45,7 +45,7 @@ A scheduled job runs the readers once a day, checks the results and rebuilds the
 **Clear pages and guides** are Markdown files. Each rule in one carries its source link, the section it comes
 from and the date it was checked. One not checked in 90 days shows a
 notice. The site also publishes each page as plain text and structured data, so a resident's own
-assistant can use it.
+assistant can use it. The exact shape is in [Pages, facts and sources](content.md).
 
 Every other record has: `id`, `kind` (school date, event, place, service, alert), `title`, `where`,
 `start` and `end` with a time zone, `source`, `sourceUrl`, `readAt`.

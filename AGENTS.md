@@ -33,12 +33,14 @@ Needs the Node version in `.nvmrc`. First time: `npm ci`, then `npx playwright i
 | Command | Does |
 |---|---|
 | `npm run dev` | Opens the hub on your computer, updating as you edit |
-| `npm run check` | Everything a pull request must pass: the five below, in order |
+| `npm run check` | Everything a pull request must pass: the six below, in order |
 | `npm run types` | Types |
 | `npm test` | Tests. One file: `npm test -- links` |
+| `npm run check:content` | Every fact on every page has a source and a check date |
 | `npm run build` | Builds the hub into `hub/dist` |
 | `npm run check:links` | Links between our own pages. Needs a build |
 | `npm run check:accessibility` | Every page in a browser, light and dark, on a phone and a wide screen. Needs a build |
 
-**Where things are:** `hub/` is the site, `packages/site-checks/` the link and accessibility checks.
+**Where things are:** `hub/` is the site, `packages/site-checks/` the link and accessibility checks,
+`packages/content/` the shape of pages, facts and sources ([how to write one](docs/design/content.md)).
 **Styling is a placeholder** until the shared design ([#9](https://github.com/rommelnc/danville-hub/issues/9)) is ready.
