@@ -44,7 +44,7 @@ describe('is there school on a day', () => {
     ['summer', '2027-07-10', 'tk8', 'No school on Saturday, July 10. It’s summer. School starts Thursday, August 12.'],
     ['the summer after our last calendar', '2028-06-12', 'tk8', 'No school on Monday, June 12, 2028. It’s summer. We haven’t read the calendar that says when school starts again.'],
     ['a year we have not read', '2028-12-25', 'tk8', 'We don’t know about Monday, December 25, 2028. We haven’t read that school calendar yet.'],
-    ['a year we no longer keep', '2025-01-01', 'tk8', 'We don’t know about Wednesday, January 1, 2025. We only keep this school year and the next.'],
+    ['a year we no longer keep', '2025-01-01', 'tk8', 'We don’t know about Wednesday, January 1, 2025. We only keep calendars from July 2026 on.'],
     ['a day off in the past', '2026-10-02', 'tk8', 'There was no school on Friday, October 2. It was a teacher work day.'],
     ['what the district calls a recess', '2027-05-28', 'tk8', 'No school on Friday, May 28. It’s a day off for students. Students are back Tuesday, June 1.'],
     ['a school day in the past', '2026-12-18', 'tk8', 'There was school on Friday, December 18.'],

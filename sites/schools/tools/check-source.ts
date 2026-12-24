@@ -20,7 +20,7 @@ export function differences(ours: { year: string; url: string; dates: string }[]
   return ours.flatMap(({ year, url, dates }) => {
     const found: string[] = [];
     if (!page.includes(url)) found.push(`${year}: the district's page no longer links to the PDF we read (${url}). It may have posted a new one.`);
-    if (!now.has(url)) return [...found, ...(found.length ? [] : [`${year}: the PDF we read is gone (${url}).`])];
+    if (!now.has(url)) return [...found, ...(found.length ? [] : [`${year}: the PDF we read is gone, or closed to us (${url}).`])];
     const today = now.get(url);
     if (today === null) return [...found, `${year}: the PDF is laid out differently, so its dates can't be compared (${url}).`];
     // Each date with its month, "2027-01: 4 Floating Work Day", so that one that moves to another month shows.
