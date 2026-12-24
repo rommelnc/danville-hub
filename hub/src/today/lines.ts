@@ -96,7 +96,7 @@ function officesLine({ offices }: Services, { day, hour, town }: Now): Line | un
     return open && (other > day || hour < open[1]) && sure(closings, other) === 'unsure';
   });
   if (doubt)
-    return { about: 'offices', html: `${b(`We don’t know if ${name.replace(/^T/, 't')} are open`)} ${when(doubt, day)}, ${holiday(doubt)}.`, news: true, sources: [closings.source, offices.source] };
+    return { about: 'offices', html: `${b(`We don’t know if ${name.replace(/^T/, 't')} are open`)} ${when(doubt, day)}${doubt === day ? '. It’s' : ','} ${holiday(doubt)}.`, news: true, sources: [closings.source, offices.source] };
   // A list that ends on a Friday doesn't mean the offices open on Saturday.
   const opensAfter = ({ through }: Range) => nextOpen(hours, closings, add(through, 1));
   const closing = closings.closed.find((range) => add(range.from, -5) <= day && day <= opensAfter(range));

@@ -28,8 +28,10 @@ export interface FrontData extends Known, Art {
 export type Moment = Omit<Now, 'town'>;
 
 const TILES: Record<Line['about'], string> = { school: 'pack', offices: 'tower', library: 'book', garbage: 'bin', trees: 'tree', day: 'cal' };
+/** The same, by the name of a row in the two weeks. */
+const ROWS: Record<string, Line['about']> = { School: 'school', 'Town offices': 'offices', Libraries: 'library', Garbage: 'garbage', 'Holiday trees': 'trees', 'Holiday tree': 'trees' };
 /** What we may have to call old, for the box under the answer. */
-const NAMES: Record<Line['about'], string> = { school: 'the school calendar', offices: 'the town offices’ days', library: 'the library’s days', garbage: 'the garbage days', trees: 'the garbage days', day: '' };
+const NAMES: Record<Line['about'], string> = { school: 'the school calendar', offices: 'the town offices’ closing days', library: 'the library’s closing days', garbage: 'the garbage days', trees: 'the garbage days', day: '' };
 
 const linesFor = (data: FrontData, now: Moment) => todaysLines(data, { ...now, town: data.town });
 
@@ -57,9 +59,10 @@ const oldest = (pages: Source[]) => pages.map(({ checked }) => checked).sort()[0
 /** "Dec 23", with the year when it was another one. */
 const checkedOn = (day: Day, today: Day) => `${short(day)}${day.slice(0, 4) === today.slice(0, 4) ? '' : `, ${day.slice(0, 4)}`}`;
 
-/** Says which lines rest on a page nobody has opened for 90 days. */
+/** Says which lines and rows rest on a page nobody has opened for 90 days. */
 export function staleHtml(data: FrontData, now: Moment): string {
-  const old = linesFor(data, now).flatMap(({ about, sources }) =>
+  const rows = rowsFor(data, now).flatMap(({ name, sources }) => (sources.length > 0 ? [{ about: ROWS[name]!, sources }] : []));
+  const old = [...linesFor(data, now), ...rows].flatMap(({ about, sources }) =>
     pagesOf(data, about === 'school' ? ['school'] : sources, now.day)
       .filter(({ checked }) => daysBetween(checked, now.day) > data.staleAfter)
       .map((page) => ({ page, name: NAMES[about] })),
@@ -107,9 +110,11 @@ export function weeksHtml(data: FrontData, now: Moment): string {
     <p class="receipt">${icon(data, 'source')}<span>${pages.map(({ title, url }) => `<a href="${url}">${title}</a>`).join(', ')}. Checked ${checkedOn(oldest(pages), now.day)}</span></p>`;
 }
 
-export const laterHtml = (data: FrontData, now: Moment) =>
+const later = (data: FrontData, now: Moment) =>
   afterThat(data, { ...now, town: data.town })
     .map(({ from, what, more }) => `<li><p class="day"><small>${say(from, { month: 'short' })}</small>${Number(from.slice(8))}</p><div><h3>${what}</h3><p class="soft small">${more}</p></div></li>`)
     .join('');
+
+export const laterHtml = (data: FrontData, now: Moment) => later(data, now) || '<li><p class="soft">We don’t have later dates yet.</p></li>';
 
 export const isGarbageDay = (day: number): day is GarbageDay => [1, 2, 3, 4, 5].includes(day);

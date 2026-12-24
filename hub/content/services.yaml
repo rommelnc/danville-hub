@@ -55,6 +55,7 @@ library-closings:
 # trees: the week holiday trees go out, each on its home's garbage day.
 garbage:
   republic:
+    name: Republic Services
     moved: [2026-12-25, 2027-01-01]
     unsure: [2027-02-15, 2027-05-31, 2027-07-05, 2027-09-06, 2027-11-25]
     through: 2027-12-31
@@ -62,6 +63,7 @@ garbage:
     source: republic
     checked: 2026-12-24
   aci:
+    name: ACI
     moved: [2026-12-25, 2027-01-01, 2027-11-25, 2027-11-26]
     unsure: []
     through: 2027-12-31

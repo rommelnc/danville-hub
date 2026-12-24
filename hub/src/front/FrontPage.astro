@@ -12,7 +12,7 @@ import { long } from '@danville-hub/schools/words.ts';
 import Page from '../layouts/Page.astro';
 import { to } from '../site.ts';
 import { loadServices } from '../today/services.ts';
-import { rowFor, townIds } from '../who/list.ts';
+import { rowFor, shortDay, townIds, whoToCall } from '../who/list.ts';
 import { offices } from '../who/offices.ts';
 import { officeRow } from '../who/row.ts';
 import { frontData } from './data.ts';
@@ -43,8 +43,8 @@ const jobs = [
 ] as const;
 
 const rows = offices.filter(({ rank, towns: served }) => rank === 'main' && (!served || served.includes(town))).map((office) => rowFor(office, content, today));
-const NUMBERS = 'zero one two three four five six seven eight nine ten eleven twelve'.split(' ');
-const count = NUMBERS[new Set(rows.map(({ page }) => page.publisher)).size]!;
+const { checked, oldFrom } = whoToCall(town, content, today);
+const checkedOn = `${shortDay(checked)}, ${checked.slice(0, 4)}`;
 const kind = town === 'danville' ? 'town' : town === 'san-ramon' ? 'city' : undefined;
 const pathOf = (id: Town) => (id === 'danville' ? '/' : `/${id}/`) as `/${string}`;
 const notes: Record<Town, string> = {
@@ -113,9 +113,9 @@ const goHome = `try { const at = ${JSON.stringify(others)}[localStorage.getItem(
 
   <section class="serves">
     <div class="wrap">
-      <h2>{count[0]!.toUpperCase() + count.slice(1)} offices serve one home in {name}</h2>
+      <h2>Who serves a home in {name}</h2>
       <p class="lead">
-        {kind ? `The ${kind} handles permits, police and parks. Almost everything else is someone else.` : `${name} has no town hall, so permits come from the county.`}
+        {kind ? `The ${kind} handles permits and police. Almost everything else is someone else.` : `${name} has no town hall, so permits come from the county.`}
       </p>
     </div>
     <div class="street" aria-hidden="true"><svg viewBox="0 0 1440 520"><use href={`${home}#home`}></use></svg></div>
@@ -125,6 +125,7 @@ const goHome = `try { const at = ${JSON.stringify(others)}[localStorage.getItem(
           <Fragment set:html={rows.map((row) => officeRow(row, today, art)).join('')} />
           <li class="more"><a class="btn on-ground" href={to(`/who/${town}/`)}>See everyone you can call</a></li>
         </ul>
+        <p class="soft small">We read each number on an official page. The oldest check was on {checkedOn}<span data-from={oldFrom} hidden={today < oldFrom}>, so some may have changed. Open the official page before you count on one</span>.</p>
       </div>
     </div>
   </section>

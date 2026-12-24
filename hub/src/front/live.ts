@@ -43,6 +43,7 @@ function draw() {
   put('later', laterHtml(data, now));
   for (const mine of document.querySelectorAll<HTMLElement>('.mine')) mine.hidden = false;
   for (const over of document.querySelectorAll<HTMLElement>('.serves [data-until]')) if (over.dataset.until! < now.day) over.remove();
+  for (const old of document.querySelectorAll<HTMLElement>('.serves [data-from]')) if (old.dataset.from! <= now.day) old.hidden = false;
 }
 
 draw();

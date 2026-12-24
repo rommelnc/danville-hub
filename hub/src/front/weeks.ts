@@ -61,8 +61,14 @@ function schoolRow(years: SchoolYear[], days: Day[]): WeeksRow {
   const offs = soon(years.flatMap(({ off }) => off));
   const halves = soon(years.flatMap((year) => year.short));
   const dates = (since: Day, then: string) => {
-    const [off, half] = [offs, halves].map((list) => list.filter(({ from }) => from >= since));
-    return [off!.length > 0 && `${then} ${spans(off!)}`, half!.length > 0 && `${half!.length > 1 || half![0]!.from !== half![0]!.through ? 'Short days' : 'Short day'} ${spans(half!)}`];
+    const off = offs.filter(({ from }) => from >= since);
+    // A short day that only the younger grades have says so.
+    const half = (grades: 'all' | 'tk8') => {
+      const list = halves.filter((one) => one.from >= since && one.grades === grades);
+      const many = list.length > 1 || list[0]?.from !== list[0]?.through;
+      return list.length > 0 && `Short day${many ? 's' : ''}${grades === 'all' ? '' : ' for TK–8,'} ${spans(list)}`;
+    };
+    return [off.length > 0 && `${then} ${spans(off)}`, half('all'), half('tk8')];
   };
   const out = !isSchoolDay(years, day) && (stateOf(day) === 'summer' || (offs[0] !== undefined && offs[0].from <= add(day, 2)));
   if (!out) return row(sentences(dates(day, 'Off')) || 'On every weekday');
@@ -74,6 +80,10 @@ function schoolRow(years: SchoolYear[], days: Day[]): WeeksRow {
   return row(sentences([`Off until ${long(back)}`, extra, ...dates(back, 'Then off')]));
 }
 
+/** "Nov 25 and 26, which are holidays", or "Jan 18, a holiday". */
+const holidays = (days: Day[]) =>
+  `${and(days.map((day, i) => (i > 0 && days[i - 1]!.slice(0, 7) === day.slice(0, 7) ? String(Number(day.slice(8))) : short(day))))}, ${days.length === 1 ? 'a holiday' : 'which are holidays'}`;
+
 /** An office with a list of closings. A public holiday that its list doesn't reach is dashed; the days around it are not. */
 function officeRow(name: string, hours: Hours, closings: Closings, days: Day[], sources: string[]): WeeksRow {
   const usual = (day: Day) => hoursOn(hours, { ...closings, closed: [], early: [] }, day);
@@ -83,7 +93,7 @@ function officeRow(name: string, hours: Hours, closings: Closings, days: Day[], 
   const words = sentences([
     shut.length > 0 && `Closed ${spans(shut.map(({ from, through }) => ({ from: from < days[0]! ? days[0]! : from, through })))}`,
     ...early.map(({ on, closes }) => `Close at ${clock(closes)} on ${short(on)}`),
-    doubts.length > 0 && `We don’t know about ${and(doubts.map(short))}, a holiday`,
+    doubts.length > 0 && `We don’t know if they’re open ${holidays(doubts)}. Call before you go`,
   ]);
   const kind = (day: Day): Kind => {
     if (doubts.includes(day)) return 'unknown';
@@ -91,7 +101,9 @@ function officeRow(name: string, hours: Hours, closings: Closings, days: Day[], 
     if (!usual(day)) return 'rest';
     return early.some(({ on }) => on === day) ? 'half' : 'open';
   };
-  return { name, words: words || 'Usual hours', days: days.map(kind), sources };
+  // Past the end of its list, "should".
+  const vouched = days.every((day) => !usual(day) || sure(closings, day) !== 'usual');
+  return { name, words: words || (vouched ? 'Usual hours' : 'Should keep usual hours'), days: days.map(kind), sources };
 }
 
 /** Its closings, without the days at either end when it never opens anyway. */
@@ -124,7 +136,7 @@ function garbageRows({ services }: Known, { town, garbageDay }: Now, days: Day[]
       return found ? (found.unsure ? 'unknown' : 'yours') : 'none';
     };
     const on = and(mine.map((next) => say(next.day, { weekday: 'short', month: 'short', day: 'numeric' })));
-    const rows: WeeksRow[] = [{ name: 'Garbage', words: sentences([on, doubt && `${doubt.lost ? 'We don’t know' : 'Their page doesn’t say'} if ${doubt.unsure} changes it`]), days: days.map(kind), sources, pick: 'change' }];
+    const rows: WeeksRow[] = [{ name: 'Garbage', words: sentences([on, doubt && `${doubt.lost ? 'We don’t know' : `${hauler.name} doesn’t say`} if ${doubt.unsure} changes pickup`]), days: days.map(kind), sources, pick: 'change' }];
     const tree = pickup(hauler, trees.from, garbageDay).day;
     // It can fall just after these two weeks, and then the bar points on.
     if (tree >= day && tree <= add(end, 7)) rows.push({ name: 'Holiday tree', words: `Out ${long(tree)}, with the garbage`, days: days.map((other) => (other === tree ? 'yours' : tree > end && other === end ? 'later' : 'none')), sources });
@@ -137,12 +149,12 @@ function garbageRows({ services }: Known, { town, garbageDay }: Now, days: Day[]
   const names = [...new Set(late.map(nameOf))];
   const comes =
     names.length === 1
-      ? `${names[0]}’s comes on ${nameOf(add(late[0]!, 1))}${late.length > 1 ? ', both weeks' : ''}`
-      : `${and(names.map((name) => `${name}’s`))} comes a day late`;
+      ? `${names[0]}’s pickup moves to ${nameOf(add(late[0]!, 1))}${late.length > 1 ? ', both weeks' : ''}`
+      : `${and(names.map((name) => `${name}’s`))} garbage comes a day late`;
   const rows: WeeksRow[] = [
     {
       name: 'Garbage',
-      words: sentences([late.length > 0 && comes, ...doubts.map((other) => `${other > through ? 'We don’t know' : 'Their page doesn’t say'} if ${holiday(other) ?? short(other)} changes it`)]) || 'No change that we know of',
+      words: sentences([late.length > 0 && comes, ...doubts.map((other) => `${other > through ? 'We don’t know' : `${hauler.name} doesn’t say`} if ${holiday(other) ?? short(other)} changes pickup`)]) || 'No change that we know of',
       days: days.map((other): Kind => (doubts.includes(other) ? 'unknown' : moved.includes(add(other, -1)) ? 'yours' : moved.includes(other) ? 'off' : weekday(other) === 0 ? 'rest' : 'open')),
       sources,
       pick: 'day',
@@ -164,7 +176,7 @@ export function twoWeeks(known: Known, now: Now): WeeksRow[] {
     if (doubts.length > 0)
       rows.push({
         name: now.town === 'san-ramon' ? 'City offices' : 'County offices',
-        words: 'We haven’t found their holiday hours. Call before you go',
+        words: `We haven’t found their hours for ${holidays(doubts)}. Call before you go`,
         days: days.map((day) => (doubts.includes(day) ? 'unknown' : weekend(day) ? 'rest' : 'open')),
         sources: [],
       });
@@ -185,7 +197,7 @@ export function afterThat({ years, services }: Known, { day, town }: Now): Later
   const { offices, libraryClosings } = services;
   const from = (ranges: Range[], what: string) => ranges.map((range) => ({ ...range, what, more: '' }));
   const all = [
-    ...years.flatMap(({ off }) => off.map(({ why, ...range }) => ({ ...range, what: `No school: ${why}`, more: '' }))),
+    ...years.flatMap(({ off }) => off.map(({ why, ...range }) => ({ ...range, what: why === 'Day off for students' ? 'No school for students' : `No school: ${why}`, more: '' }))),
     ...years.flatMap((year) =>
       year.short.map(({ why, grades, ...range }) => (grades === 'all' ? { ...range, what: why, more: 'A short day' } : { ...range, what: 'Short school days for TK–8', more: why })),
     ),

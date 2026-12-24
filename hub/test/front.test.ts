@@ -5,7 +5,7 @@ import type { Town } from '@danville-hub/design/astro/towns.ts';
 import { add, loadCalendar, weekday } from '@danville-hub/schools';
 import { describe, expect, test } from 'vitest';
 import { frontData } from '../src/front/data.ts';
-import { linesHtml, sourcesHtml, staleHtml, summary, weeksHtml } from '../src/front/draw.ts';
+import { laterHtml, linesHtml, sourcesHtml, staleHtml, summary, weeksHtml } from '../src/front/draw.ts';
 import { afterThat, twoWeeks, twoWeeksFrom, type Kind } from '../src/front/weeks.ts';
 import type { GarbageDay } from '../src/today/garbage.ts';
 import { loadServices } from '../src/today/services.ts';
@@ -69,18 +69,35 @@ test.each([
   ['School', '2026-12-24', undefined, 'Off until Tuesday, January 5. Monday, January 4, is a teacher work day'],
   ['Town offices', '2026-12-24', undefined, 'Closed Dec 25 to Jan 3'],
   ['Town offices', '2026-12-30', undefined, 'Closed Dec 30 to Jan 3'],
-  ['Town offices', '2027-01-10', undefined, 'We don’t know about Jan 18, a holiday'],
-  ['Town offices', '2027-01-19', undefined, 'Usual hours'],
+  ['Town offices', '2027-01-10', undefined, 'We don’t know if they’re open Jan 18, a holiday. Call before you go'],
+  ['Town offices', '2027-01-19', undefined, 'Should keep usual hours'],
+  ['Libraries', '2027-01-25', undefined, 'Usual hours'],
+  ['Libraries', '2028-01-24', undefined, 'Should keep usual hours'],
+  ['Town offices', '2027-11-20', undefined, 'We don’t know if they’re open Nov 25 and 26, which are holidays. Call before you go'],
+  ['School', '2027-03-08', undefined, 'Off Mar 12. Short days for TK–8, Mar 17 to 19'],
+  ['School', '2027-10-11', undefined, 'Off Oct 15. Short days for TK–8, Oct 18 to 22'],
+  ['School', '2027-05-24', undefined, 'Off May 28 and May 31. Short day Jun 3'],
+  ['Garbage', '2027-02-08', undefined, 'Republic Services doesn’t say if Presidents’ Day changes pickup'],
+  ['Garbage', '2027-02-08', 1, 'Mon, Feb 8 and Mon, Feb 15. Republic Services doesn’t say if Presidents’ Day changes pickup'],
   ['Libraries', '2026-12-24', undefined, 'Closed Dec 24, Dec 25 and Jan 1. Close at 5 on Dec 31'],
-  ['Garbage', '2026-12-24', undefined, 'Friday’s comes on Saturday, both weeks'],
-  ['Garbage', '2026-12-26', undefined, 'Friday’s comes on Saturday, both weeks'],
-  ['Garbage', '2026-12-27', undefined, 'Friday’s comes on Saturday'],
+  ['Garbage', '2026-12-24', undefined, 'Friday’s pickup moves to Saturday, both weeks'],
+  ['Garbage', '2026-12-26', undefined, 'Friday’s pickup moves to Saturday, both weeks'],
+  ['Garbage', '2026-12-27', undefined, 'Friday’s pickup moves to Saturday'],
   ['Garbage', '2026-12-24', 5, 'Sat, Dec 26 and Sat, Jan 2'],
   ['Garbage', '2026-12-24', 1, 'Mon, Dec 28 and Mon, Jan 4'],
   ['Garbage', '2027-01-10', undefined, 'No change that we know of'],
   ['Holiday tree', '2026-12-24', 5, 'Out Friday, January 8, with the garbage'],
 ] as const)('%s, on %s, for garbage day %s: %s', (name, day, bin, words) => {
   expect(row(name, day, 'danville', bin)?.words.replaceAll('\u00a0', ' ')).toBe(words);
+});
+
+test('San Ramon hears about Thanksgiving’s two late days, and which days the city’s hours are missing for', () => {
+  expect(row('Garbage', '2027-11-20', 'san-ramon')?.words).toBe('Thursday’s and Friday’s garbage comes a day late');
+  expect(row('City offices', '2027-11-20', 'san-ramon')?.words.replaceAll('\u00a0', ' ')).toBe('We haven’t found their hours for Nov 25 and 26, which are holidays. Call before you go');
+});
+
+test('says when there are no later dates', () => {
+  expect(laterHtml(dataFor('danville'), { day: '2028-06-01', hour: 9 })).toContain('We don’t have later dates yet.');
 });
 
 test('the dates after the two weeks start on the 15th day, are never past, and come in order', () => {
@@ -101,7 +118,7 @@ test('the dates after the two weeks start on the 15th day, are never past, and c
 
 test('a holiday the town’s list doesn’t reach is one we say we don’t know', () => {
   const said = (day: string) => summary(dataFor('danville'), { day, hour: 9 });
-  expect(said('2027-01-18')).toContain('We don’t know if town offices are open today, Martin Luther King Jr. Day.');
+  expect(said('2027-01-18')).toContain('We don’t know if town offices are open today. It’s Martin Luther King Jr. Day.');
   expect(said('2027-01-17')).toContain('We don’t know if town offices are open tomorrow, Martin Luther King Jr. Day.');
   expect(summary(dataFor('danville'), { day: '2027-01-18', hour: 18 })).not.toContain('town offices');
   expect(said('2027-01-19')).not.toContain('town offices');
@@ -112,7 +129,9 @@ test('a line whose facts nobody has checked for 90 days says so, and names them'
   const seen = Object.values(data.pages).map(({ checked }) => checked).sort();
   expect(staleHtml(data, { day: add(seen[0]!, 90), hour: 9 })).toBe('');
   const old = staleHtml(data, { day: add(seen.at(-1)!, 91), hour: 9 });
-  expect(old).toContain('the library’s days');
+  expect(old).toContain('the library’s closing days');
+  // Nothing is different about garbage that day, but its row is old too.
+  expect(staleHtml(data, { day: '2027-04-06', hour: 9 })).toContain('the garbage days');
   expect(old).toContain('may have changed');
 });
 
