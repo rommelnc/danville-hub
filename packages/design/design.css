@@ -565,7 +565,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .list .row { grid-template-columns: minmax(0, 1fr); } .list .row:has(.tile) { grid-template-columns: 44px minmax(0, 1fr); }
   .list .act { grid-row: auto; min-height: 0; }
   .route > li { grid-template-columns: minmax(0, 1fr); gap: 6px; } .route > li::before { display: none; }   /* a step's number goes over its words, which get the whole line */
-  .call, .elsewhere, .hit { padding-inline: 12px; } .hit .btn { padding-inline: 10px; } .places h2 { font-size: 1.5rem; }
+  .call, .elsewhere, .hit { padding-inline: 12px; } .hit .btn { padding-inline: 8px; } .places h2 { font-size: 1.5rem; }
   .mine > span { display: flex; flex-wrap: wrap; } .mine button { flex: 1 0 auto; padding-inline: 12px; }
   .dock .icon, .posters a > .icon, .list .act .icon { display: none; }
   .posters a { gap: 12px; }

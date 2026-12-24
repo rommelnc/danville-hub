@@ -53,7 +53,7 @@ const broken = (page: Page, whole: string) => page.evaluate((pattern) => {
 describe('with text at 200%', () => {
   test.each(pages)('%s fits a phone, and no phone number breaks in the middle', async (name) => {
     const page = await open(name, { width: 360, text: 200 });
-    await page.evaluate(() => document.querySelector('main .wrap')!.insertAdjacentHTML('beforeend', '<div class="hit care"><p class="do"><a class="btn quiet" href="tel:+18005550100"><span>Help <span class="num">1-800-555-0100</span></span></a></p></div>'));
+    await page.evaluate(() => document.querySelector('main .wrap')!.insertAdjacentHTML('beforeend', '<div class="hit care"><p class="do"><a class="btn quiet" href="tel:+18883737888"><span>Trafficking <span class="num">1-888-373-7888</span></span></a></p></div>'));
     expect(await broken(page, PHONE)).toEqual([]);
     for (const width of [360, 320]) {   // at 320 a number may break, but nothing runs past the edge
       await page.setViewportSize({ width, height: 800 });
