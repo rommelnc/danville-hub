@@ -22,7 +22,9 @@ Roles and gates: [docs/developer/agent-team.md](docs/developer/agent-team.md).
     claim wins.
 11. **Pull request body:** what and why, how it was tested, a `## Revisit` list of judgement calls,
     and `Agent-Role: <role>`.
-12. **Never review your own work.** Merge only the commit that was reviewed.
+12. **Everything gets a fresh reviewer:** code, design, text and plans. Someone who did not make it and has no
+    background on it, so they see it as a newcomer. Never review your own work. Merge only the commit that
+    was reviewed.
 
 ## Build and test
 

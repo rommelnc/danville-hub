@@ -44,6 +44,7 @@ label. Changes to the shared design or data shape are always `gate:tl`.
 | **[Chief of Staff](../../.claude/agents/chief-of-staff.md)** | Keeps every team moving, balances the budget, collects questions for the owner | Writes code or merges |
 | **[Uber TL](../../.claude/agents/uber-tl.md)** | Reviews risky and cross-team changes; go or no-go on releases | Reviews its own work |
 | **[Product designer](../../.claude/agents/product-designer.md)** | Owns the shared design and how every site is organized; writes the spec before a screen is built; reviews every visible change | Writes product code or merges |
+| **[Design critic](../../.claude/agents/design-critic.md)** | Sees each design for the first time and says what works and what doesn't. A new one every time | Knows the author's reasons first; edits the design |
 | **[Content editor](../../.claude/agents/content-editor.md)** | Owns plain language; checks that a rewrite didn't change the meaning | Merges |
 | **[Source steward](../../.claude/agents/source-steward.md)** | Checks published facts against their sources; files what is wrong | Fixes data silently |
 
@@ -74,6 +75,18 @@ label. Changes to the shared design or data shape are always `gate:tl`.
 
 A second implementer joins a team only when its reviewer keeps up and ready issues wait more than
 two days.
+
+## Fresh eyes on everything
+
+The owner's rule: code or design, someone different always reviews it, without the context, so they
+bring a new perspective.
+
+- **The reviewer gets** the work, who it is for and its "done when". Not the author's reasoning, until they
+  have written down their own view.
+- **A new session each time** for design, and a cleared one for code. A reviewer who helped plan the work
+  doesn't count.
+- **The author answers every point,** by changing the work or saying why not.
+- **Design gets the most capable model at maximum effort,** for the designer and the critic.
 
 ## Labels for design
 
@@ -124,4 +137,4 @@ Learned while running the same model on UnBBayes.
   GitHub holds the state.
 - **Few messages.** Hand off or ask; don't send status.
 - **No empty rounds.** A scheduled run exits at once if nothing changed.
-- **Smaller model first.** The largest model is for design and the Uber TL.
+- **Smaller model first.** The largest model is for design, at maximum effort, and for the Uber TL.
