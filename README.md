@@ -1,12 +1,12 @@
 # Danville Hub
 
-Clear answers for people who live in and around Danville, California: what is going on at school,
-what the town requires, who to call, and what to do this weekend.
+Clear answers for people who live in Danville, San Ramon and the rest of the San Ramon Valley, California: what is going on at school,
+what your town requires, who to call, and what to do this weekend.
 
 **Status:** planning. Nothing is live yet. The first useful release is the
 [map of every public site](docs/roadmap.md#research) and what you can find there.
 
-**Unofficial.** This is a volunteer project. It is not run or endorsed by the Town of Danville,
+**Unofficial.** This is a volunteer project. It is not run or endorsed by the Town of Danville, the City of San Ramon,
 the San Ramon Valley Unified School District or any school. Always confirm important dates with
 the official source, which every entry links to.
 

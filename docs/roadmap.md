@@ -8,15 +8,15 @@ brings them together, and the jobs team builds what no single site can offer.
 
 ```mermaid
 flowchart LR
-    R[Research<br/>map, rank, test with people] --> A[Town]
-    R --> B[Schools]
-    R --> C[Sewer permits]
+    R[Research<br/>map, rank, test with people] --> B[Schools]
+    R --> A[Town of Danville]
+    R --> C[City of San Ramon]
+    A -->|page design| C
     H[Hub<br/>shared design, publishing] --> A
     H --> B
     H --> C
     A --> J[Jobs<br/>schools, renovating]
     B --> J
-    C --> J
     A --> Q[Hub: ask a question]
     B --> Q
 ```
@@ -27,18 +27,19 @@ flowchart LR
 |---|---|---|---|---|
 | **Research** | [Map and ranking](#research) | Where to find what; the first two or three sites chosen | — | Mid-January 2027 |
 | **Hub** | [0.1 Foundation](#hub) | An empty site that publishes itself | — | Mid-January 2027 |
-| **Hub** | [0.2 Front door](#hub) | The map, searchable; the shared design | Map, 0.1 | Mid-February 2027 |
-| **Town** | [1.0](#sites) | The town's permits and home projects, modernized | Map | End of March 2027 |
-| **Schools** | [1.0](#sites) | The district: calendar, where to find things, a page per school | Map | End of April 2027 |
-| **Sewer** | [1.0](#sites) | Central San's permit pages, a small job | Map | Mid-May 2027 |
+| **Hub** | [0.2 Front door](#hub) | The map, searchable; who serves you, by where you live; the shared design | Map, 0.1 | Mid-February 2027 |
+| **Town** | [1.0](#sites) | The Town of Danville's permits and home projects, modernized | Map | End of March 2027 |
+| **Schools** | [1.0](#sites) | The district and its 36 school sites: calendar, where to find things, a page per school | Map | End of April 2027 |
 | **Hub** | [0.3 Just ask](#hub) | Questions in your own words | Town | End of May 2027 |
+| **San Ramon** | [1.0](#sites) | The city's permits and home projects, then who serves which area | Map; Town's page design | End of June 2027 |
 | **Jobs** | [Follow my kid's school](#jobs) | School dates and what is going on, in one place | Schools | End of June 2027 |
-| **Jobs** | [Build or renovate](#jobs) | Every approval: HOA, agencies, town | Town, Sewer | Mid-August 2027 |
+| **Jobs** | [Build or renovate](#jobs) | Every approval: HOA, agencies, school fee, town | Town | Mid-August 2027 |
 | **Hub** | [0.4 What's on](#hub) | Events, from downtown to Napa | Calendar permissions | End of October 2027 |
 
-**Now:** Research and Hub 0.1. **Next:** Town and Schools start together once the owner confirms
-the sites. Sewer follows when reviews keep up. The [site map](site-map.md) has a first draft of the map
-and the reasons for these three picks, which are provisional.
+**Now:** Research and Hub 0.1. **Next:** Schools and Town start together once the owner confirms
+the sites. San Ramon starts by listing its content, and designs its pages after Danville's permit pages settle, so
+two teams don't invent the same thing twice. The [site map](site-map.md) covers the whole San Ramon Valley and
+gives the reasons for these three picks, which are provisional.
 
 ## Research
 
@@ -58,9 +59,13 @@ The front door, and everything the site teams share, so nobody builds it twice.
 
 - **0.1 Foundation:** builds, checks accessibility and publishes on every merge. *Done when* a merged
   change is live without manual steps.
-- **0.2 Front door:** the map, organized by need ("My water bill", "A permit") with search, and the
-  shared design: colors, type, page layouts, contact and step-by-step blocks. *Done when* a site team
+- **0.2 Front door:** the map, organized by need ("My water bill", "A permit") with search; **who serves
+  you**; and the shared design: colors, type, page layouts, contact and step-by-step blocks. *Done when* a site team
   can make a finished page without new design work.
+  - **Who serves you:** a Danville mailing address can be on county land, and San Ramon's water and sewer are
+    split between agencies. First you pick your town or area and see who handles permits, water, sewer, garbage and
+    the rest. Where one area has two possible agencies, it says so and links to both. Typing an exact address
+    comes later, if public boundary data allows it. We would never store the address.
 - **0.3 Just ask:** answers only from our modernized pages, shows its sources, and says "I don't know,
   call this number". *Done when* it passes 100 real questions with no wrong rule, date or fee, and has
   a monthly spending limit.

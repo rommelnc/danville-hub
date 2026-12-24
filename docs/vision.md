@@ -30,9 +30,11 @@ often you don't know a rule exists until you have broken it.
 
 | Ring | Places | Depth |
 |---|---|---|
-| 1 | Danville, Alamo, Diablo | Everything: schools, town, events, places |
-| 2 | San Ramon, Dublin, Pleasanton, Walnut Creek | Public events and family places |
+| 1 | The San Ramon Valley: Danville, San Ramon, Alamo, Blackhawk, Diablo | Everything: schools, town or city, events, places |
+| 2 | Dublin, Pleasanton, Walnut Creek | Public events and family places |
 | 3 | San Francisco, Napa, Sausalito and the wider Bay Area | A few picks worth the drive |
+
+Nearby towns are tied together: people live in one and go to school, or get their water, from another.
 
 ## Principles
 
