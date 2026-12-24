@@ -1,4 +1,4 @@
-import { factText, STALE_AFTER_DAYS, type Content, type Fact, type Source } from '@danville-hub/content';
+import { factText, STALE_AFTER_DAYS, type Content, type Source } from '@danville-hub/content';
 import { towns, type Town } from '@danville-hub/design/astro/towns.ts';
 import { areas, offices, type Area, type Office } from './offices.ts';
 

@@ -71,7 +71,7 @@ const report = 'https://github.com/rommelnc/danville-hub/issues/new/choose';
     <a class="skip" href="#answer">Skip to the answer</a>
 
     <main>
-      <header class:list={['scene', view]}>
+      <header class:list={['scene', view === 'short' ? 'low short' : view]}>
         <div class="wrap top">
           <a class="brand" href={to('/')}>
             <svg class="mark" viewBox="0 0 38 38" aria-hidden="true"><use href={`${icons}#mark`}></use></svg>
