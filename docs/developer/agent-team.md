@@ -21,7 +21,7 @@ flowchart TD
 
 One team per sub-project. Each has its own active release, issues, label and folder, so teams
 rarely touch the same files. The hub is one site, so a team's pages are built in `hub/src/pages/`, in the folder that team owns:
-`school/` is the Schools team's, `home-projects/` the Town team's, and everything else the Hub team's. A new folder
+`school/` is the Schools team's, `danville/` the Town team's, and the rest the Hub team's. A new folder
 there is agreed with the Uber TL first and added here.
 
 | Team | Owns | Label | Folder | Starts |
