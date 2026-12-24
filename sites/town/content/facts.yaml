@@ -779,6 +779,16 @@ san-ramon-email:
   checked: 2026-12-24
 san-ramon-hours:
   kind: hours
-  text: "Monday to Friday 8:30 a.m. to 5 p.m., except on holidays"
+  text: "Monday to Friday 8:30 a.m. to 5 p.m."
   source: san-ramon-permits
+  checked: 2026-12-24
+san-ramon-christmas:
+  kind: date
+  on: 2026-12-25
+  source: san-ramon-holidays
+  checked: 2026-12-24
+san-ramon-new-year:
+  kind: date
+  on: 2027-01-01
+  source: san-ramon-holidays
   checked: 2026-12-24

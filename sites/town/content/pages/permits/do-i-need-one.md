@@ -194,6 +194,8 @@ Some homes with a Danville address are on county land, and the county gives thei
 
 [County permit center](https://www.contracosta.ca.gov/4712/Contact-Location-Hours)
 
-**In San Ramon,** ask the city. Its [Permit Center](source:san-ramon-permits) is open {{san-ramon-hours}}.
+**In San Ramon,** ask the city. Its [Permit Center](source:san-ramon-permits) is open {{san-ramon-hours}}, except on [city holidays](source:san-ramon-holidays).
+
+San Ramon's city offices are closed on {{san-ramon-christmas}}, and on {{san-ramon-new-year}}.
 
 {{san-ramon-phone}} {{san-ramon-email}}
