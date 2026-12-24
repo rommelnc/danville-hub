@@ -1,0 +1,45 @@
+---
+// The school year page, below the sky: the whole year, and every date in words. Needs SchoolAnswer.astro above it.
+import Icon from '@danville-hub/design/astro/Icon.astro';
+import { datesHtml, keyHtml, titleFor, yearsHtml } from '../src/page.ts';
+import { currentYear } from '../src/words.ts';
+import { view } from './view.ts';
+
+const { years, icons, today } = view;
+const now = currentYear(years, today);
+---
+
+<style is:global>
+  #dates + .unknown {
+    margin-top: 20px;
+  }
+  /* A long name or large text puts the date on its own line, and never cuts it. */
+  #dates .offs button {
+    flex-wrap: wrap;
+    padding-block: 8px;
+    gap: 0 14px;
+  }
+</style>
+<section class="band" id="whole-year">
+  <div class="wrap withside">
+    <div>
+      <h2 id="year-title">{titleFor(view.level)}</h2>
+      <ul class="key" id="key" set:html={keyHtml(view)} />
+      <p class="small soft">The district calls a short day a “minimum day.”</p>
+      <div id="year" set:html={yearsHtml(view)} />
+      <p class="do"><a class="btn quiet" href={now.source.url}>Open the district’s {now.year.replace('-', '–')} calendar (PDF)<Icon name="out" /></a></p>
+    </div>
+    <aside>
+      <div id="dates" set:html={datesHtml(view)} />
+      <div class="unknown"><Icon name="ask" /><p>Schools can add short days of their own, and those aren’t here. Check your school’s site.</p></div>
+      <p class="small soft from">This is the San Ramon Valley school district: Danville, San Ramon, Alamo, Blackhawk and Diablo. Private schools and other districts keep their own calendars, so ask the school.</p>
+      <p class="soft from">This page is new. Something wrong or missing? <a href="https://github.com/rommelnc/danville-hub/issues/new/choose">Tell us</a> on GitHub, which needs a free account.</p>
+    </aside>
+  </div>
+</section>
+
+<div class="live" id="live" hidden></div>
+<script is:inline type="application/json" id="school-years" data-icons={icons} set:html={JSON.stringify(years)} />
+<script>
+  import './school-year.ts';
+</script>

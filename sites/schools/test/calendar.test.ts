@@ -28,12 +28,14 @@ function printed(year: string) {
   return months;
 }
 
-/** What we call a day off that the district's PDF prints as `label`. */
+/** What we call a day that the district's PDF prints as `label`. */
 const ourWords = (label: string) =>
   label
     .replace(/ \(.*\)$/, '')
     .replace(/^Floating Work Day$/, 'Teacher work day')
     .replace(/^TK-12 Staff Development Day$/, 'Teacher training day')
+    .replace(/^TK-8 Conferences$/, 'Parent conferences')
+    .replace(/^(First|Last) Day of School$/, '$1 day of school')
     .replace(/^School Recess$/, 'School recess')
     .replace(/ Break$/, ' break')
     .replace(/^President's Day Holiday$/, 'Presidents’ Day')
@@ -56,9 +58,10 @@ describe.each(years)('$year matches the district’s PDF', (year) => {
     expect(listed(year.off)).toEqual(labelled(/Holiday|Work Day|Staff Development|Break|Recess/));
   });
 
-  test('the reason for each day off', () => {
+  test('the reason for each day off and short day', () => {
     const labels = (day: Day) => months.flatMap(({ dates }) => dates.filter(({ days }) => days.includes(day)).map(({ label }) => label));
     for (const { from, why } of year.off) expect(labels(from).map((label) => ourWords(label)), from).toContain(why);
+    for (const { from, why } of year.short) expect(labels(from).map((label) => ourWords(label)), from).toContain(why);
   });
 
   test('short days', () => {
