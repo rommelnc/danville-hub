@@ -1,0 +1,70 @@
+# When offices are open, and what holidays change, in a form the front page can work with.
+# Days are whole days. "through" is the last day of a range. Hours are on a 24-hour clock: 8.5 is 8:30 a.m.
+# covers: the days an office's own list speaks for. Past them, we never say "open" or "closed" on a public holiday.
+# source: a name in sources.yaml. checked: the day someone last opened that page.
+
+offices:
+  name: Town offices
+  hours: { monday: [8.5, 17], tuesday: [8.5, 17], wednesday: [8.5, 17], thursday: [8.5, 17], friday: [8.5, 13] }
+  source: danville-office
+  checked: 2026-12-24
+  closings:
+    covers: { from: 2026-12-21, through: 2027-01-04 }
+    closed:
+      - { from: 2026-12-25, through: 2027-01-03 }
+    source: danville-holidays
+    checked: 2026-12-23
+
+libraries:
+  danville:
+    name: Danville Library
+    hours: { monday: [10, 20], tuesday: [10, 20], wednesday: [10, 20], thursday: [10, 20], friday: [10, 18], saturday: [10, 18] }
+    source: danville-library
+    checked: 2026-12-24
+  san-ramon:
+    name: San Ramon Library
+    hours: { monday: [10, 20], tuesday: [10, 20], wednesday: [10, 20], thursday: [10, 20], friday: [9, 17], saturday: [9, 17] }
+    source: san-ramon-library
+    checked: 2026-12-24
+
+# Every county library follows one list.
+library-closings:
+  covers: { from: 2026-12-21, through: 2027-12-31 }
+  closed:
+    - { from: 2026-12-24, through: 2026-12-25 }
+    - { from: 2027-01-01 }
+    - { from: 2027-01-17, through: 2027-01-18 }
+    - { from: 2027-02-14, through: 2027-02-15 }
+    - { from: 2027-03-24 }
+    - { from: 2027-05-30, through: 2027-05-31 }
+    - { from: 2027-06-18, through: 2027-06-19 }
+    - { from: 2027-07-04, through: 2027-07-05 }
+    - { from: 2027-09-05, through: 2027-09-06 }
+    - { from: 2027-11-11 }
+    - { from: 2027-11-25 }
+    - { from: 2027-12-23, through: 2027-12-25 }
+    - { from: 2027-12-31 }
+  early:
+    - { on: 2026-12-31, closes: 17 }
+    - { on: 2027-11-24, closes: 18 }
+  source: library-holidays
+  checked: 2026-12-23
+
+# moved: pickups that come a day late. unsure: holidays when the company's office is closed and its page doesn't say
+# what happens to pickup. through: the last day we worked this out for.
+# trees: the week holiday trees go out, each on its home's garbage day.
+garbage:
+  republic:
+    moved: [2026-12-25, 2027-01-01]
+    unsure: [2027-02-15, 2027-05-31, 2027-07-05, 2027-09-06, 2027-11-25]
+    through: 2027-12-31
+    trees: { from: 2027-01-04, through: 2027-01-08 }
+    source: republic
+    checked: 2026-12-24
+  aci:
+    moved: [2026-12-25, 2027-01-01, 2027-11-25, 2027-11-26]
+    unsure: []
+    through: 2027-12-31
+    trees: { from: 2027-01-04, through: 2027-01-08 }
+    source: aci-holidays
+    checked: 2026-12-24
