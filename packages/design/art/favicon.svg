@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38">
+<!-- The mark from icons.svg, for the browser tab. A tab can't see tokens.css, so a winter day's colors are written here. -->
+<clipPath id="corners"><rect width="38" height="38" rx="9"/></clipPath>
+<g clip-path="url(#corners)"><path fill="#c9e6f8" d="M0 0h38v38H0z"/><path fill="#629874" d="M0 26l9-6 4 1 9-10 4 3 5 7 7 5v12H0z"/><path fill="#c0dd97" d="M22 11l4 3 5 7-6 2-4-5z"/><path fill="#3b7a3c" d="M0 29l10-4 12 5 16-4v12H0z"/></g>
+</svg>

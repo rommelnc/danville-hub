@@ -53,7 +53,7 @@ function lanes() {
   if (!k.sewer) return "";
   rows.push(["Sewer district", 0, 2, 5, "2 to 5 weeks"], ["Town", 5, 1, 2, "1 to 2 weeks"]);
   if (k.bigger) rows.push(["Fire district", 5, 3, 3, "About 3 weeks"]);
-  return `<h3>${k.weeks}, or more</h3><ul class="lanes" style="--n:${k.bigger ? 8 : 7}">${rows.map(([name, from, least, most, words]) => `<li><p><b>${name}</b> <span class="soft">${words}</span></p><div class="lane" aria-hidden="true"><i class="least" style="grid-column:${from + 1}/span ${least}"></i>${most > least ? `<i class="most" style="grid-column:${from + least + 1}/span ${most - least}"></i>` : ""}</div></li>`).join("")}</ul><p class="small soft">Solid is the least they say, dashed is the most. If an office asks for changes, add another round.${k.has("hoa") ? " Your HOA’s time comes on top." : ""}</p>`;
+  return `<h3>${k.weeks}, or more</h3><ul class="lanes" style="--n:${k.bigger ? 8 : 7}">${rows.map(([name, from, least, most, words]) => `<li><p><b>${name}</b> <span class="soft">${words}</span></p><div class="lane" aria-hidden="true"><i style="grid-column:${from + 1}/span ${least}"></i>${most > least ? `<i class="most" style="grid-column:${from + least + 1}/span ${most - least}"></i>` : ""}</div></li>`).join("")}</ul><p class="small soft">Solid is the least they say, dashed is the most. If an office asks for changes, add another round.${k.has("hoa") ? " Your HOA’s time comes on top." : ""}</p>`;
 }
 
 /** What to ask on the phone. Where the town's own pages disagree, the question says so. */
@@ -116,10 +116,13 @@ function steps() {
   step("inspect", "Pass the last inspection", "Town of Danville, Building", [fact("Code 905, Building Final")],
     `<p>${k.bigger ? "The fire district signs off first. Then book" : "Book"} it the same way. Your permit isn’t finished until this one passes.</p>`, ["inspections", "process", ...(k.bigger ? ["full"] : [])]);
 
-  return list.map((s, i) => { const done = state.done.has(s.id); return `<li class="${s.maybe ? "maybe" : ""}${done ? " done" : ""}">
+  return list;
+}
+const isDone = (s) => state.done.has(s.id);
+const outline = (list) => list.map((s) => `<li${isDone(s) ? ' class="done"' : ""}><a href="#steps" data-jump="#step-${s.id}">${s.title}</a></li>`).join("");
+const route = (list) => list.map((s, i) => { const done = isDone(s); return `<li id="step-${s.id}" class="${s.maybe ? "maybe" : ""}${done ? " done" : ""}">
       <button class="stop" data-step="${s.id}" aria-pressed="${done}" aria-label="Step ${i + 1}, ${s.title}: mark as done">${done ? icon("check") : i + 1}</button>
       <div>${i ? "" : '<p class="first">Do this first</p>'}<h3>${s.title}</h3><p class="org">${s.who}</p><div class="facts">${s.facts}</div>${s.body}${receipt(s.src)}</div></li>`; }).join("");
-}
 
 /** Before the guide: is it the right one? A Danville address isn't always inside the town. */
 const inside = (visiting) => (visiting ? `<p class="notice"><b>This is Danville’s guide.</b> Your town is set to ${town().name}, so your permit comes from ${state.town === "san-ramon" ? "the city" : "the county"}. <a href="#kitchen">See who to ask</a></p>`
@@ -144,7 +147,7 @@ export function pageKitchen(rest) {
         <div class="verdict" id="verdict" aria-live="polite"></div>
       </div></div></section>
     <section class="band"><div class="wrap split">
-      <div><h2 id="steps" tabindex="-1">Your steps, in order</h2><p class="soft tip">Tap a number when that step is done. This device remembers where you are.</p><div id="lanes"></div></div>
+      <div><h2 id="steps" tabindex="-1">Your steps, in order</h2><p class="soft tip">Tap a number when that step is done. This device remembers where you are.</p><div id="lanes"></div><nav class="outline" aria-label="Steps"><ol id="outline"></ol></nav></div>
       <ol class="route" id="route"></ol>
     </div></section>`, after: drawKitchen,
     live: { zone: ".ticks", of: "#verdict", html: () => { const k = project(); return `<a href="#steps" data-jump="#steps"><b>${k.weeks}</b> <span>${k.offices.length} ${k.offices.length === 1 ? "office" : "offices"}</span> <span>${k.structure ? "price by value" : k.price}</span> <span class="on">Steps${icon("down")}</span></a>`; } } };
@@ -153,7 +156,9 @@ export function drawKitchen() {
   $("#plan").innerHTML = floorPlan((k) => state.changing.has(k));
   $("#answer").innerHTML = headline();
   $("#verdict").innerHTML = verdict();
-  $("#route").innerHTML = steps();
+  const list = steps();
+  $("#route").innerHTML = route(list);
+  $("#outline").innerHTML = outline(list);
   $("#lanes").innerHTML = lanes();
 }
 

@@ -56,10 +56,10 @@ function placeCard({ name, key }) {
   const t = TOWNS[key], said = titled(name);
   const fact = key === "near-danville" ? `${said} has Danville addresses, but it’s outside the town limits. The county handles permits there.`
     : t.kind === "county" ? `${said} isn’t a town or city, so the county handles permits there.` : `${name === "dougherty valley" ? "Dougherty Valley is part of San Ramon. " : ""}The ${t.kind} handles permits, police and parks there.`;
-  return `<div class="hit place"><strong>${said}</strong><p>${fact}</p>${key === state.town ? "<p>That’s the town you’re seeing now.</p>" : `<p class="do"><button class="btn" data-town="${key}">Switch to ${said}</button></p>`}</div>`;
+  return `<div class="hit"><strong>${said}</strong><p>${fact}</p>${key === state.town ? "<p>That’s the town you’re seeing now.</p>" : `<p class="do"><button class="btn" data-town="${key}">Switch to ${said}</button></p>`}</div>`;
 }
 /** A school named in the words. Names that are also places or plain words need the kind of school beside them.
-    The first word is enough when it is long and only one school has it: "windemere". */
+    The first word is enough when it is long and only one school has it: "tassajara". */
 function schoolIn(text) {
   const words = split(text), t = ` ${words.join(" ")} `, starts = [];
   for (const [kind, names] of Object.entries(SCHOOLS)) for (const name of names) {

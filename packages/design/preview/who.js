@@ -5,8 +5,9 @@ import { add, short, when } from "./today.js";
 import { crumb, icon, out, phone, scene, tile } from "./parts.js";
 
 /** One office. Its name links to the page where we read the number. When it's shut for more than a night, the row says so. */
+const shut = (c) => c.closed?.find(([from, to]) => from <= state.day && state.day <= to);
 export const callRow = (c) => `<li>${tile(c.tile)}<div class="who"><p class="org">${c.need}</p>
-    <p class="soft">${c.unknown ?? out(c.src, c.who)}</p>${c.closed && c.closed[0] <= state.day && state.day <= c.closed[1] ? `<p class="state shut">Closed until ${when(add(c.closed[1], 1), state.day)}</p>` : ""}${c.where ? `<p class="soft">${c.where}</p>` : ""}${c.note ? `<p class="soft">${c.note}</p>` : ""}${c.unsure ? `<p class="maybe small">${icon("ask")}${c.unsure}</p>` : ""}</div>
+    <p class="soft">${c.unknown ?? out(c.src, c.who)}</p>${shut(c) ? `<p class="state shut">Closed until ${when(add(shut(c)[1], 1), state.day)}</p>` : ""}${c.where ? `<p class="soft">${c.where}</p>` : ""}${c.note ? `<p class="soft">${c.note}</p>` : ""}${c.unsure ? `<p class="maybe small">${icon("ask")}${c.unsure}</p>` : ""}</div>
   ${c.unknown ? "" : `<p class="reach">${c.first ? `<a class="now" href="tel:${c.first}" aria-label="Call ${c.first} first">${c.first}</a>` : ""}${c.tel ? phone(c.tel, c.need) : out(c.src, c.link + icon("out"), "go").replace("<a ", `<a aria-label="${c.link}: ${c.need}" `)}</p>`}</li>`;
 
 const AREAS = ["Safety", "Your home", "School and library", "Around town"];

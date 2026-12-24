@@ -109,7 +109,7 @@ export function twoWeeks() {
   const bar = (kind) => {
     const parts = [];
     days.forEach((d, i) => { const k = kind(d), last = parts.at(-1); if (last?.k === k && !(k === "yours" && state.bin)) last.n++; else parts.push({ k, i, n: 1 }); });
-    return parts.map((p) => `<i class="${p.k || "open"}" style="grid-column:${p.i + 1}/span ${p.n}"></i>`).join("");
+    return parts.map((p) => `<i${p.k ? ` class="${p.k}"` : ""} style="grid-column:${p.i + 1}/span ${p.n}"></i>`).join("");
   };
   return `<div class="weeks"><div class="days" aria-hidden="true">${days.map((d, i) => `<span class="${weekend(d) ? "rest" : ""}${i === 0 ? " is-today" : ""}"><small>${T.say(d, { weekday: "narrow" })}</small>${+d.slice(8)}</span>`).join("")}</div>
     <ul>${rows.map((r) => `<li><h3>${r.name}</h3><p>${r.words}</p><div class="bar" aria-hidden="true">${bar(r.kind)}</div></li>`).join("")}</ul></div>

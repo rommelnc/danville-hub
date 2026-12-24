@@ -6,7 +6,7 @@ export const CHECKED = "2026-12-23";
 export const SOURCES = {
   calendar: ["School district calendar, 2026–27 (PDF)", "https://d16k74nzx9emoe.cloudfront.net/ed185d5e-e523-4646-bdff-a57c299fb094/2026-27%20Instructional%20Calendar%20Board%20Approved%203-5-24.pdf"],
   nextyear: ["School district calendar, 2027–28 (PDF)", "https://d16k74nzx9emoe.cloudfront.net/1ce567e3-2d7e-44fd-9678-84fa8fd2ec0e/27-28%20Instructional%20Calendar%20-%20For%20Board%203-10-26.pdf"],
-  district: ["School district", "https://www.srvusd.net/District/Instructional-Calendar/index.html"],
+  district: ["School district", "https://www.srvusd.net/"],
   holidays: ["Town of Danville holiday schedule", "https://www.danville.ca.gov/DocumentCenter/View/11234/Permit-Center-Holiday-Schedule-PDF"],
   permits: ["Danville Permit Center", "https://www.danville.ca.gov/155/Permit-Center"],
   building: ["Danville building permits", "https://www.danville.ca.gov/504/Building-Permit"],
@@ -93,7 +93,8 @@ export const SAMPLE = "Alamo Elementary School";
 export const SCHOOLS = {
   "Elementary School": ["Alamo", "Bella Vista", "Bollinger Canyon", "Country Club", "Coyote Creek", "Creekside", "Golden View", "Green Valley", "Greenbrook", "Hidden Hills", "John Baldwin", "Live Oak", "Montair", "Montevideo", "Neil Armstrong", "Quail Run", "Rancho Romero", "Sycamore Valley", "Tassajara Hills", "Twin Creeks", "Vista Grande", "Walt Disney"],
   "Middle School": ["Charlotte Wood", "Diablo Vista", "Gale Ranch", "Iron Horse", "Los Cerros", "Pine Valley", "Stone Valley", "Windemere Ranch"],
-  "High School": ["California", "Del Amigo", "Dougherty Valley", "Monte Vista", "San Ramon Valley", "Venture"],
+  "High School": ["California", "Del Amigo", "Dougherty Valley", "Monte Vista", "San Ramon Valley"],
+  "Independent Study": ["Venture"],
 };
 
 // Days without school, first to last. High schools and TK–8 share these.
@@ -161,10 +162,10 @@ export const DATES = [
 ];
 
 // Who to call. front: shown on the front page. area: heading on the full list. where: an office you can visit. note: what to have ready.
-// closed: days it is shut on top of its usual hours. also: everyday words people search with, some in Spanish. A search is only sure of itself when every word is in need, who or also.
+// closed: days it is shut on top of its usual hours, first to last. also: everyday words people search with, some in Spanish. A search is only sure of itself when every word is in need, who or also.
 const FIX = "pothole streetlight light lamp sidewalk sign signal road street tree branch fallen broken repair fix graffiti calle", BUILD = "permits permiso remodel renovate renovation addition deck roof solar pool window electrical construction inspection inspector plans build building kitchen bathroom furnace waterheater siding";
 const COPS = "cop cops crime noise loud party report stolen theft parking car accident crash neighbor suspicious nonemergency policia", TRASH = "garbage trash rubbish waste bulky couch sofa furniture mattress junk cleanup bin can cart green organics recycling compost truck missed late picked collected collection dump holiday basura";
-const TOWN_BREAK = ["2026-12-25", "2027-01-03"];
+const TOWN_BREAK = CLOSED.town.days, DISTRICT_BREAK = [["2026-12-21", "2026-12-28"], ["2026-12-31", "2027-01-03"]];
 const HAZARD = "hazard hazardous toxic poison battery batteries oil disposal dispose garbage dump";
 const LEAK = "leak leaking pipe bill meter pressure tap agua", DRAIN = "sewage shower bathtub toilet drain sink clog clogged smell backup overflow plumbing", READ = "library book books card address location story reading biblioteca";
 export const CALLS = [
@@ -185,8 +186,8 @@ export const CALLS = [
   { need: "Garbage pickup", who: "Republic Services", tel: "(925) 685-4711", src: "republic", area: "Your home", tile: "bin", towns: REPUBLIC, front: 1, also: TRASH },
   { need: "Garbage pickup", who: "ACI", tel: "(925) 380-9480", src: "aci", area: "Your home", tile: "bin", towns: ["san-ramon"], front: 1, names: "recycle recycling green bin", also: TRASH },
   { need: "What goes in which cart", who: "RecycleSmart", tel: "(925) 906-1801", src: "recyclesmart", area: "Your home", tile: "carts", towns: REPUBLIC, front: 1, names: "recycle recycling green bin", also: "compost plastic glass battery batteries mattress food scraps garbage trash organics reciclaje" },
-  { need: "Paint, chemicals and other hazardous waste", who: "Central San drop-off", link: "What they take", src: "hazard", closed: ["2026-12-24", "2027-01-03"], where: "4797 Imhoff Place, Martinez", note: "Monday to Saturday 7 to 2. Bring a photo ID.", area: "Your home", tile: "carts", towns: ["danville", "san-ramon", "alamo", "blackhawk"], also: HAZARD },
-  { need: "Paint, chemicals and other hazardous waste", who: "Central San drop-off", link: "What they take", src: "hazard", closed: ["2026-12-24", "2027-01-03"], where: "4797 Imhoff Place, Martinez", note: "Monday to Saturday 7 to 2. Bring a photo ID.", unsure: "Their list doesn’t name your neighborhood, so ask before you drive there.", area: "Your home", tile: "carts", towns: ["diablo", "near-danville"], also: HAZARD },
+  { need: "Paint, chemicals and other hazardous waste", who: "Central San drop-off", link: "What they take", src: "hazard", closed: [["2026-12-24", "2027-01-03"]], where: "4797 Imhoff Place, Martinez", note: "Monday to Saturday 7 to 2. Bring a photo ID.", area: "Your home", tile: "carts", towns: ["danville", "san-ramon", "alamo", "blackhawk"], also: HAZARD },
+  { need: "Paint, chemicals and other hazardous waste", who: "Central San drop-off", link: "What they take", src: "hazard", closed: [["2026-12-24", "2027-01-03"]], where: "4797 Imhoff Place, Martinez", note: "Monday to Saturday 7 to 2. Bring a photo ID.", unsure: "Their list doesn’t name your neighborhood, so ask before you drive there.", area: "Your home", tile: "carts", towns: ["diablo", "near-danville"], also: HAZARD },
   { need: "Power and gas", who: "PG&E", tel: "1-877-660-6789", src: "pge", area: "Your home", tile: "bulb", front: 1, also: "electricity electric energy bill meter pge luz" },
   { need: "Power is out", who: "PG&E outage line, any hour", tel: "1-800-743-5002", src: "lines", area: "Your home", tile: "bulb", also: "outage blackout lights off electricity electric went pge luz" },
   { need: "Water", who: "EBMUD", tel: "1-866-403-2683", src: "ebmud", area: "Your home", tile: "water", towns: ["danville", "san-ramon"], front: 1, also: LEAK },
@@ -194,7 +195,7 @@ export const CALLS = [
   { need: "Water in Dougherty Valley", who: "Dublin San Ramon Services District", tel: "(925) 828-0515", src: "dsrsd", area: "Your home", tile: "water", towns: ["san-ramon"], front: 1, instead: 1, also: LEAK + " dsrsd" },
   { need: "Sewer backing up in the street", who: "Central San", tel: "(925) 933-0990", src: "sanphones", area: "Your home", tile: "pipe", towns: ["danville", "alamo"], front: 1, also: DRAIN },
   { need: "Sewer", unknown: "We’re still working out who covers which streets. Your sewer bill or property tax bill names them.", area: "Your home", tile: "pipe", towns: ["san-ramon", "blackhawk", "diablo", "near-danville"], also: DRAIN },
-  { need: "Schools", who: "San Ramon Valley Unified", tel: "(925) 552-5500", src: "district", area: "School and library", tile: "pack", front: 1, also: "school district srvusd enroll enrollment register registration transfer kindergarten teacher escuela" },
+  { need: "Schools", who: "San Ramon Valley Unified", tel: "(925) 552-5500", src: "district", closed: DISTRICT_BREAK, area: "School and library", tile: "pack", front: 1, also: "school district srvusd enroll enrollment register registration transfer kindergarten teacher escuela" },
   { need: "Which school goes with my address?", who: "School district", link: "Look it up", src: "locator", area: "School and library", tile: "pin", also: "boundary zone moving move neighborhood assigned" },
   { need: "School bus", who: "TRAFFIX, for some schools", link: "Open", src: "traffix", area: "School and library", tile: "bus", unsure: "Its own pages show different phone numbers, so we only link.", also: "bus ride" },
   { need: "Grades and schedules", who: "Infinite Campus", link: "Sign in", src: "campus", area: "School and library", tile: "cal", also: "grade report card transcript portal class classes" },

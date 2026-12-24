@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** Draft — **Updated:** 2026-12-23
+**Status:** Draft — **Updated:** 2026-12-24
 
 ## Problem
 
@@ -36,7 +36,7 @@ A scheduled job runs the readers once a day, checks the results and rebuilds the
 | Part | Choice |
 |---|---|
 | Site | [Astro](https://astro.build) with TypeScript, built to plain files |
-| Search | [Pagefind](https://pagefind.app), which runs in the browser |
+| Search | Our own [rules for danger, dates and towns](look-and-feel.md#search) first, then [Pagefind](https://pagefind.app). Both run in the browser |
 | Readers | TypeScript, one folder per source, each with a saved sample and a test |
 | Data | JSON checked against a schema |
 | Schedule and checks | GitHub Actions |

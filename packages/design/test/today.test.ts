@@ -1,6 +1,6 @@
 // The big sentence on the front page, for the days that are easy to get wrong.
 import { describe, expect, test } from 'vitest';
-import { add, holiday, libraryOn, nextOff, pickup, schoolBack, schoolOn, todaysLines, townNow, townOn } from '../preview/today.js';
+import { add, holiday, libraryNow, libraryOn, nextOff, pickup, schoolBack, schoolOn, todaysLines, townNow, townOn } from '../preview/today.js';
 
 const words = (html: string) => html.replace(/<\/?b>/g, '').replace(/\u00a0/g, ' ');
 const read = (day: string, hour: number, town = 'danville', bin = 0) =>
@@ -131,6 +131,10 @@ describe('past the last day an office’s own list covers', () => {
     for (const day of ['2027-07-05', '2027-09-06', '2027-11-25', '2027-12-31']) expect(libraryOn(day, 'danville')[0], day).toContain('is closed on');
     expect(read('2027-07-05', 12).join(' ')).not.toMatch(/library is open/i);
     expect(libraryOn('2028-01-17', 'danville')[0]).toMatch(/^<b>We don’t know about /);
+    expect(libraryNow({ day: '2028-01-17', hour: 12, town: 'danville' })).toBe('We don’t know. Today is Martin Luther King Jr. Day.');
+    expect(libraryNow({ day: '2028-01-12', hour: 12, town: 'danville' })).toBe('It should be open, until 8.');
+    expect(read('2028-01-17', 12)).toContain('We don’t know if Danville Library is open today.');
+    expect(read('2028-01-12', 12)).toContain('Danville Library should be open until 8.');
   });
 });
 

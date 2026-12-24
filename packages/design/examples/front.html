@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<!-- A finished front page, to copy from. Plain HTML, no scripts. As the site would build it for Danville on Thursday,
+     December 24, 2026. The numbers in the comments are the ones in "Front page", docs/design/look-and-feel.md.
+     Facts read on December 23, 2026. The rules that write the lines are in preview/today.js and preview/home.js. -->
+<html lang="en" data-season="green">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The title says what the page is about. The description is the answer: it's what people see in a search or a shared link. -->
+  <title>What’s open and closed in Danville today · Danville Hub</title>
+  <meta name="description" content="Thursday, December 24: no school until Tuesday, January 5. Town offices are open today, then closed until Monday, January 4.">
+  <meta property="og:title" content="Today in Danville">
+  <meta property="og:description" content="What’s open, closed and different, and who to call.">
+  <meta property="og:image" content="../art/share.png"><!-- On a site, the full address, https:// included -->
+  <link rel="icon" href="../art/favicon.svg">
+  <link rel="preload" href="../fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../design.css">
+</head>
+<body>
+<a class="skip" href="#answer">Skip to the answer</a>
+
+<main>
+  <header class="scene home">
+    <!-- The top bar. The same as in topic.html, which says how it works -->
+    <div class="wrap top">
+      <a class="brand" href="front.html">
+        <svg class="mark" viewBox="0 0 38 38" aria-hidden="true"><use href="../art/icons.svg#mark"/></svg>
+        <span><b>Danville Hub</b><small>Unofficial<span class="by">, by neighbors</span></small></span>
+      </a>
+      <nav aria-label="Main">
+        <a href="../index.html#school">School</a>
+        <a href="../index.html#kitchen">Home projects</a>
+        <a href="../index.html#who">Who to call</a>
+      </nav>
+      <a class="chip search" href="../index.html#ask"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-search"/></svg>Search or ask</a>
+      <a class="chip" href="../index.html#today" aria-label="Your town: Danville. Change it">Danville<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-down"/></svg></a>
+    </div>
+
+    <div class="wrap hello">
+      <!-- 2. The date, then one line for each service that is different today. The whole line is a link to the page that says more.
+           With nothing different: the next day off, and when the library opens. "The big sentence" in the guide has the rules -->
+      <p class="when">Thursday, December 24</p>
+      <div class="say" id="answer" tabindex="-1">
+        <h1><a class="line" href="../index.html#school"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-pack"/></svg><span><b>No school until Tuesday, January 5</b>. <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-go"/></svg></span></a></h1>
+        <p><a class="line" href="../index.html#ask-town-offices"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-tower"/></svg><span><b>Town offices are open today</b>, then <b>closed until Monday, January 4</b>. <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-go"/></svg></span></a></p>
+        <p><a class="line" href="../index.html#ask-library-hours"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-book"/></svg><span><b>Libraries are closed</b> <b>today</b> and <b>tomorrow</b>. <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-go"/></svg></span></a></p>
+        <p><a class="line" href="../index.html#ask-holiday-garbage"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-bin"/></svg><span><b>Friday’s garbage</b> is picked up <b>Saturday</b>. <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-go"/></svg></span></a></p>
+      </div>
+      <!-- 3. Sources, folded. Then the town, until they pick one -->
+      <div class="under">
+        <details class="sources">
+          <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span>4 official sources, checked Dec 23</span><span class="turn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-down"/></svg></span></summary>
+          <ul>
+            <li><a href="https://d16k74nzx9emoe.cloudfront.net/ed185d5e-e523-4646-bdff-a57c299fb094/2026-27%20Instructional%20Calendar%20Board%20Approved%203-5-24.pdf">School district calendar, 2026–27 (PDF)</a></li>
+            <li><a href="https://www.danville.ca.gov/DocumentCenter/View/11234/Permit-Center-Holiday-Schedule-PDF">Town of Danville holiday schedule</a></li>
+            <li><a href="https://ccclib.org/holidays-and-closures">County library holidays</a></li>
+            <li><a href="https://www.republicservices.com/municipality/recyclesmart-ca">Republic Services, holiday changes</a></li>
+          </ul>
+        </details>
+        <p>This is for Danville. <a class="textlink" href="../index.html#today">Live somewhere else?</a></p>
+      </div>
+    </div>
+    <!-- 4. The view, with the summit named. The sun and the moon need the hour, so a script adds them -->
+    <div class="view" style="--px:.655;--py:.233">
+      <div class="hills" aria-hidden="true"><svg viewBox="0 0 1600 420"><use href="../skylines/danville.svg#skyline-danville"/></svg></div>
+      <span class="peak">Mount Diablo</span>
+    </div>
+  </header>
+
+  <!-- 5. The five things people come for -->
+  <section class="ground">
+    <div class="wrap">
+      <h2>What do you need to do?</h2>
+      <ul class="posters">
+        <li><a href="../index.html#school"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-pack"/></svg><span><b>See if there’s school</b></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-go"/></svg></a></li>
+        <li><a href="../index.html#alamo-elementary"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-thermo"/></svg><span><b>My kid is sick</b><small>Alamo Elementary for now</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-go"/></svg></a></li>
+        <li><a href="../index.html#kitchen"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-kitchen"/></svg><span><b>Remodel a kitchen</b></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-go"/></svg></a></li>
+        <li><a href="../index.html#who"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-phone"/></svg><span><b>Find who to call</b></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-go"/></svg></a></li>
+        <li><a href="../index.html#ask"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-ask"/></svg><span><b>Ask something else</b></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-go"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. The next two weeks. The words say everything. The bar shows the same, so screen readers skip it: 14 columns, one for each day.
+       off: closed. half: a short day. yours: your day, or the day something goes out. unknown: we don't know. rest: closed as every week.
+       none: nothing that day. open: as usual -->
+  <section class="band" id="two-weeks">
+    <div class="wrap">
+      <h2>The next two weeks</h2>
+      <div id="weeks">
+        <div class="weeks">
+          <div class="days" aria-hidden="true"><span class="is-today"><small>T</small>24</span><span><small>F</small>25</span><span class="rest"><small>S</small>26</span><span class="rest"><small>S</small>27</span><span><small>M</small>28</span><span><small>T</small>29</span><span><small>W</small>30</span><span><small>T</small>31</span><span><small>F</small>1</span><span class="rest"><small>S</small>2</span><span class="rest"><small>S</small>3</span><span><small>M</small>4</span><span><small>T</small>5</span><span><small>W</small>6</span></div>
+          <ul>
+            <li>
+              <h3>School</h3>
+              <p>Off until Tuesday, January 5. Monday the 4th is a teacher work day</p>
+              <div class="bar" aria-hidden="true"><i class="off" style="grid-column:1/span 12"></i><i style="grid-column:13/span 2"></i></div>
+            </li>
+            <li>
+              <h3>Town offices</h3>
+              <p>Closed Dec 25 to Jan 3</p>
+              <div class="bar" aria-hidden="true"><i style="grid-column:1/span 1"></i><i class="off" style="grid-column:2/span 10"></i><i style="grid-column:12/span 3"></i></div>
+            </li>
+            <li>
+              <h3>Libraries</h3>
+              <p>Closed Dec 24, Dec 25 and Jan 1. Close at 5 on Dec 31</p>
+              <div class="bar" aria-hidden="true"><i class="off" style="grid-column:1/span 2"></i><i style="grid-column:3/span 1"></i><i class="rest" style="grid-column:4/span 1"></i><i style="grid-column:5/span 3"></i><i class="half" style="grid-column:8/span 1"></i><i class="off" style="grid-column:9/span 1"></i><i style="grid-column:10/span 1"></i><i class="rest" style="grid-column:11/span 1"></i><i style="grid-column:12/span 3"></i></div>
+            </li>
+            <li>
+              <h3>Garbage</h3>
+              <p>Friday’s comes on Saturday, both weeks.</p>
+              <!-- With a script: "Tell us your day and we'll mark it", and five buttons in <span class="mine"> -->
+              <div class="bar" aria-hidden="true"><i style="grid-column:1/span 1"></i><i class="off" style="grid-column:2/span 1"></i><i class="yours" style="grid-column:3/span 1"></i><i class="rest" style="grid-column:4/span 1"></i><i style="grid-column:5/span 4"></i><i class="off" style="grid-column:9/span 1"></i><i class="yours" style="grid-column:10/span 1"></i><i class="rest" style="grid-column:11/span 1"></i><i style="grid-column:12/span 3"></i></div>
+            </li>
+            <li>
+              <h3>Holiday trees</h3>
+              <p>Out on your garbage day, Jan 4 to 8</p>
+              <div class="bar" aria-hidden="true"><i class="none" style="grid-column:1/span 11"></i><i class="yours" style="grid-column:12/span 3"></i></div>
+            </li>
+          </ul>
+        </div>
+        <p class="receipt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span><a href="https://d16k74nzx9emoe.cloudfront.net/ed185d5e-e523-4646-bdff-a57c299fb094/2026-27%20Instructional%20Calendar%20Board%20Approved%203-5-24.pdf">School district calendar, 2026–27 (PDF)</a>, <a href="https://www.danville.ca.gov/DocumentCenter/View/11234/Permit-Center-Holiday-Schedule-PDF">Town of Danville holiday schedule</a>, <a href="https://ccclib.org/holidays-and-closures">County library holidays</a>, <a href="https://www.republicservices.com/municipality/recyclesmart-ca">Republic Services, holiday changes</a>. Checked Dec 23</span></p>
+      </div>
+
+      <!-- 7. The next three dates worth knowing, after these two weeks -->
+      <h3 class="then">After that</h3>
+      <ul class="dates">
+        <li>
+          <p class="day"><small>Jan</small>18</p>
+          <div>
+            <h3>No school: Martin Luther King Jr. Day</h3>
+            <p class="soft small">Monday. Libraries are closed</p>
+          </div>
+        </li>
+        <li>
+          <p class="day"><small>Feb</small>15</p>
+          <div>
+            <h3>No school: Presidents’ Day</h3>
+            <p class="soft small">Monday. Libraries are closed</p>
+          </div>
+        </li>
+        <li>
+          <p class="day"><small>Feb</small>16</p>
+          <div>
+            <h3>No school: Teacher training day</h3>
+            <p class="soft small">Tuesday</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8. Who serves one home -->
+  <section class="serves">
+    <div class="wrap">
+      <h2>Nine offices serve one home in Danville</h2>
+      <p class="lead">The town handles permits, police and parks. Almost everything else is someone else.</p>
+    </div>
+    <div class="street" aria-hidden="true"><svg viewBox="0 0 1440 520"><use href="../art/home.svg#home"/></svg></div>
+    <div class="ground">
+      <div class="wrap">
+        <ul class="calls">
+          <li>
+            <svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-hydrant"/></svg>
+            <div class="who">
+              <p class="org">Fire district, when it’s not an emergency</p>
+              <p class="soft"><a href="https://www.firedepartment.org/our-district/community-risk-reduction/unwarranted-fire-alarms">San Ramon Valley Fire</a></p>
+            </div>
+            <p class="reach"><a class="num" href="tel:+19258386600" aria-label="Fire district, when it’s not an emergency, (925) 838-6600">(925) 838-6600</a></p>
+          </li>
+          <li>
+            <svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-house"/></svg>
+            <div class="who">
+              <p class="org">Building permit</p>
+              <p class="soft"><a href="https://www.danville.ca.gov/155/Permit-Center">Town of Danville, Building</a></p>
+            </div>
+            <p class="reach"><a class="num" href="tel:+19253143330" aria-label="Building permit, (925) 314-3330">(925) 314-3330</a></p>
+          </li>
+          <li>
+            <svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-bin"/></svg>
+            <div class="who">
+              <p class="org">Garbage pickup</p>
+              <p class="soft"><a href="https://www.republicservices.com/municipality/recyclesmart-ca">Republic Services</a></p>
+            </div>
+            <p class="reach"><a class="num" href="tel:+19256854711" aria-label="Garbage pickup, (925) 685-4711">(925) 685-4711</a></p>
+          </li>
+          <li>
+            <svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-carts"/></svg>
+            <div class="who">
+              <p class="org">What goes in which cart</p>
+              <p class="soft"><a href="https://www.recyclesmart.org">RecycleSmart</a></p>
+            </div>
+            <p class="reach"><a class="num" href="tel:+19259061801" aria-label="What goes in which cart, (925) 906-1801">(925) 906-1801</a></p>
+          </li>
+          <li>
+            <svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-bulb"/></svg>
+            <div class="who">
+              <p class="org">Power and gas</p>
+              <p class="soft"><a href="https://www.pge.com/en/contact-us.html">PG&amp;E</a></p>
+            </div>
+            <p class="reach"><a class="num" href="tel:+18776606789" aria-label="Power and gas, 1-877-660-6789">1-877-660-6789</a></p>
+          </li>
+          <li>
+            <svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-water"/></svg>
+            <div class="who">
+              <p class="org">Water</p>
+              <p class="soft"><a href="https://www.ebmud.com">EBMUD</a></p>
+            </div>
+            <p class="reach"><a class="num" href="tel:+18664032683" aria-label="Water, 1-866-403-2683">1-866-403-2683</a></p>
+          </li>
+          <li>
+            <svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-pipe"/></svg>
+            <div class="who">
+              <p class="org">Sewer backing up in the street</p>
+              <p class="soft"><a href="https://www.centralsan.org/contact-us">Central San</a></p>
+            </div>
+            <p class="reach"><a class="num" href="tel:+19259330990" aria-label="Sewer backing up in the street, (925) 933-0990">(925) 933-0990</a></p>
+          </li>
+          <li>
+            <svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-pack"/></svg>
+            <div class="who">
+              <p class="org">Schools</p>
+              <p class="soft"><a href="https://www.srvusd.net/">San Ramon Valley Unified</a></p>
+              <p class="state shut">Closed until Tuesday</p>
+            </div>
+            <p class="reach"><a class="num" href="tel:+19255525500" aria-label="Schools, (925) 552-5500">(925) 552-5500</a></p>
+          </li>
+          <li>
+            <svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-book"/></svg>
+            <div class="who">
+              <p class="org">Danville Library</p>
+              <p class="soft"><a href="https://ccclib.org/locations/9">Contra Costa County Library</a></p>
+              <p class="soft">400 Front Street, Danville</p>
+            </div>
+            <p class="reach"><a class="num" href="tel:+19253143750" aria-label="Danville Library, (925) 314-3750">(925) 314-3750</a></p>
+          </li>
+          <li class="more"><a class="btn on-ground" href="../index.html#who">See everyone you can call</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 9. The footer and the bottom bar. The same as in topic.html -->
+<footer class="foot"><div class="wrap cols">
+  <div>
+    <h2>Made by neighbors, not by the town</h2>
+    <p>Danville Hub is an unofficial volunteer site. AI reads the official pages and puts them in plain words. It can be wrong, so every answer links to its page. Open it before you count on it.</p>
+    <p><a class="btn quiet" href="https://github.com/rommelnc/danville-hub/issues/new/choose">Report a mistake</a></p>
+  </div>
+  <div>
+    <h2>That’s your real view</h2>
+    <p>The hills are Mount Diablo as you see it from Danville, worked out from public elevation maps and drawn about twice as tall, so they show on a phone. They turn green after the rains and gold in summer. The sky follows the sun, and when the moon is in view, it’s in the right place too.</p>
+    <p class="small soft">Terrain: 3DEP data courtesy of the U.S. Geological Survey, by way of Terrain Tiles.</p>
+  </div>
+  <nav id="menu" aria-label="All pages"><ul>
+    <li><a href="front.html">Today</a></li>
+    <li><a href="list.html">School</a></li>
+    <li><a href="topic.html">Home projects</a></li>
+    <li><a href="../index.html#who">Who to call</a></li>
+    <li><a href="../index.html#ask">Ask</a></li>
+    <li><a href="../index.html#about">About this site</a></li>
+  </ul></nav>
+</div></footer>
+
+<nav class="dock" aria-label="Search and menu">
+  <a href="../index.html#ask"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-search"/></svg>Search or ask</a>
+  <a href="#menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-menu"/></svg>Menu</a>
+</nav>
+</body>
+</html>

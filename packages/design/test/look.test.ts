@@ -1,5 +1,5 @@
 // The look keeps its promises: words stand out in every light, every picture and source is there, and it stays light to load.
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { describe, expect, test } from 'vitest';
 import { CALLS, CHECKED, DATES, QUESTIONS, SOURCES, TOWNS } from '../preview/data.js';
@@ -95,6 +95,53 @@ describe('pictures', () => {
   });
 });
 
+describe('the finished pages in examples/', () => {
+  const pages = readdirSync(new URL('../examples', import.meta.url));
+  const page = (name: string) => file(`examples/${name}`).toString().replace(/<!--[\s\S]*?-->/g, '');
+  const each = (text: string, pattern: RegExp) => [...text.matchAll(pattern)].map((match) => match[1] ?? '');
+
+  test('there is one of each kind', () => {
+    expect(pages).toEqual(['front.html', 'list.html', 'topic.html']);
+  });
+
+  test.each(pages)('%s has a title, an answer for people who search, one big heading and no scripts', (name) => {
+    const html = page(name);
+    expect(html).toMatch(/<title>[^<]{10,60}<\/title>/);
+    expect(html).toMatch(/<meta name="description" content="[^"]{50,170}">/);
+    expect(html.match(/<h1/g)).toHaveLength(1);
+    expect(html).not.toMatch(/<script|<style| on\w+="/);
+  });
+
+  test.each(pages)('%s points only to files, pictures and places that are there', (name) => {
+    const html = page(name);
+    const missing = each(html, /(?:href|content|src)="(#[^"]+|\.\.?\/[^"]+|\w+\.html)"/g).filter((link) => {
+      const [path = '', id] = link.split('#');
+      if (path === '../index.html') return false;   // the preview draws its pages with scripts
+      const target = new URL(path || name, new URL('../examples/', import.meta.url));
+      return !existsSync(target) || (id && !readFileSync(target, 'utf8').includes(`id="${id}"`));
+    });
+    expect(missing).toEqual([]);
+  });
+
+  test.each(pages)('%s calls the number it shows, and only numbers from the phone list', (name) => {
+    const listed = JSON.stringify(CALLS) + '(925) 314-3333';   // the town’s inspection line is only in the guides
+    const calls = [...page(name).matchAll(/href="tel:\+1(\d{10})"[^>]*>(.*?)<\/a>/gs)].map(([, dialed, words = '']) => [dialed, words.replace(/<[^>]+>/g, '').trim()] as const);
+    expect(calls.length).toBeGreaterThan(0);
+    for (const [dialed, shown] of calls) {
+      expect(shown.replace(/\D/g, '').slice(-10)).toBe(dialed);
+      expect(listed).toContain(shown);
+    }
+  });
+});
+
+test('every class a page uses has its rule', () => {
+  const rules = ['tokens.css', 'design.css', 'preview/preview.css'].map((path) => file(path).toString()).join('\n');
+  const inFolder = (folder: string) => readdirSync(new URL(`../${folder}`, import.meta.url)).map((name) => file(`${folder}/${name}`).toString());
+  const used = [file('index.html').toString(), ...inFolder('examples'), ...inFolder('preview')]
+    .flatMap((text) => [...text.matchAll(/class="([\w -]+)"/g)]).flatMap((match) => match[1]?.split(' ') ?? []);
+  expect([...new Set(used)].filter((name) => name && !new RegExp(`\\.${name}(?![\\w-])`).test(rules))).toEqual([]);
+});
+
 test('every fact names a source that is there', () => {
   const facts = [...CALLS, ...DATES, ...QUESTIONS].filter((fact) => !fact.unknown);
   const loose = facts.filter((fact) => [fact.src].flat().some((key) => !SOURCES[key]?.[1]?.startsWith('https://')));
@@ -115,6 +162,6 @@ test('a page says so when its facts were last checked more than 90 days ago', ()
 test('the first page stays under 150 KB', () => {
   const size = (path: string) => (path.endsWith('.woff2') ? file(path).length : gzipSync(file(path)).length);
   const heaviest = Math.max(...readdirSync(new URL('../skylines', import.meta.url)).map((name) => size(`skylines/${name}`)));
-  const rest = ['tokens.css', 'design.css', 'art/tiles.svg', 'art/home.svg', 'fonts/familjen-grotesk.woff2', 'fonts/atkinson-hyperlegible-next.woff2'];
+  const rest = ['tokens.css', 'design.css', 'art/tiles.svg', 'art/icons.svg', 'art/home.svg', 'examples/front.html', 'fonts/familjen-grotesk.woff2', 'fonts/atkinson-hyperlegible-next.woff2'];
   expect(rest.reduce((sum, path) => sum + size(path), heaviest)).toBeLessThan(150_000);
 });

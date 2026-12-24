@@ -67,7 +67,7 @@ function orbs() {
 /** kind: "home" is tall with the summit named; "low" is for every other page, with the poster of its topic. */
 export const scene = (kind, current, inner, poster) => `<header class="scene ${kind}">${top(current)}
   <div class="wrap hello">${poster ? tile(poster).replace("tile", "tile poster") : ""}${inner}${current === "#today" || current === "#about" ? "" : stale()}</div>
-  <div class="view" style="--px:${town().px};--py:${town().py}">${kind === "home" ? `<div class="orbs" aria-hidden="true">${orbs()}</div>` : ""}<div class="hills" aria-hidden="true" data-drawing="skylines/${town().drawing}.svg"></div>${kind === "home" ? `<span class="peak">Mount Diablo</span>` : ""}</div>
+  <div class="view" style="--px:${town().px};--py:${town().py}">${kind === "home" ? `<div aria-hidden="true">${orbs()}</div>` : ""}<div class="hills" aria-hidden="true" data-drawing="skylines/${town().drawing}.svg"></div>${kind === "home" ? `<span class="peak">Mount Diablo</span>` : ""}</div>
 </header>`;
 export const crumb = (href, name) => `<a class="crumb" href="${href}">${icon("back")}${name}</a>`;
 

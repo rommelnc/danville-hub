@@ -155,14 +155,16 @@ function library(town) {
   const lib = LIBRARIES[town] ?? LIBRARIES.danville;
   const hours = (d) => { const usual = lib.hours[weekday(d)]; return !usual || sure("library", d) === "closed" ? 0 : [usual[0], CLOSED.library.early[d] ?? usual[1]]; };
   const nextOpen = (d) => { while (!hours(d) || sure("library", d) === "unsure") d = add(d, 1); return d; };
-  return { lib, hours, nextOpen };
+  const may = (d, verb) => (sure("library", d) === "known" ? verb : { opens: "should open", "is open": "should be open" }[verb]);   // past the end of its list, only "should"
+  return { lib, hours, nextOpen, may };
 }
 /** "Closed today. It opens Saturday at 10." */
 export function libraryNow({ day, hour, town }) {
-  const { hours, nextOpen } = library(town), now = hours(day), later = now && hour < now[0];
-  if (now && hour >= now[0] && hour < now[1]) return `Open now, until ${clock(now[1])}.`;
+  const { hours, nextOpen, may } = library(town), now = hours(day), later = now && hour < now[0];
+  if (now && sure("library", day) === "unsure") return `We don’t know. Today is ${holiday(day)}.`;
+  if (now && hour >= now[0] && hour < now[1]) return `${sure("library", day) === "known" ? "Open now" : "It should be open"}, until ${clock(now[1])}.`;
   const next = nextOpen(later ? day : add(day, 1));
-  return later ? `It opens today at ${clock(now[0])}.` : `Closed ${now ? "for the day" : "today"}. It opens ${when(next, day)} at ${clock(hours(next)[0])}.`;
+  return later ? `It ${may(day, "opens")} today at ${clock(now[0])}.` : `Closed ${now ? "for the day" : "today"}. It ${may(next, "opens")} ${when(next, day)} at ${clock(hours(next)[0])}.`;
 }
 /** The next closings on an office’s own list, in a sentence: "It’s also closed December 24 to 25 and January 1." */
 export function closings(office, { day }, start = "It’s also closed") {
@@ -211,16 +213,17 @@ export function libraryOn(day, town) {
   return [`${b(`${lib.name} ${how === "known" ? "is" : "should be"} open ${clock(now[0])} to ${clock(now[1])} on ${dated(day)}`)}.`, CLOSED.library.early[day] ? "It closes early that day." : ""];
 }
 function libraryLine(day, hour, town) {
-  const { lib, hours, nextOpen } = library(town);
+  const { lib, hours, nextOpen, may } = library(town);
   const closed = Array.from({ length: 6 }, (_, i) => add(day, i)).filter((d) => lib.hours[weekday(d)] && !hours(d));   // Sundays are never news
   const to = "#ask-library-hours", days = closed.map((d) => when(d, day)), early = CLOSED.library.early[day];
   if (early && hour < early) return { html: `${b(`Libraries close at ${clock(early)} today`)}${closed.length ? `, and ${b(`don’t open ${and(days)}`)}` : ""}.`, news: true, src: "library", tile: "book", to };
   if (closed.length) return { html: `${b("Libraries are closed")} ${and(days.map(b))}.`, news: true, src: "library", tile: "book", to };
   const now = hours(day), line = (says) => ({ html: `${b(`${lib.name} ${says}`)}.`, news: false, src: lib.src, tile: "book", to });
-  if (now && hour < now[0]) return line(`opens at ${clock(now[0])}`);
-  if (now && hour < now[1]) return line(`is open until ${clock(now[1])}`);
+  if (now && sure("library", day) === "unsure") return { ...line(""), html: `${b(`We don’t know if ${lib.name} is open`)} today.` };
+  if (now && hour < now[0]) return line(`${may(day, "opens")} at ${clock(now[0])}`);
+  if (now && hour < now[1]) return line(`${may(day, "is open")} until ${clock(now[1])}`);
   const next = nextOpen(add(day, 1));
-  return line(`opens ${when(next, day)} at ${clock(hours(next)[0])}`);
+  return line(`${may(next, "opens")} ${when(next, day)} at ${clock(hours(next)[0])}`);
 }
 
 function garbageLines(day, hour, town, bin) {

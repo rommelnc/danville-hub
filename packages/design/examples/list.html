@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!-- A finished list page, to copy from. Plain HTML, no scripts. The numbers in the comments are the ones in "List page",
+     docs/design/look-and-feel.md. The names come from the district's own list, read on December 23, 2026. -->
+<html lang="en" data-season="green">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The title says what the page is about. The description is the answer: it's what people see in a search or a shared link. -->
+  <title>Every public school in the San Ramon Valley · Danville Hub</title>
+  <meta name="description" content="All 36 public schools in the San Ramon Valley, by level, with a link to each one’s own site, and how to find out which one goes with your address.">
+  <meta property="og:title" content="Every public school in the San Ramon Valley">
+  <meta property="og:description" content="All 36, by level, with a link to each one’s own site.">
+  <meta property="og:image" content="../art/share.png"><!-- On a site, the full address, https:// included -->
+  <link rel="icon" href="../art/favicon.svg">
+  <link rel="preload" href="../fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../design.css">
+</head>
+<body>
+<a class="skip" href="#answer">Skip to the answer</a>
+
+<main>
+  <!-- "short" makes the hills lower, so the list starts sooner -->
+  <header class="scene low short">
+    <!-- The top bar. The same as in topic.html, which says how it works -->
+    <div class="wrap top">
+      <a class="brand" href="front.html">
+        <svg class="mark" viewBox="0 0 38 38" aria-hidden="true"><use href="../art/icons.svg#mark"/></svg>
+        <span><b>Danville Hub</b><small>Unofficial<span class="by">, by neighbors</span></small></span>
+      </a>
+      <nav aria-label="Main">
+        <a href="../index.html#school" aria-current="true">School</a>
+        <a href="../index.html#kitchen">Home projects</a>
+        <a href="../index.html#who">Who to call</a>
+      </nav>
+      <a class="chip search" href="../index.html#ask"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-search"/></svg>Search or ask</a>
+      <a class="chip" href="../index.html#today" aria-label="Your town: Danville. Change it">Danville<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-down"/></svg></a>
+    </div>
+
+    <div class="wrap hello">
+      <svg class="tile poster" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-pack"/></svg>
+      <a class="crumb" href="front.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-back"/></svg>Today</a>
+      <!-- 1. What the list is, in one line -->
+      <div class="say" id="answer" tabindex="-1"><h1><b>All 36 public schools</b> in the valley.</h1></div>
+      <!-- 2. The emergency number is only on "Who to call". 3. Search, with examples from this list -->
+      <a class="field as" href="../index.html#ask"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-search"/></svg><span>Alamo, Iron Horse, Monte Vista…</span></a>
+      <!-- 4. Links to the groups, because there are more than eight rows -->
+      <nav class="jumps" aria-label="On this page"><a href="#elementary">Elementary</a><a href="#middle">Middle</a><a href="#high">High school</a></nav>
+    </div>
+    <div class="view" style="--px:.655;--py:.233"><div class="hills" aria-hidden="true"><svg viewBox="0 0 1600 420"><use href="../skylines/danville.svg#skyline-danville"/></svg></div></div>
+  </header>
+
+  <section class="band"><div class="wrap">
+    <!-- Which block? "calls" when the row is an office people call or visit: poster, what you need, office, number.
+         "list" when the row only leads somewhere: what it is, where it goes, "Open". Both are on this page.
+         "jobs" for up to eight short links with nothing beside them, like related questions. -->
+    <section class="area">
+      <h2>Not sure which is yours?</h2>
+      <ul class="calls">
+        <li>
+          <svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-pin"/></svg>
+          <div class="who"><p class="org">Which school goes with my address?</p><p class="soft"><a href="https://www.schoolsitelocator.com/apps/sanramon/">School district</a></p></div>
+          <p class="reach"><a href="https://www.schoolsitelocator.com/apps/sanramon/" aria-label="Look it up: which school goes with my address?">Look it up<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></a></p>
+        </li>
+        <li>
+          <svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-pack"/></svg>
+          <div class="who"><p class="org">Anything else about schools</p><p class="soft"><a href="https://www.srvusd.net/">San Ramon Valley Unified</a></p>
+            <!-- 6. Only while an office is shut for longer than a night -->
+            <p class="state shut">Closed until Tuesday</p></div>
+          <p class="reach"><a class="num" href="tel:+19255525500" aria-label="Anything else about schools, (925) 552-5500">(925) 552-5500</a></p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 5. The rows. "two" makes two columns on a wide screen, read down the first and then the second -->
+    <section class="area" id="elementary">
+      <h2>Elementary schools</h2>
+      <ul class="list two">
+      <li><a class="row" href="https://ales.srvusd.net/"><span class="need">Alamo</span><span class="to">ales.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://bves.srvusd.net/"><span class="need">Bella Vista</span><span class="to">bves.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://bces.srvusd.net/"><span class="need">Bollinger Canyon</span><span class="to">bces.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://cces.srvusd.net/"><span class="need">Country Club</span><span class="to">cces.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://ckes.srvusd.net/"><span class="need">Coyote Creek</span><span class="to">ckes.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://cres.srvusd.net/"><span class="need">Creekside</span><span class="to">cres.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://gles.srvusd.net/"><span class="need">Golden View</span><span class="to">gles.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://gves.srvusd.net/"><span class="need">Green Valley</span><span class="to">gves.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://gbes.srvusd.net/"><span class="need">Greenbrook</span><span class="to">gbes.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://hhes.srvusd.net/"><span class="need">Hidden Hills</span><span class="to">hhes.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://jbes.srvusd.net/"><span class="need">John Baldwin</span><span class="to">jbes.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://loes.srvusd.net/"><span class="need">Live Oak</span><span class="to">loes.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://mtes.srvusd.net/"><span class="need">Montair</span><span class="to">mtes.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://moes.srvusd.net/"><span class="need">Montevideo</span><span class="to">moes.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://naes.srvusd.net/"><span class="need">Neil Armstrong</span><span class="to">naes.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://qres.srvusd.net/"><span class="need">Quail Run</span><span class="to">qres.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://rres.srvusd.net/"><span class="need">Rancho Romero</span><span class="to">rres.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://syes.srvusd.net/"><span class="need">Sycamore Valley</span><span class="to">syes.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://thes.srvusd.net/"><span class="need">Tassajara Hills</span><span class="to">thes.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://tces.srvusd.net/"><span class="need">Twin Creeks</span><span class="to">tces.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://vges.srvusd.net/"><span class="need">Vista Grande</span><span class="to">vges.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://wdes.srvusd.net/"><span class="need">Walt Disney</span><span class="to">wdes.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      </ul>
+    </section>
+    <section class="area" id="middle">
+      <h2>Middle schools</h2>
+      <ul class="list two">
+      <li><a class="row" href="https://cwms.srvusd.net/"><span class="need">Charlotte Wood</span><span class="to">cwms.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://dvms.srvusd.net/"><span class="need">Diablo Vista</span><span class="to">dvms.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://grms.srvusd.net/"><span class="need">Gale Ranch</span><span class="to">grms.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://ihms.srvusd.net/"><span class="need">Iron Horse</span><span class="to">ihms.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://lcms.srvusd.net/"><span class="need">Los Cerros</span><span class="to">lcms.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://pvms.srvusd.net/"><span class="need">Pine Valley</span><span class="to">pvms.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://svms.srvusd.net/"><span class="need">Stone Valley</span><span class="to">svms.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://wrms.srvusd.net/"><span class="need">Windemere Ranch</span><span class="to">wrms.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      </ul>
+    </section>
+    <section class="area" id="high">
+      <h2>High schools</h2>
+      <ul class="list two">
+      <li><a class="row" href="https://chs.srvusd.net/"><span class="need">California High</span><span class="to">chs.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://dahs.srvusd.net/"><span class="need">Del Amigo High</span><span class="to">dahs.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://dvhs.srvusd.net/"><span class="need">Dougherty Valley High</span><span class="to">dvhs.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://mvhs.srvusd.net/"><span class="need">Monte Vista High</span><span class="to">mvhs.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://srvhs.srvusd.net/"><span class="need">San Ramon Valley High</span><span class="to">srvhs.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      <li><a class="row" href="https://veis.srvusd.net/"><span class="need">Venture Independent Study</span><span class="to">veis.srvusd.net</span><span class="act">Open<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-out"/></svg></span></a></li>
+      </ul>
+    </section>
+
+    <!-- 8. One receipt for the whole list, and a way to tell us what's missing -->
+    <p class="receipt from"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-source"/></svg><span>The names are from <a href="https://www.srvusd.net/">the school district’s own list</a>, and each one opens that school’s site. Checked Dec 23. This page is new. Something wrong or missing? <a href="https://github.com/rommelnc/danville-hub/issues/new/choose">Tell us</a>.</span></p>
+  </div></section>
+</main>
+
+<!-- The footer and the bottom bar. The same as in topic.html -->
+<footer class="foot"><div class="wrap cols">
+  <div>
+    <h2>Made by neighbors, not by the town</h2>
+    <p>Danville Hub is an unofficial volunteer site. AI reads the official pages and puts them in plain words. It can be wrong, so every answer links to its page. Open it before you count on it.</p>
+    <p><a class="btn quiet" href="https://github.com/rommelnc/danville-hub/issues/new/choose">Report a mistake</a></p>
+  </div>
+  <div>
+    <h2>That’s your real view</h2>
+    <p>The hills are Mount Diablo as you see it from Danville, worked out from public elevation maps and drawn about twice as tall, so they show on a phone. They turn green after the rains and gold in summer. The sky follows the sun, and when the moon is in view, it’s in the right place too.</p>
+    <p class="small soft">Terrain: 3DEP data courtesy of the U.S. Geological Survey, by way of Terrain Tiles.</p>
+  </div>
+  <nav id="menu" aria-label="All pages"><ul>
+    <li><a href="front.html">Today</a></li>
+    <li><a href="list.html">School</a></li>
+    <li><a href="topic.html">Home projects</a></li>
+    <li><a href="../index.html#who">Who to call</a></li>
+    <li><a href="../index.html#ask">Ask</a></li>
+    <li><a href="../index.html#about">About this site</a></li>
+  </ul></nav>
+</div></footer>
+
+<nav class="dock" aria-label="Search and menu">
+  <a href="../index.html#ask"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-search"/></svg>Search or ask</a>
+  <a href="#menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-menu"/></svg>Menu</a>
+</nav>
+</body>
+</html>

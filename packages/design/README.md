@@ -9,107 +9,87 @@ is in [Look and feel](../../docs/design/look-and-feel.md).
 python3 -m http.server 8123 -d packages/design
 ```
 
-Open <http://localhost:8123>. The gray bar changes the day and the light. It isn't part of the design.
+| Open | To see |
+|---|---|
+| <http://localhost:8123> | The clickable preview. The gray bar changes the day and the light. It isn't part of the design |
+| <http://localhost:8123/examples/front.html> | A finished front page |
+| <http://localhost:8123/examples/topic.html> | A finished guide |
+| <http://localhost:8123/examples/list.html> | A finished list |
+
+## Make a page
+
+1. **Copy the finished page closest to yours** from `examples/`. They are plain HTML and work with no
+   scripts. The comments say what each part is, with the numbers used in [Look and
+   feel](../../docs/design/look-and-feel.md), and what a script may add. Links to pages that aren't finished
+   yet go to the preview.
+2. **Put in your own facts,** from your site's checked files. The ones here are samples, read on December
+   23, 2026.
+3. **Need another block?** Find it below, open that page of the preview, and copy its markup from the
+   browser. Every class is in `design.css`.
+4. **Go through the list** at the end of Look and feel, then ask the designer for a review.
+
+| Block | Classes | See it in the preview |
+|---|---|---|
+| Ticks that change the answer, with a drawing and how the waits add up | `print`, `ticks`, `verdict`, `sums`, `lanes` | `#kitchen` |
+| The bar that follows you while you tick or pick | `live` | `#kitchen`, `#school` |
+| A calendar with its key | `pick`, `switch`, `key`, `year`, `d`, `offs` | `#school` |
+| One place: one large button, what to have ready, times | `ring`, `big`, `call`, `hours`, `bells` | `#alamo-elementary` |
+| An answer, and other questions | `reply`, `withside`, `jobs` | `#ask-hoa` |
+| Not written for this town | `elsewhere` | `#kitchen`, with San Ramon picked |
+| Search and its help cards | `sheet`, `sos`, `hit`, `urgent`, `care` | "Search or ask" |
+| Town list, menu, report | `places` | The town's name, "Menu", "Report a mistake" |
 
 ## What is here
 
 | File | Holds |
 |---|---|
 | `tokens.css` | Colors, sizes, fonts, the seasons and the light. Change a color here and nowhere else |
-| `design.css` | The blocks, one section each. Needs `tokens.css` first |
+| `design.css` | The blocks. Needs `tokens.css` first |
+| `examples/` | Three finished pages to copy from |
 | `fonts/` | Two typefaces, cut down to the letters we use, with their licenses |
 | `skylines/` | The view of Mount Diablo from each town. Colors come from the tokens |
-| `art/` | The tiles, and the house on the front page |
+| `art/` | `tiles.svg`: the small posters. `icons.svg`: line drawings and the mark. `home.svg`: the house on the front page. `favicon.svg`: the browser tab. `share.png`: what a shared link shows |
 | `tools/skyline.py` | Draws a town's view from public elevation maps |
 | `preview/` | The clickable preview: plain scripts, no build. A reference, not the site's code |
-| `test/` | What must stay true: words, search, contrast, sources, weight |
+| `test/` | What must stay true: words, search, contrast, links, phone numbers, sources, weight |
 
-**The preview's facts are samples,** read on December 23, 2026. A site takes its facts from its own checked
-files.
+**The preview is frozen** at what the official pages said on December 23, 2026. Nobody updates it, and no
+site reads from it. When a site team rebuilds one of its rules, that rule's tests move with it.
+
+**The tests can't tell if a fact is right.** They notice when two pages show different numbers for the same
+office, not when both are wrong. That takes a person, or the source steward, with the official page open.
 
 ## Use it in a site
+
+Tried with the Astro version in `hub/`:
 
 ```astro
 ---
 import '@danville-hub/design/tokens.css';
 import '@danville-hub/design/design.css';
+import tiles from '@danville-hub/design/art/tiles.svg?url&no-inline';
+import icons from '@danville-hub/design/art/icons.svg?url&no-inline';
+import view from '@danville-hub/design/skylines/danville.svg?url&no-inline';
 ---
-<html lang="en" data-season="green" data-sky="day">
+<html lang="en" data-season="green">
+…
+<svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href={`${tiles}#tile-kitchen`} /></svg>
 ```
 
-`data-season` is `green`, `turning`, `gold` or `rain`. `data-sky` is `morning`, `day`, `evening`, and in the
-dark `dusk` or `night`. `seasonOf` and `skyOf` in `preview/today.js` choose them. Leave out `data-theme`
-unless the reader picked light or dark.
+- **Keep `&no-inline`.** Without it the build turns small files into `data:` addresses, which browsers don't
+  draw with `<use>`.
+- **Never use `<img>` for a tile, an icon or a view.** The colors couldn't reach it. `favicon.svg` and
+  `share.png` carry their own.
+- **Tried in Chromium only.** Look at the drawings in Safari and Firefox before the front page goes live. If
+  one doesn't show them, put the file's contents in the page, hidden, and point to `#tile-kitchen` alone.
 
-Put `art/tiles.svg` in the page once, hidden, and the town's skyline inside `.hills`. Both have to be part
-of the page, not an `<img>`, or the colors can't reach them.
+**Season and light.** `data-season` is `green`, `turning`, `gold` or `rain`. `data-sky` is `morning`, `day`,
+`evening`, and in the dark `dusk` or `night`. `seasonOf` and `skyOf` in `preview/today.js` choose them. The
+build sets the season and a script sets the sky. Without `data-sky` it's day, or night on a device set to
+dark. Set `data-theme` to `light` or `dark` only when the reader picked one.
 
-### The top of a page
-
-```html
-<header class="scene low">
-  <!-- .wrap.top: the name, "Unofficial", main links, search, town -->
-  <div class="wrap hello">
-    <svg class="tile poster" viewBox="0 0 44 44" aria-hidden="true"><use href="#tile-kitchen"/></svg>
-    <a class="crumb" href="/danville/">Today</a>
-    <div class="say">
-      <h1>Yes, <b>a kitchen remodel needs a permit</b> in Danville.</h1>
-      <p>If nothing moves, it costs <b>$797</b>, plus small fees.</p>
-    </div>
-    <details class="sources">
-      <summary><span>2 official sources, checked Dec 23</span></summary>
-      <ul><li><a href="…">Danville Permit Center</a></li></ul>
-    </details>
-  </div>
-  <div class="view" style="--px:.655;--py:.233"><div class="hills" aria-hidden="true"><!-- the skyline --></div></div>
-</header>
-```
-
-`--px` and `--py` say where the summit is in that town's drawing. They are in `TOWNS`, in `preview/data.js`.
-
-### A step
-
-```html
-<ol class="route">
-  <li>
-    <button class="stop" aria-pressed="false" aria-label="Step 1, Call the town: mark as done">1</button>
-    <div>
-      <p class="first">Do this first</p>
-      <h3>Call the town before you pay for anything</h3>
-      <p class="org">Town of Danville, Building</p>
-      <div class="facts"><span class="fact">Fri 7:30 to 1</span></div>
-      <p>One call can save you a round of drawings. Ask them:</p>
-      <ul class="speech"><li>Nothing moves in my kitchen. Does that count as like-for-like?</li></ul>
-      <p class="do"><a class="btn" href="tel:+19253143330">(925) 314-3330</a></p>
-      <p class="receipt"><span><a href="…">Danville Permit Center</a>. Checked Dec 23</span></p>
-    </div>
-  </li>
-</ol>
-```
-
-Add `maybe` to a step that may not apply, and `done` to one that is finished.
-
-### An office
-
-```html
-<ul class="calls">
-  <li>
-    <svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="#tile-water"/></svg>
-    <div class="who">
-      <p class="org">Water</p>
-      <p class="soft"><a href="…">EBMUD</a></p>
-      <p class="state shut">Closed until Monday</p>
-    </div>
-    <p class="reach"><a class="num" href="tel:+18664032683" aria-label="Water, 1-866-403-2683">1-866-403-2683</a></p>
-  </li>
-</ul>
-```
-
-### Not sure
-
-```html
-<div class="unknown"><!-- icon --><p>The town's checklist says something else. Get their answer when you call.</p></div>
-```
+**The view.** `--px` and `--py`, on `.view`, say where the summit is in that town's drawing. They are in
+`TOWNS`, in `preview/data.js`. The `view` numbers beside them place the sun and the moon.
 
 ## Where the rules live
 
@@ -117,23 +97,24 @@ The site teams rebuild these in TypeScript. The tests come along.
 
 | Rule | In the preview |
 |---|---|
-| What is different today, and how to say it | `today.js` |
+| What is different today, how to say it, and what to say when we don't know | `today.js` |
 | Matching words, typing mistakes, "the closest" | `words.js`, `search.js` |
-| When to show 911, 988 or PG&E | `alerts.js` |
+| When to show 911, 988, the abuse hotlines or PG&E | `alerts.js` |
 | Dates people type | `dates.js` |
-| Where the sun and moon are | `sky.js` |
+| Where the sun and the moon are | `sky.js` |
 | Going back, sheets, the bar that follows you | `app.js` |
-| Icons (24 by 24, lines 2 wide), links, phone numbers, receipts | `parts.js` |
+| Links, phone numbers, receipts, the 90-day box | `parts.js` |
 | What a kitchen project needs | `kitchen.js`, `plan.js` |
 
 ## Change it
 
-- **A color:** in `tokens.css`, for light and dark. The dark colors are there twice: for people who choose
-  dark, and for devices set to dark. The tests check that both match and that every pair can be read.
+- **A color:** in `tokens.css`, for light and dark. The dark rules are there twice: for people who choose
+  dark, and for devices set to dark. The tests check that both are the same and that every pair can be read.
 - **A tile:** 44 by 44, flat shapes, colors already in `art/tiles.svg`. Ask the designer.
+- **An icon:** 24 by 24, lines 2 wide, in `art/icons.svg`.
 - **A town's view:** add it to `TOWNS` in `tools/skyline.py`, then `python3 tools/skyline.py <town>`. It
-  prints where the summit is. `tall` is how much the heights are stretched, about 2. It needs numpy, scipy,
-  pillow and `potrace`.
+  prints the `px`, `py` and `view` numbers that go in `TOWNS`, in `preview/data.js`. `tall` is how much the
+  heights are stretched, about 2. It needs numpy, scipy, pillow and `potrace`.
 - **A phrase search got wrong:** add it to `test/phrases.json` with what people should see first, then fix
   the search.
 
