@@ -62,6 +62,10 @@ const json = JSON.stringify(data).replaceAll('<', '\\u003c');
   #hits .calls {
     margin-top: 0;
   }
+  /* The menu would cover the card's buttons on a small phone. The page ends with the same menu. */
+  body:has(#hits > [role='alert']) .dock {
+    display: none;
+  }
   .for-town {
     display: flex;
     flex-wrap: wrap;
@@ -99,7 +103,7 @@ const json = JSON.stringify(data).replaceAll('<', '\\u003c');
   <Fragment slot="sky">
     <div class="for-town">
       <div class="say" id="answer" tabindex="-1"><h1><b>Search</b></h1></div>
-      <span class="town"><label for="town">for</label>
+      <span class="town"><label for="town">in<span class="sr"> which town</span></label>
         <select id="town" autocomplete="off">{townIds.map((id) => <option value={id}>{towns[id].name}</option>)}</select></span>
     </div>
     <label class="field">

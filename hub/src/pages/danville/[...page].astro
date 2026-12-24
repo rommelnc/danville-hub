@@ -1,0 +1,27 @@
+---
+import { loadContent } from '@danville-hub/content';
+import type { InferGetStaticPropsType } from 'astro';
+import Guide from '../../guide/Guide.astro';
+import { to } from '../../site.ts';
+
+/** Every page in sites/town/content, at the same path under /danville/. */
+export function getStaticPaths() {
+  const content = loadContent(`${import.meta.env.SITES}/town/content`);
+  if (content.problems.length > 0) throw new Error(`sites/town/content:\n${content.problems.join('\n')}`);
+  return content.pages.map((page) => ({ params: { page: page.path }, props: { page, content } }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { page, content } = Astro.props;
+---
+
+<Guide
+  page={page}
+  content={content}
+  town="danville"
+  start={to('/danville/')}
+  place={{
+    question: 'Is your home inside Danville’s town limits?',
+    note: 'Some homes with a Danville address are on county land, and the county gives their permits.',
+  }}
+/>

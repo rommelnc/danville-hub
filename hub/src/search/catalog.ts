@@ -1,6 +1,6 @@
 // What the search looks through, built from our own facts. Runs in the browser, so nothing here may read a file.
 import type { Town } from '@danville-hub/design/astro/towns.ts';
-import { add, type Day } from '@danville-hub/schools/days.ts';
+import { add, weekday, type Day } from '@danville-hub/schools/days.ts';
 import { schoolOn } from '@danville-hub/schools/school-day.ts';
 import type { Catalog, Danger, Event, Office, Page, TownCatalog } from '@danville-hub/search';
 import { clock, holiday, nameOf, sure } from '../today/days.ts';
@@ -20,6 +20,8 @@ export interface OfficeHit extends Office {
 }
 /** Something that happens on a day, and the name of the page that says so. */
 export interface Dated extends Event {
+  /** The one day it happens, when people also look for it under another: a late pickup, under the holiday. */
+  on?: Day;
   source: string;
 }
 
@@ -31,6 +33,16 @@ export const guidesAt = (root: string): Guide[] => [
   },
   { title: 'Find who to call', names: 'phone numbers contacts', more: 'Every office and its number', tile: 'phone', href: `${root}who/`, also: 'office offices list telefono' },
 ];
+/** The home project guides are the Town of Danville's, so they answer only there. */
+const danvilleAt = (root: string): Guide[] => {
+  const at = (page: string) => `${root}danville/permits/${page}/`;
+  return [
+    { title: 'See if you need a permit', names: 'project projects', more: 'For home projects in Danville', tile: 'hammer', href: at('do-i-need-one'), also: 'permits build building remodel shed deck fence wall tree addition adu patio construction permiso' },
+    { title: 'Redo a kitchen or bathroom', names: 'remodel', more: 'Danville: the permit, step by step', tile: 'kitchen', href: at('kitchen-or-bathroom'), also: 'permit renovate renovation sink shower tub toilet counter cabinets cocina bano' },
+    { title: 'Replace a water heater, furnace or AC', names: 'air conditioner conditioning hvac tankless', more: 'Danville: the permit, step by step', tile: 'heater', href: at('water-heater-furnace-ac'), also: 'permit new install heat pump heating cooling' },
+    { title: 'Get a permit, step by step', names: 'inspection inspections', more: 'Danville: apply, pay and book an inspection', tile: 'tower', href: at('apply-and-inspections'), also: 'apply application schedule book inspector plan review status permits' },
+  ];
+};
 const siteAt = (report: string): Guide[] => [
   { title: 'About this site', more: 'Made by neighbors, not by the town', href: '#about', also: 'privacy private data cookies tracking runs made makes owner official unofficial volunteer trust real ai site website hub' },
   { title: 'Report a mistake', names: 'feedback', more: 'On GitHub, with a free account', href: report, also: 'wrong error mistake incorrect outdated broken phone number contact fix correction suggest suggestion site website' },
@@ -46,24 +58,26 @@ function unknownDays(what: string, closings: Closings, today: Day): Dated[] {
 
 function datesIn(services: Services, town: Town, today: Day): Dated[] {
   const { offices, libraryClosings } = services;
-  const { moved, unsure, trees, source } = haulerOf(services, town);
+  const { moved, unsure, through, trees, source } = haulerOf(services, town);
   const closed = (title: string, { closed: ranges, source: page }: Closings): Dated[] =>
-    ranges.map(({ from, through }) => ({ title, also: 'open holiday holidays', from, to: through, source: page }));
+    ranges.map(({ from, through: to }) => ({ title, also: 'open closed close holiday holidays', from, to, source: page }));
+  // Past the days we worked out, a holiday may move the pickup.
+  const later = Array.from({ length: 366 }, (_, i) => add(today, i)).filter((day) => day > through && weekday(day) % 6 > 0 && holiday(day));
   return [
-    ...(town === 'danville' ? [...closed('Town offices are closed', offices.closings), ...unknownDays('town offices', offices.closings, today)] : []),
-    ...closed('Libraries are closed', libraryClosings),
-    ...libraryClosings.early.map(({ on, closes }) => ({ title: `Libraries close at ${clock(closes)}`, from: on, source: libraryClosings.source })),
+    ...(town === 'danville' ? [...closed('Town office closing days', offices.closings), ...unknownDays('town offices', offices.closings, today)] : []),
+    ...closed('Library closing days', libraryClosings),
+    ...libraryClosings.early.map(({ on, closes }) => ({ title: `Library early closing, at ${clock(closes)}`, also: 'close closes closed', from: on, source: libraryClosings.source })),
     ...unknownDays('libraries', libraryClosings, today),
-    ...moved.map((day) => ({ title: `${nameOf(day)}’s garbage is picked up on ${nameOf(add(day, 1))}`, also: 'trash truck late delay delayed holiday basura', from: add(day, 1), source })),
-    ...unsure.map((day) => ({ title: `We don’t know if garbage comes on ${holiday(day) ?? 'this holiday'}`, also: 'trash pickup truck late delay delayed holiday basura', from: day, source })),
-    { title: 'Holiday trees go out on your garbage day', names: 'christmas tree', also: 'xmas pickup recycle arbol navidad', from: trees.from, to: trees.through, source },
+    ...moved.map((day) => ({ title: `Holiday weeks: ${nameOf(day)}’s garbage comes ${nameOf(add(day, 1))}`, also: 'trash truck pickup picked late delay delayed basura', from: day, to: add(day, 1), on: add(day, 1), source })),
+    ...[...unsure, ...later].map((day) => ({ title: `We don’t know if garbage comes on ${holiday(day) ?? 'this holiday'}`, also: 'trash pickup truck late delay delayed holiday basura', from: day, source })),
+    { title: `${town === 'san-ramon' ? 'Houses: holiday' : 'Holiday'} trees go out on your garbage day`, names: 'christmas tree', also: 'xmas pickup recycle arbol navidad', from: trees.from, to: trees.through, source },
   ];
 }
 
 export interface HubCatalog extends Catalog<Town> {
   guides: readonly Guide[];
   site: readonly Guide[];
-  inTown: (town: Town) => TownCatalog & { offices: readonly OfficeHit[]; dates: readonly Dated[] };
+  inTown: (town: Town) => TownCatalog & { answers: readonly Guide[]; offices: readonly OfficeHit[]; dates: readonly Dated[] };
 }
 
 /** `root` is the address of the front page, with a slash at the end. */
@@ -79,7 +93,7 @@ export function catalogFor(data: SearchData, today: Day, { root, report }: { roo
   }));
   const made = new Map<Town, ReturnType<HubCatalog['inTown']>>();
   const inTown = (town: Town) => ({
-    answers: [], // written answers come with the question box (Hub 0.3)
+    answers: town === 'danville' ? danvilleAt(root) : [], // written answers come with the question box (Hub 0.3)
     offices: hits.filter(({ row }) => !row.towns || row.towns.includes(town)),
     dates: datesIn(services, town, today),
     hours: town === 'danville' ? (['town', 'library'] as const) : (['library'] as const),

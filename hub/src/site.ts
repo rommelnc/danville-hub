@@ -4,6 +4,7 @@
  */
 export const mainPages = [
   { id: 'school', name: 'School', path: '/school/' },
+  { id: 'home-projects', name: 'Home projects', path: '/danville/permits/do-i-need-one/' },
   { id: 'who', name: 'Who to call', path: '/who/' },
 ] as const satisfies readonly MainPage[];
 

@@ -67,7 +67,7 @@ most-work:
   checked: 2026-12-23
 trades:
   kind: rule
-  text: "plumbing, electrical or mechanical work needs one"
+  text: "plumbing, electrical or mechanical work needs a permit"
   source: permit-center
   section: "Does my residential project/remodel require a construction permit?"
   checked: 2026-12-23
@@ -162,7 +162,7 @@ roof-fee:
   checked: 2026-12-23
 street-permit:
   kind: rule
-  text: "any work in the public right of way. On most streets that reaches about 10 feet in from the curb"
+  text: "any work in the public right of way, which on most streets reaches about 10 feet in from the curb"
   source: street-work
   checked: 2026-12-23
 kitchen-fee:
@@ -185,7 +185,7 @@ powder-fee:
   checked: 2026-12-23
 value-fee:
   kind: rule
-  text: "the building fee follows the value of the work. Electrical work adds 20% of it, plumbing 17% and heating or air 18%. The review of structural and building plans adds 65%, and the plumbing, electrical and heating plans add more"
+  text: "the town first works out a building fee from the value of the work. Electrical work adds 20% of that fee, plumbing 17% and heating or air 18%. Reviewing the building and structural plans adds 65% of the building fee. Reviewing the plumbing, electrical and heating plans adds 17% to 20% of that review charge for each"
   source: fee-schedule
   section: "Page 17"
   checked: 2026-12-23
@@ -197,7 +197,7 @@ small-fees:
   checked: 2026-12-23
 card-fee:
   kind: fee
-  text: "2.99%, and at least $2"
+  text: "a fee of 2.99%, or $2 if that is more"
   source: fee-schedule
   section: "Page 18"
   checked: 2026-12-23
@@ -310,7 +310,7 @@ heater-vent-air:
   checked: 2026-12-23
 heater-attic:
   kind: rule
-  text: "in an attic, there is an opening of at least 22 by 30 inches, a solid floor at least 24 inches wide to walk on, a level platform of at least 30 by 30 inches, an outlet and a light. Where you can't stand up, the way in is no longer than 20 feet"
+  text: "in an attic, there is an opening of at least 22 by 30 inches, a solid floor at least 24 inches wide to walk on, a level platform of at least 30 by 30 inches, an outlet and a light. If the way in is less than 6 feet high, it is no more than 20 feet long"
   source: water-heater
   section: "Item 8"
   checked: 2026-12-23
@@ -436,7 +436,7 @@ tankless-papers:
   checked: 2026-12-23
 form-upload:
   kind: rule
-  text: "required for an addition, and recommended for everything else"
+  text: "for an addition, you must upload this form. For other work, the town suggests filling it in first, so you have the details at hand"
   source: file-format
   checked: 2026-12-23
 change-review-fee:
@@ -503,7 +503,7 @@ school-steps:
   checked: 2026-12-23
 window-fee:
   kind: fee
-  text: "$122 or $365 each for 1 or 2 windows, or $253 or $483 in all for 3 to 13. The schedule gives two prices without saying why"
+  text: "$122 or $365 each for 1 or 2 windows, or $253 or $483 in all for 3 to 13"
   source: fee-schedule
   section: "Page 18"
   checked: 2026-12-23
@@ -585,4 +585,64 @@ waste-plan:
   kind: rule
   text: "a waste plan goes in with the application, and proof of what was recycled before the permit can be closed"
   source: debris
+  checked: 2026-12-23
+review-most:
+  kind: duration
+  text: "up to 10 working days"
+  source: permit-status
+  section: "Applied"
+  checked: 2026-12-23
+structure-permit:
+  kind: rule
+  text: "changing the beams, posts or walls that hold the house up needs a permit"
+  source: permit-center
+  section: "Does my residential project/remodel require a construction permit?"
+  checked: 2026-12-23
+living-space-permit:
+  kind: rule
+  text: "an addition or a second home on the lot needs a permit"
+  source: permit-center
+  section: "Does my residential project/remodel require a construction permit?"
+  checked: 2026-12-23
+siding-permit:
+  kind: rule
+  text: "to replace siding, you apply for a building permit, and the town has a checklist for it"
+  source: siding-sheet
+  checked: 2026-12-23
+solar-check:
+  kind: rule
+  text: "for most systems on a roof, the installer can use a faster online check"
+  source: solar-fast
+  checked: 2026-12-23
+new-plaster:
+  kind: rule
+  text: "new plaster counts as redoing it"
+  source: pool-remodel
+  checked: 2026-12-23
+portal-names:
+  kind: rule
+  text: "Online Permit Center and Citizen Access Portal"
+  source: online-permits
+  checked: 2026-12-23
+fence-gap:
+  kind: rule
+  text: "the town's fence sheet gives heights and distances, but doesn't say if a fence needs a building permit"
+  source: fence-sheet
+  checked: 2026-12-23
+portal-names-more:
+  kind: rule
+  text: "Online Permit Portal and Citizen Self Service"
+  source: schedule-inspection
+  checked: 2026-12-23
+no-permit-decision:
+  kind: rule
+  text: "the town's chief building official decides how much"
+  source: fee-schedule
+  section: "Page 18, investigation fee for work without a permit"
+  checked: 2026-12-23
+pay-first:
+  kind: rule
+  text: "the fees have to be paid before anything else happens"
+  source: permit-status
+  section: "Invoiced"
   checked: 2026-12-23

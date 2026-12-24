@@ -39,13 +39,26 @@ function setDay() {
 }
 const hourHere = () => Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', hourCycle: 'h23' }).format(new Date()));
 
+/** A danger card that is already there stays: putting it in again would read it out again at every letter. */
+function draw(html: string) {
+  const next = document.createElement('template');
+  next.innerHTML = html;
+  const [card, old] = [next.content.firstElementChild, hits.firstElementChild];
+  if (old && card?.role === 'alert' && card.outerHTML === old.outerHTML) {
+    while (old.nextSibling) old.nextSibling.remove();
+    card.remove();
+    hits.append(next.content);
+  } else hits.replaceChildren(next.content);
+}
+
 let shown = '';
 /** Searches for what is in the box, and says where the Enter key leads. */
 function look(typing = false): string | undefined {
   setDay();
   const found = search(box.value, around.catalog, { town: around.town, today: around.today, hour: hourHere(), typing });
   const html = resultsHtml(found, around);
-  if (html !== shown) hits.innerHTML = shown = html; // drawing the same card twice would read it out twice
+  if (html !== shown) draw(html);
+  shown = html;
   status.textContent = statusOf(found);
   return found.go;
 }
@@ -59,7 +72,7 @@ function setTown(town: Town) {
 
 const town = remembered();
 if (isTown(town)) picker.value = town;
-look(); // Back can bring the page and its words back
+look(); // some browsers bring the page back with its words
 box.addEventListener('input', () => look(/[\p{L}\p{N}]$/u.test(box.value)));
 box.addEventListener('keydown', (event) => {
   if (event.key !== 'Enter' || event.isComposing || !box.value.trim()) return;

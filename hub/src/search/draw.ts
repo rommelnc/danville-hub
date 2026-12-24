@@ -65,7 +65,7 @@ const short = (day: Day) => say(day, { month: 'long', day: 'numeric' });
 function dates(title: string, list: readonly Dated[], { data }: Around): string {
   const line = (name: string) => {
     const same = list.filter((event) => event.title === name);
-    const on = same.map(({ from, to }) => (to && to !== from ? `${short(from)} to ${short(to)}` : long(from))).join(', and ');
+    const on = same.map(({ on: only, from, to }) => (only ? long(only) : to && to !== from ? `${short(from)} to ${short(to)}` : long(from))).join('; ');
     const page = data.pages[same[0]!.source]!;
     return `<li><div class="row"><span class="need">${name}</span><span class="to">${on}. <a href="${page.url}">${page.publisher}</a></span></div></li>`;
   };
@@ -77,13 +77,15 @@ function placeCard({ name, town, moved }: NonNullable<Results<Town>['place']>, {
   const county = town !== 'danville' && town !== 'san-ramon';
   const fact = county
     ? `${said} isn’t a town or city, so the county handles permits there.`
-    : `${said === data.towns[town] ? '' : `${said} is part of ${data.towns[town]}. `}The ${town === 'danville' ? 'town' : 'city'} handles permits, police and parks there.`;
+    : said === 'Danville'
+      ? 'The town handles permits, police and parks inside the town limits. With a Danville address outside them, the county handles permits.'
+      : `${said === data.towns[town] ? '' : `${said} is part of ${data.towns[town]}. `}The city handles permits, police and parks there.`;
   const change = moved ? `<p class="do"><button type="button" class="btn" data-town="${town}">Switch to ${data.towns[town]}</button></p>` : '';
   return hit(said, [fact, ...(moved ? [] : ['That’s the town you’re seeing now.'])], change);
 }
 
 const schoolCard = ({ name, kind }: School) =>
-  hit(`We haven’t written ${name} ${kind}’s page yet.`, ['For now, the district can point you to the right desk there.']);
+  hit(`We haven’t written ${name} ${kind}’s page yet.`, ['For now, call the school district.']);
 
 function askedCard(asked: NonNullable<Results<Town>['asked']>, town: Town, { data, catalog, today }: Around): string {
   const [first = '', ...rest] = saysAbout(asked, town, today, data);
@@ -94,7 +96,11 @@ function askedCard(asked: NonNullable<Results<Town>['asked']>, town: Town, { dat
 }
 
 /** What the page shows before anything is typed. It is also what people without scripts see. */
-export const startHtml = (around: Around) => pages('What do you need to do?', around.catalog.guides, around);
+export const startHtml = (around: Around) => pages('What do you need to do?', [...around.catalog.guides, ...around.catalog.inTown(around.town).answers], around);
+
+/** 911 and 988 come before a guess, a misspelling or a safety office: someone may be in danger and have said it another way. */
+const isLoud = ({ found, danger, groups }: Results<Town>) =>
+  !danger && (['closest', 'none', 'spelling'].includes(found) || groups.some(({ kind, items }) => kind === 'offices' && (items as OfficeHit[])[0]?.safety));
 
 export function resultsHtml(found: Results<Town>, around: Around): string {
   if (found.found === 'empty') return startHtml(around);
@@ -102,8 +108,9 @@ export function resultsHtml(found: Results<Town>, around: Around): string {
   const { danger, place, school, asked, groups, town } = found;
   const forPlace = place && place.moved ? ` for ${capitals(place.name)}` : '';
   const html = [danger ? cardHtml(data.cards[danger], around) : ''];
-  if (found.found === 'closest') html.push(LOUD, '<p class="close-by">We don’t have exactly that. This is the closest:</p>');
-  if (found.found === 'none') html.push(LOUD, hit('We don’t have that yet.', [`We won’t guess. <a href="${report}">Tell us what you were looking for</a> on GitHub, with a free account, and we’ll try to add it.`]));
+  if (isLoud(found)) html.push(LOUD);
+  if (found.found === 'closest') html.push('<p class="close-by">We don’t have exactly that. This is the closest:</p>');
+  if (found.found === 'none') html.push(hit('We don’t have that yet.', [`We won’t guess. <a href="${report}">Tell us what you were looking for</a> on GitHub, a public site, with a free account. Please leave out names and anything private.`]));
   if (place) html.push(placeCard(place, around));
   if (school) html.push(schoolCard(school));
   if (asked) html.push(askedCard(asked, town, around));
@@ -112,16 +119,18 @@ export function resultsHtml(found: Results<Town>, around: Around): string {
     // The search hands back the same objects the catalog gave it.
     if (group.kind === 'offices') html.push(calls(found.found === 'none' ? 'You could also try' : `Who to call${forPlace}`, group.items as OfficeHit[], around));
     else if (group.kind === 'dates') html.push(dates(group.on ? (asked ? 'Also that day' : long(group.on)) : 'Dates', group.items as Dated[], around));
-    else html.push(pages({ answers: 'Answers', guides: 'Guides', site: 'This site' }[group.kind], group.items as (Page & Guide)[], around));
+    else html.push(pages({ answers: `Guides for ${data.towns[town]}`, guides: 'Guides', site: 'This site' }[group.kind], group.items as (Page & Guide)[], around));
   }
   if (found.found === 'none') html.push(pages('Or look here', catalog.guides.filter(({ href }) => href.endsWith('/who/')), around));
   return html.join('');
 }
 
 /** One line for a screen reader, read out as the list changes. A danger card speaks for itself. */
-export function statusOf({ found, danger, groups, asked, place, school }: Results<Town>): string {
+export function statusOf(results: Results<Town>): string {
+  const { found, danger, groups, asked, place, school } = results;
   if (danger || found === 'empty') return '';
-  if (found === 'none') return 'We don’t have that yet. In danger, call 911. In crisis, call or text 988.';
+  const help = isLoud(results) ? ' In danger, call 911. In crisis, call or text 988.' : '';
+  if (found === 'none') return `We don’t have that yet.${help}`;
   const count = groups.reduce((sum, { items }) => sum + items.length, 0) + [asked, place, school].filter(Boolean).length;
-  return `${found === 'closest' ? 'Nothing fits exactly. ' : ''}${count} ${count === 1 ? 'result' : 'results'}.`;
+  return `${found === 'closest' ? 'Nothing fits exactly. ' : ''}${count} ${count === 1 ? 'result' : 'results'}.${help}`;
 }

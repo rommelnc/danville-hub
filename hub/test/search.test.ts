@@ -26,6 +26,12 @@ describe('danger', () => {
     }
   });
 
+  test('911 and 988 come first for a safety office too, and for a misspelling', () => {
+    for (const words of ['loud party', 'bleach', 'pills', 'power line', 'wire', 'my husband', 'hotline', 'garbge']) expect(look(words).html, words).toMatch(/^<p class="sos loud">/);
+    for (const words of ['trash', 'library', 'my power is out', 'jan 15']) expect(look(words).html, words).not.toContain('sos loud');
+    expect(look('gas is leeking').html).toMatch(/^<div class="hit urgent"/);
+  });
+
   test('the technical lead’s phrases', () => {
     expect(first('toddler ate tylenol')).toBe('Poison, or too much medicine?');
     expect(first('ready to die')).toBe('You don’t have to handle this alone.');
@@ -58,11 +64,10 @@ describe('what people look for', () => {
     ['library hours', 'Danville Library'],
     ['enroll my kid', 'Public schools'],
     ['city hall', 'Anything else at the town'],
-    ['loud party', 'Police, when it’s not an emergency'],
   ])('"%s" brings up "%s" first', (words, need) => {
     const { found, lines } = look(words);
     expect(found.found).toBe('sure');
-    expect(lines.slice(0, 2)).toEqual(['Who to call', need]);
+    expect(lines[lines.indexOf('Who to call') + 1]).toBe(need);
   });
 
   test('a day gets the school answer, then what else is different', () => {
@@ -74,14 +79,16 @@ describe('what people look for', () => {
       'Also that day',
       expect.stringContaining('We don’t know if town offices are open on Martin Luther King Jr. Day'),
     ]);
-    expect(look('jan 18').lines.join()).toContain('Libraries are closed');
+    expect(look('jan 18').lines.join()).toContain('Library closing days');
     expect(look('jan 18').found.go).toBe('/school/?day=2027-01-18');
   });
 
   test('an office’s hours on a day, and an honest answer past the end of its list', () => {
     expect(first('is town hall open today')).toBe('Town offices are open 8:30 to 5 on Thursday, December 24.');
     expect(look('town hall dec 28').lines.slice(0, 2)).toEqual(['Town offices are closed on Monday, December 28.', 'They open again Monday, January 4 at 8:30.']);
-    expect(first('town hall jan 18')).toBe('We don’t know about Monday, January 18.');
+    expect(first('town hall jan 18')).toBe('We don’t know if town offices are open on Monday, January 18.');
+    expect(look('town hall jan 18').lines[1]).toBe('It’s Martin Luther King Jr. Day, and our list of closings doesn’t reach it. Call before you go: (925) 314-3388.');
+    expect(first('is town hall open')).toBe('Town offices are open 8:30 to 5 on Thursday, December 24.');
     expect(look('town hall jan 19').lines.slice(0, 2)).toEqual(['Town offices should be open 8:30 to 5 on Tuesday, January 19.', 'Those are the usual hours. Our list of closings doesn’t reach that day.']);
     expect(look('library dec 31').lines.slice(0, 2)).toEqual(['Danville Library is open 10 to 5 on Thursday, December 31.', 'It closes early that day.']);
     expect(look('library dec 24').lines[1]).toBe('It opens again Saturday, December 26 at 10.');
@@ -97,6 +104,33 @@ describe('what people look for', () => {
     expect(first('thanksgiving break')).toBe('Thanksgiving break is Monday, November 22, 2027, to Friday, November 26, 2027.');
     expect(first('spring break 2031')).toBe('We don’t know about spring break 2031.');
     expect(first('summer break')).toBe('Summer starts after Thursday, June 3, the last day of school.');
+    expect(searchOn('2027-06-20')('summer').lines[0]).toContain('June 3');
+  });
+
+  test('a late pickup shows for its holiday, not only for the day it comes', () => {
+    const late = 'Holiday weeks: Friday’s garbage comes Saturday';
+    for (const words of ['garbage christmas', 'trash christmas', 'trash pickup christmas', 'is trash picked up on christmas', 'is trash late christmas', 'christmas', 'dec 25', 'dec 26', 'jan 1', 'trash late']) {
+      const { lines } = look(words);
+      expect(lines.find((line) => line.startsWith(late)), words).toContain('Saturday, ');
+    }
+    expect(look('dec 26').lines.join()).not.toContain('December 25 to December 26');
+    const lateIn = (words: string) => searchOn('2026-12-24', 'san-ramon')(words).lines.join();
+    expect(lateIn('trash late')).toContain('Thursday’s garbage comes FridayFriday, November 26');
+    expect(lateIn('trash late')).toContain('Saturday, November 27');
+    expect(lateIn('christmas tree')).toContain('Houses: holiday trees');
+    expect(searchOn('2027-12-28')('trash new years day').lines.join()).toContain('We don’t know if garbage comes on');
+  });
+
+  test('Danville’s permit guides show there, and nowhere else', () => {
+    const guides = (words: string, town?: 'san-ramon') => searchOn('2026-12-24', town)(words).html.match(/\/danville\/permits\/[\w-]+\//g);
+    expect(guides('kitchen remodel')?.[0]).toBe('/danville/permits/kitchen-or-bathroom/');
+    expect(guides('water heater')?.[0]).toBe('/danville/permits/water-heater-furnace-ac/');
+    expect(guides('do i need a permit')).toContain('/danville/permits/do-i-need-one/');
+    expect(guides('inspection')).toContain('/danville/permits/apply-and-inspections/');
+    expect(guides('kitchen remodel', 'san-ramon')).toBeNull();
+    expect(guides('permit san ramon')).toBeNull();
+    expect(first('danville')).toBe('Danville');
+    expect(look('danville').lines[1]).toContain('With a Danville address outside them, the county handles permits.');
   });
 
   test('another town answers when it is named, and offers to switch', () => {

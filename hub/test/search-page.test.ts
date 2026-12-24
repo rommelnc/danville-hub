@@ -47,6 +47,18 @@ test('the first words of a danger card fit above the keyboard too', async () => 
   }
 });
 
+test('a danger card stays put while the rest of the words come, and the menu leaves its buttons free', async () => {
+  await page.fill('#q', 'fire dep');
+  const card = await page.locator('#hits [role=alert]').elementHandle();
+  await page.fill('#q', 'fire department phone number');
+  expect(await card!.evaluate((node) => node.isConnected)).toBe(true);
+  expect(await page.locator('#hits [role=alert]').count()).toBe(1);
+  expect(await page.innerText('#hits')).toContain('Fire district');
+  expect(await page.locator('.dock').isVisible()).toBe(false);
+  await page.fill('#q', 'trash');
+  expect(await page.locator('#hits [role=alert]').count()).toBe(0);
+});
+
 test('nothing typed leaves the device, or stays in the address or on it', async () => {
   await page.fill('#q', 'my secret words');
   await page.press('#q', 'Enter');

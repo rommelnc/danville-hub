@@ -6,6 +6,7 @@ import { nextSchoolDay, schoolOn } from '@danville-hub/schools/school-day.ts';
 import { answerFor, LEVELS, long, reason } from '@danville-hub/schools/words.ts';
 import type { Asked } from '@danville-hub/search';
 import { and, clock, holiday, hoursOn, nameOf, nextOpen, sure } from '../today/days.ts';
+import { dial, phoneText } from '../phone.ts';
 import { libraryOf } from '../today/lines.ts';
 import type { Closings, Hours } from '../today/types.ts';
 import type { SearchData } from './data.ts';
@@ -45,7 +46,7 @@ function forWeek(years: Years, monday: Day): string[] {
 function forBreak(years: Years, name: string, typed: string | undefined, today: Day): string[] {
   const unknown = (year: string) => [`${b(`We don’t know about ${name.replace(/^[WS]/, (letter) => letter.toLowerCase())} ${year}`)}.`, UNREAD];
   if (name === 'Summer') {
-    const year = years.find(({ last }) => (typed ? last.startsWith(typed) : last >= today));
+    const year = years.find(({ last }) => (typed ? last.startsWith(typed) : (nextSchoolDay(years, last) ?? last) > today));
     if (!year) return unknown(typed ?? '');
     const next = nextSchoolDay(years, year.last);
     return [`Summer starts after ${b(dated(year.last, today))}, the last day of school.`, next ? `${b(`School starts again ${dated(next, today)}`)}.` : UNREAD];
@@ -64,7 +65,7 @@ function forBreak(years: Years, name: string, typed: string | undefined, today: 
 }
 
 /** One office on one day. `open` and `closed` are the verbs for its name: "is" or "are". */
-function forHours(name: string, are: 'is' | 'are', hours: Hours, closings: Closings, day: Day, today: Day): string[] {
+function forHours(name: string, are: 'is' | 'are', hours: Hours, closings: Closings, day: Day, today: Day, phone: string | undefined): string[] {
   const now = hoursOn(hours, closings, day);
   const how = sure(closings, day);
   const on = dated(day, today);
@@ -75,7 +76,10 @@ function forHours(name: string, are: 'is' | 'are', hours: Hours, closings: Closi
     const again = `${it} ${b(`${known ? `open${s}` : 'should open'} again ${dated(next, today)}`)} at ${clock(hoursOn(hours, closings, next)![0])}.`;
     return [day < today ? `${b(`${name} ${are === 'is' ? 'was' : 'were'} closed`)} on ${b(on)}.` : `${b(`${name} ${are} closed on ${on}`)}.`, ...(next >= today ? [again] : [])];
   }
-  if (how === 'unsure') return [`${b(`We don’t know about ${on}`)}.`, `It’s ${holiday(day)}, and we haven’t read a list of closings that reaches it. Call before you go.`];
+  if (how === 'unsure') {
+    const call = phone ? `: <a class="num" href="${dial(phone)}">${phoneText(phone)}</a>` : '';
+    return [`${b(`We don’t know if ${name.replace(/^Town/, 'town')} ${are} open on ${on}`)}.`, `It’s ${holiday(day)}, and our list of closings doesn’t reach it. Call before you go${call}.`];
+  }
   const early = closings.early.some((other) => other.on === day);
   const verb = day < today && how === 'known' ? (are === 'is' ? 'was' : 'were') : how === 'known' ? are : 'should be';
   return [
@@ -85,7 +89,8 @@ function forHours(name: string, are: 'is' | 'are', hours: Hours, closings: Closi
   ];
 }
 
-export function saysAbout(asked: Asked, town: Town, today: Day, { years, services }: Pick<SearchData, 'years' | 'services'>): string[] {
+export function saysAbout(asked: Asked, town: Town, today: Day, { years, services, offices }: Pick<SearchData, 'years' | 'services' | 'offices'>): string[] {
+  const phoneOf = (need: string) => offices.find((row) => row.need === need)?.phone;
   switch (asked.about) {
     case 'school':
       return forDay(years, asked.day, asked.level, today);
@@ -96,9 +101,9 @@ export function saysAbout(asked: Asked, town: Town, today: Day, { years, service
     case 'no-such-day':
       return [`${b(asked.says)}`, 'Try another date.'];
     case 'hours': {
-      if (asked.office !== 'library') return forHours(services.offices.name, 'are', services.offices.hours, services.offices.closings, asked.day, today);
+      if (asked.office !== 'library') return forHours(services.offices.name, 'are', services.offices.hours, services.offices.closings, asked.day, today, phoneOf('Anything else at the town'));
       const { name, hours } = libraryOf(services, town);
-      return forHours(name, 'is', hours, services.libraryClosings, asked.day, today);
+      return forHours(name, 'is', hours, services.libraryClosings, asked.day, today, phoneOf(name));
     }
   }
 }
