@@ -8,6 +8,12 @@ interface Props {
 
 const { title, description } = Astro.props;
 const home = import.meta.env.BASE_URL;
+const published = new Date();
+const publishedHere = new Intl.DateTimeFormat('en-US', {
+  dateStyle: 'long',
+  timeStyle: 'short',
+  timeZone: 'America/Los_Angeles',
+}).format(published);
 ---
 
 <!doctype html>
@@ -30,6 +36,7 @@ const home = import.meta.env.BASE_URL;
         school district or agency.
       </p>
       <p><a href="https://github.com/rommelnc/danville-hub">See how it is made, or report a mistake</a></p>
+      <p>Last published <time datetime={published.toISOString()}>{publishedHere}</time></p>
     </footer>
   </body>
 </html>

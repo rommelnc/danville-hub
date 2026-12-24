@@ -1,0 +1,6 @@
+# Made up for the tests. Nothing here is a real rule.
+permit-page:
+  title: Permits
+  publisher: Town of Example
+  url: https://town.example.org/permits
+  official: true
