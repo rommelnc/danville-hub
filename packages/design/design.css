@@ -673,7 +673,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .big, .big.second { padding: 0; font-size: 1.75rem; box-shadow: none; } .ring { margin-top: 10px; }
   h2, h3, h4, .route h3 + p, .serves .lead { break-after: avoid; break-inside: avoid; }
   .top { padding-block: 0 4px; } .brand { min-height: 0; } .home .hello, .low .hello { padding-block: 8px 0; } .say { max-width: none; }
-  .poster ~ .say { padding-right: 60px; }   /* with the link back gone, the first line is beside the poster */
+  .hello .poster { width: 48px; height: 48px; top: 12px; border-radius: 12px; } .poster ~ .say { padding-right: 60px; }   /* small on a sheet turned sideways too. With the link back gone, the first line is beside it */
   details.sources, .under { margin-top: 10px; }
   .year { gap: 14px; margin-top: 14px; }
   .d { height: 2rem; }
@@ -685,6 +685,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .call, .elsewhere { padding: 14px 20px 16px; } .call h2 { font-size: var(--h2); margin-bottom: 8px; } .elsewhere p { margin: 8px 0; }
   .call .bullets { font-size: 1rem; margin-bottom: 10px; } .call .bullets li { margin-top: 3px; } .call .hours { margin-top: 12px; padding-top: 12px; }
   p a[href^="mailto:"]:not(.btn) { display: inline-block; max-width: 100%; }   /* people copy it by hand, so it never breaks at its hyphen */
+  .split { display: block; } .split > * + * { margin-top: var(--s6); }   /* a grid can move a whole box to the next sheet, even when it fits on this one */
   .bells { margin-top: 10px; } .bells section, .bells section:last-child { border-bottom: 0; margin: 0; padding: 6px 0; }
   .bells dl { margin-top: 4px; } .bells dd { font-size: 1.25rem; }
   .split .unknown, .from { max-width: none; } .from { margin-top: 12px; }
@@ -695,7 +696,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .foot h2, .foot .small { font-size: inherit; } .foot h2 { letter-spacing: -.01em; } .foot h2::after { content: ". "; } .foot nav::before { content: " "; }
   .month, .weeks, .unknown, .notice, .speech, .elsewhere, .hours, .bells, .bullets, li { break-inside: avoid; }
   .route > li, .answers > li { break-inside: auto; }   /* a step or an answer can run on to the next sheet, but never away from its name, the number to call or its source */
-  .answers .row { break-inside: avoid; } .answers summary, .unknown { break-after: avoid; } .receipt { break-before: avoid; }
+  .answers .row { break-inside: avoid; } .answers summary, .unknown:not(.call *) { break-after: avoid; } .receipt { break-before: avoid; }   /* the shaded box has two columns to fill */
   .answers details::details-content { content-visibility: visible; }   /* on paper, every row is open */
 }
 @media print and (min-width: 43em) {   /* side by side, while the sheet has room for the reader's letters: printed at 125%, or in large text, everything stands in one column */

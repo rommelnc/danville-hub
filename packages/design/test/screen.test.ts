@@ -202,6 +202,39 @@ describe('on paper', () => {
     expect(await sheets(await open(name, { width: 1280 }))).toBeLessThanOrEqual(most);
   });
 
+  test('the shaded box fills its two columns, also with a doubt in place of its list', async () => {
+    const page = await open('place.html', { width: 1280 });
+    await page.$$eval('.call > :not(h2, .unknown, .hours, .receipt)', (parts) => parts.forEach((part) => part.remove()));
+    expect(await sheets(page)).toBe(1);
+  });
+
+  test('the shaded box stays on the first sheet when there is room, wherever that sheet ends in the part below', async () => {
+    const page = await open('place.html', { width: 1280 });
+    await page.evaluate(() => {
+      document.querySelector('.bells')!.insertAdjacentHTML('beforebegin', '<div id="lower"></div>');
+      document.querySelector('.flow .receipt')!.insertAdjacentHTML('beforebegin', '<div class="unknown"><p>We don’t know the times of short days.</p></div>');
+      // Enough to need a third sheet when the box and all below it move to the second
+      document.querySelector('main')!.insertAdjacentHTML('beforeend', `<section class="band"><div class="wrap">${'<p>More to read</p>'.repeat(12)}</div></section>`);
+    });
+    const taken = [];
+    for (const height of [0, 10, 20, 30, 40, 50]) {
+      await page.$eval('#lower', (gap, height) => { (gap as HTMLElement).style.height = `${height}px`; }, height);
+      taken.push(await sheets(page));
+    }
+    expect(taken).toEqual([2, 2, 2, 2, 2, 2]);
+  });
+
+  test('on a sheet turned sideways, the poster is whole and stands on no words', async () => {
+    const page = await open('place.html', { width: 1056 });
+    await page.emulateMedia({ media: 'print' });
+    const { poster, header, words } = await page.evaluate(() => {
+      const box = (part: Element) => part.getBoundingClientRect().toJSON() as DOMRect;
+      return { poster: box(document.querySelector('.poster')!), header: box(document.querySelector('header')!), words: [...document.querySelectorAll('.say > *, .under > *')].map(box) };
+    });
+    expect(poster.bottom).toBeLessThanOrEqual(header.bottom);
+    expect(words.filter(({ right, top, bottom }) => right > poster.left && top < poster.bottom && bottom > poster.top)).toEqual([]);
+  });
+
   test.each(pages)('%s keeps every day, phone number and email address in one piece, also when it’s printed larger', async (name) => {
     for (const scale of [1, 1.1, 1.25, 1.5]) {
       const page = await open(name, { width: Math.floor(816 / scale) });   // a Letter sheet, less its margins below
