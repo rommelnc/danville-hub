@@ -130,7 +130,7 @@ describe('the finished pages in examples/', () => {
     const rows = page('lookup.html').split('class="row"').slice(1).map((row) => row.split('</details>')[0] ?? '');
     expect(rows.length).toBeGreaterThan(8);   // fewer don't need a page to look them up in
     for (const row of rows) {
-      const name = /<span class="need">([^<]+)/.exec(row)?.[1];
+      const name = /class="need">([^<]+)/.exec(row)?.[1];
       expect(row, name).toMatch(/<span class="fact(?: unsure)?">[^<]{2,20}<\/span>/);
       if (row.includes('class="more"')) expect(row, name).toContain('class="receipt"');
     }
@@ -159,7 +159,7 @@ describe('the finished pages in examples/', () => {
 
   test('topic.html tells people about an extra paper in the step where they hand it in', () => {
     const [steps = '', after = ''] = page('topic.html').split(/<\/ol>\s*<\/div><\/section>/);
-    const extra = each(after, /<li id="([^"]+)"><details>\s*<summary class="row"><span class="need">[^<]+<\/span><span class="fact">An extra/g);
+    const extra = each(after, /<li id="([^"]+)"><details>\s*<summary class="row"><h3 class="need">[^<]+<\/h3><span class="fact">An extra/g);
     expect(extra.length).toBeGreaterThan(0);
     for (const id of extra) expect(steps).toContain(`<a href="#${id}">`);
   });
@@ -221,15 +221,25 @@ describe('the finished pages in examples/', () => {
 
   test('front.html says what the preview works out for that day', () => {
     expect(differ('front.html', pageHome().body)).toEqual({
-      onlyHere: ['Find your school'],
-      onlyInPreview: ['Sample: Alamo Elementary', 'Tell us your day and we’ll mark it:', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'],   // the days need a script
+      onlyHere: [
+        'Find your school', 'Sick days, office, bell times', 'Who serves a home in Danville', 'The town handles permits and police. Almost everything else is someone else.',
+        'We read each number on an official page. The oldest check was on December 23, 2026.',
+      ],
+      onlyInPreview: [
+        'My kid is sick', 'Sample: Alamo Elementary', 'Tell us your day and we’ll mark it:', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri',   // the days need a script
+        'Nine offices serve one home in Danville', 'The town handles permits, police and parks. Almost everything else is someone else.',
+      ],
     });
   });
 
   test('place.html says what the preview works out for that day', () => {
     expect(differ('place.html', pageOneSchool().body)).toEqual({
-      onlyHere: ['All schools', 'Another school?', 'See all 36', 'This page is new. Something wrong or missing?', 'Tell us'],
-      onlyInPreview: ['Another school? This preview has one sample page. The plan is a page like this for each of the district’s 36 schools.'],
+      onlyHere: ['All schools', 'Weekdays 7:30 to 4', 'Another school?', 'See all 36', 'This page is new. Something wrong or missing?', 'Tell us'],
+      onlyInPreview: [
+        'Danville',   // the town in the top bar: a school's page doesn't change with it
+        ', weekdays 7:30 to 4',   // on the site, and here, the hours have a line of their own
+        'Another school? This preview has one sample page. The plan is a page like this for each of the district’s 36 schools.',
+      ],
     });
   });
 

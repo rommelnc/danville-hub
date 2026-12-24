@@ -22,7 +22,8 @@
 
 <main>
   <header class="scene home">
-    <!-- The top bar. The same as in topic.html, which says how it works -->
+    <!-- 1. The top bar. As in topic.html, which says how it works, with the town at the end. On the site the town opens "Where’s home?",
+         the sheet with the five towns, and so does "Live somewhere else?" further down. Its markup and script are in hub/src/front/ -->
     <div class="wrap top">
       <a class="brand" href="front.html">
         <svg class="mark" viewBox="0 0 38 38" aria-hidden="true"><use href="../art/icons.svg#mark"/></svg>
@@ -74,7 +75,7 @@
       <h2>What do you need to do?</h2>
       <ul class="posters">
         <li><a href="../index.html#school"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-pack"/></svg><span><b>See if there’s school</b></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-go"/></svg></a></li>
-        <li><a href="list.html"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-thermo"/></svg><span><b>My kid is sick</b><small>Find your school</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-go"/></svg></a></li>
+        <li><a href="list.html"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-school"/></svg><span><b>Find your school</b><small>Sick days, office, bell times</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-go"/></svg></a></li>
         <li><a href="../index.html#kitchen"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-kitchen"/></svg><span><b>Remodel a kitchen</b></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-go"/></svg></a></li>
         <li><a href="../index.html#who"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-phone"/></svg><span><b>Find who to call</b></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-go"/></svg></a></li>
         <li><a href="../index.html#ask"><svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="../art/tiles.svg#tile-ask"/></svg><span><b>Ask something else</b></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../art/icons.svg#icon-go"/></svg></a></li>
@@ -151,11 +152,11 @@
     </div>
   </section>
 
-  <!-- 8. Who serves one home -->
+  <!-- 8. Who serves a home. The last line says when the numbers were checked -->
   <section class="serves">
     <div class="wrap">
-      <h2>Nine offices serve one home in Danville</h2>
-      <p class="lead">The town handles permits, police and parks. Almost everything else is someone else.</p>
+      <h2>Who serves a home in Danville</h2>
+      <p class="lead">The town handles permits and police. Almost everything else is someone else.</p>
     </div>
     <div class="street" aria-hidden="true"><svg viewBox="0 0 1440 520"><use href="../art/home.svg#home"/></svg></div>
     <div class="ground">
@@ -238,6 +239,7 @@
           </li>
           <li class="more"><a class="btn on-ground" href="../index.html#who">See everyone you can call</a></li>
         </ul>
+        <p class="soft small">We read each number on an official page. The oldest check was on December 23, 2026.</p>
       </div>
     </div>
   </section>

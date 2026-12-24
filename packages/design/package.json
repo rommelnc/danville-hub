@@ -1,5 +1,8 @@
 {
   "name": "@danville-hub/design",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
 }

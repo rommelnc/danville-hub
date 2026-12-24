@@ -1,0 +1,471 @@
+// The finished pages in a browser. Large text, high contrast and paper break in ways that reading the styles doesn't show.
+import { readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { chromium, type Browser, type BrowserContextOptions, type Page } from 'playwright';
+import { afterAll, beforeAll, describe, expect, onTestFinished, test } from 'vitest';
+import { serve } from '../../site-checks/src/serve.ts';
+
+const pages = readdirSync(new URL('../examples', import.meta.url));
+let site: Awaited<ReturnType<typeof serve>>;
+let browser: Browser;
+
+beforeAll(async () => {
+  site = await serve(fileURLToPath(new URL('..', import.meta.url)), '/');
+  browser = await chromium.launch();
+});
+afterAll(async () => {
+  await browser?.close();
+  site?.close();
+});
+
+/** A finished page, on a phone unless `width` says otherwise. `text: 200` is someone whose browser shows everything twice as large. */
+async function open(name: string, { width = 390, text = 100, ...device }: { width?: number; text?: number } & BrowserContextOptions = {}): Promise<Page> {
+  const context = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce', ...device });
+  onTestFinished(() => context.close());
+  const page = await context.newPage();
+  if (text !== 100) {
+    const devtools = await context.newCDPSession(page);
+    await devtools.send('Page.enable');
+    await devtools.send('Page.setFontSizes', { fontSizes: { standard: (16 * text) / 100, fixed: (13 * text) / 100 } });
+  }
+  await page.goto(`${site.origin}/examples/${name}`);
+  await page.evaluate(() => document.fonts.ready);
+  return page;
+}
+
+const PHONE = String.raw`\(\d{3}\) \d{3}-\d{4}|\b1-\d{3}-\d{3}-\d{4}\b`;
+
+/** What stands on two lines and shouldn't. `whole` says what has to stay in one piece. */
+const broken = (page: Page, whole: string) => page.evaluate((pattern) => {
+  const found: string[] = [], texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node = texts.nextNode(); node; node = texts.nextNode()) {
+    if (!node.parentElement?.checkVisibility()) continue;
+    for (const { 0: words, index } of (node.nodeValue ?? '').matchAll(new RegExp(pattern, 'g'))) {
+      const range = document.createRange();
+      range.setStart(node, index);
+      range.setEnd(node, index + words.length);
+      if (new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size > 1) found.push(words);
+    }
+  }
+  return found;
+}, whole);
+
+describe('with text at 200%', () => {
+  test.each(pages)('%s fits a phone, and no phone number breaks in the middle', async (name) => {
+    const page = await open(name, { width: 360, text: 200 });
+    await page.evaluate(() => document.querySelector('main .wrap')!.insertAdjacentHTML('beforeend', '<div class="hit care"><p class="do"><a class="btn quiet" href="tel:+18883737888"><span>Trafficking <span class="num">1-888-373-7888</span></span></a></p></div>'));
+    expect(await broken(page, PHONE)).toEqual([]);
+    for (const width of [360, 320]) {   // at 320 a number may break, but nothing runs past the edge
+      await page.setViewportSize({ width, height: 800 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `at ${width}`).toBeLessThanOrEqual(0);
+    }
+  });
+
+  test('the words of a step get the whole line, and so does the name of a row, with no arrow alone under it', async () => {
+    const steps = await open('topic.html', { text: 200 });
+    expect(await steps.$$eval('.route > li', (all) => all.filter((step) => step.lastElementChild!.clientWidth < step.clientWidth).length)).toBe(0);
+    const rows = await open('place.html', { text: 200 });
+    expect(await rows.$$eval('.list .row', (all) => all.filter((row) => row.querySelector('.need')!.clientWidth < row.clientWidth - 1).length)).toBe(0);
+    expect(await rows.$$eval('.list .act .icon', (all) => all.filter((arrow) => arrow.checkVisibility()).length)).toBe(0);
+  });
+
+  test('the buttons to pick a day, and the title of the town sheet, never break inside a word', async () => {
+    const page = await open('front.html', { width: 320, text: 200 });
+    const lines = await page.evaluate(() => {
+      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((day) => `<button type="button">${day}</button>`).join('');
+      document.querySelector('.weeks h3')!.insertAdjacentHTML('afterend', `<p class="mine"><span>${days}</span></p>`);
+      document.body.insertAdjacentHTML('beforeend', '<dialog class="places"><div class="inner"><div class="bar"><h2>Where’s home?</h2><a class="close" href="#x">x</a></div></div></dialog>');
+      document.querySelector('dialog')!.showModal();
+      const words = (element: Element) => [...element.childNodes].flatMap((text) => [...(text.nodeValue ?? '').matchAll(/\S+/g)].map(({ 0: word, index }) => {
+        const range = document.createRange();
+        range.setStart(text, index);
+        range.setEnd(text, index + word.length);
+        return [word, range.getClientRects().length] as const;
+      }));
+      return [...document.querySelectorAll('.mine button, .places h2')].flatMap(words);
+    });
+    expect(lines).toHaveLength(7);
+    expect(lines.filter(([, count]) => count > 1)).toEqual([]);
+  });
+});
+
+test('on the smallest phone, a group’s title stays beside its poster, also when it takes two lines', async () => {
+  const page = await open('lookup.html', { width: 320 });
+  const below = await page.$$eval('.titled', (groups) => {
+    groups[0]!.querySelector('h2')!.textContent = 'Food, money and forms';
+    return groups.filter((group) => group.querySelector('h2')!.getBoundingClientRect().top >= group.querySelector('.tile')!.getBoundingClientRect().bottom).map((group) => group.textContent);
+  });
+  expect(below).toEqual([]);
+});
+
+test.each(pages)('%s: the name of every row with an answer is a heading, so people who listen can jump to it', async (name) => {
+  const page = await open(name);
+  expect(await page.$$eval('.answers .row', (all) => all.filter((row) => !row.querySelector('h3.need, h4.need')).map((row) => row.textContent))).toEqual([]);
+});
+
+test('every row’s name looks the same, whatever level of heading it is', async () => {
+  const page = await open('topic.html');
+  const looks = await page.$$eval('.need', (all) => all.map((name) => {
+    const { font, letterSpacing, margin, padding } = getComputedStyle(name);
+    return `${font} ${letterSpacing} ${margin} ${padding}`;
+  }));
+  expect(new Set(looks).size).toBe(1);
+  expect(await page.locator('h3.need').count()).toBeGreaterThan(0);
+  expect(await page.locator('h4.need').count()).toBeGreaterThan(0);
+});
+
+test('offices and names in one group read as one list, one under the other', async () => {
+  const page = await open('lookup.html', { width: 1280 });
+  const { fonts, gaps, columns } = await page.evaluate(() => {
+    const names = '<ul class="list"><li><a class="row" href="#x"><span class="need">Lunch menus</span></a></li></ul>';
+    const offices = `<ul class="calls">${'<li><div class="who"><p class="org">Bus passes</p></div></li>'.repeat(2)}</ul>`;
+    document.querySelector('.area')!.insertAdjacentHTML('beforeend', `<div>${names}${offices}${names}</div>`);
+    const lists = [...document.querySelectorAll<HTMLElement>('.area > div:last-child > ul')], box = (element: Element) => element.getBoundingClientRect();
+    return {
+      fonts: lists.map((list) => getComputedStyle(list.querySelector('.need, .org')!).font),
+      gaps: lists.slice(1).map((list, i) => Math.round(box(list).top - box(lists[i]!).bottom)),
+      columns: [...lists[1]!.children].map((office) => box(office).left),
+    };
+  });
+  expect(new Set(fonts).size).toBe(1);
+  expect(gaps.filter((gap) => gap > 0)).toEqual([]);
+  expect(new Set(columns).size).toBe(1);
+});
+
+test('a step has one main button, and the number beside a doubt is the quiet one', async () => {
+  const page = await open('topic.html');
+  const main = await page.evaluate(() => {
+    const [own, doubt] = ['<p class="do"><a class="btn" href="#x">Apply online</a></p>', '<div class="unknown">Which form?</div><p class="do"><a class="btn" href="tel:+1">Permit desk</a></p>'];
+    document.querySelector('.route')!.insertAdjacentHTML('beforeend', [own + doubt, doubt + own, doubt].map((parts) => `<li><span class="stop">9</span><div>${parts}</div></li>`).join(''));
+    return [...document.querySelectorAll('.route > li')].map((step) => [...step.querySelectorAll('.btn')].filter((button) => getComputedStyle(button).backgroundColor !== 'rgba(0, 0, 0, 0)').map((button) => button.textContent));
+  });
+  expect(main.filter((buttons) => buttons.length > 1)).toEqual([]);
+  expect(main.slice(-3)).toEqual([['Apply online'], ['Apply online'], ['Permit desk']]);
+});
+
+test('opening the sources moves nothing beside them', async () => {
+  const page = await open('front.html', { width: 1280 });
+  const top = () => page.$eval('.under > p', (line) => line.getBoundingClientRect().top);
+  const before = await top();
+  await page.click('.sources summary');
+  expect(await top()).toBe(before);
+});
+
+test('the office’s number is tall enough to tap', async () => {
+  const page = await open('place.html');
+  const height = await page.$eval('.hours a.num', (number) => {
+    number.scrollIntoView({ block: 'center' });
+    const { left, width, top } = number.getBoundingClientRect();
+    return Array.from({ length: 100 }, (_, i) => document.elementFromPoint(left + width / 2, top - 40 + i)).filter((part) => part && number.contains(part)).length;
+  });
+  expect(height).toBeGreaterThanOrEqual(44);
+});
+
+test('a full stop stays on the line of the phone number before it', async () => {
+  const page = await open('topic.html');
+  const alone = await page.evaluate(() => {
+    // The number moves one pixel to the right from line to line, so in one of them it ends right at the edge.
+    const lines = Array.from({ length: 160 }, (_, more) => `<p><span style="display: inline-block; width: ${120 + more}px">Call</span> <a class="num" href="tel:+1">(925) 555-0100</a>.</p>`);
+    document.querySelector('.band .wrap')!.insertAdjacentHTML('beforeend', `<div id="lines">${lines.join('')}</div>`);
+    return [...document.querySelectorAll('#lines p')].filter((line) => {
+      const range = document.createRange();
+      range.selectNodeContents(line.lastChild!);
+      return range.getBoundingClientRect().top > line.querySelector('a')!.getBoundingClientRect().bottom - 4;
+    }).length;
+  });
+  expect(alone).toBe(0);
+});
+
+test('the focus ring of a link in the big sentence doesn’t cover the words above it', async () => {
+  const page = await open('place.html');
+  await page.evaluate(() => document.querySelector('.say')!.insertAdjacentHTML('beforeend', '<p>Did you mean <a href="#answer">Tuesday, January 5, 2027</a>?</p>'));
+  await page.focus('.say a');
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  const { boxShadow, outlineStyle } = await page.$eval('.say a', (link) => ({ ...getComputedStyle(link) }));
+  expect({ boxShadow, outlineStyle }).toEqual({ boxShadow: 'none', outlineStyle: 'solid' });
+});
+
+test('in high contrast, which drops shadows and fills, boxes and today keep an edge, and lists their dots', async () => {
+  const page = await open('front.html', { forcedColors: 'active' });
+  const bare = await page.evaluate(() => {
+    const boxes = ['sos loud', 'hit', 'notice', 'call', 'speech', 'elsewhere'].map((name) => `<div class="${name}">In danger? Call 911</div>`);
+    document.body.insertAdjacentHTML('beforeend', `<div id="boxes">${boxes.join('')}<dialog class="places" open>Where’s home?</dialog></div><ul class="bullets"><li>Your name</li></ul>`);
+    return [...document.querySelectorAll('#boxes > *, .is-today')].filter((box) => {
+      const { borderTopStyle, outlineStyle } = getComputedStyle(box);
+      return borderTopStyle !== 'solid' && outlineStyle !== 'solid';
+    }).map((box) => box.className);
+  });
+  expect(bare).toEqual([]);
+  // What a page says about its colors leaves out what high contrast does to them. So the dot needs a picture, with it and without.
+  await page.locator('.bullets li').scrollIntoViewIfNeeded();
+  const beside = (await page.locator('.bullets li').boundingBox())!;
+  const picture = () => page.screenshot({ clip: { ...beside, width: 16 } });
+  const dotted = await picture();
+  await page.addStyleTag({ content: '.bullets li::before { display: none; }' });
+  expect(dotted.equals(await picture())).toBe(false);
+});
+
+describe('on paper', () => {
+  type Paper = Parameters<Page['pdf']>[0];
+  const print = async (page: Page, paper: Paper = {}) => {
+    const pdf = (await page.pdf({ format: 'Letter', ...paper })).toString('latin1');
+    return { pdf, sheets: [...pdf.matchAll(/(\d+) 0 obj\s*<<\/Type\s*\/Page\b/g)].map(([, id]) => Number(id)).sort((one, other) => one - other) };
+  };
+  const sheets = async (page: Page) => (await print(page)).sheets.length;
+
+  /**
+   * On which sheet the first and the last words of each part land, and how far up from its lower edge, in points.
+   * The PDF says so for every place that a link leads to, so this pins a place to each.
+   */
+  const landed = async (page: Page, parts: string | string[], paper?: Paper) => {
+    await page.emulateMedia({ media: 'print' });
+    const printed = await page.evaluate((parts) => {
+      document.querySelectorAll('.pin').forEach((pin) => pin.remove());
+      const found = parts.flatMap((picked) => [...document.querySelectorAll(picked)].map((part) => ({ part, picked }))).flatMap(({ part, picked }) => {
+        const words: Text[] = [], texts = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
+        for (let node = texts.nextNode(); node; node = texts.nextNode()) {
+          if (node.nodeValue?.trim() && node.parentElement?.checkVisibility()) words.push(node as Text);
+        }
+        return words.length > 0 ? [{ part, picked, first: words[0]!, last: words.at(-1)! }] : [];
+      });
+      // Without a size of its own a pin stands on the line. Otherwise it can reach over the edge, to the sheet before
+      const pin = (id: string, style = '') => Object.assign(document.createElement('i'), { id, className: 'pin', style: `font-size: 0; ${style}` });
+      found.forEach(({ first, last }, i) => {
+        for (const words of new Set([first, last])) {   // in one box with its pin, so a row of boxes doesn't get one more
+          const box = document.createElement('pinned-words');
+          words.replaceWith(box);
+          box.append(words);
+        }
+        first.before(pin(`first-${i}`));
+        last.after(pin(`last-${i}`, 'position: relative; left: -1px'));   // the PDF leaves out a place on the very edge of the paper
+      });
+      const links = found.map((_, i) => `<a href="#first-${i}">.</a><a href="#last-${i}">.</a>`);
+      document.body.insertAdjacentHTML('beforeend', `<p class="pin" style="position: absolute; top: 0; font-size: 1px">${links.join('')}</p>`);
+      return found.map(({ part, picked }) => {
+        const { top, bottom } = part.getBoundingClientRect();
+        return { picked, top, bottom, says: part.textContent.trim().replace(/\s+/g, ' ').slice(0, 40) };
+      });
+    }, [parts].flat());
+    const { pdf, sheets } = await print(page, paper);
+    const pins = new Map([...pdf.matchAll(/\/((?:first|last)-\d+) \[(\d+) 0 R \/XYZ \S+ (\S+)/g)].map(([, id, sheet, up]) => [id, { sheet: sheets.indexOf(Number(sheet)) + 1, up: Number(up) }]));
+    return printed.map((part, i) => ({ ...part, first: pins.get(`first-${i}`)!, last: pins.get(`last-${i}`)! }));
+  };
+  const papers = [{}, { format: 'A4' }, { scale: 1.25 }];
+
+  test.each([['front.html', 2], ['place.html', 1], ['lookup.html', 7], ['topic.html', 7]] as const)('%s takes %i', async (name, most) => {
+    expect(await sheets(await open(name, { width: 1280 }))).toBeLessThanOrEqual(most);
+  });
+
+  test.each(['lookup.html', 'topic.html'])('%s keeps each answer on one sheet, with its number and its source', async (name) => {
+    const page = await open(name, { width: 1280 });
+    for (const paper of papers) {
+      const answers = await landed(page, '.answers > li', paper);
+      expect(answers.length).toBeGreaterThan(5);
+      expect(answers.filter(({ first, last }) => first.sheet !== last.sheet), JSON.stringify(paper)).toEqual([]);
+    }
+  });
+
+  /**
+   * Prints copies of a block, each on a sheet of its own and 8 pixels higher than the one before, so that a sheet ends at every
+   * place in it. Or with a part that gets 8 pixels `taller` each time, so that it ends at every place after that part.
+   * Then finds the copies in which some parts that belong `together` would fit on one sheet but are on more, and says on which.
+   */
+  const parted = async (page: Page, block: string, together: string | string[], { scale = 1, taller = '' } = {}) => {
+    const sheet = { width: Math.floor(720 / scale), height: Math.floor(960 / scale) };   // Letter, less half an inch on every side
+    await page.setViewportSize(sheet);
+    await page.emulateMedia({ media: 'print' });
+    const copies = await page.$eval(block, (block, { height, taller }) => {
+      const places = Math.ceil(Math.min(block.clientHeight + 40, height) / 8);   // a copy can stand a little lower than its block
+      block.after(...Array.from({ length: places }, (_, place) => {
+        const above = document.createElement('div'), copy = block.cloneNode(true) as Element;
+        above.style.cssText = `break-before: page; margin: 0; height: ${taller ? 0 : height - 8 * place}px`;
+        if (taller) copy.querySelector<HTMLElement>(taller)!.style.paddingTop = `${8 * place}px`;
+        copy.classList.add('copy');
+        return [above, copy];
+      }).flat());
+      return places;
+    }, { height: sheet.height, taller });
+    expect(copies).toBeGreaterThan(3);
+    const all = await landed(page, together, { scale });
+    return [together].flat().flatMap((parts) => {
+      const found = all.filter(({ picked }) => picked === parts), each = found.length / copies;
+      expect(each, `parts of each copy that match ${parts}`).toSatisfy((count: number) => count > 0 && Number.isInteger(count));
+      return Array.from({ length: copies }, (_, copy) => found.slice(copy * each, (copy + 1) * each)).filter((parts) => parts.at(-1)!.bottom - parts[0]!.top < sheet.height - 40)   // the space above them needs room too
+        .map((fits) => ({ parts, sheets: fits.map(({ first, last }) => [first.sheet, last.sheet]) }));
+    }).filter(({ sheets }) => new Set(sheets.flat()).size > 1);
+  };
+
+  test.each([
+    ['front.html', '.weeks'], ['place.html', '.hours'], ['place.html', '.bells'], ['place.html', '.bullets'],
+    ['lookup.html', '#retaining-wall .unknown'], ['topic.html', '.notice'], ['topic.html', '.speech'], ['topic.html', '.elsewhere'],
+    ['lookup.html', '#retaining-wall'], ['topic.html', '.answers > .total'],
+  ])('%s: %s stands on one sheet, wherever that sheet ends', async (name, block) => {
+    expect(await parted(await open(name), block, '.copy')).toEqual([]);
+  });
+
+  test('two offices side by side each stand on one sheet, wherever that sheet ends', async () => {
+    expect(await parted(await open('list.html'), '.calls', ['.copy > li:first-child', '.copy > li:last-child'])).toEqual([]);
+  });
+
+  test.each(['h2', 'h3', 'h4'])('an %s stays with the words after it', async (title) => {
+    const page = await open('topic.html');
+    await page.$eval('main', (main, title) => main.insertAdjacentHTML('beforeend', `<div class="pair"><${title}>A title</${title}><p>Its words</p></div>`), title);
+    expect(await parted(page, '.pair', '.copy > *')).toEqual([]);
+  });
+
+  /** The prices in `topic.html`, made like those in the guides: some have a source of their own, before the total and at the end. */
+  const guidePrices = async () => {
+    const page = await open('topic.html');
+    await page.$eval('.answers:has(> .total)', (list) => {
+      const fees = list.children[1]!, source = list.nextElementSibling!;
+      fees.querySelector('.more')!.append(source.cloneNode(true));
+      list.append(fees.cloneNode(true));
+      list.lastElementChild!.querySelector('.more')!.insertAdjacentHTML('afterbegin', '<p>Both at once.</p><p>The town doesn’t say so.</p>');
+    });
+    return page;
+  };
+  const priceList = 'section:has(.total)', source = '.copy .answers + .receipt';
+
+  test.each([
+    ['topic.html', { scale: 1.5 }],
+    ['a guide', {}],
+    ['a guide', { scale: 1.5 }],
+    ['a guide', { taller: '.answers > li:nth-child(2)' }],
+  ])('prices stay with their total, and with the source they share: %s, %j', async (name, how) => {
+    const parts = name === 'topic.html' ? `.copy .answers > li, ${source}` : ['.copy h2, .copy .answers > li:nth-child(-n + 3)', `.copy .answers > li:nth-child(n + 4), ${source}`];
+    expect(await parted(name === 'topic.html' ? await open(name) : await guidePrices(), priceList, parts, how)).toEqual([]);
+  });
+
+  test('under a list that is longer than a sheet, the source is not left alone', async () => {
+    const page = await guidePrices();
+    await page.$eval('.answers:has(> .total)', (list) => {   // like the kitchen guide: no total, and two short rows at the end
+      list.id = 'many-prices';
+      list.querySelector('.total')!.remove();
+      list.insertBefore(list.lastElementChild!, list.children[2]!);
+      list.insertBefore(list.children[1]!.cloneNode(true), list.children[2]!);
+    });
+    expect(await parted(page, 'section:has(#many-prices)', `.copy .answers > li:last-child, ${source}`, { scale: 1.5, taller: '.answers > li:nth-child(4)' })).toEqual([]);
+  });
+
+  test('a list with a source under it keeps its distance from the words above it', async () => {
+    const page = await open('topic.html');
+    await page.emulateMedia({ media: 'print' });
+    const gap = await page.$eval('.answers:has(> .total)', (list) => {
+      list.insertAdjacentHTML('beforebegin', '<p>What the town asks</p>');
+      return list.firstElementChild!.getBoundingClientRect().top - list.previousElementSibling!.getBoundingClientRect().bottom;
+    });
+    expect(gap).toBeGreaterThanOrEqual(14);
+  });
+
+  test('the name of a row doesn’t hold a whole list together', async () => {
+    const page = await open('topic.html');
+    const row = '<li><div class="row"><h3 class="need">A row</h3><span class="fact">Yes</span></div></li>';
+    await page.$eval('main', (main, rows) => main.insertAdjacentHTML('beforeend', `<ul class="list answers rows">${rows}</ul>`), row.repeat(8));
+    // Only a sheet with less room than one row starts with the first of them
+    expect((await parted(page, '.rows', '.copy > li')).length).toBeGreaterThan(30);
+  });
+
+  test('the last line of a part stays, also when the space under that part no longer fits', async () => {
+    const page = await open('topic.html');
+    await page.$eval('main', (main) => main.insertAdjacentHTML('beforeend', '<section class="band ask"><div class="wrap split"><h2>Who to ask</h2><div><p>The permit desk.</p><p class="do"><a class="btn" href="tel:+1"><span>Call them</span></a></p><p class="receipt"><span>Their page</span></p></div></div></section>'));
+    expect(await parted(page, '.ask', '.copy')).toEqual([]);
+  });
+
+  test.each([
+    ['a doubt, then the number', '<div class="unknown"><p>We don’t know.</p></div><p>They can tell.</p><p class="do"><a class="btn" href="tel:+1"><span>Call them</span></a></p><p class="receipt"><span>Their page</span></p>', ['.copy > *']],
+    ['the number, then a doubt', '<p>They can tell.</p><p class="do"><a class="btn" href="tel:+1"><span>Call them</span></a></p><div class="unknown"><p>We don’t know.</p></div><p class="receipt"><span>Their page</span></p>', ['.copy > :nth-child(-n + 2)', '.copy > :nth-child(n + 3)']],
+  ])('in a step with %s, no sheet starts with the number or the source, and none ends with the doubt', async (_, words, together) => {
+    const page = await open('topic.html', { width: 1280 });
+    await page.$eval('.route > li:last-child > div', (step, words) => step.insertAdjacentHTML('beforeend', `<div class="tied">${words}</div>`), words);
+    expect(await parted(page, '.tied', together)).toEqual([]);
+  });
+
+  test('the end of the page never splits', async () => {
+    const page = await open('place.html', { width: 1280 });
+    expect(await parted(page, '.foot', '.copy', { scale: 1.25 })).toEqual([]);
+  });
+
+  test('who serves a home stands on one sheet, and printed larger, its title stays with the first office', async () => {
+    expect(await parted(await open('front.html'), '.serves', '.copy')).toEqual([]);
+    expect(await parted(await open('front.html'), '.serves', '.copy h2, .copy .lead, .copy li:first-child', { scale: 1.25 })).toEqual([]);
+  });
+
+  test('printed from a phone, after scrolling, the row of dates stays above the weeks', async () => {
+    const page = await open('front.html');
+    await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+    const [dates, first] = await landed(page, '.weeks .days, .weeks li:first-child');
+    expect(dates!.first.sheet).toBe(first!.first.sheet);
+    expect(dates!.last.up).toBeGreaterThan(first!.first.up);
+  });
+
+  test.each([1, 1.25])('the shaded box stands on one sheet at a scale of %d, wherever that sheet ends', async (scale) => {
+    expect(await parted(await open('place.html'), '.call', '.copy', { scale })).toEqual([]);
+  });
+
+  test('in a shaded box that is longer than a sheet, the doubt, the office’s number and the source stay with their words', async () => {
+    const page = await open('place.html');
+    await page.$eval('.call .unknown', (doubt) => doubt.insertAdjacentHTML('afterend', '<p>If it’s late in the day, call the office.</p>'));
+    expect(await parted(page, '.call', '.copy > .unknown, .copy > .unknown ~ *', { scale: 1.5, taller: 'h2' })).toEqual([]);
+  });
+
+  test('the shaded box fills its two columns, also with a doubt in place of its list', async () => {
+    const page = await open('place.html', { width: 1280 });
+    await page.$$eval('.call > :not(h2, .unknown, .hours, .receipt)', (parts) => parts.forEach((part) => part.remove()));
+    expect(await sheets(page)).toBe(1);
+  });
+
+  test('the shaded box stays on the first sheet when there is room, wherever that sheet ends in the part below', async () => {
+    const page = await open('place.html', { width: 1280 });
+    await page.evaluate(() => {
+      document.querySelector('.bells')!.insertAdjacentHTML('beforebegin', '<div id="lower"></div>');
+      document.querySelector('.flow .receipt')!.insertAdjacentHTML('beforebegin', '<div class="unknown"><p>We don’t know the times of short days.</p></div>');
+      // Enough to need a third sheet when the box and all below it move to the second
+      document.querySelector('main')!.insertAdjacentHTML('beforeend', `<section class="band"><div class="wrap">${'<p>More to read</p>'.repeat(12)}</div></section>`);
+    });
+    const taken = [];
+    for (const height of [0, 10, 20, 30, 40, 50]) {
+      await page.$eval('#lower', (gap, height) => { (gap as HTMLElement).style.height = `${height}px`; }, height);
+      taken.push(await sheets(page));
+    }
+    expect(taken).toEqual([2, 2, 2, 2, 2, 2]);
+  });
+
+  test('on a sheet turned sideways, the poster is whole and stands on no words', async () => {
+    const page = await open('place.html', { width: 1056 });
+    await page.emulateMedia({ media: 'print' });
+    const { poster, header, words } = await page.evaluate(() => {
+      const box = (part: Element) => part.getBoundingClientRect().toJSON() as DOMRect;
+      return { poster: box(document.querySelector('.poster')!), header: box(document.querySelector('header')!), words: [...document.querySelectorAll('.say > *, .under > *')].map(box) };
+    });
+    expect(poster.bottom).toBeLessThanOrEqual(header.bottom);
+    expect(words.filter(({ right, top, bottom }) => right > poster.left && top < poster.bottom && bottom > poster.top)).toEqual([]);
+  });
+
+  test.each(pages)('%s keeps every day, phone number and email address in one piece, also when it’s printed larger', async (name) => {
+    for (const scale of [1, 1.1, 1.25, 1.5]) {
+      const page = await open(name, { width: Math.floor(816 / scale) });   // a Letter sheet, less its margins below
+      await page.addStyleTag({ content: `body { margin-inline: ${48 / scale}px; }` });
+      await page.evaluate(() => {
+        const lines = Array.from({ length: 40 }, (_, more) => `<p>${'n'.repeat(more)} <a href="mailto:front-desk@example.org">front-desk@example.org</a></p>`);
+        document.querySelector('.call')?.insertAdjacentHTML('beforeend', lines.join(''));
+      });
+      await page.emulateMedia({ media: 'print' });
+      expect(await broken(page, `${PHONE}|[\\w.-]+@[\\w.-]+\\w|^\\d\\d$`), `at ${scale * 100}%`).toEqual([]);
+    }
+  });
+
+  test.each(pages)('%s leaves off what only works on a screen, and keeps every number', async (name) => {
+    const page = await open(name, { width: 1280 });
+    await page.evaluate(() => {
+      document.querySelectorAll('details').forEach((row) => (row.open = true));
+      document.querySelector('main')!.insertAdjacentHTML('beforeend', '<p class="do"><a class="btn" href="sms:988">Text 988</a></p><div class="weeks"><button type="button">Change my day</button></div>');
+    });
+    const numbers = () => page.$$eval('main a:is([href^="tel:"], [href^="sms:"])', (all) => all.filter((link) => link.checkVisibility()).map((link) => link.getAttribute('href')));
+    const onScreen = await numbers();
+    await page.emulateMedia({ media: 'print' });
+    expect(await numbers()).toEqual(onScreen);
+    const useless = await page.$$eval('.btn, .big, .weeks button, .no-print, .crumb, .jumps, .posters, .dock', (all) => all.filter((part) => part.checkVisibility() && !/^(tel|sms|mailto):/.test(part.getAttribute('href') ?? '')).map((part) => part.textContent.trim()));
+    expect(useless).toEqual([]);
+  });
+});

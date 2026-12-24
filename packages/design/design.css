@@ -4,9 +4,9 @@
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-padding: 24px 0 96px; }   /* room for the bar at the bottom, so it never covers what the Tab key reaches */
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--body)/1.5 var(--text); overflow-x: clip; overflow-wrap: break-word; }
-h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; border: 0; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; border: 0; }
 ul, ol { list-style: none; }
-h1, h2, h3 { font-family: var(--display); font-weight: 700; text-wrap: balance; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; text-wrap: balance; }
 h2 { font-size: var(--h2); line-height: 1.06; letter-spacing: -.035em; }
 h3 { font-size: var(--h3); line-height: 1.2; letter-spacing: -.018em; }
 p { text-wrap: pretty; }
@@ -25,7 +25,6 @@ svg { display: block; }
 .soft { color: var(--ink-soft); }
 .small { font-size: var(--small); line-height: 1.45; }
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-a.num { white-space: normal; display: inline-block; max-width: 100%; }   /* so a phone number stays on the screen in very large text */
 .skip { position: absolute; left: 12px; top: -80px; background: var(--ink); color: var(--paper); padding: 12px 16px; z-index: 50; }
 .skip:focus { top: 12px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -36,6 +35,9 @@ a.num { white-space: normal; display: inline-block; max-width: 100%; }   /* so a
 .btn:hover { background: color-mix(in oklab, var(--ink), var(--paper) 16%); }
 .btn.quiet { background: transparent; color: var(--ink); border-color: var(--line-strong); }
 .btn.quiet:hover { border-color: var(--ink); }
+/* One main button to a step: the number beside a doubt turns quiet when the step has a button of its own */
+:is(.do ~ .unknown + .do, .unknown + .do:has(~ .do)) > .btn { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+:is(.do ~ .unknown + .do, .unknown + .do:has(~ .do)) > .btn:hover { border-color: var(--ink); }
 .btn.on-ground { background: transparent; color: var(--on-ground); border-color: var(--on-ground-soft); }
 .btn.on-ground:hover { border-color: var(--on-ground); }
 .do { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
@@ -63,6 +65,7 @@ a.num { white-space: normal; display: inline-block; max-width: 100%; }   /* so a
 .say > * + * { margin-top: .22em; }
 .say b, .say a { font-weight: 700; color: var(--on-sky); }
 .say a { text-decoration-thickness: .055em; text-underline-offset: .11em; }
+.say a:not(.line):focus-visible { outline-offset: 0; box-shadow: none; }   /* the lines stand close, so a wide ring would hide the words above */
 /* On the front page each line has the poster of its service, and leads to the page that says more */
 .say .line { display: grid; grid-template-columns: .94em minmax(0, 1fr); gap: .28em; font-weight: inherit; color: inherit; text-decoration: none; }
 .say a.line { min-height: 44px; align-content: center; }   /* enough to tap when it fits on one line */
@@ -72,7 +75,7 @@ a.num { white-space: normal; display: inline-block; max-width: 100%; }   /* so a
 .say .line:hover b { text-decoration: underline; text-decoration-color: var(--poppy-line); text-decoration-thickness: .055em; text-underline-offset: .11em; }
 .say .line:hover .tile { transform: rotate(-4deg) scale(1.05); }
 .say .line:hover .icon { translate: .14em 0; }
-.under { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; margin-top: 16px; font-size: var(--small); }
+.under { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 28px; margin-top: 16px; font-size: var(--small); }
 .under > p { min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 .35em; }
 .under .textlink { min-height: 44px; display: inline-flex; align-items: center; }
 .under details.sources { margin-top: 0; }
@@ -109,7 +112,7 @@ a.num { white-space: normal; display: inline-block; max-width: 100%; }   /* so a
 .receipt .icon { margin-top: 1px; }
 .small + .receipt { margin-top: 12px; }
 .unknown { border: 2px dashed var(--line-strong); border-radius: var(--radius-s); padding: 12px 14px; display: flex; gap: 10px; font-size: var(--small); line-height: 1.45; }
-.scene .unknown { border-color: var(--on-sky-soft); margin-top: 12px; max-width: 54ch; }
+.scene .unknown { border-color: var(--on-sky-soft); margin-top: clamp(16px, 1.7vw, 22px); max-width: 54ch; }
 .maybe.small { display: flex; gap: 6px; align-items: flex-start; margin-top: 4px; }
 .notice { max-width: 54ch; margin-top: 20px; background: var(--paper); color: var(--ink); border-radius: 12px; padding: 13px 16px; line-height: 1.4; }
 .notice .do { margin-top: 12px; }
@@ -346,7 +349,7 @@ h2 + p:not([class]) { margin-top: 10px; }
 .state.shut::before { background: none; border: 3px solid currentColor; box-shadow: none; }
 .hours { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 18px; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
 .hours dt { color: var(--ink-soft); }
-.hours .num { white-space: normal; }
+.hours:not(.lines) a.num { position: relative; } .hours:not(.lines) a.num::after { content: ""; position: absolute; inset: -12px 0; }   /* tall enough to tap, in the space of one line */
 .elsewhere .tel { font: 700 min(2.125rem, 9vw)/1.1 var(--display); letter-spacing: -.04em; margin: 8px 0; }
 
 /* When school lets out: one row for each kind of day. Today's is marked */
@@ -434,9 +437,13 @@ h2 + p:not([class]) { margin-top: 10px; }
 .list a.row:hover .need, .list button.row:hover .need { text-decoration: underline; text-decoration-color: var(--poppy-line); text-decoration-thickness: 2px; text-underline-offset: .18em; }
 .list.plain .row { grid-template-columns: minmax(0, 1fr); }
 .list li { break-inside: avoid; }
-.list .need { font: 700 1.25rem/1.2 var(--display); letter-spacing: -.02em; }
+.list .need { font: 700 1.25rem/1.2 var(--display); letter-spacing: -.02em; text-wrap: balance; }
 .list .to { color: var(--ink-soft); }
 .list .act { grid-row: 1 / span 2; grid-column: -2 / -1; gap: 8px; text-align: right; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+/* Offices and names in one group read as one list */
+.list + .calls { margin-top: -1px; }
+.calls + .list { margin-top: 0; }
+:is(.list + .calls, .calls:has(+ .list)) .org { font: 700 1.25rem/1.2 var(--display); letter-spacing: -.02em; }
 /* Rows with a short answer. A row opens in place, leads to a page, or says it all. Prices are rows too */
 .answers .row { position: relative; display: flex; flex-wrap: wrap; gap: 6px 14px; min-height: 58px; padding: 11px 2.125rem 11px 0; }
 .answers:not(:has(.row > .icon)) .row { padding-right: 0; }
@@ -460,6 +467,7 @@ h2 + p:not([class]) { margin-top: 10px; }
 /* Groups of them, each under its poster. Two columns on a wide screen */
 .areas { display: grid; gap: var(--s7); }
 .titled { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; }
+.titled h2 { flex: 1 1 5.5em; }   /* beside the poster on a small phone, under it when the text is large */
 .titled .asks { margin-left: auto; font-size: var(--small); color: var(--ink-soft); }   /* the question that the short answers below answer */
 .titled + p { margin-top: 12px; }
 .titled .tile { width: 52px; height: 52px; border-radius: 13px; }
@@ -469,7 +477,7 @@ h2 + p:not([class]) { margin-top: 10px; }
 .elsewhere p { margin: 10px 0 18px; }
 
 /* Search, places and the bar you can always reach */
-dialog { border: 0; padding: 0; color: var(--ink); background: var(--paper); width: 100%; max-width: 100%; }
+dialog { border: 0; padding: 0; color: var(--ink); background: var(--paper); width: 100%; max-width: 100%; box-shadow: 0 0 0 1px var(--line); }
 dialog::backdrop { background: rgb(6 16 12 / .6); }
 .sheet { margin: 0; height: 100dvh; max-height: 100dvh; }
 .sheet .inner { padding: 14px var(--gutter) 40px; max-width: 760px; margin: auto; }
@@ -478,6 +486,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
 .close { width: var(--touch); height: var(--touch); display: grid; place-items: center; border-radius: 50%; flex: none; }
 .close:hover { background: var(--tint); }
 .close.words { width: auto; padding: 0 8px; font-weight: 600; border-radius: 10px; }
+.places .bar .close { margin-right: -12px; }   /* its cross in line with the tick below */
 .sos { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 6px; color: var(--ink-soft); }
 .sos a { min-height: var(--touch); display: inline-flex; align-items: center; gap: .35em; text-decoration: none; }
 .sos b { color: var(--ink); text-decoration: underline; text-decoration-color: var(--poppy-line); text-decoration-thickness: 2px; text-underline-offset: .2em; }
@@ -496,7 +505,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
 .hit.care .btn { background: var(--on-block); color: var(--block); border-color: var(--on-block); }
 .hit.urgent .btn.quiet { background: none; color: #0f2018; }
 .hit.care .btn.quiet { background: none; color: var(--on-block); }
-.hit .do { margin-top: 14px; }
+.hit .do, .hit .do + p { margin-top: 14px; }
 .close-by { margin-top: 20px; }
 .hit p { margin-top: 6px; }
 .hit strong { font: 700 1.625rem/1.12 var(--display); letter-spacing: -.03em; display: block; }
@@ -548,12 +557,19 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
 @media (min-width: 62.5em) and (max-width: 70em) { .brand .by { display: none; } }
 @media (max-width: 23em) { .bells dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 18em) {   /* large text on a phone */
+  a.num { white-space: normal; display: inline-block; max-width: 100%; }   /* so a phone number stays on the screen */
   .calls .reach { margin-left: 0; }
   .calls .reach .num, .offs .num, .route .num { white-space: normal; }
   .hours { grid-template-columns: minmax(0, 1fr); gap: 0; } .hours dd { margin-bottom: 10px; }
   .offs button { flex-wrap: wrap; padding-block: 8px; gap: 0 14px; }
-  .btn .num { white-space: normal; }
-  .dock .icon, .posters a > .icon { display: none; }
+  .btn { padding-inline: 14px; } .btn:has(.num) .icon { display: none; }
+  .btn .num { display: inline-block; white-space: normal; text-wrap: balance; }   /* a line of its own. If that's too short, it breaks after the area code */
+  .list .row { grid-template-columns: minmax(0, 1fr); } .list .row:has(.tile) { grid-template-columns: 44px minmax(0, 1fr); }
+  .list .act { grid-row: auto; min-height: 0; }
+  .route > li { grid-template-columns: minmax(0, 1fr); gap: 6px; } .route > li::before { display: none; }   /* a step's number goes over its words, which get the whole line */
+  .call, .elsewhere, .hit { padding-inline: 12px; } .hit .btn { padding-inline: 8px; } .places h2 { font-size: 1.5rem; }
+  .mine > span { display: flex; flex-wrap: wrap; } .mine button { flex: 1 0 auto; padding-inline: 12px; }
+  .dock .icon, .posters a > .icon, .list .act .icon { display: none; }
   .posters a { gap: 12px; }
   .pick .date { flex-wrap: wrap; } .pick .date input { order: -1; flex: 1 1 100%; }   /* the day gets a line of its own, over its two arrows */
 }
@@ -599,7 +615,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .split > :first-child:has(.outline) { position: static; align-self: stretch; }
   .outline { display: block; position: sticky; top: 24px; margin-top: 28px; max-width: 400px; }
   .calls { grid-template-columns: 1fr 1fr; column-gap: 56px; }
-  .split .calls { grid-template-columns: minmax(0, 1fr); }
+  .split .calls, .areas .calls { grid-template-columns: minmax(0, 1fr); }
   .split > .area + .area { margin-top: 0; }
   .serves .calls li:nth-child(2) { border-top: 0; }
   .serves > .wrap { padding-top: var(--s9); }
@@ -636,8 +652,9 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .d.off[aria-pressed="true"]::before { border-color: Canvas; }
   .weeks i.half { background: repeating-linear-gradient(-45deg, transparent 0 4px, CanvasText 4px 5px); box-shadow: inset 0 0 0 2px CanvasText; }
   .weeks i.yours, .weeks i.later { background: Highlight; }
-  .weeks i { background: GrayText; } .weeks i.rest, .weeks i.none { background: none; }
-  .btn, .chip, .dock, .live > *, .hit, .notice, .big, .mine button { border: 2px solid; }
+  .weeks i { background: GrayText; } .weeks i.rest, .weeks i.none { background: none; } .bullets li::before, .speech::after { background: CanvasText; }
+  .btn, .chip, .dock, .live > *, .hit, .sos.loud, .notice, .big, .mine button, dialog, .call, .speech, .elsewhere { border: 2px solid; }
+  .weeks .days .is-today { outline: 2px solid; outline-offset: -2px; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {   /* a row opens softly, in browsers that can */
   :root { interpolate-size: allow-keywords; }
@@ -649,23 +666,56 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
 }
 @media print {   /* white paper: the big fills go, their light words turn to ink, and the small marks print as drawn */
   @page { margin: .5in; }
-  :root { --say: 1.75rem; --h2: 1.5rem; --lead: 1.125rem; --body: 1rem; --small: .875rem; --gutter: 0px; --s7: 28px; --s8: 36px; --s9: 44px; }   /* fewer sheets, with December to June on the first */
+  :root { --say: 1.625rem; --h2: 1.5rem; --lead: 1.125rem; --body: 1rem; --small: .875rem; --gutter: 0px; --s6: 20px; --s7: 20px; --s8: 24px; --s9: 32px; }   /* fewer sheets: December to June on the first */
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  /* What only works on a screen stays off the paper, and so does what is folded away and isn't an answer */
-  .dock, .live, .top nav, .foot nav ul, .foot .btn, .foot .cols > div + div, .btn[href^="#"], .crumb, .jumps, .chip, .view, .street, .pick, dialog, .skip, .turn, .answers summary .icon, .gone:not([open]) { display: none !important; }
+  /* What only works on a screen stays off the paper: buttons that lead to a page, and what is folded away and isn't an answer */
+  .dock, .live, .top nav, .foot nav ul, .foot .cols > div + div, .btn:not([href^="tel:"], [href^="sms:"], [href^="mailto:"]), .do:not(:has([href^="tel:"], [href^="sms:"], [href^="mailto:"])), .big:not([href^="tel:"]), .weeks button, .no-print, .crumb, .jumps, .chip, .view, .street, .pick, dialog, .skip, .turn, .say .line .icon, .answers summary .icon, .gone:not([open]), .ground:has(.posters), .calls .more, .mine, .under .textlink { display: none !important; }
   .scene, .serves, .ground, .foot, .print { background: none; color: var(--ink); --on-sky: var(--ink); --on-sky-soft: var(--ink-soft); --ground: var(--paper); --on-ground: var(--ink); --on-ground-soft: var(--ink-soft); --ground-line: var(--line); --print: var(--paper); --on-print: var(--ink); --on-print-soft: var(--ink-soft); --print-line: var(--line-strong); }
   .btn, .stop, .big { background: none; color: inherit; }
-  .big { box-shadow: inset 0 0 0 2px; }
-  h2, h3, .route h3 + p { break-after: avoid; }
-  .call h2, .foot h2 { font-size: var(--h2); }
-  .top { padding-top: 0; }
-  .poster ~ .say { padding-right: 60px; }   /* with the link back gone, the first line is beside the poster */
-  .offs button, details.sources summary { min-height: 0; }
+  /* Nobody taps paper, so nothing needs the height of a fingertip */
+  .btn, .list .act, .say a.line, .offs button, details.sources summary, .under > p, .calls .reach a, .call .hours a { min-height: 0 !important; }
+  .btn { padding: 5px 14px; } .list .row, .answers .row { min-height: 0; padding-block: 8px; } .answers .more { padding-bottom: 14px; } .calls .reach a { padding-block: 2px; }
+  .big, .big.second { padding: 0; font-size: 1.75rem; box-shadow: none; } .ring { margin-top: 10px; }
+  h2, h3:not(.need), h4:not(.need), .route h3 + p, .serves .lead { break-after: avoid; break-inside: avoid; }   /* the name of a row leads only its own row, not the next one */
+  .top { padding-block: 0 4px; } .brand { min-height: 0; } .home .hello, .low .hello { padding-block: 8px 0; } .say { max-width: none; }
+  .hello .poster { width: 48px; height: 48px; top: 12px; border-radius: 12px; } .poster ~ .say { padding-right: 60px; }   /* small on a sheet turned sideways too. With the link back gone, the first line is beside it */
+  details.sources, .under { margin-top: 10px; }
   .year { gap: 14px; margin-top: 14px; }
   .d { height: 2rem; }
   .d.now::before, .d[aria-pressed="true"]::before { width: 1.875rem; height: 1.875rem; }
-  .foot { padding-block: var(--s6) 0; } .foot .cols { gap: var(--s4); }
-  .month, .weeks, .unknown, .notice, .speech, .call, .elsewhere, li, .foot .cols > div { break-inside: avoid; }
+  .weeks { margin-top: 10px; } .weeks li { padding: 8px 0; } .weeks .days { position: static; }   /* on a phone it follows the reader, and would print over the bars */
+  .dates { gap: 14px 20px; margin-top: 12px; } .then { margin-top: 18px; }
+  .serves > .wrap { padding-top: 0; } .serves .ground { padding-block: 0; } .serves h2, .serves .lead { max-width: none; }
+  .calls { margin-top: 12px; } .calls li { align-items: flex-start; align-content: flex-start; padding: 8px 0; }
+  .call, .elsewhere { padding: 14px 20px 16px; } .call h2 { font-size: var(--h2); margin-bottom: 8px; } .elsewhere p { margin: 8px 0; }
+  .call .bullets { font-size: 1rem; margin-bottom: 10px; } .call .bullets li { margin-top: 3px; } .call .hours { margin-top: 12px; padding-top: 12px; }
+  p a[href^="mailto:"]:not(.btn) { display: inline-block; max-width: 100%; }   /* people copy it by hand, so it never breaks at its hyphen */
+  .split { display: block; } .split > * + * { margin-top: var(--s6); }   /* a grid can move a whole box to the next sheet, even when it fits on this one */
+  .bells { margin-top: 10px; } .bells section, .bells section:last-child { border-bottom: 0; margin: 0; padding: 6px 0; }
+  .bells dl { margin-top: 4px; } .bells dd { font-size: 1.25rem; }
+  .split .unknown, .from { max-width: none; } .from { margin-top: 12px; }
+  /* The space between two parts belongs to the second one. Chromium won't let it stand at the end of a sheet, and would push the last line over with it */
+  .band { padding-bottom: 0; } .band + * { margin-top: var(--s8); }
+  /* The end of the page is a few small lines, so it seldom takes a sheet of its own */
+  .foot { break-inside: avoid; margin-top: 12px; padding-block: 6px 0; border-top: 1px solid var(--line); font-size: .8125rem; line-height: 1.4; }
+  .foot .cols, .foot .cols > div, .foot nav, .foot h2, .foot p { display: inline; margin: 0; }
+  .foot h2, .foot .small { font-size: inherit; } .foot h2 { letter-spacing: -.01em; } .foot h2::after { content: ". "; } .foot nav::before { content: " "; }
+  .month, .weeks, .unknown, .notice, .speech, .call, .elsewhere, .hours, .bells, .bullets, li, .answers details { break-inside: avoid; }
   .route > li { break-inside: auto; }   /* a step can be longer than a sheet */
+  /* No sheet starts with a number to call or a source, and none ends with a doubt. A column of the shaded box can */
+  .do, .receipt { break-before: avoid; } .call .hours { break-before: avoid-page; } .unknown { break-after: avoid-page; }
+  /* Prices stay with their total, and with the source they share. A total lets go of the rows after it when a price before it has a source */
+  .answers > li:has(~ .total), .answers:has(+ .receipt) > li:not(:has(.receipt), li:has(.receipt) ~ .total):has(+ li) { break-after: avoid; }
+  .answers:has(+ .receipt) { display: contents; } * + .answers:has(+ .receipt) > li:first-child { margin-top: 16px; }   /* the source of a long list finds a better place to break only in its own box */
   .answers details::details-content { content-visibility: visible; }   /* on paper, every row is open */
+}
+@media print and (min-width: 43em) {   /* side by side, while the sheet has room for the reader's letters: printed at 125%, or in large text, everything stands in one column */
+  .weeks .days { margin-left: 56%; }
+  .weeks li { display: grid; grid-template-columns: 16% 36% minmax(0, 1fr); column-gap: 2%; align-items: center; } .weeks .bar { margin-top: 0; }
+  .weeks .bar, .weeks i:is(.off, .half, .yours, .unknown, .later) { height: 22px; }   /* as high as a day is wide, so a single day stays round */
+  .dates { grid-template-columns: repeat(3, minmax(0, 1fr)); } .dates li { grid-template-columns: 50px 1fr; }
+  .calls:has(> li + li) { grid-template-columns: 1fr 1fr; gap: 0 40px; } .serves .calls li:nth-child(2) { border-top: 0; } .serves { break-inside: avoid; }
+  .calls .reach { flex: 1 0 calc(100% - 58px); margin-left: 58px; text-align: left; }
+  .call { columns: 2; column-gap: 32px; } .call .hours { border-top: 0; padding-top: 0; }   /* it can start a column, where a line on top has nothing over it */
+  .bells { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
 }
