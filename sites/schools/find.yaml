@@ -1,11 +1,12 @@
 # Where school families find things: one row for each need, in the words people use.
 # "say" names a district fact in content/facts.yaml, and "phone" the start of two: <phone>-phone and <phone>-hours.
 # A row leads to "page" on this site, to "url", or to "phone". "source" is the district page that sends people there.
+# "doubt" names a fact that says why the row could be wrong.
 - id: week
   title: "Every week"
   link: "Every week"
   places:
-    - need: "Grades, assignments and schedules"
+    - need: "Grades and schedules"
       where: "Infinite Campus, the parent portal"
       url: https://srvusd.infinitecampus.org/campus/portal/parents/sanRamon.jsp
       act: "Sign in"
@@ -33,9 +34,14 @@
     - need: "Events at your school"
       where: "Pick your school. Its page here links to its calendar"
       page: /school/all/
+    - need: "Can't sign in?"
+      where: "School district help desk"
+      tile: phone
+      phone: technology
+      doubt: technology-doubt
 - id: help
-  title: "When you need help"
-  link: "Help"
+  title: "Sick days and help"
+  link: "Sick days and help"
   places:
     - need: "Report a sick day"
       where: "Pick your school"
@@ -71,9 +77,6 @@
       url: https://www.srvusd.net/Departments/Educational-Services/Student-Services/Social-Work-Services/
       act: "Open"
       source: social-work
-    - need: "Can't sign in, or other tech help"
-      where: "Help desk"
-      phone: technology
 - id: getting-there
   title: "Getting there, and after school"
   link: "Buses and care"
@@ -84,17 +87,19 @@
       url: https://www.ridetraffix.com/
       act: "Open"
       source: buses
-    - need: "A bus for special education"
-      say: buses-special
-      phone: buses
     - need: "Care before and after school"
       say: child-care-where
       url: https://www.srvusd.net/Departments/Educational-Services/Enrollment-Info/Child-Care/
       act: "Open"
       source: child-care
+    - need: "A bus for special education"
+      where: "School district bus dispatch"
+      say: buses-special
+      tile: bus
+      phone: buses
 - id: forms
   title: "Enrolling, moving and forms"
-  link: "Forms"
+  link: "Enrolling, forms"
   places:
     - need: "Which school goes with my address?"
       where: "School Site Locator"

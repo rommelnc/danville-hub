@@ -506,3 +506,13 @@ district-volunteers:
   publisher: "San Ramon Valley Unified School District"
   url: https://www.srvusd.net/Students-and-Families/Volunteer-Requirements/
   official: true
+district-volunteer-steps:
+  title: "Volunteer application process (PDF)"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://d16k74nzx9emoe.cloudfront.net/1c361a93-35ca-4aeb-b885-669f859e7cac/26-27%20vol%20process.pdf
+  official: true
+district-phone-list:
+  title: "Contact Us by District Department"
+  publisher: "San Ramon Valley Unified School District"
+  url: https://www.srvusd.net/District/Contact-Us-by-District-Department/
+  official: true

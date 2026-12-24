@@ -44,7 +44,7 @@ const clock = (text: string) => text.replaceAll("'", '’').replace(/"([^"]*)"/g
 const cap = (time: string) => time.replace('noon', 'Noon');
 const look = [
   ['Grades and schedules', 'Infinite Campus', PORTAL, 'Sign in'],
-  ['Messages from teachers', 'ParentSquare', 'https://srvusd.net/psq', 'Sign in'],
+  ['Messages from your school', 'ParentSquare', 'https://srvusd.net/psq', 'Sign in'],
   ['Lunch menus', 'School district', 'https://www.srvusd.net/Departments/Business-Services/Child-Nutrition/Menus--Nutrition/index.html', 'Open'],
   ['School events, and extra short days', 'Its own calendar', ownCalendar, 'Open'],
   ['Everything else about the school', 'Its own site', sources.get(`${school.id}-home`)!.url, 'Open'],
