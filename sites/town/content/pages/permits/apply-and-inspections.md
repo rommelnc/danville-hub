@@ -33,15 +33,15 @@ originals: [permit-center, permit-status, online-permits, schedule-inspection, i
    Check these before you apply:
 
    - **Your HOA,** if you have one.
-   - **The sewer district,** for some projects. Additions, decks, covered patios, and sinks or toilets that are added, moved or taken out are on the [Permit Center's list](source:permit-center), among others.
+   - **The sewer district,** for some projects. Its name is Central Contra Costa Sanitary District. Additions, decks, covered patios, and plumbing fixtures, such as sinks or toilets, that are added, moved or taken out are on the [Permit Center's list](source:permit-center), among others.
 
-   > **The fire district** isn't clear. One town page says {{fire-all}}. Other pages ask for it only on some projects. Ask the permit desk.
+   > **It isn't clear if you need the fire district's approval.** One town page says {{fire-all}}. Other pages ask for it only on some projects. Ask the permit desk.
 
 3. ### Fill in the application
 
    *Whoever applies*
 
-   Online, uploading the form is {{form-upload}}. For plans and letters, {{pdf-only}}.
+   If you apply online {{form-upload}}. For plans and letters, {{pdf-only}}.
 
    [Open the application](https://www.danville.ca.gov/DocumentCenter/View/747/Building-Permit-Application-PDF)
 
@@ -57,14 +57,14 @@ originals: [permit-center, permit-status, online-permits, schedule-inspection, i
 
    > The Permit Center also lists "plan check hours", {{plan-check-hours}}, without saying what they are for. If you need someone to look at plans, call first.
 
-5. ### Pay the bill, so the review can start
+5. ### If there's a bill, pay it
 
    *Whoever applied*
 
    - First look: the town aims for {{first-look}}
    - Then the review: {{review-time}}
 
-   The town looks your papers over first. Then it sends a bill, and {{pay-first}}. The status online says [whose turn it is](#what-the-status-means).
+   The town looks your papers over first. After that, the status online changes to "Invoiced" or "Approved". "Invoiced" means there is a bill, and {{pay-first}}. [See what each status means](#what-the-status-means).
 
 6. ### Sign it, and wait for "Issued"
 
@@ -76,7 +76,7 @@ originals: [permit-center, permit-status, online-permits, schedule-inspection, i
 
    *Town of Danville, Building*
 
-   Book {{inspection-cutoff}}, or {{inspection-ahead}}. Do it online or by phone. To call, have two things ready: the PIN from the top right corner of your inspection card, and the [code for the inspection](source:schedule-inspection), at the bottom of the town's page.
+   Book {{inspection-cutoff}}. You can book {{inspection-ahead}}. Do it online or by phone. To call, have two things ready: the PIN from the top right corner of your inspection card, and the [code for the inspection](source:schedule-inspection), at the bottom of the town's page.
 
    While the office is closed for the holidays, a few inspections are offered from {{holiday-inspections}}.
 
@@ -84,7 +84,7 @@ originals: [permit-center, permit-status, online-permits, schedule-inspection, i
 
    > Not sure which inspections your project needs? Ask the permit desk.
 
-8. ### Be there
+8. ### Check when the inspector is coming
 
    *You, or your contractor*
 
@@ -103,7 +103,7 @@ originals: [permit-center, permit-status, online-permits, schedule-inspection, i
 The words you see online, who has to act, and what to do. They are explained on the [town's page](source:permit-status).
 
 - **Received in CAP: the town.** It aims to look within {{first-look}}.
-- **Incomplete submittal: you.** Something is missing. They'll contact you.
+- **Incomplete submittal: you.** Something is missing. The town has written or called to say what.
 - **Invoiced: you.** Pay, or nothing else happens.
 - **Applied: the town.** The plans are being reviewed.
 - **Requires resubmit: you.** Answer every comment, and send the complete set of plans again with a letter that lists your answers.
@@ -117,7 +117,7 @@ The words you see online, who has to act, and what to do. They are explained on 
 
 ## What more rounds cost
 
-After the first review and one check of your changes, more rounds cost {{extra-review-fee}}. If you change the plans yourself, that review costs {{change-review-fee}}.
+After the first review and one check of your changes, more rounds cost {{extra-review-fee}}. If you decide to change your plans, that review costs {{change-review-fee}}.
 
 ## Who to ask
 
@@ -127,11 +127,11 @@ The permit desk answers questions about building permits.
 
 ## Not inside the town?
 
-Some homes with a Danville address are on county land, and the county gives their permits. The town's permit desk can look yours up. So can its
+Some homes with a Danville address are on county land, and the county gives their permits. The town's permit desk can look yours up. Or check its
 [property map](https://www.danvillepioneer.org/).
 
 {{building-phone}}
 
-Everyone else asks the county or, in San Ramon, the city. We haven't read their pages yet, so this guide may not fit your home.
+Everyone else asks the county or, in San Ramon, the city. This guide doesn't cover their rules.
 
 [County permit center](https://www.contracosta.ca.gov/4712/Contact-Location-Hours) [San Ramon Permit Center](https://www.sanramon.ca.gov/our_city/permit_center)

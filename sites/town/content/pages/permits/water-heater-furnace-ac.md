@@ -16,7 +16,7 @@ originals: [permit-center, fee-schedule, water-heater, tankless, furnace-ac, sch
 
    *You, or your contractor*
 
-   > **Is the old one broken, and it can't wait?** The town's pages don't say what to do then. Call before the work starts: {{building-phone}}.
+   > **Is the old one broken, and it can't wait?** The town's pages don't say what to do then. Call before the work starts: {{building-phone}}. We found no number for when the office is closed.
 
    The town doesn't say who usually applies. The [town's form](source:owner-builder) says that {{owner-risk}}. If the permit is in your name, [read what you take on](apply-and-inspections.md#step-1) first.
 
@@ -38,7 +38,7 @@ originals: [permit-center, fee-schedule, water-heater, tankless, furnace-ac, sch
    - First look: the town aims for {{first-look}}
    - A review, if there is one: {{review-time}}
 
-   Apply online or at the counter. After the first look the town sends a bill, and {{pay-first}}.
+   Apply online or at the counter. After the first look, the status online changes to "Invoiced" or "Approved". "Invoiced" means there is a bill, and {{pay-first}}.
 
    > The town doesn't say whether a simple swap needs a review of plans.
 
@@ -50,22 +50,24 @@ originals: [permit-center, fee-schedule, water-heater, tankless, furnace-ac, sch
 
    Wait until the permit is issued. Noisy work is allowed {{work-hours}}. A new air conditioner outside has to fit the lot: {{ac-distance}}.
 
-   The town's inspectors list [what they find wrong most often](#check-these-before-the-inspector-comes).
+   The town's inspectors list [what they find wrong most often](#check-these-before-you-book-the-final-inspection).
 
 4. ### Pass the inspection
 
    *Town of Danville, Building*
 
-   Book it {{inspection-cutoff}}. The phone line asks for a code:
+   The town's lists for [water heaters](source:water-heater) and for [furnaces and air conditioners](source:furnace-ac) both include a final inspection. Finish [the list below](#check-these-before-you-book-the-final-inspection) before you ask for it.
+
+   Book {{inspection-cutoff}}. The phone line asks for a code:
 
    - {{code-heater}} for a water heater
    - {{code-furnace}} for a furnace
    - {{code-ac}} for an air conditioner
-   - {{code-final}} for the last inspection
+   - {{code-final}} for a final inspection
 
    {{inspection-phone}}
 
-   > The town's list doesn't say whether you also need the last one. Ask the permit desk.
+   > The town doesn't say which of these codes to use when the job is done. Ask the permit desk.
 
 ## If the new water heater has no tank
 
@@ -75,7 +77,7 @@ The town warns that the old gas line may be too small: {{tankless-gas}}. The hea
 
 [Open the town's list for heaters without a tank](source:tankless)
 
-## Check these before the inspector comes
+## Check these before you book the final inspection
 
 The town lists the problems it sees most. Check that each of these is true. This is a summary, so open the town's full list too.
 
@@ -115,15 +117,15 @@ The town lists the problems it sees most. Check that each of these is true. This
 
 > It isn't clear. One town page says {{fire-all}}. The town's lists for these jobs don't mention the fire district. Ask when you call.
 
-If you have an HOA, ask it about anything that shows outside.
+If you have an HOA (a homeowners' association), ask it about anything that shows outside.
 
 ## Not inside the town?
 
-Some homes with a Danville address are on county land, and the county gives their permits. The town's permit desk can look yours up. So can its
+Some homes with a Danville address are on county land, and the county gives their permits. The town's permit desk can look yours up. Or check its
 [property map](https://www.danvillepioneer.org/).
 
 {{building-phone}}
 
-Everyone else asks the county or, in San Ramon, the city. We haven't read their pages yet, so this guide may not fit your home.
+Everyone else asks the county or, in San Ramon, the city. This guide doesn't cover their rules.
 
 [County permit center](https://www.contracosta.ca.gov/4712/Contact-Location-Hours) [San Ramon Permit Center](https://www.sanramon.ca.gov/our_city/permit_center)

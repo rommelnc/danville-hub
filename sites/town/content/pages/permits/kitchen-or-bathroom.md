@@ -1,10 +1,10 @@
 ---
 title: Redo a kitchen or bathroom in Danville
-summary: Yes, it needs a permit. If the structure stays, the permit is {{kitchen-fee}} for a kitchen or {{bathroom-fee}} for a bathroom, plus small fees.
+summary: Yes, it needs a permit. If the structure stays, the permit is {{kitchen-fee}} for a kitchen or {{bathroom-fee}} for a bathroom, plus small fees, and maybe a plan review.
 answer:
   - "Yes, **a kitchen or bathroom remodel needs a permit** in Danville."
-  - "**If the structure stays, the permit is {{kitchen-fee}} for a kitchen, {{bathroom-fee}} for a bathroom**, plus small fees."
-  - "Once you pay, **the town's review takes {{review-most}}**."
+  - "**If the structure stays, the permit is {{kitchen-fee}} for a kitchen, {{bathroom-fee}} for a bathroom**, plus small fees, and maybe a plan review."
+  - "Once you pay, **each round of the town's review takes {{review-most}}**."
   - "The permit office is **closed from {{holiday-closing}}**, and **opens again {{holiday-reopen}}**."
 tile: kitchen
 originals: [permit-center, like-for-like, full-remodel, fee-schedule, permit-status]
@@ -48,7 +48,7 @@ You need more plans if you change the layout or the structure. The town's [check
 
    *You*
 
-   An HOA has its own rules, and a permit doesn't replace its approval. The town's remodel checklists don't mention HOAs.
+   An HOA (a homeowners' association) may have rules about your project. The town pages we read don't say how its approval and the town's permit fit together.
 
 3. ### Decide who gets the permit
 
@@ -69,7 +69,17 @@ You need more plans if you change the layout or the structure. The town's [check
    - the outlets, lights, switches and fan, with a key to your symbols
    - your name, address and phone number, and the words "Like-For-Like Remodel"
 
-   **The full kind:** hand in {{full-plans}}, with floor plans before and after.
+   **The full kind:** hand in {{full-plans}}. The checklist marks these for every remodel:
+
+   - floor plans before and after, and a roof plan
+   - drawings of the outside walls
+   - a plot plan, which is a drawing of the whole lot
+   - structural plans
+   - a landscape plan
+
+   It lists more that depend on your job, such as electrical and plumbing plans.
+
+   > The checklist isn't clear about some of these. [See which ones to ask about](#where-the-towns-pages-disagree).
 
    [Open the simple checklist](source:like-for-like) [Open the full checklist](source:full-remodel)
 
@@ -80,7 +90,7 @@ You need more plans if you change the layout or the structure. The town's [check
    - First look: the town aims for {{first-look}}
    - Then the review: {{review-time}}
 
-   Apply online or at the counter. For the simple kind, choose "Interior Remodels" online. After the first look the town sends a bill, and {{pay-first}}. If they ask for changes, there is another round. The sewer and fire districts, and an HOA, take their own time.
+   Apply online or at the counter. For the simple kind, choose "Interior Remodels" online. After the first look, the status online changes to "Invoiced" or "Approved". "Invoiced" means there is a bill, and {{pay-first}}. If they ask for changes, there is another round. The sewer and fire districts, and an HOA, take their own time.
 
    [See how to apply, wait and get inspected](apply-and-inspections.md)
 
@@ -114,7 +124,7 @@ You need more plans if you change the layout or the structure. The town's [check
 
 > The Permit Center says {{sewer-fixtures}}. The full checklist says {{sewer-additions}}. If a sink, toilet or shower moves, get the town's answer first.
 
-Ask the [sewer district](https://www.centralsan.org/) how long its review takes.
+Ask the [Central Contra Costa Sanitary District](https://www.centralsan.org/) how long its review takes.
 
 ### Does the fire district have to approve it?
 
@@ -124,11 +134,11 @@ The checklist also says that {{sprinklers}}.
 
 ### Which plans does a full remodel need?
 
-> The first page of the [full checklist](source:full-remodel) marks a plot plan (a drawing of the whole lot), structural plans and a landscape plan for every remodel. Further down, it says the plot plan and the structural plans are only for certain work.
+> The first page of the [full checklist](source:full-remodel) marks a plot plan, structural plans and a landscape plan for every remodel. Further down, it says the plot plan and the structural plans are only for certain work.
 
 If you don't enlarge the house or change its structure, ask which ones you can leave out.
 
-## If the house gets bigger
+## If the house gets bigger, or the job is very large
 
 - **Sewer district:** both town pages agree that it goes first.
 - **Fire district:** {{fire-additions}}.
@@ -138,11 +148,11 @@ If you don't enlarge the house or change its structure, ask which ones you can l
 
 ## Not inside the town?
 
-Some homes with a Danville address are on county land, and the county gives their permits. The town's permit desk can look yours up. So can its
+Some homes with a Danville address are on county land, and the county gives their permits. The town's permit desk can look yours up. Or check its
 [property map](https://www.danvillepioneer.org/).
 
 {{building-phone}}
 
-Everyone else asks the county or, in San Ramon, the city. We haven't read their pages yet, so this guide may not fit your home.
+Everyone else asks the county or, in San Ramon, the city. This guide doesn't cover their rules.
 
 [County permit center](https://www.contracosta.ca.gov/4712/Contact-Location-Hours) [San Ramon Permit Center](https://www.sanramon.ca.gov/our_city/permit_center)

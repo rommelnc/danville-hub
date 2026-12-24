@@ -12,6 +12,8 @@ originals: [permit-center, accessory-sheet, retaining-drawing, fence-sheet, tree
 
 ## These need a permit
 
+The prices here are for the permit. Small fees come on top of each one.
+
 - **[Kitchen or bathroom remodel](kitchen-or-bathroom.md).** Here is what it takes.
 - **[Water heater, furnace or air conditioner](water-heater-furnace-ac.md):** {{heater-permit}}, even when it goes where the old one was.
 - **Wires, pipes or ducts:** {{trades}}.
@@ -21,9 +23,9 @@ originals: [permit-center, accessory-sheet, retaining-drawing, fence-sheet, tree
 
   > The fee schedule gives two prices and doesn't say why. Ask which one is yours.
 - **Doors to the outside:** {{doors-permit}}. It costs {{door-fee}}.
-- **New roof.** A standard one costs {{roof-fee}}, plus small fees, and takes {{roof-inspections}}.
+- **New roof.** The permit for a standard one is {{roof-fee}}, and the job takes {{roof-inspections}}.
 - **Siding:** {{siding-permit}}.
-- **Solar panels:** {{solar-check}}.
+- **Solar panels.** They need a permit. But {{solar-check}}.
 - **Pool or spa.** To build one, to redo one ({{pool-redo-fee}}) or to take one out ({{pool-removal-fee}}). Note that {{new-plaster}}.
 
 ## These depend
@@ -32,7 +34,7 @@ originals: [permit-center, accessory-sheet, retaining-drawing, fence-sheet, tree
 
 You don't need a permit if {{portable-shed}}.
 
-Placement still counts: {{shed-place}}. If yours needs a permit, the price is {{shed-fee}}.
+Placement still counts: {{shed-place}}. If yours needs a permit, the permit is {{shed-fee}}. Small fees come on top.
 
 ### A deck, patio cover or other small structure
 
@@ -58,7 +60,7 @@ Some kinds are protected: {{tree-list}}. You need a permit to take one down if i
 
 ### Work near the street
 
-You need a separate permit for {{street-permit}}. A dumpster or a storage box there counts. Ask Development Services:
+You need a separate permit, called an "encroachment permit", for {{street-permit}}. A dumpster or a storage box there counts. Ask Development Services:
 
 {{street-phone}} {{street-email}}
 
@@ -74,7 +76,7 @@ You need a separate permit for {{street-permit}}. A dumpster or a storage box th
 
 ## How to get one
 
-You or your contractor applies, online or at the counter. The town doesn't say which is more usual. It aims to look at your papers in {{first-look}}, and a review of plans takes {{review-time}}.
+You or your contractor applies, online or at the counter. The town doesn't say who usually applies. It aims to look at your papers in {{first-look}}, and a review of plans takes {{review-time}}.
 
 [See the steps, one by one](apply-and-inspections.md)
 
@@ -84,7 +86,7 @@ The town can charge {{no-permit-fee}}. By its fee schedule, {{no-permit-decision
 
 ## If you have an HOA
 
-An HOA has its own rules, and a permit from the town doesn't replace its approval. The town's page on who needs a permit doesn't mention HOAs. Ask yours before you pay for drawings.
+If you have an HOA (a homeowners' association), check its rules too, before you pay for drawings. The town pages we read don't say how its approval and the town's permit fit together.
 
 ## Who to ask
 
@@ -100,11 +102,11 @@ An HOA has its own rules, and a permit from the town doesn't replace its approva
 
 ## Not inside the town?
 
-Some homes with a Danville address are on county land, and the county gives their permits. The town's permit desk can look yours up. So can its
+Some homes with a Danville address are on county land, and the county gives their permits. The town's permit desk can look yours up. Or check its
 [property map](https://www.danvillepioneer.org/).
 
 {{building-phone}}
 
-Everyone else asks the county or, in San Ramon, the city. We haven't read their pages yet, so this guide may not fit your home.
+Everyone else asks the county or, in San Ramon, the city. This guide doesn't cover their rules.
 
 [County permit center](https://www.contracosta.ca.gov/4712/Contact-Location-Hours) [San Ramon Permit Center](https://www.sanramon.ca.gov/our_city/permit_center)
