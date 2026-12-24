@@ -137,6 +137,27 @@ test('dated bullets, step facts and boxes go away, and leave nothing empty behin
   expect(after!.steps[0]!.html).toBe('<p class="org">You</p>');
 });
 
+test('a box looks inside its lists, and a list with only past lines goes away', () => {
+  const body = `## Now
+
+> Closed {{closed}}.
+>
+> - Shut {{closed}}
+> - Always
+
+- Shut {{closed}}
+
+> Closed {{closed}}.
+>
+> - Shut {{closed}}
+`;
+  const [before, after] = ['2027-01-01', '2027-01-02'].map((today) => read(body, today).sections[0]!.html);
+  expect(before).toMatch(/<div class="unknown"><svg.*?<li>Always<\/li>/);
+  expect(before).toContain('<div class="unknown" data-until="2027-01-01">');
+  expect(after!.match(/class="unknown"/g)).toHaveLength(1);
+  expect(after!.match(/<ul/g)).toHaveLength(1);
+});
+
 test('facts count as old on the 91st day after the oldest check', () => {
   expect(read('## Fees\n\n{{late-fee}}\n').oldFrom).toBe('2027-03-01');
 });

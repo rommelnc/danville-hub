@@ -14,7 +14,7 @@ const guides = [
 
 <Page
   title="Local information that is easier to find"
-  description="An unofficial guide to public information in the San Ramon Valley. The first guides are about permits for home projects in Danville."
+  description="An unofficial guide to public information in the San Ramon Valley: permits for home projects in Danville, and the school year."
   view="home"
 >
   <Fragment slot="sky">
@@ -34,11 +34,10 @@ const guides = [
   </Fragment>
   <section class="band">
     <div class="wrap">
-      <h2>What’s coming</h2>
+      <h2>What else is here, and what’s next</h2>
       <p class="lead">
-        We’re making local information easier to find. Next come more plain answers from the public sites that
-        serve Danville and nearby: school days, who to call, and
-        more home projects. Each one will link to the official page it comes from.
+        <a href={to('/school/')}>Is there school today?</a> tells you about the school year in the San Ramon Valley. Next
+        come who to call, and more home projects. Each answer links to the official page it comes from.
       </p>
       <p class="do">
         <a href="https://github.com/rommelnc/danville-hub/blob/main/docs/roadmap.md">See what we plan to build and when</a>

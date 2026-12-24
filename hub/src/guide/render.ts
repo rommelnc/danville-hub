@@ -134,7 +134,7 @@ function block(node: Nodes, around: Around): string {
     case 'blockquote': {
       const [only] = node.children;
       if (node.children.length === 1 && only?.type === 'list') return list(only, 'speech', around);
-      const now = node.children.filter((child) => !isPast(child, around));
+      const now = node.children.filter((child) => !parts(child).every((part) => isPast(part, around)));
       if (now.length === 0) return '';
       return `<div class="unknown"${untilAll(now, around)}>${icon('ask', around)}<div>${blocks(now, around)}</div></div>`;
     }
@@ -302,8 +302,13 @@ function until(nodes: readonly Nodes[], { content }: Around): string {
 
 /** A box or a list goes away only when everything in it does. */
 function untilAll(nodes: readonly Nodes[], { content }: Around): string {
-  const days = nodes.map((node) => lastDay([node], content));
+  const days = nodes.flatMap(parts).map((node) => lastDay([node], content));
   return days.every((day) => day !== undefined) ? ` data-until="${days.sort().at(-1)}"` : '';
+}
+
+/** What can go away by itself: a list goes line by line. */
+function parts(node: Nodes): readonly Nodes[] {
+  return node.type === 'list' ? node.children : [node];
 }
 
 function isPast(node: Nodes, { content, today }: Around): boolean {

@@ -3,6 +3,7 @@
  * Search and the town picker join the top bar and the phone bar when their pages exist (Hub 0.2).
  */
 export const mainPages = [
+  { id: 'school', name: 'School', path: '/school/' },
   { id: 'home-projects', name: 'Home projects', path: '/danville/permits/do-i-need-one/' },
 ] as const satisfies readonly MainPage[];
 
