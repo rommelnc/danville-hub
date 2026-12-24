@@ -42,21 +42,28 @@ const inside = async (page: Page) => (await page.innerText('#keep > div')).repla
 const focused = (page: Page) => page.evaluate(() => (document.activeElement as HTMLElement).innerText);
 const put = (page: Page) => page.getByRole('button', { name: 'Put it on your front page: Alamo Elementary' });
 const remove = (page: Page) => page.getByRole('button', { name: 'Remove Alamo Elementary' });
+/** The text size people set in their browser, in percent. */
+async function enlarge(page: Page, text: number) {
+  const devtools = await page.context().newCDPSession(page);
+  await devtools.send('Page.enable');
+  await devtools.send('Page.setFontSizes', { fontSizes: { standard: (16 * text) / 100 } });
+}
 const wait = (page: Page) => page.waitForTimeout(550);
 
+const OTHER = 'Your school shows at the top of this site, but only to people who use this browser on this device.';
 test('people keep a school, see it on the front page, and take it away again', async () => {
   const page = await open(await reader());
   expect(await title(page)).toBe('Your school? Keep it one tap away');
   expect(await page.locator('#keep summary > .icon.full').count()).toBe(0);
   await page.click('#keep summary');
-  expect(await inside(page)).toBe('Put it on your front page It shows at the top of this site, but only to people who use this device.');
+  expect(await inside(page)).toBe(`Put it on your front page ${OTHER}`);
 
   await put(page).click();
   expect(await kept(page)).toBe('["alamo-elementary"]');
   expect(await title(page)).toBe('On your front page');
   expect(await focused(page)).toBe('On your front page');
   expect(await page.locator('#keep summary > .icon.full').count()).toBe(1);
-  expect(await inside(page)).toBe('See your front page It shows at the top of this site, but only to people who use this device. Remove');
+  expect(await inside(page)).toBe(`See your front page ${OTHER} Remove`);
 
   await wait(page);
   await page.getByRole('link', { name: 'See your front page' }).click();
@@ -108,14 +115,60 @@ test('a second tap within half a second does nothing', async () => {
   expect(await kept(page)).toBeNull();
 });
 
-const WHO = 'It shows at the top, but only to people who use this device.';
+const WHO = 'Your school shows at the top, but only to people who use this browser on this device. The browser may forget it after a week without a';
 test.each([
-  ['iPhone', `For an icon that stays, find Share in your browser, then tap Add to Home Screen. Or on this site: Put it on your front page ${WHO} This browser may forget it after a week without a tap on this site.`],
-  ['Mac Safari', `For a shortcut that stays, bookmark this page. Or on this site: Put it on your front page ${WHO} This browser may forget it after a week without a click on this site.`],
-] as const)('on %s, what stays comes first, and the week is there', async (like, words) => {
+  ['iPhone', 'For an icon that stays, find Share in your browser, then tap Add to Home Screen. It opens this page.', 'tap on this site.'],
+  ['Mac Safari', 'For a shortcut that stays, bookmark this page.', 'click on this site.'],
+] as const)('on %s, what stays comes first, and the week is there', async (like, stays, week) => {
   const page = await open(await reader({ like }));
   await page.click('#keep summary');
-  expect(await inside(page)).toBe(words);
+  expect(await inside(page)).toBe(`${stays} Or on this site: Put it on your front page ${WHO} ${week}`);
+  await put(page).click();
+  expect(await inside(page)).toBe(`${stays} On this site: See your front page ${WHO} ${week} Remove`);
+});
+
+test('when the browser won’t keep the school after all, the row says so, and people can try again', async () => {
+  const page = await open(await reader());
+  await page.click('#keep summary');
+  // Full, but not closed: the row is there, and only the school doesn't fit.
+  await page.evaluate(() => {
+    const store = Storage.prototype.setItem;
+    Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); };
+    Object.assign(window, { makeRoom: () => (Storage.prototype.setItem = store) });
+  });
+  await put(page).click();
+  expect(await inside(page)).toBe('Put it on your front page This browser didn’t let us keep it.');
+  expect(await title(page)).toBe('Your school? Keep it one tap away');
+  await page.evaluate('makeRoom()');
+  await put(page).click();
+  expect(await kept(page)).toBe('["alamo-elementary"]');
+  expect(await inside(page)).toBe(`See your front page ${OTHER} Remove`);
+});
+
+test('in large text too, the words of a refused save are on the screen, above the bar', async () => {
+  for (const [width, height] of [[320, 568], [390, 664]] as const) {
+    const context = await reader({ like: 'iPhone', viewport: { width, height } });
+    const page = await open(context);
+    await enlarge(page, 200);
+    await page.click('#keep summary');
+    await page.evaluate(() => (Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); }));
+    await put(page).click();
+    await page.waitForTimeout(100);
+    const words = (await page.locator('[data-refused]').boundingBox())!;
+    expect(words.y, `${width} wide`).toBeGreaterThanOrEqual(0);
+    expect(words.y + words.height, `${width} wide`).toBeLessThanOrEqual((await page.locator('.dock').boundingBox())!.y);
+  }
+});
+
+test('a kept school that we don’t know doesn’t count as one', async () => {
+  const context = await reader();
+  await context.addInitScript(() => localStorage.setItem('schools', '["no-such-school"]'));
+  expect(await title(await open(context))).toBe('Your school? Keep it one tap away');
+});
+
+test('the row starts hidden, for a browser too old for its script', async () => {
+  const html = await (await fetch(`${site.origin}${BASE}${ALAMO}`)).text();
+  expect(html).toMatch(/<details[^>]* id="keep"[^>]* hidden/);
 });
 
 test('there is no row where it would be of no use', async () => {
@@ -138,9 +191,7 @@ test('the row is right before the page’s own script runs', async () => {
 test('all of the open row stands above the bar, or its title at the top when it is too tall', async () => {
   for (const [text, width] of [[100, 390], [200, 390], [200, 320]] as const) {
     const page = await open(await reader({ like: 'iPhone', viewport: { width, height: 664 } }));
-    const devtools = await page.context().newCDPSession(page);
-    await devtools.send('Page.enable');
-    await devtools.send('Page.setFontSizes', { fontSizes: { standard: (16 * text) / 100 } });
+    await enlarge(page, text);
     const where = () => page.evaluate(() => {
       const row = document.getElementById('keep')!.getBoundingClientRect();
       const parts = [...document.querySelectorAll<HTMLElement>('#keep :is(summary, button, a)')].filter((part) => part.offsetHeight > 0);

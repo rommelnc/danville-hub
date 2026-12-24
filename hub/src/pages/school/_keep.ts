@@ -15,12 +15,14 @@ export function kindOfBrowser(keeps: boolean): Kind {
 
 /** Shows the row as it is now. Copied into the page as text too. */
 export function drawKeep(row: HTMLElement, kept: readonly string[], kind: Kind): void {
+  const known = row.dataset.known!.split(' ');
   const ours = kept.includes(row.dataset.school!);
   row.hidden = kind === 'none';
   row.querySelector('summary > .icon')!.classList.toggle('full', ours);
-  row.querySelector('summary > span')!.textContent = ours ? 'On your front page' : `Your school${kept.length > 0 ? ' too' : ''}? Keep it one tap away`;
+  row.querySelector('summary > span')!.textContent = ours ? 'On your front page' : `Your school${kept.some((id) => known.includes(id)) ? ' too' : ''}? Keep it one tap away`;
   for (const part of row.querySelectorAll<HTMLElement>('[data-kept]')) part.hidden = (part.dataset.kept === 'yes') !== ours;
   for (const part of row.querySelectorAll<HTMLElement>('[data-in]')) part.hidden = !part.dataset.in!.split(' ').includes(kind);
+  row.querySelector<HTMLElement>('[data-refused]')!.hidden = true;
 }
 
 export function startKeep(row: HTMLDetailsElement): void {
@@ -36,6 +38,12 @@ export function startKeep(row: HTMLDetailsElement): void {
   };
   row.addEventListener('toggle', () => row.open && reveal());
 
+  /** In place of the words under the button, which stays: they can try again. */
+  const refused = () => {
+    for (const part of row.querySelectorAll<HTMLElement>('#who-sees > *')) part.hidden = !('refused' in part.dataset);
+    row.querySelector('[data-refused]')!.scrollIntoView({ block: 'nearest' }); // not the whole row: in large text these words are below the screen
+  };
+
   let changed = -Infinity;
   row.addEventListener('click', (event) => {
     // The second tap of a double tap would land on whatever took the button's place.
@@ -43,7 +51,10 @@ export function startKeep(row: HTMLDetailsElement): void {
     const button = (event.target as Element).closest('button');
     if (!button) return;
     const id = row.dataset.school!;
-    if (!(button.dataset.kept === 'yes' ? forgetSchool(id) : keepSchool(id))) return;
+    if (button.dataset.kept === 'yes' ? !forgetSchool(id) : !keepSchool(id)) {
+      if (button.dataset.kept === 'no') refused();
+      return;
+    }
     changed = event.timeStamp;
     draw();
     title.focus({ preventScroll: true }); // it says what happened, also aloud

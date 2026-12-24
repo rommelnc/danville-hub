@@ -15,11 +15,12 @@ import KeepRow from './_KeepRow.astro';
 
 export function getStaticPaths() {
   const { schools, sources } = loadSchools(join(import.meta.env.HUB_CONTENT, '../../sites/schools'));
-  return schools.map((school) => ({ params: { school: school.id }, props: { school, sources } }));
+  const ids = schools.map(({ id }) => id);
+  return schools.map((school) => ({ params: { school: school.id }, props: { school, sources, ids } }));
 }
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-const { school, sources } = Astro.props;
+const { school, sources, ids } = Astro.props;
 const { name, level, town, calendar: ownCalendar, bells: bellFile, bellsNote } = school;
 const page = oneSchool(school);
 const { bells, office, way } = page;
@@ -127,7 +128,7 @@ const look = [
         {all.map(({ title, publisher, url }) => <li><a href={url}>{title === publisher ? `${publisher}, home page` : `${publisher}, ${title}`}</a></li>)}
       </ul>
     </details>
-    <KeepRow school={school} />
+    <KeepRow school={school} known={ids} />
   </Fragment>
 
   <section class="band">

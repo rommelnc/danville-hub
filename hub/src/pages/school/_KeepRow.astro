@@ -7,28 +7,32 @@ import { drawKeep, kindOfBrowser } from './_keep.ts';
 
 interface Props {
   school: { id: string; name: string };
+  /** The ids of all schools. A kept id that isn't there belongs to a school that closed or got another name. */
+  known: string[];
 }
-const { id, name } = Astro.props.school;
-// While the page is being read, so the row is right from the first moment and nothing moves.
+const { school: { id, name }, known } = Astro.props;
+// The row starts hidden: without scripts, or in a browser too old for this one, it would do nothing.
+// This runs while the page is being read, so the row is right from the first moment and nothing moves.
 const first = `(${drawKeep})(document.getElementById('keep'), (${schoolsKept})(), (${kindOfBrowser})((${canKeep})()));`;
 ---
 
-<details class="sources keep" id="keep" data-school={id}>
+<details class="sources keep" id="keep" data-school={id} data-known={known.join(' ')} hidden>
   <summary>
     <Icon name="star" /><span>Your school? Keep it one tap away</span><span class="turn"><Icon name="down" /></span>
   </summary>
   <div>
-    <p data-in="phone"><b>For an icon that stays,</b> find <span class="num">Share <Icon name="share" /></span> in your browser, then tap Add to Home Screen.</p>
+    <p data-in="phone"><b>For an icon that stays,</b> find <span class="num">Share <Icon name="share" /></span> in your browser, then tap Add to Home Screen. It opens this page.</p>
     <p data-in="mac"><b>For a shortcut that stays,</b> bookmark this page.</p>
-    <p data-in="phone mac"><b>Or on this site:</b></p>
+    <p data-in="phone mac"><b data-kept="no">Or on this site:</b><b data-kept="yes" hidden>On this site:</b></p>
     <p class="do">
       <button type="button" class="btn" data-kept="no" aria-label={`Put it on your front page: ${name}`} aria-describedby="who-sees">Put it on your front page</button>
       <a class="btn quiet" data-kept="yes" href={to('/')} hidden>See your front page</a>
     </p>
-    <p id="who-sees">
-      <span data-in="phone">It shows at the top, but only to people who use this device. This browser may forget it after a week without a tap on this site.</span>
-      <span data-in="mac">It shows at the top, but only to people who use this device. This browser may forget it after a week without a click on this site.</span>
-      <span data-in="other">It shows at the top of this site, but only to people who use this device.</span>
+    <p id="who-sees" aria-live="polite">
+      <span data-in="phone">Your school shows at the top, but only to people who use this browser on this device. The browser may forget it after a week without a tap on this site.</span>
+      <span data-in="mac">Your school shows at the top, but only to people who use this browser on this device. The browser may forget it after a week without a click on this site.</span>
+      <span data-in="other">Your school shows at the top of this site, but only to people who use this browser on this device.</span>
+      <span data-refused hidden>This browser didn’t let us keep it.</span>
     </p>
     <button type="button" class="textlink" data-kept="yes" aria-label={`Remove ${name}`} hidden>Remove</button>
   </div>
@@ -39,10 +43,3 @@ const first = `(${drawKeep})(document.getElementById('keep'), (${schoolsKept})()
 
   startKeep(document.getElementById('keep') as HTMLDetailsElement);
 </script>
-<style>
-  @media (scripting: none) {
-    .keep {
-      display: none;
-    }
-  }
-</style>
