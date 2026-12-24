@@ -1,0 +1,10 @@
+---
+// The front page of each town, at an address that always shows that town.
+import FrontPage from '../../front/FrontPage.astro';
+import { townIds } from '../../who/list.ts';
+
+export const getStaticPaths = () => townIds.map((town) => ({ params: { town }, props: { town } }));
+const { town } = Astro.props;
+---
+
+<FrontPage town={town} />

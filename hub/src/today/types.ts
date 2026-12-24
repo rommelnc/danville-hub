@@ -23,6 +23,8 @@ export interface Closings extends Read {
   early: { on: Day; closes: number }[];
 }
 export interface Hauler extends Read {
+  /** The company, as people know it. */
+  name: string;
   /** Pickups that come a day late. */
   moved: Day[];
   /** Holidays its page says nothing about. */

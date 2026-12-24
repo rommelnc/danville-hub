@@ -219,7 +219,7 @@ describe('services.yaml', () => {
 offices: { name: Offices, hours: { monday: [9, 17] }, source: a, checked: 2026-12-01, closings: { covers: { from: 2026-12-01, through: 2026-12-31 }, closed: [${closed}], source: a, checked: 2026-12-01 } }
 libraries: { danville: &library { name: Library, hours: { monday: [9, 17] }, source: a, checked: 2026-12-01 }, san-ramon: *library }
 library-closings: { covers: { from: 2026-12-01, through: 2026-12-31 }, closed: [], source: a, checked: 2026-12-01 }
-garbage: { republic: &hauler { moved: [], unsure: [], through: 2026-12-31, trees: { from: 2027-01-04, through: 2027-01-08 }, source: a, checked: 2026-12-01 }, aci: *hauler }`;
+garbage: { republic: &hauler { name: Hauler, moved: [], unsure: [], through: 2026-12-31, trees: { from: 2027-01-04, through: 2027-01-08 }, source: a, checked: 2026-12-01 }, aci: *hauler }`;
   const readIt = (closed: string, today = '2026-12-02', from = ['a']) => () => readServices(yaml(closed), new Map(from.map((name) => [name, true])), today);
 
   test('is read when it is right', () => {

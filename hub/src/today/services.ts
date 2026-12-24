@@ -34,7 +34,7 @@ const closings = z
   });
 
 const hauler = z
-  .strictObject({ moved: z.array(day), unsure: z.array(day), through: day, trees: range, ...read })
+  .strictObject({ name: z.string().min(1), moved: z.array(day), unsure: z.array(day), through: day, trees: range, ...read })
   .refine(({ moved, unsure }) => !moved.some((d) => unsure.includes(d)), 'a day is both moved and unsure')
   .refine(({ trees }) => daysBetween(trees.from, trees.through) === 4, 'tree week is Monday to Friday');
 

@@ -1,0 +1,97 @@
+// The finished front page in a browser, on days other than the one it was built on.
+import { chromium, type Browser, type Page } from 'playwright';
+import { afterAll, beforeAll, expect, inject, onTestFinished, test } from 'vitest';
+import { serve } from '../../packages/site-checks/src/serve.ts';
+
+const BASE = '/danville-hub/';
+let site: Awaited<ReturnType<typeof serve>>;
+let browser: Browser;
+
+beforeAll(async () => {
+  site = await serve(inject('built').dir, BASE);
+  browser = await chromium.launch();
+}, 60_000);
+afterAll(async () => {
+  await browser?.close();
+  site?.close();
+});
+
+/** A new visitor, on a phone, at this moment. */
+async function visit(moment: string, path = ''): Promise<Page> {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  onTestFinished(() => page.close());
+  await page.clock.setFixedTime(new Date(moment));
+  await page.goto(`${site.origin}${BASE}${path}`);
+  return page;
+}
+const answer = async (page: Page) => (await page.innerText('#answer')).replaceAll('\u00a0', ' ');
+
+test('the page is on the reader’s day and hour, and moves on when they come back to it', async () => {
+  const page = await visit('2027-01-18T10:00:00-08:00');
+  expect(await page.innerText('#when')).toBe('Monday, January 18');
+  expect(await answer(page)).toContain('No school today.');
+  await page.clock.setFixedTime(new Date('2027-01-18T17:00:00-08:00'));
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  expect(await answer(page)).toContain('School is back tomorrow.');
+});
+
+test('late in the evening here, it is not tomorrow yet', async () => {
+  const page = await visit('2027-01-18T23:30:00-08:00');
+  expect(await page.innerText('#when')).toBe('Monday, January 18');
+});
+
+test('a garbage day is marked, kept for the next visit, and can be changed', async () => {
+  const page = await visit('2026-12-24T09:00:00-08:00');
+  await page.getByRole('button', { name: 'Fri', exact: true }).click();
+  expect((await page.innerText('#weeks')).replaceAll('\u00a0', ' ')).toContain('Sat, Dec 26 and Sat, Jan 2');
+  expect((await page.innerText('#picked')).replaceAll('\u00a0', ' ')).toBe('Garbage: Sat, Dec 26 and Sat, Jan 2');
+  await page.reload();
+  await page.getByRole('button', { name: 'Change my day' }).click();
+  expect(await page.getByRole('button', { name: 'Fri', exact: true }).isVisible()).toBe(true);
+});
+
+test('the town someone picks opens the next time, and each town keeps its own address', async () => {
+  const page = await visit('2026-12-24T09:00:00-08:00');
+  await page.click('.chip[href="#towns"]');
+  await page.click('#towns a[data-town="san-ramon"]');
+  await page.waitForURL('**/san-ramon/');
+  expect(await answer(page)).not.toContain('Town offices');
+  await page.goto(`${site.origin}${BASE}`);
+  await page.waitForURL('**/san-ramon/');
+  expect(await page.isVisible('#elsewhere')).toBe(false);
+  await page.goto(`${site.origin}${BASE}danville/`);
+  expect(await page.innerText('.serves h2')).toContain('Danville');
+  expect(await page.isVisible('#elsewhere')).toBe(true);
+});
+
+test('Back, Escape and the close button all close "Where’s home?", and stay on the page', async () => {
+  const page = await visit('2026-12-24T09:00:00-08:00');
+  const isOpen = () => page.locator('#towns').isVisible();
+  for (const close of [() => page.goBack(), () => page.keyboard.press('Escape'), () => page.click('#towns .close')]) {
+    await page.click('#elsewhere a');
+    expect(await isOpen()).toBe(true);
+    await close();
+    await page.waitForURL(`${site.origin}${BASE}`);
+    expect(await isOpen()).toBe(false);
+  }
+});
+
+test('a line about an office leads to its number', async () => {
+  const page = await visit('2027-01-18T09:00:00-08:00');
+  for (const [words, number] of [['town offices', '(925) 314-3330'], ['Libraries', '(925) 314-3750']] as const) {
+    await page.goto(`${site.origin}${BASE}danville/`);
+    await page.locator('#answer a', { hasText: words }).click();
+    await page.waitForURL('**/who/danville/#*');
+    await expect.poll(() => page.locator(`.num:text-is("${number}")`).first().evaluate((node) => node.getBoundingClientRect().top < innerHeight && node.getBoundingClientRect().top > 0)).toBe(true);
+  }
+});
+
+test('without scripts it still answers, and offers nothing that can’t work', async () => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  onTestFinished(() => page.close());
+  await page.goto(`${site.origin}${BASE}`);
+  expect((await answer(page)).length).toBeGreaterThan(20);
+  expect(await page.locator('[data-bin]:visible').count()).toBe(0);
+  await page.click('.chip[href="#towns"]');
+  expect(await page.isVisible('#towns a[data-town="alamo"]')).toBe(true);
+});

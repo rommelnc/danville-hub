@@ -6,7 +6,8 @@ import type { Page, Results, School } from '@danville-hub/search';
 import { dial, phoneText } from '../phone.ts';
 import type { Card } from './cards.ts';
 import type { Dated, Guide, HubCatalog, OfficeHit } from './catalog.ts';
-import type { Found, SearchData } from './data.ts';
+import { icon, officeRow, tile } from '../who/row.ts';
+import type { SearchData } from './data.ts';
 import { saysAbout } from './says.ts';
 
 export interface Around {
@@ -23,8 +24,6 @@ export interface Around {
 
 export const escape = (text: string) => text.replace(/[&<>"']/g, (letter) => `&#${letter.charCodeAt(0)};`);
 const capitals = (name: string) => name.replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
-const icon = ({ icons }: Around, name: string) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="${icons}#icon-${name}"/></svg>`;
-const tile = ({ tiles }: Around, name: string) => `<svg class="tile" viewBox="0 0 44 44" aria-hidden="true"><use href="${tiles}#tile-${name}"/></svg>`;
 const hit = (first: string, rest: string[], after = '') => `<div class="hit"><strong>${first}</strong>${rest.map((line) => `<p>${line}</p>`).join('')}${after}</div>`;
 
 /** 911 and 988, always under the box. Loud: before a guess, because we may have missed what someone means. */
@@ -44,19 +43,8 @@ export function cardHtml({ title, text, spanish, buttons, care, sources }: Card,
     ${sources.length > 0 ? `<p class="small">From ${sources.map(({ publisher, title: page, url }) => `<a href="${url}">${`${publisher}: ${page}`.replace('&', '&amp;')}</a>`).join(', ')}</p>` : ''}</div>`;
 }
 
-function officeRow(row: Found, around: Around): string {
-  const { need, who, page, closed, where, hours, note, unsure, emergency, phone, link } = row;
-  const soft = (words: string | undefined) => (words ? `<p class="soft">${words}</p>` : '');
-  const reach = phone
-    ? `<a class="${phone === '911' ? 'now' : 'num'}" href="${dial(phone)}" aria-label="${need}, ${phoneText(phone)}">${phoneText(phone)}</a>`
-    : `<a href="${page.url}" aria-label="${link}: ${need}">${link}${icon(around, 'out')}</a>`;
-  return `<li>${tile(around, row.tile)}<div class="who"><p class="org">${need}</p><p class="soft"><a href="${page.url}">${who.replace('&', '&amp;')}</a></p>
-    ${closed.filter(({ until }) => until >= around.today).map(({ text }) => `<p class="state shut">${text}</p>`).join('')}
-    ${soft(where)}${soft(hours)}${soft(note)}${unsure ? `<p class="maybe small">${icon(around, 'ask')}<span>${unsure}</span></p>` : ''}</div>
-    <p class="reach">${emergency ? '<a class="now" href="tel:911" aria-label="Call 911 first">911</a>' : ''}${reach}</p></li>`;
-}
 const calls = (title: string, hits: readonly OfficeHit[], around: Around) =>
-  `<h2>${title}</h2><ul class="calls">${hits.map(({ row }) => officeRow(row, around)).join('')}</ul>`;
+  `<h2>${title}</h2><ul class="calls">${hits.map(({ row }) => officeRow(row, around.today, around)).join('')}</ul>`;
 
 const pages = (title: string, list: readonly Guide[], around: Around) =>
   `<h2>${title}</h2><ul class="list">${list

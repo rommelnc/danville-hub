@@ -65,6 +65,7 @@ const setLight = `{
     <link rel="icon" href={favicon} type="image/svg+xml" />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <script is:inline set:html={setLight} />
+    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#answer">Skip to the answer</a>
@@ -88,6 +89,7 @@ const setLight = `{
             )
           }
           {current !== 'search' && <a class="chip search" href={to(searchPath)}><Icon name="search" />Search</a>}
+          <slot name="bar" />
         </div>
         <div class="wrap hello"><slot name="sky" /></div>
         <div class="view" style={`--px:${px};--py:${py}`}>

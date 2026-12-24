@@ -1,22 +1,16 @@
 // The finished page in a browser: help stays in view, and nothing typed leaves the device.
-import { mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { build } from 'astro';
 import { chromium, type Browser, type Page } from 'playwright';
-import { afterAll, beforeAll, expect, test } from 'vitest';
+import { afterAll, beforeAll, expect, inject, test } from 'vitest';
 import { serve } from '../../packages/site-checks/src/serve.ts';
 
 const BASE = '/danville-hub/';
-const outDir = mkdtempSync(join(tmpdir(), 'hub-search-'));
 let site: Awaited<ReturnType<typeof serve>>;
 let browser: Browser;
 let page: Page;
 const sent: string[] = [];
 
 beforeAll(async () => {
-  await build({ root: join(import.meta.dirname, '..'), outDir, logLevel: 'error' });
-  site = await serve(outDir, BASE);
+  site = await serve(inject('built').dir, BASE);
   browser = await chromium.launch();
   // A small phone with its keyboard up.
   page = await browser.newPage({ viewport: { width: 360, height: 400 } });
@@ -26,7 +20,6 @@ beforeAll(async () => {
 afterAll(async () => {
   await browser?.close();
   site?.close();
-  rmSync(outDir, { recursive: true });
 });
 
 test('911 and 988 stay in view above a phone’s keyboard, whatever is typed', async () => {

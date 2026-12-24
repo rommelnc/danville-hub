@@ -1,0 +1,150 @@
+---
+/** The front page for one town: what is different today, the things people come for, two weeks, and who serves a home. */
+import { loadContent, todayHere } from '@danville-hub/content';
+import home from '@danville-hub/design/art/home.svg?url&no-inline';
+import icons from '@danville-hub/design/art/icons.svg?url&no-inline';
+import tiles from '@danville-hub/design/art/tiles.svg?url&no-inline';
+import Icon from '@danville-hub/design/astro/Icon.astro';
+import Tile from '@danville-hub/design/astro/Tile.astro';
+import { towns, type Town } from '@danville-hub/design/astro/towns.ts';
+import { view } from '@danville-hub/schools/view.ts';
+import { long } from '@danville-hub/schools/words.ts';
+import Page from '../layouts/Page.astro';
+import { to } from '../site.ts';
+import { loadServices } from '../today/services.ts';
+import { rowFor, shortDay, townIds, whoToCall } from '../who/list.ts';
+import { offices } from '../who/offices.ts';
+import { officeRow } from '../who/row.ts';
+import { frontData } from './data.ts';
+import { laterHtml, linesHtml, sourcesHtml, staleHtml, summary, weeksHtml } from './draw.ts';
+
+interface Props {
+  town: Town;
+  /** The front door, which opens the town the reader picked last. Every town also has an address that always shows it. */
+  door?: boolean;
+}
+const { town, door } = Astro.props;
+const { name } = towns[town];
+const today = todayHere();
+const content = loadContent(import.meta.env.HUB_CONTENT);
+if (content.problems.length > 0) throw new Error(`hub/content:\n${content.problems.join('\n')}`);
+const services = loadServices(import.meta.env.HUB_CONTENT, content.sources, today);
+const art = { icons, tiles };
+const data = frontData({ content, services, years: view.years, town, to, ...art });
+// The build doesn't know the hour a page is read, so it says what is true all day: "opens at 10".
+const now = { day: today, hour: 0 };
+const json = JSON.stringify(data).replaceAll('<', '\\u003c');
+
+const jobs = [
+  { name: 'See if there’s school', path: '/school/', tile: 'pack' },
+  { name: 'My kid is sick', note: 'Find your school', path: '/school/all/', tile: 'thermo' },
+  // The Town's guides are for homes in Danville.
+  ...(town === 'danville' ? [{ name: 'See if you need a permit', path: '/danville/permits/do-i-need-one/', tile: 'hammer' } as const] : []),
+  { name: 'Find who to call', path: `/who/${town}/`, tile: 'phone' },
+  { name: 'Look something up', path: '/search/', tile: 'ask' },
+] as const;
+
+const rows = offices.filter(({ rank, towns: served }) => rank === 'main' && (!served || served.includes(town))).map((office) => rowFor(office, content, today));
+const { checked, oldFrom } = whoToCall(town, content, today);
+const checkedOn = `${shortDay(checked)}, ${checked.slice(0, 4)}`;
+const kind = town === 'danville' ? 'town' : town === 'san-ramon' ? 'city' : undefined;
+const notes: Record<Town, string> = {
+  danville: 'Inside the town limits',
+  'san-ramon': 'The whole city',
+  alamo: 'Run by the county',
+  blackhawk: 'Run by the county',
+  diablo: 'Run by the county',
+};
+const others = Object.fromEntries(townIds.filter((id) => id !== town).map((id) => [id, to(`/${id}/`)]));
+const goHome = `try { const at = ${JSON.stringify(others)}[localStorage.getItem('town')]; if (at) location.replace(at + location.hash); } catch {}`;
+---
+
+<Page title={`What’s open and closed in ${name} today`} description={summary(data, now)} town={town} view="home">
+  {door && <link slot="head" rel="canonical" href={new URL(to(`/${town}/`), Astro.site)} />}
+  {door && <script is:inline slot="head" set:html={goHome} />}
+  <a class="chip" slot="bar" href="#towns" aria-label={`Your town: ${name}. Change it`}>{name}<Icon name="down" /></a>
+  <Fragment slot="sky">
+    <p class="when" id="when">{long(today)}</p>
+    <div class="say" id="answer" tabindex="-1" data-built={today} set:html={linesHtml(data, now)} />
+    <script is:inline>
+      // A page built on another day opens with that day's lines. Hide them until the script below has today's, and show
+      // them anyway if it never comes: the date is above them.
+      {
+        const answer = document.getElementById('answer');
+        if (answer.dataset.built !== new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format()) {
+          answer.style.visibility = 'hidden';
+          setTimeout(() => (answer.style.visibility = ''), 4000);
+        }
+      }
+    </script>
+    <div id="stale" set:html={staleHtml(data, now)} />
+    <div class="under">
+      <details class="sources" id="sources" set:html={sourcesHtml(data, now)} />
+      <p id="elsewhere" data-town={town}>This is for {name}. <a class="textlink" href="#towns">Live somewhere else?</a></p>
+    </div>
+  </Fragment>
+
+  <section class="ground">
+    <div class="wrap">
+      <h2>What do you need to do?</h2>
+      <ul class="posters">
+        {jobs.map((job) => (
+          <li>
+            <a href={to(job.path)}><Tile name={job.tile} /><span><b>{job.name}</b>{'note' in job && <small>{job.note}</small>}</span><Icon name="go" /></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="two-weeks">
+    <div class="wrap">
+      <h2>The next two weeks</h2>
+      <p class="sr" role="status" id="picked"></p>
+      <div id="weeks" set:html={weeksHtml(data, now)} />
+      <h3 class="then">After that</h3>
+      <ul class="dates" id="later" set:html={laterHtml(data, now)} />
+    </div>
+  </section>
+
+  <section class="serves">
+    <div class="wrap">
+      <h2>Who serves a home in {name}</h2>
+      <p class="lead">
+        {kind ? `The ${kind} handles permits and police. Almost everything else is someone else.` : `${name} has no town hall, so permits come from the county.`}
+      </p>
+    </div>
+    <div class="street" aria-hidden="true"><svg viewBox="0 0 1440 520"><use href={`${home}#home`}></use></svg></div>
+    <div class="ground">
+      <div class="wrap">
+        <ul class="calls">
+          <Fragment set:html={rows.map((row) => officeRow(row, today, art)).join('')} />
+          <li class="more"><a class="btn on-ground" href={to(`/who/${town}/`)}>See everyone you can call</a></li>
+        </ul>
+        <p class="soft small">We read each number on an official page. The oldest check was on {checkedOn}<span data-from={oldFrom} hidden={today < oldFrom}>, so some may have changed. Open the official page before you count on one</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="places" id="towns" aria-labelledby="towns-title">
+    <div class="inner">
+      <div class="bar">
+        <h2 id="towns-title">Where’s home?</h2>
+        <a class="close" href="#answer" aria-label="Close"><Icon name="x" /></a>
+      </div>
+      <ul>
+        {townIds.map((id) => (
+          <li>
+            <a href={to(`/${id}/`)} data-town={id} aria-current={id === town ? 'true' : undefined}><span>{towns[id].name}<small>{notes[id]}</small></span>{id === town && <Icon name="check" />}</a>
+          </li>
+        ))}
+      </ul>
+      <p class="small soft">Some homes with a Danville address are on county land. <a href={to('/who/')}>See who serves those</a></p>
+    </div>
+  </dialog>
+  <script is:inline type="application/json" id="front-data" set:html={json} />
+</Page>
+
+<script>
+  import './live.ts';
+</script>

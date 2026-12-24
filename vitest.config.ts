@@ -1,5 +1,14 @@
 import { defineConfig } from 'vitest/config';
 
+/** Tests that read the built hub. They share one build. */
+const built = ['hub/test/{site,search-page,front-page}.test.ts'];
+
 export default defineConfig({
-  test: { include: ['{hub,packages,sites,jobs}/**/*.test.ts'], testTimeout: 30_000 },
+  test: {
+    testTimeout: 30_000,
+    projects: [
+      { extends: true, test: { name: 'rules', include: ['{hub,packages,sites,jobs}/**/*.test.ts'], exclude: ['**/node_modules/**', ...built] } },
+      { extends: true, test: { name: 'built hub', include: built, globalSetup: 'hub/test/built.ts' } },
+    ],
+  },
 });
