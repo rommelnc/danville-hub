@@ -4,6 +4,7 @@ import { dangers, showsAlone, type Danger } from '@danville-hub/search';
 import { expect, test } from 'vitest';
 import { looseFacts } from '../../packages/content/src/loose-facts.ts';
 import { dangerCards } from '../src/search/cards.ts';
+import { cardHtml } from '../src/search/draw.ts';
 
 const cards = dangerCards(loadContent(join(import.meta.dirname, '../content')));
 const kinds = Object.keys(dangers) as Danger[];
@@ -21,10 +22,21 @@ test('911 is the first button, except for someone in crisis, who sees 988 first'
 test('a card has the number of every hotline its words send people to', () => {
   expect(numbers('hurting')).toEqual(['911', '1-800-799-7233', '1-800-422-4453']);
   expect(numbers('assault')).toEqual(['911', '1-800-656-4673', '1-800-422-4453', '1-800-799-7233']);
-  expect(numbers('trafficking')).toEqual(['911', '1-888-373-7888', '1-800-422-4453']);
+  expect(numbers('trafficking')).toEqual(['911', '1-888-373-7888', '233733', '1-800-422-4453']);
   expect(numbers('gas')).toEqual(['911', '1-800-743-5000']);
   expect(numbers('line')).toEqual(['911', '1-800-743-5000']);
   expect(numbers('poison')).toEqual(['911', '1-800-222-1222']);
+});
+
+test('the cards for sexual assault and trafficking fit someone it happened to, and someone who saw it', () => {
+  expect(cards.assault.title).toBe('Has someone hurt you, or a child?');
+  expect(cards.trafficking.title).toBe('Are you or someone forced into work or sex?');
+});
+
+test('the button to text the trafficking hotline writes the word it needs', () => {
+  const html = cardHtml(cards.trafficking, { icons: '', tiles: '' } as Parameters<typeof cardHtml>[1]);
+  expect(html).toContain('href="sms:233733?&amp;body=HELP"><span>Text HELP to <span class="num">233733</span>');
+  expect(cardHtml(cards.crisis, { icons: '', tiles: '' } as Parameters<typeof cardHtml>[1])).toContain('href="sms:988"');
 });
 
 test('the cards that show alone are the quiet ones, and they say when to call 911', () => {

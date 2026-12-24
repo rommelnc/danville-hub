@@ -45,6 +45,13 @@ describe('danger', () => {
     expect(dangerIn('shooting range')).toBeUndefined();
   });
 
+  test('harassment shows the 911 card, then the police and where the district takes reports', () => {
+    const { html } = look('harassment');
+    expect(html).toMatch(/^<div class="hit urgent"/);
+    expect(html).toContain('Police, when it’s not an emergency');
+    expect(html).toContain('Report bullying or a threat');
+  });
+
   test('911 comes right after the first lines of every card', () => {
     for (const words of help) expect(look(words).html.split('<p class="do">')[0]!.match(/<p/g)!.length, words).toBeLessThan(3);
     expect(look('power line down').lines.at(-1)).toMatch(/^From /);

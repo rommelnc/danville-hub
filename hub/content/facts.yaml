@@ -88,6 +88,12 @@ trafficking-phone:
   source: federal-hotlines
   section: "Help for trafficking survivors"
   checked: 2026-12-24
+trafficking-text:
+  kind: phone
+  phone: "233733"
+  source: federal-hotlines
+  section: "Help for trafficking survivors"
+  checked: 2026-12-24
 poison-phone:
   kind: phone
   phone: "1-800-222-1222"
@@ -398,7 +404,7 @@ assault-steps:
   checked: 2026-12-24
 trafficking-steps:
   kind: rule
-  text: "The National Human Trafficking Hotline is confidential. It answers day and night, in many languages. You can call for yourself, or about something you saw. If you can’t talk out loud, text HELP to 233733."
+  text: "The National Human Trafficking Hotline is confidential. It answers day and night, in many languages. You can call for yourself, or about something you saw. If you can’t talk out loud, text instead."
   source: federal-hotlines
   section: "Help for trafficking survivors"
   checked: 2026-12-24
