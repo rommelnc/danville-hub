@@ -27,24 +27,32 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install --yes poppler-utils
       - name: Compare the district's PDFs with ours
         id: look
-        # 1 means something changed, and the next step says so. Anything else that isn't 0 fails the run.
+        # 3 means something changed, and the next step says so. Anything else that isn't 0 fails the run.
         run: |
           code=0
           node sites/schools/tools/check-source.ts > changes.md || code=$?
           cat changes.md
-          if [ "$code" -gt 1 ]; then exit "$code"; fi
+          if [ "$code" != 0 ] && [ "$code" != 3 ]; then exit "$code"; fi
           echo "changed=$code" >> "$GITHUB_OUTPUT"
-      - name: Open an issue, unless one is open
-        if: steps.look.outputs.changed == '1'
+      - name: Say so in an issue
+        if: steps.look.outputs.changed == '3'
         env:
           GH_TOKEN: ${{ github.token }}
           TITLE: 'Schools: the district changed its calendar'
+        # Only an issue this job opened counts: anyone can open one here with the same title. The report goes in a code
+        # block, because its words come from someone else's PDF.
         run: |
-          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$TITLE\"" --json number --jq length)
-          if [ "$open" != 0 ]; then echo 'Already reported.'; exit 0; fi
-          {
-            cat changes.md
-            echo
-            echo 'Read the new PDF, then follow "To add a year" in sites/schools/README.md. Until then the school year page may be wrong.'
-          } > issue.md
-          gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file issue.md --label project:schools --label gate:auto
+          mark="report $(sha256sum changes.md | cut -c1-16)"
+          { echo '~~~~text'; cat changes.md; echo '~~~~'; echo "<!-- $mark -->"; } > report.md
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label project:schools --author 'app/github-actions' --limit 100 --json number,title --jq "map(select(.title == \"$TITLE\")) | .[0].number // empty")
+          if [ -z "$open" ]; then
+            { cat report.md; echo; echo 'Read the new PDF, then follow "To add a year" in sites/schools/README.md. Until then the school year page may be wrong.'; } > issue.md
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file issue.md --label project:schools --label gate:auto
+            exit
+          fi
+          # The last thing this job said there. Something else since then is news.
+          last=$(gh issue view "$open" --repo "$GITHUB_REPOSITORY" --json body,comments --jq '[.body, (.comments[] | select(.author.login == "github-actions") | .body)] | last')
+          case "$last" in
+            *"<!-- $mark -->"*) echo "Already reported in #$open." ;;
+            *) gh issue comment "$open" --repo "$GITHUB_REPOSITORY" --body-file report.md ;;
+          esac

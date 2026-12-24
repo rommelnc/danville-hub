@@ -186,5 +186,5 @@ same PDF (it needs `pdftotext`, from poppler), and don't edit what it writes. Th
 day, the reason for each day off and short day, and the number of school days each month. The two years here were also compared with the colors on the PDFs by eye.
 
 **When the district changes a PDF:** every Monday `tools/check-source.ts` compares its calendar page and PDFs with ours
-(`.github/workflows/school-calendar.yml`). If something is different it opens an issue. It never changes a date. If it
+(`.github/workflows/school-calendar.yml`). If something is different it opens an issue, or adds to the one it opened. It never changes a date. If it
 can't read the page, its run fails and says nothing about the dates.
