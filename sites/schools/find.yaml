@@ -57,13 +57,13 @@
     - need: "Medicine at school"
       short: "A form every year"
       more: [medicine-form]
-      act: "Medicine forms"
+      act: "See medicine forms"
       url: https://www.srvusd.net/Departments/Educational-Services/Student-Services/Health-Services/Medication-Administration/
       source: medicine
     - need: "A problem at school"
       short: "Teacher first"
       more: [concerns-first]
-      act: "Who to ask, step by step"
+      act: "See who to ask"
       url: https://www.srvusd.net/District/Contact-Information-and-Help-with-School-Site-Issues-and-Concerns/
       source: concerns
     - need: "Report bullying or a threat"
@@ -86,9 +86,9 @@
   tile: bus
   places:
     - need: "A bus to school"
-      short: "Not the district's"
+      short: "No regular district buses"
       more: [buses-regular]
-      act: "TRAFFIX buses"
+      act: "Check TRAFFIX buses"
       url: https://www.ridetraffix.com/
       source: buses
     - need: "Care before and after school"
@@ -111,7 +111,7 @@
       short: "Look it up"
       source: locator
     - need: "Enroll a kid"
-      short: "Open now"
+      short: "Sign-up is open"
       where:
         - text: "Grades 1 to 12 for 2027-28: from February 1"
           until: 2027-01-31
@@ -124,7 +124,7 @@
           until: 2027-01-31
         - say: enrollment-all
           from: 2027-02-01
-      act: "How to enroll"
+      act: "See how to enroll"
       url: https://www.srvusd.net/Departments/Educational-Services/Enrollment-Info/Enrollment/
       source: enrollment
     - need: "Ask for another school"
@@ -149,7 +149,7 @@
         - say: transfers-closed
           from: 2027-05-02
         - transfers-who
-      act: "Transfer dates and forms"
+      act: "See dates and forms"
       url: https://www.srvusd.net/Departments/Educational-Services/Enrollment-Info/School-Transfers/
       source: transfers
     - need: "You moved"
@@ -159,20 +159,20 @@
       source: address
     - need: "Time off for a trip"
       short: "5 school days ahead"
-      where: "Ten for 10 to 15 days away"
+      where: "10 school days for longer trips"
       more: [trips-name, trips-notice]
-      act: "Independent study"
+      act: "See how to ask"
       url: https://www.srvusd.net/Departments/Educational-Services/Enrollment-Info/Independent-Study/
       source: trips
     - need: "Join a high school team"
-      short: "Physical first"
+      short: "Needs a physical"
       more: [sports-physical]
-      act: "How to sign up"
+      act: "See how to sign up"
       url: https://www.srvusd.net/Students-and-Families/Resources/Athletics/Athlete-Registration/
       source: sports
     - need: "Volunteer at school"
       short: "Fingerprints first"
       more: [volunteers-steps]
-      act: "Volunteer steps"
+      act: "See volunteer steps"
       url: https://www.srvusd.net/Students-and-Families/Volunteer-Requirements/
       source: volunteers

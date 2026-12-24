@@ -1564,7 +1564,7 @@ district-enrollment-young:
   checked: 2026-12-24
 district-enrollment-soon:
   kind: rule
-  text: "From February 1, 2027: sign-up for grades 1 to 12 opens for 2027-28."
+  text: "February 1, 2027: sign-up for grades 1 to 12 opens for 2027-28."
   source: district-enrollment
   checked: 2026-12-24
 district-enrollment-all:
@@ -1584,12 +1584,12 @@ district-address-who:
   checked: 2026-12-24
 district-transfers-older:
   kind: rule
-  text: "By February 15, 2027: ask, to get priority, for kids now in grades 5 to 11."
+  text: "February 15, 2027: last day to ask with priority for kids now in grades 5 to 11."
   source: district-transfers
   checked: 2026-12-24
 district-transfers-younger:
   kind: rule
-  text: "From February 1 to March 6, 2027: ask, to get priority, for kids now in TK to grade 4."
+  text: "February 1 to March 6, 2027: when to ask with priority for kids now in TK to grade 4."
   source: district-transfers
   checked: 2026-12-24
 district-transfers-last:
@@ -1599,7 +1599,7 @@ district-transfers-last:
   checked: 2026-12-24
 district-transfers-closed:
   kind: rule
-  text: "Requests for 2027-28 closed on May 1, 2027."
+  text: "The last day to ask for 2027-28 was May 1, 2027."
   source: district-transfers
   checked: 2026-12-24
 district-transfers-who:

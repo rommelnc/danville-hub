@@ -47,7 +47,7 @@ test('no row still tells people to act by a day that has passed', () => {
         })
         .sort()
         .at(-1);
-      if (!last || / closed on /.test(text)) continue;
+      if (!last || / was May 1/.test(text)) continue;
       found++;
       expect(until, `${need}: ${text}`).toBeDefined();
       expect(until! <= last, `${need}: ${text}`).toBe(true);
@@ -74,12 +74,12 @@ test('phone rows name the office, its page and its hours, and say so when two pa
 
 test('the enrolling row changes on the day grades 1 to 12 open', () => {
   expect(rowOn('Enroll a kid', '2027-01-31')).toEqual({
-    short: ['Open now'],
+    short: ['Sign-up is open'],
     about: ['Grades 1 to 12 for 2027-28: from February 1'],
     more: [
       'For 2026-27: all grades can sign up now.',
       'For 2027-28: TK and kindergarten can sign up now, first come, first served for space.',
-      'From February 1, 2027: sign-up for grades 1 to 12 opens for 2027-28.',
+      'February 1, 2027: sign-up for grades 1 to 12 opens for 2027-28.',
     ],
   });
   const after = rowOn('Enroll a kid', '2027-02-01');
