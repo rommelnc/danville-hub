@@ -69,7 +69,7 @@ export const dangers: Record<Danger, readonly string[]> = {
   ],
   gas: ['(gass?|propane) (leak|leek|smell|odou?r)\\w*', 'gas emergency', 'gas (main|line|pipe) (\\w+ )?(hit|cut|broke|broken|burst|rupture\\w*|leak\\w*)', 'leak\\w*( \\w+)? (gas|propane)', '(smell|stink)\\w*\\b.*\\b(gass?|propane)', '(gass?|propane)\\b.*\\b(smell|leak)\\w*', 'hiss\\w*\\b.*\\b(gas|meter|pipe)', '(gas|stove|burner|oven) (was |is )?(left )?on (gas|all (day|night))', 'left (the |my )?(gas|stove|burner|oven) on', 'rotten eggs?', '(huele|olor|fuga) (mucho )?(a |de )?gas', 'huevos? podridos?'],
   co: ['monoxide', 'co ?2? (alarm|detector|poison\\w*)', 'dioxide (alarm|detector)',
-    '(everyone|everybody|we|weve|all of us) (\\w+ ){0,5}((is|are|feels?) (\\w+ ){0,2}dizzy|(has|have|got) (\\w+ ){0,2}headaches?)', 'todos\\b.*\\b(mareo|maread[oa]s|dolor(es)? de cabeza)'],
+    '(everyone|everybody|we|weve|all of us) (\\w+ ){0,5}(is|are|has|have|been|feels?|feeling|got|getting|having|with) (\\w+ ){0,2}(dizzy|headaches?)', 'todos\\b.*\\b(mareo|maread[oa]s|dolor(es)? de cabeza)'],
   line: [
     '(tree|branch|limb|car|truck)\\b.*\\b(power|electric\\w*|utility) ?(line|wire|pole|cable)s?',
     '(tree|branch|limb|kite)\\b.*\\b(on|in|hit|touching)\\b.*\\bwires?',
@@ -173,6 +173,7 @@ export const everyday: readonly string[] = [
   `^se (me |nos )?cayo (el|la|mi) (${THING_ES})$`, `^(se |no )?(perdio|desaparecio|encuentro a) mi (${THING_ES}|perr[oa]|gat[oa]|mascota)$`, `^no (reacciona|responde) (el|la|mi) (${THING_ES})$`,
   `^(el |la |mi )?(${THING_ES}) no (reacciona|responde)$`, '^(el |mi )?arbol se esta muriendo$',
   'seguro (de|contra) (incendio|inundacion)(e?s)?', 'pistola de agua',
+  '(is|are) (a |such a |another )(\\w+ )?headaches?',
 ];
 
 // People in a panic mistype. These words are long enough that one wrong letter still can't mean anything else,
