@@ -226,6 +226,19 @@ describe('a school that a family keeps, and what this device remembers', () => {
     expect(all.filter(({ height, inside }) => height < 44 || !inside)).toEqual([]);
   });
 
+  test.each([[390, 100], [320, 100], [320, 200]])('at %d pixels, with text at %d%, the sign for Share stands right after its word', async (width, text) => {
+    const page = await open('place.html', { width, text });
+    await page.click('.keep summary');
+    const { word, sign } = await page.$eval('.keep p .icon', (icon) => {
+      const range = document.createRange();
+      range.selectNode(icon.previousSibling!);
+      return { word: range.getBoundingClientRect().toJSON(), sign: icon.getBoundingClientRect().toJSON() };
+    });
+    expect(sign.top).toBeLessThan(word.bottom);
+    expect(sign.bottom).toBeGreaterThan(word.top);
+    expect(sign.left - word.right).toBeLessThan(2);
+  });
+
   test('on the smallest phone, where the sources and the row under them take two lines each, there is space between the two', async () => {
     const page = await open('place.html', { width: 320 });
     const lines = await page.$$eval('.sources summary span:not(.turn)', (all) => all.map((words) => {
@@ -236,13 +249,13 @@ describe('a school that a family keeps, and what this device remembers', () => {
     expect(lines[1]!.top - lines[0]!.bottom).toBeGreaterThanOrEqual(8);
   });
 
-  test('once a school is kept, its star is full, and the edge of “See it there” shows on the sky', async () => {
+  test('once a school is kept, its star is full, and the edge of “See your front page” shows on the sky', async () => {
     const page = await open('place.html');
     const color = (part: string, of: 'color' | 'borderTopColor' | 'fill') => page.$eval(part, (element, of) => getComputedStyle(element)[of], of);
     expect(await color('.keep summary > .icon', 'fill')).toBe('none');
     await page.evaluate(() => {
       document.querySelector('.keep summary > .icon')!.classList.add('full');
-      document.querySelector('.keep .do')!.innerHTML = '<a class="btn quiet" href="front.html">See it there</a>';
+      document.querySelector('.keep .do')!.innerHTML = '<a class="btn quiet" href="front.html">See your front page</a>';
     });
     expect(await color('.keep summary > .icon', 'fill')).not.toBe('none');
     expect(await color('.keep .btn', 'borderTopColor')).toBe(await color('.say', 'color'));   // the usual gray is too weak there

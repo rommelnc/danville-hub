@@ -461,12 +461,13 @@ h2 + p:not([class]) { margin-top: 10px; }
 .list .need { font: 700 1.25rem/1.2 var(--display); letter-spacing: -.02em; text-wrap: balance; }
 .list .to { color: var(--ink-soft); }
 .list .act { grid-row: 1 / span 2; grid-column: -2 / -1; gap: 8px; text-align: right; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
-/* Offices and names in one group read as one list */
+/* The page about this device: a button at the end of each row, and a list right under its title */
 .list button.act { justify-content: flex-end; }
 .list .forgotten .need { color: var(--ink-soft); }
 .flow > h2 + :is(.list, .bullets) { margin-top: 14px; }
 .flow > .bullets li + li { margin-top: 12px; }
 .flow > .bullets + .receipt { margin-top: 18px; }
+/* Offices and names in one group read as one list */
 .list + .calls { margin-top: -1px; }
 .calls + .list { margin-top: 0; }
 :is(.list + .calls, .calls:has(+ .list)) .org { font: 700 1.25rem/1.2 var(--display); letter-spacing: -.02em; }
