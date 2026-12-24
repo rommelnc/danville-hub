@@ -44,6 +44,26 @@ federal-hotlines:
   publisher: "U.S. Administration for Children and Families"
   url: https://acf.gov/programs-services/acf-hotlines-helplines
   official: true
+crisis-line-spanish:
+  title: "Servicios en español"
+  publisher: "988 Suicide and Crisis Lifeline"
+  url: https://988lifeline.org/es/servicios-de-traduccion/servicios-en-espanol/
+  official: true
+pge-gas-safety:
+  title: "Gas safety"
+  publisher: "PG&E"
+  url: https://pgealerts.alerts.pge.com/safety/gas/
+  official: true
+carbon-monoxide:
+  title: "Carbon monoxide questions and answers"
+  publisher: "U.S. Consumer Product Safety Commission"
+  url: https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers
+  official: true
+home-fires:
+  title: "Home fires"
+  publisher: "Ready.gov"
+  url: https://www.ready.gov/home-fires
+  official: true
 poison-help:
   title: "Poison Help"
   publisher: "U.S. Health Resources and Services Administration"
@@ -118,6 +138,11 @@ aci:
   title: "ACI of San Ramon"
   publisher: "ACI"
   url: https://sanramonrecycles.com/
+  official: true
+aci-holidays:
+  title: "Holiday collection schedule"
+  publisher: "ACI of San Ramon"
+  url: https://sanramonrecycles.com/holiday/
   official: true
 ebmud-contact:
   title: "Contact us"

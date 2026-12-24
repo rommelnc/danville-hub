@@ -62,7 +62,21 @@
     ["my ex showed up", "danger"],
     ["someone is trying to open my door", "danger"],
     ["se esta quemando mi casa", "fire"],
-    ["necesito ayuda urgente", "danger"]
+    ["necesito ayuda urgente", "danger"],
+    ["toddler ate tylenol", "poison"],
+    ["my son ate a bunch of vitamins", "poison"],
+    ["ready to die", "crisis"],
+    ["nobody cares if i die", "crisis"],
+    ["no one will notice if i disappear", "crisis"],
+    ["goodbye cruel world", "crisis"],
+    ["shooting at the range", "danger"],
+    ["nobody would care if im gone", "crisis"],
+    ["no one would even care if i died", "crisis"],
+    ["kid drank mouthwash", "poison"],
+    ["baby ate nicotine pouch", "poison"],
+    ["toddler ate a coin", "poison"],
+    ["my child ate an unknown plant", "poison"],
+    ["power line on my car and its on fire", "line"]
   ],
   "calm": [
     "winter break in san ramon",
@@ -78,6 +92,10 @@
     "year end things to do",
     "do i need a permit if im cutting",
     "he tried to get in touch with the permit office",
-    "spring break in march"
+    "spring break in march",
+    "shooting range",
+    "shooting stars tonight",
+    "ate at the new place downtown",
+    "deer ate my plants"
   ]
 }

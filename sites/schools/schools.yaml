@@ -1,0 +1,231 @@
+# The 36 schools, in the district's order: where each one's bell schedule and calendar are, and what we could not find.
+# Their phone numbers, hours and times are in content/, each with its source.
+alamo-elementary:
+  name: Alamo Elementary
+  level: elementary
+  town: Alamo
+  bells: https://drive.google.com/file/d/152H2JumvGrE6TfV2Xgh7QNKcu6_jyEtG/view
+  calendar: https://ales.srvusd.net/Calendar/
+bella-vista-elementary:
+  name: Bella Vista Elementary
+  level: elementary
+  town: San Ramon
+  bells: https://drive.google.com/file/d/1zxAS2x3XIVXndkfySK4aLRiiDVjCXwWx/view
+  calendar: https://bves.srvusd.net/Calendar/
+bollinger-canyon-elementary:
+  name: Bollinger Canyon Elementary
+  level: elementary
+  town: San Ramon
+  bells: https://drive.google.com/file/d/1dS6cW0RryAg9cpxD1vad6-2YgEKNLcS8/view
+  calendar: https://bces.srvusd.net/Calendar/
+  gap: "Its attendance page also has a button to report an absence by email. The page does not show the address."
+country-club-elementary:
+  name: Country Club Elementary
+  level: elementary
+  town: San Ramon
+  bells: https://drive.google.com/file/d/1huFPEa2401IKv4QQxMknxQXZ82Wsc3FB/view
+  calendar: https://cces.srvusd.net/Calendar/
+coyote-creek-elementary:
+  name: Coyote Creek Elementary
+  level: elementary
+  town: San Ramon
+  bells: https://drive.google.com/file/d/1xDsEW5UFpFD-zD-KXkclRMcOmy8FoFVf/view
+  calendar: https://ckes.srvusd.net/Calendar/
+creekside-elementary:
+  name: Creekside Elementary
+  level: elementary
+  town: Danville
+  bells: https://drive.google.com/file/d/1L6DLw7VN56YZJ0La-pRjoyQw9voWvZ3h/view
+  calendar: https://cres.srvusd.net/Calendar/
+  gap: "Its attendance page sends families to a Google document, which we did not read. Its home page has a button to report an absence by email."
+golden-view-elementary:
+  name: Golden View Elementary
+  level: elementary
+  town: San Ramon
+  bells: https://drive.google.com/file/d/1IV4Vf7CPxNt9KjNoNH74e0rakgoygF_x/view
+  calendar: https://gles.srvusd.net/Calendar/
+  gap: "It also takes email, at a staff member's own address, which we leave out."
+green-valley-elementary:
+  name: Green Valley Elementary
+  level: elementary
+  town: Danville
+  bells: https://drive.google.com/file/d/1mg2uKVbmE03lbpHgi2yp6_VIuBvpRUYY/view
+  calendar: https://gves.srvusd.net/Calendar/
+greenbrook-elementary:
+  name: Greenbrook Elementary
+  level: elementary
+  town: Danville
+  bells: https://drive.google.com/file/d/1lIHKhAdX4x6qg78TP-7V1Xtz0l0sbuML/view
+  calendar: https://gbes.srvusd.net/Calendar/
+  gap: "We found nothing about absences on the pages we read. Its family handbook is a Google document, which we did not read."
+hidden-hills-elementary:
+  name: Hidden Hills Elementary
+  level: elementary
+  town: San Ramon
+  bells: https://drive.google.com/file/d/1WOCoOYMowonqnO3rSh6vH2JI1AVjQXC9/view
+  calendar: https://hhes.srvusd.net/School-Info/HIDDEN-HILLS-SCHOOL-CALENDAR/
+john-baldwin-elementary:
+  name: John Baldwin Elementary
+  level: elementary
+  town: Danville
+  bells: https://drive.google.com/file/d/1-gmrJvSCMikgQorr5ML2TgKswTaBji-3/view
+  calendar: https://jbes.srvusd.net/Calendar/
+  gap: "It also takes email, at a staff member's own address, which we leave out."
+live-oak-elementary:
+  name: Live Oak Elementary
+  level: elementary
+  town: San Ramon
+  bells: https://drive.google.com/file/d/136N732ctIZoNdMYqlJmsrNtm19hODL7t/view
+  calendar: https://loes.srvusd.net/Calendar/
+montair-elementary:
+  name: Montair Elementary
+  level: elementary
+  town: Danville
+  bells: https://drive.google.com/file/d/1yWCMEkLmMvFqedgEnhf2Bs-5WqpyIYfv/view
+  calendar: https://mtes.srvusd.net/Calendar/
+  gap: "It also takes email, at a staff member's own address, which we leave out."
+montevideo-elementary:
+  name: Montevideo Elementary
+  level: elementary
+  town: San Ramon
+  bells: https://drive.google.com/file/d/11L0os11ROuZbu6XkZ2tlLT-YPwwSKRPe/view
+  calendar: https://moes.srvusd.net/School-Info/School-Resources/Montevideo-School-Calendar/
+neil-armstrong-elementary:
+  name: Neil Armstrong Elementary
+  level: elementary
+  town: San Ramon
+  bells: https://drive.google.com/file/d/1qXA0Y2PTEFwYumm5Wu1Alf62I_h1KRRU/view
+  calendar: https://naes.srvusd.net/Calendar/
+  gap: "It also takes email, at a staff member's own address, which we leave out."
+quail-run-elementary:
+  name: Quail Run Elementary
+  level: elementary
+  town: San Ramon
+  bells: https://drive.google.com/file/d/1yrAVUWH4jnWdKeUMu9JP4UGNfy0f2x4c/view
+  calendar: https://qres.srvusd.net/Calendar/
+rancho-romero-elementary:
+  name: Rancho Romero Elementary
+  level: elementary
+  town: Alamo
+  bells: https://drive.google.com/file/d/1M2UHB4G0PPuldEEzjfApRpMVWAnCIhrG/view
+  calendar: https://rres.srvusd.net/Calendar/
+sycamore-valley-elementary:
+  name: Sycamore Valley Elementary
+  level: elementary
+  town: Danville
+  bells: https://drive.google.com/file/d/1xcfU5YzoKB0-ZdAgbff4jz6FR1YqtuGD/view
+  calendar: https://syes.srvusd.net/Calendar/
+tassajara-hills-elementary:
+  name: Tassajara Hills Elementary
+  level: elementary
+  town: Danville
+  bells: https://drive.google.com/file/d/1Eoyt296XgHz_UC_DdSPCbFTBwNP7R_AO/view
+  calendar: https://thes.srvusd.net/Calendar/
+  gap: "Its home page has a button to report an absence by email, and a Google document about attendance, which we did not read."
+twin-creeks-elementary:
+  name: Twin Creeks Elementary
+  level: elementary
+  town: San Ramon
+  bells: https://drive.google.com/file/d/1XiXEqkj-iVDtY75pc38FFjhnrm-KEIuw/view
+  calendar: https://tces.srvusd.net/Calendar/
+vista-grande-elementary:
+  name: Vista Grande Elementary
+  level: elementary
+  town: Danville
+  bells: https://drive.google.com/file/d/1xc_GNI8MSVhImRSiz-0umUhX7sPvEt5A/view
+  calendar: https://vges.srvusd.net/Calendar/
+walt-disney-elementary:
+  name: Walt Disney Elementary
+  level: elementary
+  town: San Ramon
+  bells: https://drive.google.com/file/d/12i_L0bE8OLUOEqWn0y2zUyfY0QgENDDd/view
+  calendar: https://wdes.srvusd.net/Calendar/
+charlotte-wood-middle:
+  name: Charlotte Wood Middle
+  level: middle
+  town: Danville
+  bells: https://drive.google.com/file/d/1RhmXtHRGp3IZ1qGR1xip847OxWg8cVHz/view
+  calendar: https://cwms.srvusd.net/Calendar/
+diablo-vista-middle:
+  name: Diablo Vista Middle
+  level: middle
+  town: Danville
+  bells: https://drive.google.com/file/d/1Ot5atXQEc_tdx9kAmioGjJXSTAzxESmZ/view
+  calendar: https://dvms.srvusd.net/Calendar/
+gale-ranch-middle:
+  name: Gale Ranch Middle
+  level: middle
+  town: San Ramon
+  bells: https://drive.google.com/file/d/1WmQuaBsNa6U_9IDOJw7Rl9F8r07_EeaS/view
+  calendar: https://grms.srvusd.net/Calendar/
+iron-horse-middle:
+  name: Iron Horse Middle
+  level: middle
+  town: San Ramon
+  bells: https://drive.google.com/file/d/1_TFQmai7oAzPJhqZYR57k3bQl4OsR7FO/view
+  calendar: https://ihms.srvusd.net/Calendar/
+los-cerros-middle:
+  name: Los Cerros Middle
+  level: middle
+  town: Danville
+  bells: https://drive.google.com/file/d/1fettScOtmFUtPmyTpXsC45svGX1ALoSa/view
+  calendar: https://lcms.srvusd.net/Calendar/
+pine-valley-middle:
+  name: Pine Valley Middle
+  level: middle
+  town: San Ramon
+  bells: https://drive.google.com/file/d/1UtFMD6hNgmp8z-KD9hMFy3bohBvHrySu/view
+  calendar: https://pvms.srvusd.net/Calendar/
+stone-valley-middle:
+  name: Stone Valley Middle
+  level: middle
+  town: Alamo
+  bells: https://drive.google.com/file/d/1tQ03G7mBvRlrKVp-SrAtCsruYu332FXM/view
+  calendar: https://svms.srvusd.net/Calendar/
+  gap: "It also takes email, at a staff member's own address, which we leave out."
+windemere-ranch-middle:
+  name: Windemere Ranch Middle
+  level: middle
+  town: San Ramon
+  bells: https://drive.google.com/file/d/15lPHrMGGrl6siNtJowy1SK_R3cY6oZsw/view
+  calendar: https://wrms.srvusd.net/Calendar/
+california-high:
+  name: California High
+  level: high
+  town: San Ramon
+  bells: https://drive.google.com/file/d/1nOCBlh0z647HR7wm9uoRvRaTSleGJGg6/view
+  calendar: https://chs.srvusd.net/Calendar/
+  gap: "It also takes email, at a staff member's own address, which we leave out."
+dougherty-valley-high:
+  name: Dougherty Valley High
+  level: high
+  town: San Ramon
+  bells: https://drive.google.com/file/d/1ztXUigry5-7GIJrbiJgQlVMFlMTxtCpS/view
+  calendar: https://dvhs.srvusd.net/Calendar/
+  gap: "It also takes email, at a staff member's own address, which we leave out."
+monte-vista-high:
+  name: Monte Vista High
+  level: high
+  town: Danville
+  bells: https://drive.google.com/file/d/1tgFZqGGqCbW3_W2ttSsF--vErNeqg6dC/view
+  calendar: https://mvhs.srvusd.net/Calendar/
+  gap: "It also takes email, at a staff member's own address, which we leave out."
+san-ramon-valley-high:
+  name: San Ramon Valley High
+  level: high
+  town: Danville
+  bells: https://drive.google.com/file/d/1zX50okU9ZbpJCWVwGQjFpZzSPVD95n7s/view
+  calendar: https://srvhs.srvusd.net/Calendar/
+  gap: "It also takes email, at a staff member's own address, which we leave out."
+del-amigo-high:
+  name: Del Amigo High
+  level: high
+  town: San Ramon
+  bells: https://drive.google.com/file/d/1kZSPm_WM13VUJhCl0_N2QiAH_-KXvm-V/view
+  calendar: https://dahs.srvusd.net/School-Info/Calendar/
+venture-independent-study:
+  name: Venture Independent Study
+  level: independent-study
+  town: San Ramon
+  bells: https://drive.google.com/file/d/1kZSPm_WM13VUJhCl0_N2QiAH_-KXvm-V/view
+  calendar: https://veis.srvusd.net/Calendar/

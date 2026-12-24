@@ -65,14 +65,68 @@ originals: [permit-page]
 Questions? Call {{permit-phone}}.
 ```
 
+### Pages that are guides
+
+A guide is a page in the [shared look](look-and-feel.md#topic-page-a-guide): the answer in the sky, then the steps. Its
+header has two more lines, and its text follows a few rules, so nobody writes HTML.
+
+```markdown
+---
+title: Build a deck
+summary: In Example, {{deck-permit}}.
+answer:
+  - "Yes, **a deck needs a permit** in Example."
+tile: hammer # a poster in packages/design/art/tiles.svg
+originals: [permit-page]
+---
+
+## Your steps, in order
+
+1. ### Call before you draw
+
+   *You*
+
+   - Open {{desk-hours}}
+
+   Say how high the deck is, and ask:
+
+   > - Do I need a drawing?
+
+   {{permit-phone}}
+
+   > The town doesn't say how long it takes.
+
+## Not inside the town?
+```
+
+| Write | To get |
+|---|---|
+| A numbered list where every item starts with a `###` title | The steps |
+| The first line of a step in `*italics*` | Who does it |
+| A list right after that line | The short facts |
+| A quote, `>` | A dashed box: we don't know, or two pages disagree |
+| A quoted list, `> -` | What to ask, in a speech bubble |
+| A line with only links, phone numbers or emails | Buttons |
+| `[the list](source:permit-page)` | A link to that source, named in the receipt too |
+| `[Trees](trees.md)` | A link to another of our pages. A wrong one fails |
+
+- **Receipts write themselves,** from the facts and the `source:` links in each step, or under each `###` title.
+- **A paragraph, bullet or answer line with a `date` fact goes away** the day after its last date. Give it a
+  line of its own. A list or a dashed box goes away once everything in it has.
+- **The last section starts with "Not inside",** for people whose home is somewhere else.
+
 | Kind | Holds |
 |---|---|
 | `rule`, `fee`, `hours`, `duration`, `place`, `number` | `text`, in our own words |
 | `date` | `on`, and `until` for a range. Whole days only |
 | `phone`, `email` | `phone` or `email` |
 
-The code is in [`packages/content`](../../packages/content/src/schema.ts). A site calls
+The code is in [`packages/content`](../../packages/content/src/schema.ts), and what turns a page into a guide is in
+[`hub/src/guide`](../../hub/src/guide/render.ts). A site calls
 `loadContent(folder)` and gets its pages, with every fact and source.
+
+Opening hours, closings and garbage weeks that code has to work with are in
+[`hub/content/services.yaml`](../../hub/content/services.yaml), each with its source and check date too.
 
 ## Key decisions
 
@@ -95,8 +149,8 @@ The code is in [`packages/content`](../../packages/content/src/schema.ts). A sit
   "takes a week", "from eight to five", a count such as "fifty homes", or a
   sentence that starts with the month of May. The reviewer and the content editor look for these.
 - **Risk: only Markdown pages are checked.** A fact typed into the site's own code, such as the front page, is not.
-- **Risk: a site could ignore the problems it is given.** Checks on each pull request catch them today. The first
-  site to use this must also stop its build when there are any.
+- **Risk: a site could ignore the problems it is given.** Each site's page file in `hub/src/pages/` stops the build when
+  there are any. Copy that from the Town's.
 - **Risk: a source is listed but doesn't say what we claim.** Only a person or agent opening it can tell. That is the
   source steward's weekly job.
 - **Question:** a rule that rests on two sources, such as an ordinance and the code. For now, cite the one that sets the rule.

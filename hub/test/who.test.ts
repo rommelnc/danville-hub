@@ -3,6 +3,7 @@ import { loadContent } from '@danville-hub/content';
 import { expect, test } from 'vitest';
 import { looseFacts } from '../../packages/content/src/loose-facts.ts';
 import { dial, phoneText } from '../src/phone.ts';
+import { cardFacts } from '../src/search/cards.ts';
 import { townIds, uses, whoToCall } from '../src/who/list.ts';
 import { offices } from '../src/who/offices.ts';
 
@@ -64,12 +65,13 @@ test('no number, date or time is typed into the list', () => {
   }
 });
 
-test('every fact is on a list', () => {
-  const used = new Set(offices.flatMap(uses));
+test('every fact is on a list or on a danger card', () => {
+  const used = new Set([...offices.flatMap(uses), ...cardFacts]);
   expect([...content.facts.keys()].filter((name) => !used.has(name))).toEqual([]);
 });
 
 test('phone numbers dial and read the way people here write them', () => {
   expect([dial('925-555-0100'), dial('1-800-555-0100'), dial('911')]).toEqual(['tel:+19255550100', 'tel:+18005550100', 'tel:911']);
+  expect([dial('925-555-0100 ext. 12'), phoneText('925-555-0100 ext. 12')]).toEqual(['tel:+19255550100', '(925) 555-0100 ext. 12']);
   expect([phoneText('925-555-0100'), phoneText('1-800-555-0100'), phoneText('911')]).toEqual(['(925) 555-0100', '1-800-555-0100', '911']);
 });

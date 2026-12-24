@@ -356,3 +356,62 @@ library-new-year:
   on: 2027-01-01
   source: library-holidays
   checked: 2026-12-23
+
+# What to do on each danger card in the search (hub/src/search/cards.ts). Ready to read as whole sentences.
+crisis-steps:
+  kind: rule
+  text: "Call or text 988, the Suicide and Crisis Lifeline. It’s free, and someone answers day and night."
+  source: crisis-line
+  checked: 2026-12-24
+crisis-spanish:
+  kind: rule
+  text: "En español: llame al 988 y presione 2, o envíe la palabra AYUDA al 988."
+  source: crisis-line-spanish
+  checked: 2026-12-24
+violence-steps:
+  kind: rule
+  text: "The National Domestic Violence Hotline answers day and night. If a child is being hurt, you can call the Childhelp National Child Abuse Hotline."
+  source: federal-hotlines
+  checked: 2026-12-24
+gas-steps:
+  kind: rule
+  text: "Tell everyone nearby and get away, into the wind if you can. Until you’re far away, don’t use anything that could spark, like a phone, light switch, flashlight, match, lighter or car. Then call 911, and after that PG&E."
+  source: pge-gas-safety
+  section: "What to do if you suspect a gas leak"
+  checked: 2026-12-24
+carbon-monoxide-steps:
+  kind: rule
+  text: "Don’t stop to find the cause. Get everyone into fresh air, then call 911. Don’t go back in until the emergency crew says you can."
+  source: carbon-monoxide
+  section: "What should you do when the CO alarm sounds?"
+  checked: 2026-12-24
+line-steps:
+  kind: rule
+  text: "Don’t touch the line, or anyone or anything touching it. If you’re in a car or at home, stay inside. Call 911, then PG&E."
+  source: pge-electric-safety
+  section: "Top of the page"
+  checked: 2026-12-24
+line-car-fire-steps:
+  kind: rule
+  text: "If a line is touching your car and a fire starts, take off loose clothing, then jump clear with your hands at your sides. Make sure you’re not touching the car when your feet hit the ground. Keep your feet close together and shuffle away without lifting them."
+  source: pge-electric-safety
+  section: "Downed powerline video, the transcript on the page itself. The linked PDF words it differently"
+  checked: 2026-12-24
+line-home-fire-steps:
+  kind: rule
+  text: "If your home is on fire, get out, and stay away from the line."
+  source: home-fires
+  section: "During a fire"
+  checked: 2026-12-24
+fire-steps:
+  kind: rule
+  text: "Crawl low under the smoke and get out, then call 911. If you can’t get to someone, get out anyway and tell 911 where they are. If you can’t get out yourself, close the door, cover the gaps with cloth, call 911 and say where you are."
+  source: home-fires
+  section: "During a fire"
+  checked: 2026-12-24
+poison-steps:
+  kind: rule
+  text: "Call 911 if someone has collapsed, has a seizure, has trouble breathing or won’t wake up. If not, call Poison Help right away, even if there are no signs yet."
+  source: poison-help
+  section: "For a poison emergency"
+  checked: 2026-12-24
