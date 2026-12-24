@@ -24,6 +24,10 @@ originals: [permit-center, permit-status, online-permits, schedule-inspection, i
    - {{owner-employer}}
    - {{owner-risk}}
 
+   **Is the permit in your name?** Then {{owner-form}}. Also, {{owner-proof}}.
+
+   [Open the form](source:owner-builder)
+
    Before you hire anyone, [check a contractor's license](https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx).
 
 2. ### Get the approvals that go first
@@ -70,7 +74,7 @@ originals: [permit-center, permit-status, online-permits, schedule-inspection, i
 
    *You*
 
-   Once the [status](source:permit-status) says "Approved", sign the permit in every spot and pay what is left. The work can start when it says "Issued", and not before.
+   Once the [status](source:permit-status) says "Approved", sign the permit in every spot and pay what is left. If the permit is in your name, the town also needs [your signed form](#step-1). The work can start when it says "Issued", and not before.
 
 7. ### Book the inspection
 

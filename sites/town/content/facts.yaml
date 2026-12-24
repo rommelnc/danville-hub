@@ -646,3 +646,15 @@ pay-first:
   source: permit-status
   section: "Invoiced"
   checked: 2026-12-23
+owner-form:
+  kind: rule
+  text: "the town won't issue the permit until you have read its form, put your initials beside each point, signed it and returned it"
+  source: owner-builder
+  section: "Page 1"
+  checked: 2026-12-23
+owner-proof:
+  kind: rule
+  text: "when the permit is issued, you have to show that the signature is yours, with a copy of your driver's license, a notarized form or another proof the town accepts"
+  source: owner-builder
+  section: "Page 3"
+  checked: 2026-12-23
