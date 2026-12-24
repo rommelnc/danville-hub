@@ -149,6 +149,18 @@ san-ramon-planning-phone:
   source: san-ramon-permits
   section: "Planning & Zoning"
   checked: 2026-12-23
+san-ramon-christmas:
+  kind: date
+  on: 2026-12-25
+  source: san-ramon-holidays
+  section: "Christmas Day"
+  checked: 2026-12-24
+san-ramon-new-year:
+  kind: date
+  on: 2027-01-01
+  source: san-ramon-holidays
+  section: "New Year's Day"
+  checked: 2026-12-24
 san-ramon-city-phone:
   kind: phone
   phone: "925-973-2500"

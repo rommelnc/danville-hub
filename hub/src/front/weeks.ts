@@ -2,6 +2,7 @@
  * The next two weeks, one row for each service. The words say everything, and the bar shows the same thing: 14 columns,
  * one for each day. Then the next three dates after that. docs/design/look-and-feel.md, "Front page".
  */
+import type { Town } from '@danville-hub/design/astro/towns.ts';
 import { add, say, weekday, type Day } from '@danville-hub/schools/days.ts';
 import type { SchoolYear } from '@danville-hub/schools';
 import { isSchoolDay, nextSchoolDay, schoolOn } from '@danville-hub/schools/school-day.ts';
@@ -9,7 +10,7 @@ import { long, reason, short } from '@danville-hub/schools/words.ts';
 import { and, clock, dayList, holiday, holidays, hoursOn, inside, nameOf, sure } from '../today/days.ts';
 import { pickup } from '../today/garbage.ts';
 import { haulerOf, libraryOf, type Known, type Now } from '../today/lines.ts';
-import type { Closings, Hours, Range } from '../today/types.ts';
+import type { Closings, Hours, Range, Services } from '../today/types.ts';
 
 /**
  * off: closed. half: a short day. yours: something goes out. unknown: we don't know. rest: closed as every week.
@@ -102,6 +103,14 @@ function officeRow(name: string, hours: Hours, closings: Closings, days: Day[], 
   return { name, words: words || (vouched ? 'Usual hours' : 'Should keep usual hours'), days: days.map(kind), sources };
 }
 
+/** The town's or city's own list of closings. We haven't found one for the county. */
+function listFor({ offices, cityClosings }: Services, town: Town): { name: string; hours: Hours; closings: Closings; sources: string[] } | undefined {
+  if (town === 'danville') return { name: 'Town offices', hours: offices.hours, closings: offices.closings, sources: [offices.closings.source, offices.source] };
+  return town === 'san-ramon' ? { name: 'City offices', hours: WEEKDAYS_ONLY, closings: cityClosings, sources: [cityClosings.source] } : undefined;
+}
+/** For the city, we only say which days. */
+const WEEKDAYS_ONLY: Hours = { monday: [9, 17], tuesday: [9, 17], wednesday: [9, 17], thursday: [9, 17], friday: [9, 17] };
+
 /** Its closings, without the days at either end when it never opens anyway. */
 function closedDays(hours: Hours, closings: Closings): Range[] {
   const opens = (day: Day) => hoursOn(hours, { ...closings, closed: [], early: [] }, day);
@@ -163,15 +172,18 @@ function garbageRows({ services }: Known, { town, garbageDay }: Now, days: Day[]
 export function twoWeeks(known: Known, now: Now): WeeksRow[] {
   const { years, services } = known;
   const days = twoWeeksFrom(now.day);
-  const { offices, libraryClosings } = services;
+  const { libraryClosings } = services;
+  const list = listFor(services, now.town);
   const rows = [schoolRow(years, days)];
-  if (now.town === 'danville') rows.push(officeRow('Town offices', offices.hours, offices.closings, days, [offices.closings.source, offices.source]));
-  else {
-    // We haven't found a list of closings for the city or the county.
+  if (list) {
+    const found = officeRow(list.name, list.hours, list.closings, days, list.sources);
+    // We don't have the city's hours, so it has a row only when a day is different.
+    if (now.town === 'danville' || found.days.some((kind) => kind === 'off' || kind === 'unknown')) rows.push(found);
+  } else {
     const doubts = days.filter((day) => !weekend(day) && holiday(day));
     if (doubts.length > 0)
       rows.push({
-        name: now.town === 'san-ramon' ? 'City offices' : 'County offices',
+        name: 'County offices',
         words: `We haven’t found their hours for ${holidays(doubts)}. Call before you go`,
         days: days.map((day) => (doubts.includes(day) ? 'unknown' : weekend(day) ? 'rest' : 'open')),
         sources: [],
@@ -190,18 +202,19 @@ export interface Later {
 /** Three days worth knowing after the two weeks. Things on the same day share one entry. */
 export function afterThat({ years, services }: Known, { day, town }: Now): Later[] {
   const end = add(day, 13);
-  const { offices, libraryClosings } = services;
+  const { libraryClosings } = services;
+  const list = listFor(services, town);
   const from = (ranges: Range[], what: string) => ranges.map((range) => ({ ...range, what, more: '' }));
   const all = [
     ...years.flatMap(({ off }) => off.map(({ why, ...range }) => ({ ...range, what: why === 'Day off for students' ? 'No school for students' : `No school: ${why}`, more: '' }))),
     ...years.flatMap((year) =>
       year.short.map(({ why, grades, ...range }) => (grades === 'all' ? { ...range, what: why, more: 'A short day' } : { ...range, what: 'Short school days for TK–8', more: why })),
     ),
-    ...(town === 'danville' ? from(closedDays(offices.hours, offices.closings), 'Town offices are closed') : []),
+    ...(list ? from(closedDays(list.hours, list.closings), `${list.name} are closed`) : []),
     ...from(closedDays(libraryOf(services, town).hours, libraryClosings), 'Libraries are closed'),
   ];
   // A holiday no list of theirs tells us about. Next to "Libraries are closed", saying nothing would read as "open".
-  const unsure = (on: Day) => (town === 'danville' ? hoursOn(offices.hours, offices.closings, on) && sure(offices.closings, on) === 'unsure' : !weekend(on) && holiday(on));
+  const unsure = (on: Day) => (list ? hoursOn(list.hours, list.closings, on) && sure(list.closings, on) === 'unsure' : !weekend(on) && holiday(on));
   const theirs = town === 'danville' ? 'town' : town === 'san-ramon' ? 'city' : 'county';
   const found = new Map<Day, Later & { through: Day }>();
   for (const { from: on, through, what, more } of all.sort((x, y) => (x.from < y.from ? -1 : x.from > y.from ? 1 : 0))) {

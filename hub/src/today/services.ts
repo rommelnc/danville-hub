@@ -42,17 +42,18 @@ const branch = z.strictObject({ name: z.string().min(1), hours, ...read });
 const services = z
   .strictObject({
     offices: z.strictObject({ name: z.string().min(1), hours, ...read, closings }),
+    'city-closings': closings,
     libraries: z.strictObject({ danville: branch, 'san-ramon': branch }),
     'library-closings': closings,
     garbage: z.strictObject({ republic: hauler, aci: hauler }),
   })
-  .transform(({ 'library-closings': libraryClosings, ...rest }): Services => ({ ...rest, libraryClosings }));
+  .transform(({ 'city-closings': cityClosings, 'library-closings': libraryClosings, ...rest }): Services => ({ ...rest, cityClosings, libraryClosings }));
 
 /** Reads services.yaml, and throws if anything in it can't be right. */
 export function readServices(yaml: string, sources: ReadonlyMap<string, unknown>, today: Day): Services {
   const found = services.parse(parse(yaml));
-  const { offices, libraries, libraryClosings, garbage } = found;
-  for (const { source, checked } of [offices, offices.closings, ...Object.values(libraries), libraryClosings, ...Object.values(garbage)]) {
+  const { offices, cityClosings, libraries, libraryClosings, garbage } = found;
+  for (const { source, checked } of [offices, offices.closings, cityClosings, ...Object.values(libraries), libraryClosings, ...Object.values(garbage)]) {
     if (!sources.has(source)) throw new Error(`services.yaml: no source is called "${source}"`);
     if (checked > today) throw new Error(`services.yaml: ${source}: checked is in the future`);
   }

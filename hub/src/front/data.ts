@@ -18,7 +18,7 @@ interface From extends Art {
 
 /** Everything the front page needs to work out any day by itself in the browser. */
 export function frontData({ content, services, years, town, to, icons, tiles }: From): FrontData {
-  const read = [services.offices, services.offices.closings, libraryOf(services, town), services.libraryClosings, haulerOf(services, town)];
+  const read = [services.offices, services.offices.closings, services.cityClosings, libraryOf(services, town), services.libraryClosings, haulerOf(services, town)];
   const row = (wanted: (office: Office) => boolean) => {
     const office = offices.find(wanted);
     if (!office) throw new Error('hub/src/who/offices.ts has no row for a line on the front page');

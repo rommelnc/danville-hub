@@ -45,8 +45,8 @@ const jobs = [
   { name: 'Look something up', path: '/search/', tile: 'ask' },
 ] as const;
 
-const rows = offices.filter(({ rank, towns: served }) => rank === 'main' && (!served || served.includes(town))).map((office) => rowFor(office, content, today, services.offices.closings));
-const { checked, oldFrom } = whoToCall(town, content, today, services.offices.closings);
+const rows = offices.filter(({ rank, towns: served }) => rank === 'main' && (!served || served.includes(town))).map((office) => rowFor(office, content, today, services));
+const { checked, oldFrom } = whoToCall(town, content, today, services);
 const checkedOn = `${shortDay(checked)}, ${checked.slice(0, 4)}`;
 const kind = town === 'danville' ? 'town' : town === 'san-ramon' ? 'city' : undefined;
 const notes: Record<Town, string> = {

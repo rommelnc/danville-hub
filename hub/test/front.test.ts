@@ -91,9 +91,12 @@ test.each([
   expect(row(name, day, 'danville', bin)?.words.replaceAll('\u00a0', ' ')).toBe(words);
 });
 
-test('San Ramon hears about Thanksgiving’s two late days, and which days the city’s hours are missing for', () => {
+test('San Ramon hears about Thanksgiving’s two late days, and the days the city’s offices are closed, or may be', () => {
   expect(row('Garbage', '2027-11-20', 'san-ramon')?.words).toBe('Thursday’s and Friday’s garbage comes a day late');
-  expect(row('City offices', '2027-11-20', 'san-ramon')?.words.replaceAll('\u00a0', ' ')).toBe('We haven’t found their hours for Nov 25 and 26, which are holidays. Call before you go');
+  expect(row('City offices', '2027-11-20', 'san-ramon')?.words.replaceAll('\u00a0', ' ')).toBe('We don’t know if they’re open Nov 25 and 26, which are holidays. Call before you go');
+  expect(row('City offices', '2026-12-24', 'san-ramon')?.words.replaceAll('\u00a0', ' ')).toBe('Closed Dec 25 and Jan 1');
+  expect(row('City offices', '2027-01-19', 'san-ramon')).toBeUndefined();
+  expect(row('County offices', '2026-12-24', 'alamo')?.words).toContain('We haven’t found their hours');
 });
 
 test('says when there are no later dates', () => {

@@ -45,15 +45,15 @@ interface From {
 }
 
 export function searchData({ content, services, years, schoolList, towns, today }: From): SearchData {
-  const { offices: town, libraries, libraryClosings, garbage } = services;
-  const read = [town, town.closings, ...Object.values(libraries), libraryClosings, ...Object.values(garbage)];
+  const { offices: town, cityClosings, libraries, libraryClosings, garbage } = services;
+  const read = [town, town.closings, cityClosings, ...Object.values(libraries), libraryClosings, ...Object.values(garbage)];
   const facts = [...offices.flatMap(uses), ...cardFacts].map((name) => find(content.facts, name));
   const checked = [...facts, ...read, ...years.map(({ source }) => source)].map((item) => item.checked).sort()[0]!;
   return {
     towns: Object.fromEntries(townIds.map((id) => [id, towns[id].name])) as Record<Town, string>,
     offices: offices.map((office) => {
       const { names, also, helps, rank, area, towns } = office;
-      return { ...rowFor(office, content, today, town.closings), names, also, helps, rank, area, towns };
+      return { ...rowFor(office, content, today, services), names, also, helps, rank, area, towns };
     }),
     cards: dangerCards(content),
     services,

@@ -40,6 +40,8 @@ export interface Library extends Read {
 }
 export interface Services {
   offices: Read & { name: string; hours: Hours; closings: Closings };
+  /** The City of San Ramon's own list. */
+  cityClosings: Closings;
   libraries: Record<'danville' | 'san-ramon', Library>;
   libraryClosings: Closings;
   garbage: Record<'republic' | 'aci', Hauler>;
