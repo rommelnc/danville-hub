@@ -32,8 +32,8 @@ export const guidesAt = (root: string): Guide[] => [
     also: 'holiday holidays break vacation minimum short closed open class classes day days off next start starts again back first last year schedule finals exams students escuela',
   },
   {
-    title: 'Report a sick day, or reach your school', names: 'absence bell schedule', more: 'All 36 public schools', tile: 'thermo', href: `${root}school/all/`,
-    also: 'absent ill flu fever attendance call late start end dismissal time times hours office phone find list enfermo enferma hijo hija falta ausencia',
+    title: 'Find your school', names: 'report sick day reach absence bell schedule', more: 'Sick days, the office and bell times for all 36 public schools', tile: 'thermo', href: `${root}school/all/`,
+    also: 'absent ill flu fever attendance late start end dismissal time times hours office phone find list enfermo enferma hijo hija falta ausencia',
   },
   {
     title: 'Find grades, menus, buses and forms', names: 'grade menu bus form lunch', more: 'Everything else for school families', tile: 'pack', href: `${root}school/find/`, whole: true,
