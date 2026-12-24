@@ -342,7 +342,7 @@ One box for a word, a date, a place or a whole question. The rules, in order:
    shows the list.
 8. **Everyday words count:** trash, basura, "christmas tree", "my kid is sick", "3/18".
 
-[`phrases.json`](../../packages/design/test/phrases.json) has 556 phrases from testing, with what each must
+[`phrases.json`](../../packages/design/test/phrases.json) has 557 phrases from testing, with what each must
 show first, and the site's search has to pass it. Every line on the lists of dangers and everyday names has
 a phrase that fails without it. Every phrase that fails a real person gets added.
 

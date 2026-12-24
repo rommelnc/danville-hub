@@ -69,7 +69,7 @@ const HELP = /^(please )?(hurt|help|help me|i need help|sos|ayuda|ayudame|socorr
 // The test takes these out one by one too.
 const ANIMAL = "(animal|bird|deer|coyote|raccoon|squirrel|skunk|possum|opossum|owl|hawk|cat|dog)s?";
 export const EVERYDAY = [
-  "fire (station|district|inspection|permit|code|pit|hydrant|marshal|extinguisher|safety|sprinkler|escape|drill|insurance|season|hazard)s?", "fire alarm (inspection|permit|test)s?", "burning (permit|day|rule)s?", "wood burning( (stove|fireplace|ban|rule|law|permit|day)s?|$)",
+  "fire (station|district|inspection|permit|code|pit|hydrant|marshal|extinguisher|safety|sprinkler|escape|drill|insurance|season|hazard)s?", "fire alarm (inspection|permit|test)s?", "burning (permit|day|rule)s?", "(^wood burning$|wood burning (stove|fireplace|ban|rule|law|permit|day)s?)",
   "(flood|earthquake) (insurance|zone|map|kit|safety|drill|control|retrofit\\w*)s?", "evacuation (zone|map|route)s?", "emergency (kit|supplies|alert|contact|plan|vet|plumber|electrician|locksmith)s?", "non ?emergency", "not an? emergency", "(active )?shooter drills?",
   "(accident|crash|police) reports?", "crash course", "hit an? (pothole|curb|bump|nail)", "gun (range|shop|safe|club|permit)s?", "(nerf|water|glue|staple|nail) guns?", "(photo|basketball|hoops?) shooting", "burglar alarms?", "(animal|pet|dog|cat) (abuse|cruelty)",
   "poison (oak|ivy)", "(?<!\\b(ate|eaten|drank|licked|got into)\\b.*)(rat|mouse|rodent|gopher|ant|weed) poison", `(injured|trapped) ${ANIMAL}`, `${ANIMAL} (is )?trapped`, "fell asleep", "keys? (are |is )?(locked|stuck|left) in",
