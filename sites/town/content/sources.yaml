@@ -174,3 +174,8 @@ san-ramon-permits:
   publisher: City of San Ramon
   url: https://www.sanramon.ca.gov/our_city/permit_center
   official: true
+san-ramon-holidays:
+  title: San Ramon holiday schedule
+  publisher: City of San Ramon
+  url: https://www.sanramon.ca.gov/our_city/holiday
+  official: true
