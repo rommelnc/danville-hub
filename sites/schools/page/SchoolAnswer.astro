@@ -4,7 +4,8 @@ import Icon from '@danville-hub/design/astro/Icon.astro';
 import Tile from '@danville-hub/design/astro/Tile.astro';
 import { answerHtml, checkedOn, staleHtml } from '../src/page.ts';
 import { LEVELS } from '../src/words.ts';
-import { AREA, SITES, view } from './view.ts';
+import { SUMMER } from '../src/summer.ts';
+import { AREA, view } from './view.ts';
 
 const { years, today } = view;
 ---
@@ -58,7 +59,7 @@ const { years, today } = view;
   </summary>
   <ul>
     {years.map(({ year, source }) => <li><a href={source.url}>School district calendar, {year.replace('-', '–')} (PDF)</a></li>)}
-    <li><a href={SITES}>S.I.T.E.S. program calendar, 2026–27 (PDF)</a></li>
+    <li><a href={SUMMER.url}>S.I.T.E.S. program calendar, {SUMMER.year.replace('-', '–')} (PDF)</a></li>
     <li><a href={years[0]!.source.page}>The district’s page with every calendar</a></li>
     <li><a href={AREA}>The towns the district serves</a></li>
   </ul>

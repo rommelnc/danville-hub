@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 const MONTHS = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
 
-/** Every printed date in one of the district's calendars, in the form test/district/ keeps. Throws when it can't be sure. */
-export function readPdf(file: string): string {
+/** Every printed date in one of the district's calendars, in the form test/district/ keeps. Throws when it can't be sure: `days` is how many days of school they must add up to. */
+export function readPdf(file: string, days = 180): string {
   const out: string[] = [];
   const xml = execFileSync('pdftotext', ['-bbox', file, '-'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
   const plain = (text: string) =>
@@ -54,12 +54,12 @@ export function readPdf(file: string): string {
       if (/^\d/.test(text)) out.push(text);
     }
   }
-  if (total !== 180) throw new Error(`The months add up to ${total} school days instead of 180, so something was read wrong`);
+  if (total !== days) throw new Error(`The months add up to ${total} school days instead of ${days}, so something was read wrong`);
   return `${out.join('\n')}\n`;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const file = process.argv[2];
-  if (!file) throw new Error('Which PDF? node read-pdf.ts calendar.pdf');
-  process.stdout.write(readPdf(file));
+  if (!file) throw new Error('Which PDF? node read-pdf.ts calendar.pdf, and its days of school if they are not 180');
+  process.stdout.write(readPdf(file, Number(process.argv[3] ?? 180)));
 }

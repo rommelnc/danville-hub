@@ -3,6 +3,7 @@
 import type { SchoolYear } from './calendar.ts';
 import { add, daysBetween, say, weekday, type Day } from './days.ts';
 import { schoolOn, type Level } from './school-day.ts';
+import { SUMMER } from './summer.ts';
 import { ahead, answerFor, currentYear, LEVELS, long, short, span } from './words.ts';
 
 export interface View {
@@ -28,9 +29,12 @@ export function answerHtml({ years, asked, level, today, live }: View): string {
   return [`<h1>${first}</h1>`, ...rest.map((line) => `<p>${line}</p>`)].join(' ');
 }
 
+/** The day we read the oldest of the calendars the page shows or links to. */
+const checkedDay = (years: SchoolYear[]) => [SUMMER.checked, ...years.map(({ source }) => source.checked)].sort()[0]!;
+
 /** The same dashed box on every page when nobody has checked its facts for more than 90 days. */
 export function staleHtml({ years, today, icons }: View): string {
-  const checked = years.map(({ source }) => source.checked).sort()[0]!;
+  const checked = checkedDay(years);
   if (daysBetween(checked, today) <= 90) return '';
   const day = say(checked, { month: 'long', day: 'numeric', year: 'numeric' });
   return unknown(icons, `We last checked this on ${day}, so it may have changed. Open <a href="${years[0]!.source.page}">the official calendar</a> before you count on it.`);
@@ -127,6 +131,6 @@ export const titleFor = (level: Level) => `The school year for ${level === 'high
 
 /** "2 official sources, checked Dec 23", with the year once it isn't this year. */
 export function checkedOn({ years, today }: View): string {
-  const checked = years.map(({ source }) => source.checked).sort()[0]!;
+  const checked = checkedDay(years);
   return short(checked) + (checked.slice(0, 4) === today.slice(0, 4) ? '' : `, ${checked.slice(0, 4)}`);
 }
