@@ -228,6 +228,8 @@ describe('what people look for', () => {
     const go = (words: string) => look(words).found.go;
     for (const words of ['find your school', 'find my school', 'find school', 'call school', 'call my school', 'who do i call at school']) expect(go(words), words).toBe('/school/all/');
     expect(go('find who to call')).toBe('/who/');
+    for (const words of ['privacy', 'cookies', 'forget my school', 'what do you remember']) expect(look(words).html, words).toMatch(/^<h2>This site<\/h2><ul class="list"><li><a class="row" href="\/device\/"/);
+    expect(go('who are you')).toBe('#about');
     for (const words of ['elementary school first day', 'middle school calendar', 'high school last day']) expect(look(words).html, words).toMatch(/^<h2>Guides<\/h2><ul class="list"><li><a class="row" href="\/school\/"/);
     for (const words of ['elementary school', 'middle schools', 'high school bell schedule']) expect(go(words), words).toBe('/school/all/');
     expect(look('find elementary school').html).toContain('/school/all/');

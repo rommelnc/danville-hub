@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
 import { towns } from '@danville-hub/design/astro/towns.ts';
 import { afterAll, beforeAll, expect, inject, onTestFinished, test } from 'vitest';
+import { KEPT, type Kept } from '../src/kept/device.ts';
 import { serve } from '../../packages/site-checks/src/serve.ts';
 
 const BASE = '/danville-hub/';
@@ -205,9 +206,166 @@ test('three long names fit on a phone, also with text at 200%, and are easy to t
   }
 });
 
+/** Something real in every place we keep things. A new place needs an example here, and a row on the page. */
+const EXAMPLE: Record<Kept, string> = { town: 'danville', bin: '2', schools: JSON.stringify([ALAMO, STONE]) };
+const rowsOf = async (page: Page) => (await page.locator('#kept li').allInnerTexts()).map((text) => text.replace(/\s+/g, ' ').replace(' :', ':').trim());
+const title = (page: Page) => page.innerText('#answer h1');
+async function withAll(options: Parameters<Browser['newContext']>[0] = {}): Promise<BrowserContext> {
+  const context = await visitor(FRIDAY_AFTERNOON, '[]', options);
+  const page = await open(context, '404.html');
+  await page.evaluate((all) => Object.entries(all).forEach(([name, value]) => localStorage.setItem(name, value)), EXAMPLE);
+  await page.close();
+  return context;
+}
+
+test('the page about this device shows everything the site keeps', async () => {
+  const page = await open(await withAll(), 'device/');
+  expect(await title(page)).toBe('This device remembers your town, your garbage day and 2 schools.');
+  expect(await rowsOf(page)).toEqual(['Danville Your town Forget', 'Tuesday Your garbage day Forget', 'Alamo Elementary Your school Forget', 'Stone Valley Middle Your school Forget']);
+  const shown = await page.locator('#kept [data-kind]').evaluateAll((buttons) => buttons.map((button) => (button as HTMLElement).dataset.kind));
+  expect(new Set(shown)).toEqual(new Set(KEPT));
+});
+
+test('what people pick on the site is what the page shows', async () => {
+  const context = await visitor(FRIDAY_AFTERNOON);
+  const page = await open(context);
+  await page.getByRole('button', { name: 'Fri', exact: true }).click();
+  await page.click('.chip[href="#towns"]');
+  await page.click('#towns a[data-town="san-ramon"]');
+  await page.waitForURL('**/san-ramon/');
+  await page.locator('#menu').getByRole('link', { name: 'What this device remembers' }).click();
+  await page.waitForURL('**/device/');
+  expect(await title(page)).toBe('This device remembers your town and your garbage day.');
+  expect(await rowsOf(page)).toEqual(['San Ramon Your town Forget', 'Friday Your garbage day Forget']);
+  const kept = await page.evaluate(() => Object.keys(localStorage));
+  expect(kept.filter((name) => !(KEPT as readonly string[]).includes(name))).toEqual([]);
+});
+
+test('a forgotten row stays where it is, and is gone the next time', async () => {
+  const page = await open(await withAll(), 'device/');
+  const second = page.getByRole('button', { name: 'Forget Stone Valley Middle, your school', exact: true });
+  const place = () => second.evaluate((button) => button.getBoundingClientRect().top + scrollY);
+  const before = await place();
+  await page.getByRole('button', { name: 'Forget Alamo Elementary, your school', exact: true }).dblclick();
+  expect(await place()).toBe(before);
+  expect((await rowsOf(page))[2]).toBe('Alamo Elementary Your school Forgotten: Alamo Elementary');
+  expect(await title(page)).toBe('This device remembers your town, your garbage day and your school.');
+  expect(await page.evaluate(() => document.activeElement?.textContent)).toBe('Forgotten: Alamo Elementary');
+  expect(await page.evaluate(() => localStorage.getItem('schools'))).toBe(JSON.stringify([STONE]));
+  await page.getByRole('button', { name: 'Forget Danville, your town', exact: true }).click();
+  await page.reload();
+  expect(await rowsOf(page)).toEqual(['Tuesday Your garbage day Forget', 'Stone Valley Middle Your school Forget']);
+  await page.getByRole('button', { name: 'Forget Tuesday, your garbage day', exact: true }).click();
+  await second.click();
+  expect(await page.evaluate(() => document.activeElement?.textContent)).toBe('Forgotten: Stone Valley Middle');
+  expect(await page.innerText('#kept .do')).toBe('All forgotten');
+  expect(await title(page)).toBe('This device remembers nothing you picked in this browser.');
+  expect(await page.locator('#forget-all').count()).toBe(0);
+  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+});
+
+test('one button forgets all of it, also what we can’t name', async () => {
+  const context = await withAll();
+  const page = await open(context, 'device/');
+  await page.evaluate(() => localStorage.setItem('schools', '["no-such-school","alamo-elementary"]'));
+  await page.reload();
+  await page.getByRole('button', { name: 'Forget all of it' }).click();
+  expect(await rowsOf(page)).toEqual(['Danville Your town Forgotten: Danville', 'Tuesday Your garbage day Forgotten: Tuesday', 'Alamo Elementary Your school Forgotten: Alamo Elementary']);
+  expect(await title(page)).toBe('This device remembers nothing you picked in this browser.');
+  expect(await page.evaluate(() => document.activeElement?.textContent)).toBe('All forgotten');
+  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+  expect(await page.locator('#forget-all').count()).toBe(0);
+  // The same page, as a browser hands it back from memory: no name is left.
+  await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+  expect(await rowsOf(page)).toEqual([]);
+  await page.reload();
+  expect(await title(page)).toBe('This device remembers nothing you picked in this browser.');
+  expect(await page.innerText('#kept')).toContain('When you pick your town or garbage day, or keep a school, it shows here.');
+  const front = await open(context);
+  expect(await front.locator('.kept').count()).toBe(0);
+});
+
+test('the page says so when nothing is kept, and without scripts what is always true', async () => {
+  const page = await open(await visitor(FRIDAY_AFTERNOON, '["no-such-school"]'), 'device/');
+  expect(await title(page)).toBe('This device remembers nothing you picked in this browser.');
+  expect(await page.locator('#kept button').count()).toBe(0);
+  const plain = await open(await visitor(FRIDAY_AFTERNOON, undefined, { javaScriptEnabled: false }), 'device/');
+  expect(await title(plain)).toBe('What you pick here stays on your device.');
+  expect(await plain.locator('#kept button').count()).toBe(0);
+});
+
+test('what is forgotten there is gone on the pages the reader comes back to', async () => {
+  const context = await withAll();
+  const front = await open(context);
+  const search = await open(context, 'search/');
+  expect(await front.innerText('#weeks')).toContain('Change my day');
+  await front.evaluate(() => (document.getElementById('picked')!.textContent = 'Garbage: Tue'));
+  await search.selectOption('#town', 'alamo');
+  const device = await open(context, 'device/');
+  await device.getByRole('button', { name: 'Forget all of it' }).click();
+  for (const how of ['pageshow', 'visibilitychange']) {
+    for (const page of [front, search])
+      await page.evaluate((name) => (name === 'pageshow' ? dispatchEvent(new PageTransitionEvent(name, { persisted: true })) : document.dispatchEvent(new Event(name))), how);
+    expect(await front.innerText('#weeks'), how).not.toContain('Change my day');
+    expect(await front.textContent('#picked'), how).toBe('');
+    expect(await front.locator('.kept').count(), how).toBe(0);
+    expect(await search.inputValue('#town'), how).toBe('danville');
+    // All of it kept again, for the other event.
+    await front.evaluate((all) => Object.entries(all).forEach(([name, value]) => localStorage.setItem(name, value)), EXAMPLE);
+    for (const page of [front, search]) await page.reload();
+    await device.reload();
+    await device.getByRole('button', { name: 'Forget all of it' }).click();
+  }
+});
+
+test('a garbage day picked for one visit stays when the browser keeps nothing', async () => {
+  const context = await visitor(FRIDAY_AFTERNOON);
+  await context.addInitScript(() => Object.defineProperty(window, 'localStorage', { get: () => { throw new DOMException('no', 'SecurityError'); } }));
+  const page = await open(context);
+  await page.getByRole('button', { name: 'Fri', exact: true }).click();
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  expect(await page.innerText('#weeks')).toContain('Change my day');
+});
+
+test('a school that no longer exists is dropped, so it doesn’t count as one', async () => {
+  for (const path of ['', 'device/']) {
+    const page = await open(await visitor(FRIDAY_AFTERNOON, `["no-such-school","${ALAMO}"]`), path);
+    expect(await page.evaluate(() => localStorage.getItem('schools')), path).toBe(JSON.stringify([ALAMO]));
+  }
+  const page = await open(await visitor(FRIDAY_AFTERNOON, '["no-such-school"]'), 'device/');
+  await page.goto(`${site.origin}${BASE}school/${ALAMO}/`);
+  expect(await page.innerText('#keep summary')).toContain('Your school? Keep it one tap away');
+});
+
+test('its buttons don’t print', async () => {
+  const page = await open(await withAll(), 'device/');
+  await page.emulateMedia({ media: 'print' });
+  expect(await page.locator('#kept .need').first().isVisible()).toBe(true);
+  for (const button of await page.locator('#kept button').all()) expect(await button.isVisible()).toBe(false);
+});
+
+test('its rows fit on a phone, also with text at 200%', async () => {
+  for (const width of [390, 320]) {
+    const page = await open(await withAll({ viewport: { width, height: 664 } }), 'device/');
+    for (const fontSize of ['100%', '200%']) {
+      await page.evaluate((size) => Object.assign(document.documentElement.style, { fontSize: size }), fontSize);
+      for (const button of await page.locator('#kept button').all()) {
+        const box = (await button.boundingBox())!;
+        expect(box.x).toBeGreaterThanOrEqual(0);
+        expect(box.x + box.width, `${width} ${fontSize}`).toBeLessThanOrEqual(width);
+        expect(box.height).toBeGreaterThanOrEqual(44);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+  }
+});
+
 test('only one file touches what the device keeps', () => {
   const folder = join(import.meta.dirname, '../src');
   const files = readdirSync(folder, { recursive: true, encoding: 'utf8' }).filter((name) => /\.(ts|astro)$/.test(name));
   const touching = files.filter((name) => /localStorage|sessionStorage|indexedDB|document\.cookie|cookieStore|\bcaches\b/.test(readFileSync(join(folder, name), 'utf8')));
   expect(touching).toEqual([join('kept', 'device.ts')]);
+  // And every name it uses is one the page shows. 'try' is only there to see if the browser keeps anything.
+  const names = [...readFileSync(join(folder, 'kept/device.ts'), 'utf8').matchAll(/localStorage\.\w+\('(\w+)'/g)].map(([, name]) => name);
+  expect(names.filter((name) => name !== 'try' && !(KEPT as readonly string[]).includes(name!))).toEqual([]);
 });

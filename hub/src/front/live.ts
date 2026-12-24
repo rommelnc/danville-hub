@@ -2,7 +2,7 @@
 import { pacificToday } from '@danville-hub/schools/days.ts';
 import { long } from '@danville-hub/schools/words.ts';
 import { isGarbageDay, laterHtml, linesHtml, rowWords, sourcesHtml, staleHtml, weeksHtml, type FrontData, type Moment } from './draw.ts';
-import { garbageDayKept, keepGarbageDay, keepTown, townKept } from '../kept/device.ts';
+import { canKeep, garbageDayKept, keepGarbageDay, keepTown, townKept } from '../kept/device.ts';
 import { showKept } from '../kept/line.ts';
 import { schoolSoon } from '../today/lines.ts';
 import { drawSky } from './sky.ts';
@@ -43,12 +43,18 @@ function draw() {
 
 draw();
 get('answer').style.visibility = '';
-// A page that comes back with Back is as it was, and a school may be kept or forgotten since.
+/** A page that comes back is as it was. Since then, a school or the garbage day may be kept or forgotten on another page. */
+function back() {
+  const now = canKeep() ? garbageDayKept() : bin;
+  if (now !== bin) get('picked').textContent = '';
+  bin = now;
+  draw();
+}
 addEventListener('pageshow', (event) => {
-  if (event.persisted) draw();
+  if (event.persisted) back();
 });
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) draw();
+  if (!document.hidden) back();
 });
 
 get('weeks').addEventListener('click', (event) => {

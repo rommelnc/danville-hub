@@ -1,0 +1,79 @@
+---
+// What the reader's own device keeps for this site, and a way to forget it.
+import { factText, loadContent } from '@danville-hub/content';
+import tiles from '@danville-hub/design/art/tiles.svg?url&no-inline';
+import Icon from '@danville-hub/design/astro/Icon.astro';
+import Tile from '@danville-hub/design/astro/Tile.astro';
+import { towns } from '@danville-hub/design/astro/towns.ts';
+import { loadSchools } from '@danville-hub/schools';
+import { short } from '@danville-hub/schools/words.ts';
+import { join } from 'node:path';
+import { garbageDayKept, schoolsKept, townKept } from '../kept/device.ts';
+import { deviceFacts, itemsFrom, rowsHtml, sentence, type Names } from '../kept/list.ts';
+import Page from '../layouts/Page.astro';
+import { to } from '../site.ts';
+import { find } from '../who/list.ts';
+
+const content = loadContent(import.meta.env.HUB_CONTENT);
+if (content.problems.length > 0) throw new Error(`hub/content:\n${content.problems.join('\n')}`);
+const { schools } = loadSchools(join(import.meta.env.HUB_CONTENT, '../../sites/schools'));
+const names: Names = {
+  towns: Object.fromEntries(Object.entries(towns).map(([id, { name }]) => [id, name])),
+  days: { 1: 'Monday', 2: 'Tuesday', 3: 'Wednesday', 4: 'Thursday', 5: 'Friday' },
+  schools: Object.fromEntries(schools.map(({ id, name }) => [id, name])),
+  tiles,
+};
+const facts = deviceFacts.map((name) => find(content.facts, name));
+const [week, others, visits] = facts.map(factText);
+const checked = facts.map((fact) => fact.checked).sort()[0]!;
+// Both run while the page is being read, so nothing changes in front of the reader.
+const draw = `const names = JSON.parse(document.getElementById('names').textContent);
+  const items = (${itemsFrom})((${townKept})(), (${garbageDayKept})(), (${schoolsKept})(), names);`;
+const drawTitle = `{ ${draw}
+  document.querySelector('#answer h1').innerHTML = (${sentence})(items);
+}`;
+const drawRows = `{ ${draw}
+  document.getElementById('kept').innerHTML = (${rowsHtml})(items, names);
+}`;
+---
+
+<Page
+  title="What this device remembers"
+  description="What you pick here stays on your own device: your town, your garbage day and your schools. See it, and forget it, on this page."
+  view="short"
+>
+  <Fragment slot="sky">
+    <Tile name="device" poster />
+    <a class="crumb" href={to('/')}><Icon name="back" />Front page</a>
+    <div class="say" id="answer" tabindex="-1">
+      <h1><b>What you pick here stays on your device.</b></h1>
+      <p><b>We never see what you pick.</b></p>
+    </div>
+    <script is:inline type="application/json" id="names" set:html={JSON.stringify(names).replaceAll('<', '\\u003c')} />
+    <script is:inline set:html={drawTitle} />
+  </Fragment>
+
+  <section class="band">
+    <div class="wrap split even">
+      <div class="flow" id="kept" set:html={rowsHtml([], names)} />
+      <script is:inline set:html={drawRows} />
+      <div class="flow">
+        <h2>Good to know</h2>
+        <ul class="bullets">
+          <li><b>Who can see it?</b> Anyone who uses this device. We can’t: there’s no account, and nothing you pick is sent to us.</li>
+          <li><b>How long does it last?</b> Until you tap Forget, or your browser clears it. {week} {others}</li>
+          <li><b>What does Forget leave behind?</b> The pages in your browser’s history, and an icon on your Home Screen. Delete those yourself. What you picked in another browser stays there, and the icon can keep its own picks: open this page there to forget them too.</li>
+          <li><b>Who sees that you were here?</b> {visits}</li>
+        </ul>
+        <p class="receipt">
+          <Icon name="source" />
+          <span>{facts.map((fact, i) => { const { publisher, title, url } = find(content.sources, fact.source); return <>{i > 0 && ', '}<a href={url}>{publisher}: {title}</a></>; })}{/[?!]$/.test(find(content.sources, facts.at(-1)!.source).title) ? ' ' : '. '}Checked {short(checked)}</span>
+        </p>
+      </div>
+    </div>
+  </section>
+</Page>
+
+<script>
+  import '../kept/device-page.ts';
+</script>

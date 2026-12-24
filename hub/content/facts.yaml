@@ -488,3 +488,22 @@ poison-steps:
   source: poison-help
   section: "For a poison emergency"
   checked: 2026-12-24
+# For the page about what a device remembers.
+device-week:
+  kind: rule
+  text: "Safari also forgets it after a week without a tap or a click on this site. Just looking doesn’t count."
+  source: webkit-tracking
+  section: "7-Day Cap on All Script-Writeable Storage, and User Interaction"
+  checked: 2026-12-24
+device-week-iphone:
+  kind: rule
+  text: "Other browsers on an iPhone or iPad usually forget it too."
+  source: apple-webviews
+  section: "Transcript, from 25:11: tracking prevention is on by default in every app that shows web pages this way, and people can turn it off"
+  checked: 2026-12-24
+device-visits:
+  kind: rule
+  text: "GitHub keeps this site online. It writes down the internet address of everyone who opens a page, for security."
+  source: github-pages
+  section: "Data collection"
+  checked: 2026-12-24

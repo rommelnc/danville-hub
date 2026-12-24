@@ -2,7 +2,7 @@
 import type { Town } from '@danville-hub/design/astro/towns.ts';
 import { pacificToday } from '@danville-hub/schools/days.ts';
 import { search } from '@danville-hub/search';
-import { keepTown, townKept } from '../kept/device.ts';
+import { canKeep, keepTown, townKept } from '../kept/device.ts';
 import { catalogFor } from './catalog.ts';
 import type { SearchData } from './data.ts';
 import { resultsHtml, statusOf, type Around } from './draw.ts';
@@ -82,6 +82,15 @@ hits.addEventListener('click', (event) => {
   setTown(next);
   hits.focus();
 });
+/** The page as it was, when the town may have been forgotten, or picked on another page. */
+function back() {
+  const now = townKept();
+  if (canKeep()) around.town = picker.value = isTown(now) ? now : 'danville';
+  look();
+}
+addEventListener('pageshow', (event) => {
+  if (event.persisted) back();
+});
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) look();
+  if (!document.hidden) back();
 });
