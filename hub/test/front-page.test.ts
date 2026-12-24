@@ -201,3 +201,15 @@ test('a page left open overnight gets the sky of the morning', async () => {
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   expect(await sky()).toBe('morning');
 });
+
+test('a device that turns from dark to light has no sun behind words', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, colorScheme: 'dark' });
+  onTestFinished(() => page.close());
+  await page.clock.setFixedTime(new Date('2027-06-18T06:40:00-07:00'));
+  await page.goto(`${site.origin}${BASE}alamo/`);
+  const sun = page.locator('.orb.sun');
+  expect(await sun.count()).toBe(1);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect.poll(() => page.evaluate(() => document.documentElement.dataset.sky)).toBe('morning');
+  await expect.poll(() => sun.isVisible()).toBe(false);
+});

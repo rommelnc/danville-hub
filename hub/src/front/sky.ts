@@ -14,7 +14,7 @@ export function drawSky() {
 
 /** One that would sit behind words, or be cut by the edge of the screen, steps out of the picture. */
 function clearSky() {
-  const words = [...scene.querySelectorAll('.chip, .icon, .tile')].map((element) => element.getBoundingClientRect());
+  const words = [...scene.querySelectorAll('.chip, .icon, .tile, .unknown')].map((element) => element.getBoundingClientRect());
   const texts = document.createTreeWalker(scene, NodeFilter.SHOW_TEXT);
   const range = document.createRange();
   while (texts.nextNode()) {
@@ -32,3 +32,5 @@ function clearSky() {
 // A turned phone, or the list of sources opening.
 new ResizeObserver(clearSky).observe(scene);
 document.fonts.ready.then(clearSky);
+// A sun that wasn't there in the dark has no place to check.
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', clearSky);
