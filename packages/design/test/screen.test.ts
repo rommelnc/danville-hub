@@ -77,11 +77,13 @@ test('until our letters arrive, what stands in for them is as wide and as high, 
     return sums;
   };
   const [ours, standIns] = [await measure(true), await measure(false)];
-  for (const key of ['Familjen 600', 'Familjen 700', 'Atkinson 400', 'Atkinson 600', 'Atkinson 700'])
+  for (const [key, sizes] of Object.entries(ours))
     for (const [i, what] of ['wide', 'high'].entries()) {
-      const percent = (100 * standIns[key]![i]!) / ours[key]![i]!;
+      const percent = (100 * standIns[key]![i]!) / sizes[i]!;
       expect(Math.abs(percent - 100), `${key} is ${percent.toFixed(1)}% as ${what}: change its numbers in tokens.css`).toBeLessThan(1);
     }
+  // Each has a line of its own in tokens.css. A new weight needs one too.
+  expect(Object.keys(ours).sort()).toEqual(['Atkinson 400', 'Atkinson 500', 'Atkinson 600', 'Atkinson 700', 'Familjen 600', 'Familjen 700']);
 });
 
 describe('with text at 200%', () => {
