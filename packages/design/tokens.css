@@ -70,21 +70,23 @@
 :root[data-sky="morning"] { --sky: #ffdcb8; --haze: #f7c99f; --light-0: #5a4420; --light-1: #a8742f; --light-2: #ecb65a; --light-3: #ffe9a3; --light: 20%; --on-sky-soft: #5a4a37; }
 :root[data-sky="evening"] { --art-glass: #ffd15c; --sky: #fbcfd0; --haze: #eeb3bd; --light-0: #45284f; --light-1: #84466f; --light-2: #c67690; --light-3: #f5b9a8; --light: 80%; --on-sky-soft: #593f4b; --poppy-line: #cb4206; }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --paper: #0d1713; --tint: #15231c; --line: #2b3d33; --line-strong: #6d8376;
-  --ink: #edf5ee; --ink-soft: #a8bcaf;
-  --poppy: #ff8d3d; --poppy-line: #ff8d3d;
-  --off: #8ec5ee; --on-off: #0d1713; --short: #2c4f6d; --open: #7fcf9d; --print: #153a59; --on-print-soft: #b9d0e3; --print-line: #46708f;
-  --art-wall: #b9b39f; --art-shade: #8e8975; --art-roof: #9c4a28; --art-roof-2: #7a3820; --art-glass: #ffd15c; --art-door: #2f6ea3; --art-garage: #a39d89; --art-dark: #050c0a; --art-trunk: #4a3524; --art-stone: #7d7a6c; --art-leaf: #2a7a55; --off-art: #3f82b8; --art-water: #4e9fd6; --art-pipe: #a79f8c; --focus: #9db8ff;
-  --block: #204034; --on-block: #edf5ee; --moon: #f7efd6;
-  --sky: #101c33; --haze: #1e344c; --light-0: #071219; --light-1: #0e2530; --light-2: #1a3f49; --light-3: #336670; --light: 72%;
-  --on-sky: #f3f7f4; --on-sky-soft: #b4c3cf;
-  --ground: #08110e; --on-ground: #edf5ee; --on-ground-soft: #a8bcaf; --ground-line: #2b3d33;
+/* Dark is for screens. On paper it's always light, whatever the device or the reader picked */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #0d1713; --tint: #15231c; --line: #2b3d33; --line-strong: #6d8376;
+    --ink: #edf5ee; --ink-soft: #a8bcaf;
+    --poppy: #ff8d3d; --poppy-line: #ff8d3d;
+    --off: #8ec5ee; --on-off: #0d1713; --short: #2c4f6d; --open: #7fcf9d; --print: #153a59; --on-print-soft: #b9d0e3; --print-line: #46708f;
+    --art-wall: #b9b39f; --art-shade: #8e8975; --art-roof: #9c4a28; --art-roof-2: #7a3820; --art-glass: #ffd15c; --art-door: #2f6ea3; --art-garage: #a39d89; --art-dark: #050c0a; --art-trunk: #4a3524; --art-stone: #7d7a6c; --art-leaf: #2a7a55; --off-art: #3f82b8; --art-water: #4e9fd6; --art-pipe: #a79f8c; --focus: #9db8ff;
+    --block: #204034; --on-block: #edf5ee; --moon: #f7efd6;
+    --sky: #101c33; --haze: #1e344c; --light-0: #071219; --light-1: #0e2530; --light-2: #1a3f49; --light-3: #336670; --light: 72%;
+    --on-sky: #f3f7f4; --on-sky-soft: #b4c3cf;
+    --ground: #08110e; --on-ground: #edf5ee; --on-ground-soft: #a8bcaf; --ground-line: #2b3d33;
+  }
+  :root[data-theme="dark"][data-sky="dusk"] { --sky: #463b7c; --haze: #63549b; --light-0: #1b1a3c; --light-1: #2f2c5c; --light-2: #55508c; --light-3: #8f86c4; --light: 80%; --on-sky-soft: #d0c8ea; }
 }
-:root[data-theme="dark"][data-sky="dusk"] { --sky: #463b7c; --haze: #63549b; --light-0: #1b1a3c; --light-1: #2f2c5c; --light-2: #55508c; --light-3: #8f86c4; --light: 80%; --on-sky-soft: #d0c8ea; }
-
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
     --paper: #0d1713; --tint: #15231c; --line: #2b3d33; --line-strong: #6d8376;

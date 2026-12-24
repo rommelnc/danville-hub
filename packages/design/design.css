@@ -64,6 +64,7 @@ svg { display: block; }
 .say a { text-decoration-thickness: .055em; text-underline-offset: .11em; }
 /* On the front page each line has the poster of its service, and leads to the page that says more */
 .say .line { display: grid; grid-template-columns: .94em minmax(0, 1fr); gap: .28em; font-weight: inherit; color: inherit; text-decoration: none; }
+.say a.line { min-height: 44px; align-content: center; }   /* enough to tap when it fits on one line */
 .say .line .tile { width: .94em; height: .94em; border-radius: .24em; margin-top: .06em; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
 .say .line span { text-wrap: balance; }
 .say .line .icon { display: inline-block; width: .62em; height: .62em; vertical-align: -.02em; stroke-width: 2.6; transition: translate .2s; }
@@ -93,6 +94,7 @@ svg { display: block; }
 .crumb { font-weight: 600; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; min-height: 44px; margin-bottom: 6px; }
 .crumb:hover { text-decoration: underline; }
 .poster + .crumb { margin-right: 60px; }   /* the poster is in that corner */
+.poster + .when { padding-right: 60px; text-wrap: balance; }
 
 @keyframes rise { from { transform: translateY(var(--from, 60px)); } }
 .view .land { animation: rise .9s cubic-bezier(.2, .8, .2, 1) both; }
@@ -364,11 +366,11 @@ h2 + p:not([class]) { margin-top: 10px; }
 .d { width: 100%; height: 2.25rem; display: grid; place-items: center; font-size: .9375rem; font-variant-numeric: tabular-nums; position: relative; isolation: isolate; border-radius: 1.125rem; line-height: 1; }
 .d:hover { box-shadow: inset 0 0 0 2px var(--ink); }
 .d.out { color: var(--ink-soft); }
-.d.test { box-shadow: inset 0 0 0 2px var(--line-strong); }
+.d.test::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: .875rem; border-bottom: 3px solid; border-radius: 2px; transform: translateX(-50%); }   /* a bar under the number: a ring would look like today's */
 .d.off { background: var(--off); color: var(--on-off); font-weight: 700; border-radius: 0; }
 .d.off.l { border-top-left-radius: 1.125rem; border-bottom-left-radius: 1.125rem; }
 .d.off.r { border-top-right-radius: 1.125rem; border-bottom-right-radius: 1.125rem; }
-.d.half { background: linear-gradient(to top, var(--short) 50%, transparent 50%); box-shadow: inset 0 0 0 2px var(--off); font-weight: 700; }
+.d.half { background: linear-gradient(var(--short), var(--short)) bottom / 100% 50% no-repeat; box-shadow: inset 0 0 0 2px var(--off); font-weight: 700; }
 /* Today has a ring around it. The day you picked is orange, like everything that is yours */
 .d.now::before, .d.you::before, .d[aria-pressed="true"]::before { content: ""; position: absolute; z-index: -1; top: 50%; left: 50%; width: 2.125rem; height: 2.125rem; transform: translate(-50%, -50%); border-radius: 50%; }
 .d.now { font-weight: 700; }
@@ -379,12 +381,14 @@ h2 + p:not([class]) { margin-top: 10px; }
 .key li { display: flex; align-items: center; gap: 9px; }
 .key .d { width: 26px; height: 26px; }
 .key .d.now::before, .key .d.you::before { width: 24px; height: 24px; }
-.switch { display: inline-flex; flex-wrap: wrap; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; margin: 22px 0 18px; }
-.switch label { position: relative; cursor: pointer; }
+.key .d.test::after { bottom: 50%; transform: translate(-50%, 50%); }
+.switch { position: relative; display: inline-flex; flex-wrap: wrap; border-radius: 12px; overflow: hidden; margin: 22px 0 18px; }
+.switch::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--ink); border-radius: inherit; pointer-events: none; }   /* on top, so nothing light shows between the edge and the chosen half */
+.switch label { position: relative; flex: 1 1 auto; cursor: pointer; }
 .switch input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-.switch span { display: grid; place-items: center; min-height: 44px; padding: 0 18px; font-weight: 600; }
+.switch span { display: grid; place-items: center; height: 100%; min-height: 44px; padding: 8px 18px; font-weight: 600; line-height: 1.2; text-align: center; }
 .switch input:checked + span { background: var(--ink); color: var(--paper); }
-.switch input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: -5px; }
+.switch input:focus-visible + span { outline: 3px solid; outline-offset: -8px; }   /* in the color of the words, which stands out on both halves */
 .offs { margin: 18px 0 22px; }
 .offs button { display: flex; justify-content: space-between; gap: 14px; width: 100%; min-height: 46px; align-items: center; border-top: 1px solid var(--line); }
 .offs button:hover b { text-decoration: underline; text-decoration-color: var(--poppy-line); text-decoration-thickness: 2px; text-underline-offset: .18em; }
@@ -396,9 +400,11 @@ h2 + p:not([class]) { margin-top: 10px; }
 .gone .year { margin-top: 10px; padding-bottom: 6px; }
 .pick { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 24px; }
 .pick .date { display: flex; gap: 10px; align-items: center; }
-.pick .switch { margin: 0; border-color: var(--on-sky); background: var(--paper); color: var(--ink); }
+.pick .switch { margin: 0; background: var(--paper); color: var(--ink); }
+.pick .switch::after { border-color: var(--on-sky); }
 .pick input[type="date"] { max-width: 100%; min-height: var(--touch); padding: 0 14px; border-radius: 12px; border: 2px solid var(--on-sky); background: var(--paper); color: var(--ink); font-weight: 600; }
-.round { width: var(--touch); height: var(--touch); border-radius: 50%; display: grid; place-items: center; background: var(--paper); color: var(--ink); border: 2px solid var(--on-sky); }
+.round .icon { max-width: 60%; }
+.round { flex: none; width: var(--touch); height: var(--touch); border-radius: 50%; display: grid; place-items: center; background: var(--paper); color: var(--ink); border: 2px solid var(--on-sky); }
 .withside .do { margin-top: 28px; }
 
 /* Two columns on a wide screen, stacked on a phone */
@@ -541,7 +547,9 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .hours { grid-template-columns: minmax(0, 1fr); gap: 0; } .hours dd { margin-bottom: 10px; }
   .offs button { flex-wrap: wrap; padding-block: 8px; gap: 0 14px; }
   .btn .num { white-space: normal; }
-  .dock .icon { display: none; }
+  .dock .icon, .posters a > .icon { display: none; }
+  .posters a { gap: 12px; }
+  .pick .date { flex-wrap: wrap; } .pick .date input { order: -1; flex: 1 1 100%; }   /* the day gets a line of its own, over its two arrows */
 }
 @media (min-width: 30em) { .live b { font-size: 1.25rem; } .calls .reach { flex: 0 1 auto; margin-left: auto; text-align: right; } .calls li { align-items: flex-start; } .calls .reach a { min-height: 48px; } }
 @media (min-width: 43.75em) {
@@ -608,12 +616,16 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
 }
 /* High-contrast modes drop background colors. These marks are the colors, so they keep a shape or a pattern of their own */
 @media (forced-colors: active) {
-  .d.off, .d.half, .weeks i, .lane i, .state::before, .key .d, .plan svg, .tile, .hills svg, .street svg, .orb { forced-color-adjust: none; }
+  .d.off, .d.half, .d.you, .d[aria-pressed="true"], .switch input:checked + span, .weeks i, .lane i, .state::before, .key .d, .plan svg, .tile, .hills svg, .street svg, .orb { forced-color-adjust: none; }
   .d.off, .weeks i.off { background: CanvasText; color: Canvas; }
-  .d.half, .weeks i.half { background: repeating-linear-gradient(-45deg, transparent 0 4px, CanvasText 4px 5px); color: CanvasText; box-shadow: inset 0 0 0 2px CanvasText; }
+  .d.half { background: linear-gradient(CanvasText, CanvasText) bottom / 100% 28% no-repeat; color: CanvasText; box-shadow: inset 0 0 0 2px CanvasText; }   /* filled below the number, never behind it */
+  .d.you, .d[aria-pressed="true"], .switch input:checked + span { color: HighlightText; }
+  .d.you::before, .d[aria-pressed="true"]::before, .switch input:checked + span { background: Highlight; border-color: CanvasText; }
+  .d.off[aria-pressed="true"]::before { border-color: Canvas; }
+  .weeks i.half { background: repeating-linear-gradient(-45deg, transparent 0 4px, CanvasText 4px 5px); box-shadow: inset 0 0 0 2px CanvasText; }
   .weeks i.yours, .weeks i.later { background: Highlight; }
   .weeks i { background: GrayText; } .weeks i.rest, .weeks i.none { background: none; }
-  .btn, .chip, .dock, .live > *, .switch, .hit, .notice, .big, .mine button { border: 2px solid; }
+  .btn, .chip, .dock, .live > *, .hit, .notice, .big, .mine button { border: 2px solid; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {   /* a row opens softly, in browsers that can */
   :root { interpolate-size: allow-keywords; }
@@ -623,10 +635,13 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-@media print {
+@media print {   /* white paper: the big fills go, their light words turn to ink, and the small marks print as drawn */
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .dock, .top nav, .chip, .view, .pick, dialog, .skip, .answers summary .icon { display: none !important; }
-  .scene, .ground, .foot { background: none; color: #000; }
-  .btn, .stop { background: none; color: inherit; }
+  .scene, .ground, .foot, .print { background: none; color: var(--ink); --ground: var(--paper); --on-ground: var(--ink); --on-ground-soft: var(--ink-soft); --ground-line: var(--line); --print: var(--paper); --on-print: var(--ink); --on-print-soft: var(--ink-soft); --print-line: var(--line-strong); }
+  .btn, .stop, .big { background: none; color: inherit; }
+  .big { box-shadow: inset 0 0 0 2px; }
   h2, h3 { break-after: avoid; }
+  .month { break-inside: avoid; }
   .answers details::details-content { content-visibility: visible; }   /* on paper, every row is open */
 }

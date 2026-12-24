@@ -184,7 +184,7 @@ The same row serves a look-up, the prices and the special cases of a guide.
 | **When it depends** | Say on what, if people can tell for their own project: "Usually not if small", "If big or protected". Never only "It depends" |
 | **Ask first** | When we don't know, or two official pages disagree, even if most cases are clear. Always these two words, in a dashed frame. Nothing else beside a row is dashed |
 | **Your turn** | Orange, when the reader has to act before anything else happens. Everything else is plain: "The town's turn", "You can start" |
-| Inside | The rule, the doubt, a button, and the source. Start with the rule, not with the name again. A second button is quiet. A doubt always has the number of the office to ask |
+| Inside | What is sure, then the doubt, then the number of the office to ask, right below it. The source comes last. Start with the rule, not with the name again. A second button is quiet |
 
 An arrow that points down opens the row in place. One that points right leads to another page. A row with no
 more to say has neither, and can't be pressed. Several can be open at once, so people can compare. Each has its
@@ -236,7 +236,7 @@ L", one number each. Never print the names of the people who answer.
 
 | Page | What changes |
 |---|---|
-| **A calendar** (the school year) | The sentence answers for the day you pick. Arrows, a date box and the year below all change it. The day picked is orange, today has a ring |
+| **A calendar** (the school year) | The sentence answers for the day you pick. Arrows, a date box and the year below all change it. The day picked is orange, today has a ring, finals have a bar under the number |
 | **An answer** (`/ask/…`) | The question is small, the answer is the big sentence. Below: one paragraph, what we're not sure of, one button, "Where this comes from", then other questions |
 | **About** | Who makes it, where answers come from, what it isn't, and what this device remembers |
 
@@ -451,6 +451,7 @@ use and come from our own site, so no reader is reported to a font company.
 | Green dot | Open now, or done | `--open` #1d6847 | #7fcf9d |
 | Dashed line | Not sure | `--line-strong` #78877b | #6d8376 |
 | Ring | Today | the color of the text | the same |
+| Bar under the number | Finals | the color of the text | the same |
 
 **Light.** Set `data-season` and `data-sky` on `<html>`. Without them it's a winter day, or night when the
 device is dark. Every pair of text and background passes 4.5 to 1 in all 20 combinations, and a test checks
@@ -488,7 +489,10 @@ next, a new thing pops into the kitchen drawing. With "reduce motion" on, nothin
 - **Rows that open** are the browser's own `details`. Enter and Space open them, a screen reader reads the name,
   the short answer and "collapsed", and in most browsers a search in the page finds what is inside.
 - **At 200% text or 320 pixels,** everything wraps into one column and nothing scrolls sideways.
-- **High contrast:** blue becomes solid, half days get stripes, buttons get borders.
+- **High contrast:** blue becomes solid, short days are filled below their number, the day picked takes the
+  device's own highlight color, buttons get borders.
+- **On paper** it's always light, even from a dark phone. The sky and the other big fills go, the small marks keep
+  their colors, every row is open, and no month is cut in two.
 
 ## A page is done when
 

@@ -87,12 +87,23 @@ describe('contrast', () => {
     expect(inside(':root:not([data-theme])')).toBe(inside(':root[data-theme="dark"]'));
     expect(inside(':root:not([data-theme])[data-sky="dusk"]')).toBe(inside(':root[data-theme="dark"][data-sky="dusk"]'));
   });
+
+  test('dark is for screens, so a page printed from a dark phone has dark words on white', () => {
+    const dark = css.replace(/\/\*[\s\S]*?\*\//g, '').split(/^(?=\S.*\{)/m).filter((block) => block.includes('color-scheme: dark'));
+    expect(dark).toHaveLength(2);
+    for (const block of dark) expect(block).toMatch(/^@media screen\b/);
+  });
 });
 
 describe('pictures', () => {
   test('every office in the phone list has its poster', () => {
     const missing = CALLS.filter((call) => !tiles.includes(`id="tile-${call.tile}"`)).map((call) => call.need);
     expect(missing).toEqual([]);
+  });
+
+  test('the police poster means police, and gas and poison have their own', () => {
+    for (const { need, who, tile } of CALLS) if (tile === 'beacon') expect(`${need}, ${who}`).toMatch(/police|sheriff/i);
+    for (const name of ['gas', 'poison']) expect(tiles).toContain(`id="tile-${name}"`);
   });
 
   test('every town has its view, colored only by the tokens', () => {
@@ -138,6 +149,10 @@ describe('the finished pages in examples/', () => {
     for (const part of parts) {
       expect(part, 'a doubt with nobody to ask').toContain('href="tel:');
       for (const [office, number] of offices) if (office.test(part)) expect(part, 'another office’s number').toContain(number);
+    }
+    // In a row it comes right after the doubt, not after more to read.
+    for (const row of each(html, /class="more">(.*?)<\/details>/gs)) {
+      for (const next of row.split('class="unknown"').slice(1)) expect(next.replace(/^.*?<\/div>\s*/s, ''), row).toMatch(/^<p class="do"><a class="btn" href="tel:/);
     }
     for (const button of each(html, /<a class="btn[^"]*" href="tel:[^>]*>(.*?)<\/a>/gs)) expect(button.replace(/<[^>]+>/g, '').replace(PHONE, '')).toMatch(/^[A-Z][a-z]+/);
   });
