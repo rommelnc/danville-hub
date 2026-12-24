@@ -165,7 +165,7 @@ roof-fee:
   checked: 2026-12-23
 street-permit:
   kind: rule
-  text: "any work in the public right of way, the public strip along the street. On most streets it reaches about 10 feet in from the curb"
+  text: "any work in the public right of way. That is the street and the strip beside it, on most streets about 10 feet in from the curb"
   source: street-work
   checked: 2026-12-23
 kitchen-fee:
@@ -541,6 +541,24 @@ street-notice:
   kind: rule
   text: "email Development Services at least 48 hours before the work starts, and again when it is done"
   source: street-work
+  checked: 2026-12-23
+street-inspection:
+  kind: phone
+  phone: 925-314-3354
+  source: street-form
+  section: "Page 1"
+  checked: 2026-12-23
+street-notice-form:
+  kind: duration
+  text: "at least 48 hours before you start, and again before you go back to work after a stop"
+  source: street-form
+  section: "Page 2, item A"
+  checked: 2026-12-23
+dig-phone:
+  kind: phone
+  phone: 800-227-2600
+  source: street-form
+  section: "Page 2, item F"
   checked: 2026-12-23
 street-email:
   kind: email
