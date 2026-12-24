@@ -142,7 +142,7 @@ details.sources ul { padding: 2px 0 12px 1.9em; display: grid; gap: 8px; }
 .calls .reach { flex: 1 0 calc(100% - 58px); margin-left: 58px; font: 700 1.3125rem/1.1 var(--display); letter-spacing: -.02em; }
 .calls .reach a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; }
 .calls .reach .icon { width: 1em; height: 1em; }
-.calls .reach .now { background: var(--poppy); color: #0f2018; border-radius: 10px; padding: 0 12px; margin-right: 12px; text-decoration-color: currentColor; }
+.calls .reach .now { background: var(--poppy); color: #0f2018; border-radius: 10px; padding: .2em 12px; margin-right: 12px; text-decoration-color: currentColor; }
 .calls .reach .now:last-child { margin-right: 0; }
 .ground .calls li { border-color: var(--ground-line); }
 
@@ -663,6 +663,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .weeks i.yours, .weeks i.later { background: Highlight; }
   .weeks i { background: GrayText; } .weeks i.rest, .weeks i.none { background: none; } .bullets li::before, .speech::after { background: CanvasText; }
   .btn, .chip, .dock, .live > *, .hit, .sos.loud, .notice, .big, .mine button, dialog, .call, .speech, .elsewhere, .calls .reach .now { border: 2px solid; }
+  .calls .reach .now { margin-bottom: .2em; }   /* high contrast paints a panel behind each word. With large text, the next number's would cover this edge */
   .weeks .days .is-today { outline: 2px solid; outline-offset: -2px; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {   /* a row opens softly, in browsers that can */
@@ -683,7 +684,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .btn, .stop, .big { background: none; color: inherit; }
   /* Nobody taps paper, so nothing needs the height of a fingertip */
   .btn, .list .act, .say a.line, .offs button, details.sources summary, .under > p, .calls .reach a, .call .hours a { min-height: 0 !important; }
-  .btn { padding: 5px 14px; } .list .row, .answers .row { min-height: 0; padding-block: 8px; } .answers .more { padding-bottom: 14px; } .calls .reach a { padding-block: 2px; }
+  .btn { padding: 5px 14px; } .calls .reach .now { padding-block: 2px; } .list .row, .answers .row { min-height: 0; padding-block: 8px; } .answers .more { padding-bottom: 14px; } .calls .reach a { padding-block: 2px; }
   .big, .big.second { padding: 0; font-size: 1.75rem; box-shadow: none; } .ring { margin-top: 10px; }
   h2, h3:not(.need), h4:not(.need), .route h3 + p, .serves .lead { break-after: avoid; break-inside: avoid; }   /* the name of a row leads only its own row, not the next one */
   .top { padding-block: 0 4px; } .brand { min-height: 0; } .home .hello, .low .hello { padding-block: 8px 0; } .say { max-width: none; }

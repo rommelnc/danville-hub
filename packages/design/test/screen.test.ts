@@ -236,6 +236,26 @@ test('a full stop stays on the line of the phone number before it', async () => 
   expect(alone).toBe(0);
 });
 
+test('in high contrast with text at 200%, the edge around 911 is whole', async () => {
+  // This mode paints a plain panel behind every word, as tall as its line. One that reaches the edge wipes it out.
+  const page = await open('front.html', { width: 360, text: 200, forcedColors: 'active' });
+  const room = await page.evaluate(() => {
+    const numbers = '<a class="num now" href="tel:911">911</a><a class="num" href="tel:+1">1-800-555-0100</a>';
+    document.querySelector('.band .wrap')!.insertAdjacentHTML('beforeend', `<ul class="calls" id="two"><li><p class="reach">${numbers}</p></li></ul>`);
+    const [now, next] = [...document.querySelectorAll('#two a')];
+    const panel = (link: Element) => {
+      const range = document.createRange();
+      range.selectNodeContents(link);
+      return range.getBoundingClientRect();
+    };
+    const [{ top, bottom }, inside, below] = [now!.getBoundingClientRect(), panel(now!), panel(next!)];
+    return { above: inside.top - top, under: bottom - inside.bottom, next: below.top - bottom };
+  });
+  expect(room.above).toBeGreaterThan(2); // the edge itself
+  expect(room.under).toBeGreaterThan(2);
+  expect(room.next).toBeGreaterThanOrEqual(0);
+});
+
 test('the focus ring of a link in the big sentence doesn’t cover the words above it', async () => {
   const page = await open('place.html');
   await page.evaluate(() => document.querySelector('.say')!.insertAdjacentHTML('beforeend', '<p>Did you mean <a href="#answer">Tuesday, January 5, 2027</a>?</p>'));
