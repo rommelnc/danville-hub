@@ -313,3 +313,31 @@ animals-covers:
   text: "county Animal Services covers every town here, and county land"
   source: county-animals
   checked: 2026-12-23
+blackhawk-police-phone:
+  kind: phone
+  phone: "925-736-1018"
+  source: blackhawk-police
+  checked: 2026-12-23
+blackhawk-police-covers:
+  kind: rule
+  text: "Blackhawk has its own police, run by the county sheriff's office"
+  source: blackhawk-police
+  checked: 2026-12-23
+ebmud-danville-covers:
+  kind: rule
+  text: "EBMUD is the water district for the Town of Danville"
+  source: danville-permits
+  section: "Resource Directory - Other Agencies"
+  checked: 2026-12-23
+dsrsd-hours:
+  kind: hours
+  text: "Monday to Friday, 9 a.m. to 4 p.m."
+  source: dsrsd-contact
+  section: "Phone hours"
+  checked: 2026-12-23
+library-closed:
+  kind: date
+  on: 2026-12-24
+  until: 2026-12-25
+  source: library-holidays
+  checked: 2026-12-23

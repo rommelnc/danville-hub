@@ -184,3 +184,13 @@ mosquito-control:
   publisher: "Contra Costa Mosquito and Vector Control District"
   url: https://www.contracostamosquito.gov/request-services
   official: true
+blackhawk-police:
+  title: "Blackhawk Police"
+  publisher: "Contra Costa County Office of the Sheriff"
+  url: https://www.cocosheriff.org/bureaus/field-operations/patrol-division/blackhawk-police
+  official: true
+library-holidays:
+  title: "Holidays and closures"
+  publisher: "Contra Costa County Library"
+  url: https://ccclib.org/holidays-and-closures/
+  official: true

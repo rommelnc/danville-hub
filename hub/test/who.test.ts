@@ -27,8 +27,22 @@ test('the town decides who answers', () => {
 });
 
 test('San Ramon shows both water agencies and both sewer agencies', () => {
-  expect(whoDoes('san-ramon', 'Water, in')).toEqual(['EBMUD', 'Dublin San Ramon Services District']);
+  expect(whoDoes('san-ramon', 'Water, in')).toEqual(['Dublin San Ramon Services District', 'EBMUD']);
   expect(whoDoes('san-ramon', 'Sewer, in')).toEqual(['Dublin San Ramon Services District', 'Central San']);
+});
+
+test('says so where nobody has confirmed the sewer agency', () => {
+  for (const town of ['blackhawk', 'diablo'] as const) {
+    const sewer = rows(town).filter(({ need }) => need.startsWith('Sewer'));
+    expect(sewer).toHaveLength(2);
+    expect(sewer.every(({ unsure }) => unsure)).toBe(true);
+  }
+});
+
+test('a list counts as old when its oldest fact is more than 90 days old', () => {
+  const facts = new Map([...content.facts].map(([name, fact]) => [name, { ...fact, checked: '2026-12-23' }]));
+  facts.set('fire-phone', { ...facts.get('fire-phone')!, checked: '2026-12-01' });
+  expect(whoToCall('alamo', { ...content, facts }, TODAY)).toMatchObject({ checked: '2026-12-01', oldFrom: '2027-03-02' });
 });
 
 test('a closing shows until its last day, then goes away', () => {

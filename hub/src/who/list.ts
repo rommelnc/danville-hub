@@ -61,7 +61,7 @@ function closing(fact: Fact, today: string): Row['closed'] {
   return fact.until < today ? undefined : { text: `Closed ${shortDay(fact.on)} to ${shortDay(fact.until)}`, until: fact.until };
 }
 
-function find<T>(records: Map<string, T>, name: string): T {
+export function find<T>(records: Map<string, T>, name: string): T {
   const found = records.get(name);
   if (!found) throw new Error(`hub/content has nothing called "${name}"`);
   return found;
