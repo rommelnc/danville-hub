@@ -259,23 +259,24 @@ people look one up only once, and other people may use the same phone.
 
   | Where | What the open row says |
   |---|---|
-  | Any browser on an iPhone or iPad | **For an icon that stays,** find Share in your browser, then tap Add to Home Screen. *Then the button.* Only people who use this device can see it there. This browser may forget it after a week without a tap on this site. |
-  | Safari on a Mac | **For a shortcut that stays,** bookmark this page. *Then the button and the same words, with* "a click" |
-  | Any other browser | *The button.* Only people who use this device can see it there. |
+  | Any browser on an iPhone or iPad | **For an icon that stays,** find Share in your browser, then tap Add to Home Screen. **Or on this site:** *the button.* It shows at the top, but only to people who use this device. This browser may forget it after a week without a tap on this site. |
+  | Safari on a Mac | **For a shortcut that stays,** bookmark this page. **Or on this site:** *the button and the same words, with* "a click" |
+  | Any other browser | *The button.* It shows at the top of this site, but only to people who use this device. |
+
+  "This site" has to be there every time. Next to "Home Screen", people take "your front page" for their phone's first screen.
 
 - When it opens, the page moves up just enough to show all of it above the bar at the bottom. In large text it may not fit:
   then its title stops at the top.
-- Afterwards the star is full, and "See it there" takes the place of the button. "Remove" comes last, after the words. A
+- Afterwards the star is full, and "See your front page" takes the place of the button. "Remove" comes last, after the words. A
   second tap within half a second does nothing, so a double tap can't undo the choice.
 - After a tap the focus goes to the row's title, which now says "On your front page". That confirms it aloud, too.
 - On a page opened from an icon on the Home Screen there is no row. It's one tap away already, and what an icon keeps is
   separate from what the browser keeps.
 
 **On the front page and the school calendar,** one line right under the big sentence (`kept`), with the schools in the order
-they were kept. It begins with "Kid sick?" when there's school today or, after 3 p.m., tomorrow, and when the line above it
-says that school is back tomorrow. On other days it begins with "Your school", so "Kid sick?" never stands under "No school
-until". On the calendar, "Another school" at the end takes the place of the box "Find your school", and the grades start with
-that school's.
+they were kept. It begins with "Kid sick?" when there's school today, or from 3 p.m. on, tomorrow, and when the line above
+says that school is back tomorrow. Otherwise it begins with "Your school". On the calendar, "Another school" at the end takes
+the place of the box "Find your school", and the grades start with that school's.
 
 **For whoever builds it:** keep only the school's id, and skip an id you don't know. The line is there from the first moment,
 also after going back. Without scripts, or when a browser won't keep anything, neither part shows. What a button says aloud
@@ -432,7 +433,7 @@ to get wrong.
 | Under the search box, always | Emergency: 911 · In crisis: 988. *Above a guess, in a box:* In danger? Call 911 · In crisis? Call or text 988 |
 | Report | Report a mistake. *Then:* What's wrong here? · Tell us in your own words · Your email, if you'd like an answer · Please leave out names and anything private. · Send |
 | Keep a school | Your school? Keep it one tap away. *On a second one:* Your school too? Keep it one tap away. *The button:* Put it on your front page. *The words around it:* [by browser](#a-school-that-a-family-keeps) |
-| A kept school | On your front page · See it there · Remove. *On the front page:* Kid sick? · Your school · Your schools. *On the calendar, at the end:* Another school |
+| A kept school | On your front page · See your front page · Remove. *On the front page:* Kid sick? · Your school · Your schools. *On the calendar, at the end:* Another school |
 | Forget | Forget · Forgotten · Forget all of it · All forgotten |
 
 Buttons start with a verb and say what happens: "Open the town's checklist", not "More". Phone buttons say
