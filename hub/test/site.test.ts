@@ -1,14 +1,9 @@
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { build } from 'astro';
-import { expect, onTestFinished, test } from 'vitest';
+import { expect, inject, test } from 'vitest';
 
-test('every page says it is unofficial, when it was published, and sets its sky first', async () => {
-  const outDir = mkdtempSync(join(tmpdir(), 'hub-'));
-  onTestFinished(() => rmSync(outDir, { recursive: true }));
-  const before = Date.now();
-  await build({ root: join(import.meta.dirname, '..'), outDir, logLevel: 'error' });
+test('every page says it is unofficial, when it was published, and sets its sky first', () => {
+  const { dir: outDir, since: before } = inject('built');
 
   const pages = readdirSync(outDir, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.html'));
   expect(pages).not.toHaveLength(0);
