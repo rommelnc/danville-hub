@@ -55,9 +55,10 @@ export const dangers: Record<Danger, readonly string[]> = {
   // Someone hurt by another person. These two come before the rest, because each has a hotline of its own.
   assault: [
     'rap(e|ed|es|ing|ist)', 'molest\\w*', '(sex|sexual|sexually) (assault|harass|abus|attack)\\w*',
-    'me viol(o|aron)', 'violacion(es)?(?! (de|del|al) (\\w+ )?(codigo|transito|trafico|estacionamiento|reglas?|normas?))', 'abus(o|aron|ada|ado) sexual(mente)?',
+    '(me|la|lo) viol(o|aron)', 'violaron a', 'violad[oa]s?', 'violacion sexual', 'victima de (una )?violacion', '^(fue )?(una )?violacion$', // it also means breaking a rule
+    '(abusos?|acoso) sexual(es)?', '(abuso|abusaron) (de|sexualmente)',
   ],
-  trafficking: ['(?<!\\bdrug )traffick(ed|er|ers|ing)', 'tra(ta|fico) de (personas|mujeres|ninas|ninos)'],
+  trafficking: ['traffick(ed|er|ers|ing)', 'tra(ta|fico) de (personas|mujeres|ninas|ninos)'],
   hurting: [
     'abus(e|es|ed|er|ing|ive|o)', 'domestic (violence|dispute)',
     'stalk(ed|er|ers|ing)', 'strangl\\w*',
@@ -163,7 +164,7 @@ export const everyday: readonly string[] = [
   'emergency (kit|supplies|alert|contact|plan|vet|plumber|electrician|locksmith)s?', 'non ?emergency',
   'not an? emergency', '(active )?shooter drills?',
   '(accident|crash|police) reports?', 'crash course', 'hit an? (pothole|curb|bump|nail)',
-  'gun (range|shop|safe|club|permit)s?', '(nerf|water|glue|staple|nail) guns?', '(photo|basketball|hoops?) shoot(s|ing)?', 'shoot (some )?(hoops|baskets|photos|pictures)', 'shooting (range|star)s?',
+  'gun (range|shop|safe|club|permit)s?', '(nerf|water|glue|staple|nail) guns?', '(photo|film|basketball|hoops?) shoot(s|ing)?', 'bamboo shoots?', 'shoot me an? (email|text|message)', '^(report )?drug traffick(ing|ers?)$', 'shoot (some )?(hoops|baskets|photos|pictures)', 'shooting (range|star)s?',
   'burglar alarms?', '(animal|pet|dog|cat) (abuse|cruelty)',
   'poison (oak|ivy)', '(?<!\\b(ate|eaten|drank|licked|got into)\\b.*)(rat|mouse|rodent|gopher|ant|weed) poison',
   `(injured|trapped) ${ANIMAL}`, `${ANIMAL} (is )?trapped`, 'fell asleep', '(year|week) end things',

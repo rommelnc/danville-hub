@@ -41,7 +41,8 @@ export const guidesAt = (root: string): Guide[] => [
   },
   {
     title: 'Report bullying or a threat', names: 'bully bullied bullies', more: 'At a public school: where the district takes reports', tile: 'pack', href: `${root}school/find/#report-bullying-or-a-threat`,
-    also: 'cyberbullying threats discrimination hate acoso amenaza sufre school schools class escuela',
+    also: 'cyberbullying threats threaten threatened discrimination hate acoso amenaza amenazan',
+    helps: 'being student students child kid kids older school schools class sufre escolar escuela hijo hija',
   },
   { title: 'Find who to call', names: 'phone numbers contacts', more: 'Every office and its number', tile: 'phone', href: `${root}who/`, also: 'office offices list telefono' },
 ];

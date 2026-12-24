@@ -21,7 +21,7 @@ test('911 is the first button, except for someone in crisis, who sees 988 first'
 test('a card has the number of every hotline its words send people to', () => {
   expect(numbers('hurting')).toEqual(['911', '1-800-799-7233', '1-800-422-4453']);
   expect(numbers('assault')).toEqual(['911', '1-800-656-4673', '1-800-422-4453', '1-800-799-7233']);
-  expect(numbers('trafficking')).toEqual(['911', '1-888-373-7888']);
+  expect(numbers('trafficking')).toEqual(['911', '1-888-373-7888', '1-800-422-4453']);
   expect(numbers('gas')).toEqual(['911', '1-800-743-5000']);
   expect(numbers('line')).toEqual(['911', '1-800-743-5000']);
   expect(numbers('poison')).toEqual(['911', '1-800-222-1222']);

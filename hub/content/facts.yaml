@@ -392,7 +392,7 @@ assault-steps:
   checked: 2026-12-24
 trafficking-steps:
   kind: rule
-  text: "The National Human Trafficking Hotline answers day and night, in many languages. You can call for yourself, or about something you saw."
+  text: "The National Human Trafficking Hotline is confidential. It answers day and night, in many languages. You can call for yourself, or about something you saw. If you can’t speak, text HELP to 233733."
   source: federal-hotlines
   section: "Help for trafficking survivors"
   checked: 2026-12-24

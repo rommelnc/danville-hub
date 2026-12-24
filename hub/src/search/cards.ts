@@ -52,7 +52,7 @@ const plans: Record<Danger, Plan> = {
     title: 'Is someone hurting you, or a child?',
     care: true,
     text: [IN_DANGER, 'trafficking-steps'],
-    buttons: [NOW, { says: 'Human trafficking', phone: 'trafficking-phone' }],
+    buttons: [NOW, { says: 'Human trafficking', phone: 'trafficking-phone' }, { says: 'Child abuse', phone: 'child-phone' }],
   },
   hurting: {
     title: 'Is someone hurting you, or a child?',
