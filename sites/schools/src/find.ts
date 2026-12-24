@@ -8,7 +8,7 @@ import { brief } from './one-school.ts';
 import { DISTRICT } from './schools.ts';
 
 const words = z.string().trim().min(1);
-const everyPlace = { need: words, where: words.optional(), say: words.optional() };
+const everyPlace = { need: words, where: words.optional(), say: words.optional(), tip: words.optional() };
 
 const place = z.union([
   z.strictObject({ ...everyPlace, page: z.templateLiteral(['/', z.string(), '/']) }),
@@ -89,7 +89,7 @@ export function loadPlaces(folder = fileURLToPath(new URL('..', import.meta.url)
       calls: places.flatMap((row) => ('phone' in row ? [call(row)] : [])),
       places: places.flatMap((row): Place[] => {
         if ('phone' in row) return [];
-        const about = [row.where, row.say && say(row.say)]
+        const about = [row.where, row.say && say(row.say), row.tip]
           .filter((part) => typeof part === 'string')
           .map((part) => part.replace(/\.$/, ''))
           .join('. ')

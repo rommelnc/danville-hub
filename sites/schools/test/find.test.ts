@@ -9,7 +9,7 @@ const calls = groups.flatMap((group) => group.calls);
 const content = loadContent(fileURLToPath(new URL('../content', import.meta.url)));
 
 test('every row leads somewhere, and says something about it', () => {
-  expect(places.length).toBeGreaterThan(15);
+  expect(places.length).toBeGreaterThan(20);
   for (const { need, about, page, url } of places) {
     expect([page, url].filter(Boolean), need).toHaveLength(1);
     expect(about, need).toMatch(/\S/);
@@ -36,8 +36,8 @@ test('phone rows name the office, its page and its hours, and say so when two pa
 
 test('says that kindergarten is open, and which transfer dates only give priority', () => {
   const about = (need: string) => places.find((place) => place.need === need)!.about;
-  expect(about('Enroll a kid')).toMatch(/TK and kindergarten are open now/);
-  expect(about('Ask for another school')).toMatch(/by May 1\. To get priority, ask by February 15 for kids now in grades 5 to 11/);
+  expect(about('Enroll a kid')).toMatch(/sign up for TK and kindergarten now/);
+  expect(about('Ask for another school')).toMatch(/by May 1, 2027\. To get priority, ask by February 15 for kids now in grades 5 to 11/);
 });
 
 // This repository is public.

@@ -5,6 +5,7 @@ import { factText, loadContent, STALE_AFTER_DAYS } from '@danville-hub/content';
 import Icon from '@danville-hub/design/astro/Icon.astro';
 import Tile from '@danville-hub/design/astro/Tile.astro';
 import { add, loadPlaces, short } from '@danville-hub/schools';
+import { AREA } from '@danville-hub/schools/view.ts';
 import Page from '../../layouts/Page.astro';
 import { dial, phoneText } from '../../phone.ts';
 import { to } from '../../site.ts';
@@ -84,7 +85,7 @@ const curly = (text: string) => text.replaceAll("'", '’').replace(/"([^"]*)"/g
           </section>
         ))
       }
-      <p class="small soft from">This is the San Ramon Valley school district: Danville, San Ramon, Alamo, Blackhawk and Diablo. At a private school, or in another district? Ask the school.</p>
+      <p class="small soft from">This is the <a href={AREA}>San Ramon Valley school district</a>: Danville, San Ramon, Alamo, Blackhawk and Diablo. At a private school, or in another district? Ask the school.</p>
       <p class="receipt from">
         <Icon name="source" />
         <span>
