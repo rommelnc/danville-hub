@@ -91,7 +91,7 @@ describe('someone who told us their garbage day', () => {
 
   test('hears when a holiday moves it', () => {
     expect(read('2026-12-24', 9, 'danville', 5)).toContain('Your garbage is picked up Saturday, not Friday.');
-    expect(pickup('2026-12-24', 5)).toEqual({ day: '2026-12-26', moved: true, unsure: '' });
+    expect(pickup('2026-12-24', 5)).toEqual({ day: '2026-12-26', moved: true, unsure: '', lost: false });
   });
 
   test('puts the holiday tree out in the week they collect trees, not a pickup too early', () => {
@@ -111,7 +111,11 @@ describe('someone who told us their garbage day', () => {
     ['San Ramon: on Thanksgiving', '2027-11-25', 9, 'san-ramon', 4, 'Your garbage is picked up tomorrow, not today.'],
     ['San Ramon: the day after Thanksgiving moves too', '2027-11-26', 9, 'san-ramon', 5, 'Your garbage is picked up tomorrow, not today.'],
     ['Alamo: Thanksgiving, which their page doesn’t mention', '2027-11-25', 9, 'alamo', 4, 'Garbage day should be today, even on Thanksgiving.'],
-    ['Danville: a holiday past the end of their list', '2028-01-17', 9, 'danville', 1, 'Garbage day should be today, even on Martin Luther King Jr. Day.'],
+    ['Danville: a holiday past the end of their list', '2028-01-17', 9, 'danville', 1, 'We don’t know about garbage this week, because of Martin Luther King Jr. Day.'],
+    ['Danville: the day after Christmas past the end of their list', '2028-12-26', 9, 'danville', 2, 'We don’t know about garbage this week, because of Christmas Day.'],
+    ['San Ramon: the week before that', '2028-12-20', 9, 'san-ramon', 1, 'We don’t know about garbage next week, because of Christmas Day.'],
+    ['San Ramon: the evening before', '2028-12-24', 19, 'san-ramon', 1, 'We don’t know if garbage goes out tonight, because of Christmas Day.'],
+    ['San Ramon: an ordinary week past the end of their list', '2028-08-08', 9, 'san-ramon', 2, 'Garbage day is today.'],
   ])('%s', (_name, day, hour, town, bin, line) => {
     expect(read(day, hour, town, bin)).toContain(line);
   });

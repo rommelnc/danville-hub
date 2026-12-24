@@ -80,12 +80,15 @@ export function nextOff({ day }) {
 /** Who picks up the garbage. */
 export const hauler = (town) => (town === "san-ramon" ? "aci" : "republic");
 /** The next pickup for someone with this garbage day (1 Monday to 5 Friday), on or after a day. moved: a holiday makes it
-    a day late. unsure: the holiday it falls on, when the company's page doesn't say what happens then. */
+    a day late. unsure: the holiday it falls on, when the company's page doesn't say what happens then. lost: the company's
+    list has ended, so unsure is any holiday that week up to that day, because one on Monday can move Friday's pickup. */
 export function pickup(day, bin, town = "danville") {
   const { moved, unsure, through } = GARBAGE[hauler(town)];
   for (let i = -1; ; i++) {
-    const usual = add(day, i), late = moved.includes(usual), comes = late ? add(usual, 1) : usual;
-    if (weekday(usual) === bin && comes >= day) return { day: comes, moved: late, unsure: unsure.includes(usual) || usual > through ? holiday(usual) : "" };
+    const usual = add(day, i), late = moved.includes(usual), comes = late ? add(usual, 1) : usual, lost = usual > through;
+    if (weekday(usual) !== bin || comes < day) continue;
+    const doubtful = lost ? Array.from({ length: bin }, (_, back) => add(usual, -back)).filter(holiday) : unsure.filter((d) => d === usual);
+    return { day: comes, moved: late, unsure: doubtful.length ? holiday(doubtful[0]) : "", lost: lost && doubtful.length > 0 };
   }
 }
 
@@ -235,6 +238,7 @@ function garbageLines(day, hour, town, bin) {
   const [first, last] = TREES, trees = day >= add(first, -2) && day <= last;
   if (bin) {
     const today = pickup(day, bin, town).day === day, next = pickup(today && hour >= 12 ? add(day, 1) : day, bin, town), n = daysTo(day, next.day), tree = trees && next.day >= first && next.day <= last;   // the pickup before that week doesn’t take trees
+    if (next.lost) return [line(`${b(`We don’t know ${n === 1 && hour >= 15 ? "if garbage goes out tonight" : `about garbage ${weekday(day) && weekday(day) + n < 6 ? "this" : "next"} week`}`)}, because of ${next.unsure}.`)];
     if (n === 1 && hour >= 15) return [{ ...line(next.unsure ? `${b("Garbage should go out tonight")}, even with ${next.unsure} tomorrow.` : `${b(`Garbage${tree ? " and the holiday tree go" : " goes"} out tonight`)}.`), first: true }];
     if (n === 0) return [line(next.unsure ? `${b("Garbage day should be today")}, even on ${next.unsure}.` : `${b("Garbage day is today")}${next.moved ? ", a day late" : tree ? ", and the holiday tree can go too" : ""}.`)];
     if (next.moved && n < 6) return [line(`${b("Your garbage")} is picked up ${b(when(next.day, day))}, not ${add(next.day, -1) === day ? "today" : say(add(next.day, -1), { weekday: "long" })}.`)];

@@ -261,7 +261,9 @@ counter closes early on the second Thursday. Whoever keeps a list adds the next 
 
 **Garbage follows the same rule,** with a list for each company, because they differ: Thanksgiving moves the
 trucks in San Ramon, and Danville's company doesn't say. On a holiday its page doesn't mention, the line
-says "should": "Garbage day should be today, even on Presidents' Day." The two weeks say why.
+says "should": "Garbage day should be today, even on Presidents' Day." The two weeks say why. Once the list
+has ended, a week with a public holiday says "We don't know about garbage this week, because of Christmas
+Day."
 
 [`today.test.ts`](../../packages/design/test/today.test.ts) holds the exact lines for the days that are easy
 to get wrong.

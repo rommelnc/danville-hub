@@ -98,8 +98,8 @@ export function twoWeeks() {
   const hauler = T.hauler(state.town), moved = GARBAGE[hauler].moved.filter((d) => days.includes(d)), treeWeek = TREES;
   if (state.bin) {
     const mine = []; for (let d = state.day; d <= end;) { const p = T.pickup(d, state.bin, state.town); if (p.day <= end) mine.push(p); d = T.add(p.day, 1); }
-    const doubt = mine.find((p) => p.unsure)?.unsure, on = (d) => mine.find((p) => p.day === d);
-    row("Garbage", `${capital(and(mine.map((p) => T.say(p.day, { weekday: "short", month: "short", day: "numeric" }))))}. ${doubt ? `Their page doesn’t say if ${doubt} changes it. ` : ""}<button class="textlink" data-bin="0">Change my day</button>`, (d) => (on(d) ? (on(d).unsure ? "unknown" : "yours") : "none"), hauler);
+    const doubt = mine.find((p) => p.unsure), on = (d) => mine.find((p) => p.day === d);
+    row("Garbage", `${capital(and(mine.map((p) => T.say(p.day, { weekday: "short", month: "short", day: "numeric" }))))}. ${doubt ? `${doubt.lost ? "We don’t know" : "Their page doesn’t say"} if ${doubt.unsure} changes it. ` : ""}<button class="textlink" data-bin="0">Change my day</button>`, (d) => (on(d) ? (on(d).unsure ? "unknown" : "yours") : "none"), hauler);
     const tree = T.add(treeWeek[0], state.bin - 1);   // yours can fall just after these two weeks, and then the bar points on
     if (tree >= state.day && state.day >= "2026-12-20") row("Holiday tree", `Out ${T.long(tree)}, with the garbage`, (d) => (d === tree ? "yours" : tree > end && d === end ? "later" : "none"), hauler);
   } else {
