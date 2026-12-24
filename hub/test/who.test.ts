@@ -83,6 +83,9 @@ test('San Ramon’s offices are closed from Christmas to January 3', () => {
   const week = ['Closed December\u00a025 to January\u00a03'];
   for (const day of [TODAY, '2026-12-28', '2027-01-03']) expect(closed(day), day).toEqual([week, week, week, week]);
   expect(closed('2027-01-04').flat()).toEqual([]);
+  // The number to call when they're closed is the police's own.
+  const street = rows('san-ramon').find(({ need }) => need.startsWith('Pothole'))!;
+  expect(street.note).toContain(phoneText(rows('san-ramon').find(({ who }) => who.startsWith('San Ramon Police'))!.phone!));
   // The front page reads the same days from services.yaml.
   const fact = find(content.facts, 'san-ramon-closed') as { on: string; until: string };
   expect(services.cityClosings.closed).toEqual([{ from: fact.on, through: fact.until }]);

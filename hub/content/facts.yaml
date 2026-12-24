@@ -168,6 +168,12 @@ san-ramon-streets-phone:
   phone: "925-973-2800"
   source: san-ramon-streets
   checked: 2026-12-23
+san-ramon-streets-after-hours:
+  kind: rule
+  text: "When they’re closed and it can’t wait, call dispatch: (925) 973-2779."
+  source: san-ramon-closing
+  section: "City of San Ramon Holiday Office Closures, and Storm-Related Maintenance Needs"
+  checked: 2026-12-24
 county-permit-phone:
   kind: phone
   phone: "925-655-2700"
