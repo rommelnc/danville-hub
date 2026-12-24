@@ -216,12 +216,12 @@ describe('on paper', () => {
 
   /**
    * On which sheet the first and the last words of each part land, and how far up from its lower edge, in points.
-   * The PDF says so for every mark that a link leads to.
+   * The PDF says so for every place that a link leads to, so this pins a place to each.
    */
   const landed = async (page: Page, parts: string, paper?: Paper) => {
     await page.emulateMedia({ media: 'print' });
     const printed = await page.evaluate((parts) => {
-      document.querySelectorAll('.mark').forEach((mark) => mark.remove());
+      document.querySelectorAll('.pin').forEach((pin) => pin.remove());
       const found = [...document.querySelectorAll(parts)].flatMap((part) => {
         const words: Text[] = [], texts = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
         for (let node = texts.nextNode(); node; node = texts.nextNode()) {
@@ -229,16 +229,24 @@ describe('on paper', () => {
         }
         return words.length > 0 ? [{ part, first: words[0]!, last: words.at(-1)! }] : [];
       });
-      // Without a size of its own it stands on the line. Otherwise it can reach over the edge, to the sheet before
-      const mark = (id: string) => Object.assign(document.createElement('i'), { id, className: 'mark', style: 'font-size: 0' });
-      found.forEach(({ first, last }, i) => { first.before(mark(`first-${i}`)); last.after(mark(`last-${i}`)); });
+      // Without a size of its own a pin stands on the line. Otherwise it can reach over the edge, to the sheet before
+      const pin = (id: string, style = '') => Object.assign(document.createElement('i'), { id, className: 'pin', style: `font-size: 0; ${style}` });
+      found.forEach(({ first, last }, i) => {
+        for (const words of new Set([first, last])) {   // in one box with its pin, so a row of boxes doesn't get one more
+          const box = document.createElement('pinned-words');
+          words.replaceWith(box);
+          box.append(words);
+        }
+        first.before(pin(`first-${i}`));
+        last.after(pin(`last-${i}`, 'position: relative; left: -1px'));   // the PDF leaves out a place on the very edge of the paper
+      });
       const links = found.map((_, i) => `<a href="#first-${i}">.</a><a href="#last-${i}">.</a>`);
-      document.body.insertAdjacentHTML('beforeend', `<p class="mark" style="position: absolute; top: 0; font-size: 1px">${links.join('')}</p>`);
+      document.body.insertAdjacentHTML('beforeend', `<p class="pin" style="position: absolute; top: 0; font-size: 1px">${links.join('')}</p>`);
       return found.map(({ part }) => ({ is: part.className, says: part.textContent.trim().replace(/\s+/g, ' ').slice(0, 40) }));
     }, parts);
     const { pdf, sheets } = await print(page, paper);
-    const marks = new Map([...pdf.matchAll(/\/((?:first|last)-\d+) \[(\d+) 0 R \/XYZ \S+ (\S+)/g)].map(([, id, sheet, up]) => [id, { sheet: sheets.indexOf(Number(sheet)) + 1, up: Number(up) }]));
-    return printed.map((part, i) => ({ ...part, first: marks.get(`first-${i}`)!, last: marks.get(`last-${i}`)! }));
+    const pins = new Map([...pdf.matchAll(/\/((?:first|last)-\d+) \[(\d+) 0 R \/XYZ \S+ (\S+)/g)].map(([, id, sheet, up]) => [id, { sheet: sheets.indexOf(Number(sheet)) + 1, up: Number(up) }]));
+    return printed.map((part, i) => ({ ...part, first: pins.get(`first-${i}`)!, last: pins.get(`last-${i}`)! }));
   };
   const papers = [{}, { format: 'A4' }, { scale: 1.25 }];
 
@@ -288,6 +296,19 @@ describe('on paper', () => {
     return Array.from({ length: copies }, (_, copy) => all.slice((copy * all.length) / copies, ((copy + 1) * all.length) / copies))
       .filter((sheets) => new Set(sheets.flat()).size > 1);
   };
+
+  test.each([
+    ['front.html', '.weeks'], ['place.html', '.hours'], ['place.html', '.bells'], ['place.html', '.bullets'],
+    ['lookup.html', '#retaining-wall .unknown'], ['topic.html', '.notice'], ['topic.html', '.speech'], ['topic.html', '.elsewhere'],
+  ])('%s: %s stands on one sheet, wherever that sheet ends', async (name, block) => {
+    expect(await parted(await open(name), block, '.copy')).toEqual([]);
+  });
+
+  test.each(['h2', 'h3', 'h4'])('an %s stays with the words after it', async (title) => {
+    const page = await open('topic.html');
+    await page.$eval('main', (main, title) => main.insertAdjacentHTML('beforeend', `<div class="pair"><${title}>A title</${title}><p>Its words</p></div>`), title);
+    expect(await parted(page, '.pair', '.copy > *')).toEqual([]);
+  });
 
   test('in a step, a doubt, the number to call and the source stay together', async () => {
     const page = await open('topic.html', { width: 1280 });
