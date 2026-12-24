@@ -139,6 +139,11 @@ montevideo-elementary-absences:
   publisher: "Montevideo Elementary School"
   url: https://d16k74nzx9emoe.cloudfront.net/965aed7b-08bd-4436-935c-d461009f495c/Montevideo%20Student%20Family%20Handbook%2026_27.pdf
   official: true
+montevideo-elementary-policy:
+  title: "Attendance Policy (PDF)"
+  publisher: "Montevideo Elementary School"
+  url: https://moes.srvusd.net/documents/Attendance-Policy.pdf
+  official: true
 neil-armstrong-elementary-home:
   title: "Neil Armstrong Elementary School"
   publisher: "Neil Armstrong Elementary School"
@@ -323,6 +328,11 @@ windemere-ranch-middle-absences:
   title: "Attendance Hotline and Policy"
   publisher: "Windemere Ranch Middle School"
   url: https://wrms.srvusd.net/School-Info/All-About-Attendance/Attendance-Hotline-and-Policy/
+  official: true
+windemere-ranch-middle-messaging:
+  title: "WR Universal Attendance Messaging"
+  publisher: "Windemere Ranch Middle School"
+  url: https://wrms.srvusd.net/School-Info/All-About-Attendance/WR-Universal-Attendance-Messaging/
   official: true
 california-high-home:
   title: "California High School"

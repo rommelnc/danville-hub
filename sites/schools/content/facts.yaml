@@ -193,7 +193,7 @@ country-club-elementary-absence-reason:
   checked: 2026-12-24
 country-club-elementary-absence-clear:
   kind: rule
-  text: "You have two school days after your kid is back to clear an absence. After that, it's recorded as a cut."
+  text: "Tell the school within two school days of your kid's return, or the absence is recorded as a \"cut.\""
   source: country-club-elementary-absences
   checked: 2026-12-24
 country-club-elementary-bell-starts:
@@ -234,6 +234,11 @@ coyote-creek-elementary-absence-by:
 coyote-creek-elementary-absence-say:
   kind: rule
   text: "your child's legal name, spelled out, the reason, the dates, and your name and how you are related"
+  source: coyote-creek-elementary-absences
+  checked: 2026-12-24
+coyote-creek-elementary-absence-clear:
+  kind: rule
+  text: "Tell the school within 48 hours, or the absence becomes a \"cut.\""
   source: coyote-creek-elementary-absences
   checked: 2026-12-24
 
@@ -284,6 +289,16 @@ golden-view-elementary-absence-phone:
 golden-view-elementary-absence-say:
   kind: rule
   text: "your child's full name, with the last name spelled, and grade, the reason, the dates, and your name and how you are related"
+  source: golden-view-elementary-absences
+  checked: 2026-12-24
+golden-view-elementary-absence-reason:
+  kind: rule
+  text: "If you don't give a reason, the absence counts as unexcused."
+  source: golden-view-elementary-absences
+  checked: 2026-12-24
+golden-view-elementary-absence-clear:
+  kind: rule
+  text: "Tell the school within two school days of your kid's return, or the absence is recorded as a \"cut.\""
   source: golden-view-elementary-absences
   checked: 2026-12-24
 
@@ -413,6 +428,16 @@ john-baldwin-elementary-absence-say:
   text: "your child's full name, with the last name spelled, and grade, the reason, the dates, and your name and how you are related"
   source: john-baldwin-elementary-reporting
   checked: 2026-12-24
+john-baldwin-elementary-absence-reason:
+  kind: rule
+  text: "If you don't give a reason, the absence counts as unexcused."
+  source: john-baldwin-elementary-reporting
+  checked: 2026-12-24
+john-baldwin-elementary-absence-clear:
+  kind: rule
+  text: "Tell the school within two school days of your kid's return, or the absence is recorded as a \"cut.\""
+  source: john-baldwin-elementary-reporting
+  checked: 2026-12-24
 
 # Live Oak Elementary
 live-oak-elementary-office-phone:
@@ -442,6 +467,11 @@ live-oak-elementary-absence-phone:
 live-oak-elementary-absence-say:
   kind: rule
   text: "your child's name, spelled out, grade and teacher, the reason, how many days you expect, and your name"
+  source: live-oak-elementary-absences
+  checked: 2026-12-24
+live-oak-elementary-absence-clear:
+  kind: rule
+  text: "Tell the school within two days of your kid's return, or the absence is recorded as unexcused, a \"cut.\""
   source: live-oak-elementary-absences
   checked: 2026-12-24
 live-oak-elementary-bell-starts:
@@ -519,6 +549,16 @@ montevideo-elementary-absence-say:
   source: montevideo-elementary-absences
   section: "Attendance Information"
   checked: 2026-12-24
+montevideo-elementary-absence-reason:
+  kind: rule
+  text: "If you don't give a reason, the absence counts as unexcused."
+  source: montevideo-elementary-policy
+  checked: 2026-12-24
+montevideo-elementary-absence-clear:
+  kind: rule
+  text: "Tell the school within two days, or the absence becomes a \"cut.\""
+  source: montevideo-elementary-absences
+  checked: 2026-12-24
 
 # Neil Armstrong Elementary
 neil-armstrong-elementary-office-phone:
@@ -552,6 +592,16 @@ neil-armstrong-elementary-absence-by:
 neil-armstrong-elementary-absence-say:
   kind: rule
   text: "your child's full name, spelled out, and grade, the reason, the dates, and your name and how you are related"
+  source: neil-armstrong-elementary-absences
+  checked: 2026-12-24
+neil-armstrong-elementary-absence-reason:
+  kind: rule
+  text: "If you don't give a reason, the absence counts as unexcused."
+  source: neil-armstrong-elementary-absences
+  checked: 2026-12-24
+neil-armstrong-elementary-absence-clear:
+  kind: rule
+  text: "Tell the school within two days of your kid's return, or the absence is recorded as unexcused, a \"cut.\""
   source: neil-armstrong-elementary-absences
   checked: 2026-12-24
 
@@ -594,6 +644,16 @@ quail-run-elementary-absence-say:
   text: "your child's full name, with the last name spelled, and grade, the reason, the dates, and your name and how you are related"
   source: quail-run-elementary-absences
   checked: 2026-12-24
+quail-run-elementary-absence-reason:
+  kind: rule
+  text: "If you don't give a reason, the absence counts as unexcused."
+  source: quail-run-elementary-absences
+  checked: 2026-12-24
+quail-run-elementary-absence-clear:
+  kind: rule
+  text: "Tell the school within two school days of your kid's return, or the absence is recorded as a \"cut.\""
+  source: quail-run-elementary-absences
+  checked: 2026-12-24
 
 # Rancho Romero Elementary
 rancho-romero-elementary-office-phone:
@@ -634,6 +694,16 @@ rancho-romero-elementary-absence-ill:
   text: "their symptoms, briefly, if they are ill"
   source: rancho-romero-elementary-procedures
   checked: 2026-12-24
+rancho-romero-elementary-absence-reason:
+  kind: rule
+  text: "If you don't give a reason, the absence counts as unexcused."
+  source: rancho-romero-elementary-absences
+  checked: 2026-12-24
+rancho-romero-elementary-absence-clear:
+  kind: rule
+  text: "Tell the school within two days of your kid's return, or the absence is recorded as a \"cut.\""
+  source: rancho-romero-elementary-absences
+  checked: 2026-12-24
 
 # Sycamore Valley Elementary
 sycamore-valley-elementary-office-phone:
@@ -668,6 +738,11 @@ sycamore-valley-elementary-absence-say:
 sycamore-valley-elementary-absence-ill:
   kind: rule
   text: "their symptoms, briefly, if they are ill"
+  source: sycamore-valley-elementary-absences
+  checked: 2026-12-24
+sycamore-valley-elementary-absence-clear:
+  kind: rule
+  text: "Tell the school within 48 hours of the absence, or it becomes an unexcused \"cut.\""
   source: sycamore-valley-elementary-absences
   checked: 2026-12-24
 sycamore-valley-elementary-bell-regular-morning-tk:
@@ -777,6 +852,11 @@ twin-creeks-elementary-absence-say:
   text: "your child's name and teacher, the date, the reason, your name and how you are related, and your phone number"
   source: twin-creeks-elementary-absences
   checked: 2026-12-24
+twin-creeks-elementary-absence-clear:
+  kind: rule
+  text: "Tell the school within two days of your kid's return, or the absence is recorded as unexcused, a \"cut.\""
+  source: twin-creeks-elementary-absences
+  checked: 2026-12-24
 
 # Vista Grande Elementary
 vista-grande-elementary-office-phone:
@@ -840,6 +920,16 @@ walt-disney-elementary-absence-email:
 walt-disney-elementary-absence-say:
   kind: rule
   text: "your child's full name, with the last name spelled, and grade, the reason, the dates, and your name and how you are related"
+  source: walt-disney-elementary-absences
+  checked: 2026-12-24
+walt-disney-elementary-absence-reason:
+  kind: rule
+  text: "If you don't give a reason, the absence counts as unexcused."
+  source: walt-disney-elementary-absences
+  checked: 2026-12-24
+walt-disney-elementary-absence-clear:
+  kind: rule
+  text: "Tell the school within two school days of your kid's return, or the absence is recorded as a \"cut.\""
   source: walt-disney-elementary-absences
   checked: 2026-12-24
 walt-disney-elementary-bell-regular-morning-tk:
@@ -937,6 +1027,11 @@ charlotte-wood-middle-absence-say:
   text: "your child's full name, with the last name spelled, and grade, the reason, the dates, and your name and how you are related"
   source: charlotte-wood-middle-absences
   checked: 2026-12-24
+charlotte-wood-middle-absence-clear:
+  kind: rule
+  text: "Tell the school within two school days of your kid's return, or the absence is recorded as a \"cut.\""
+  source: charlotte-wood-middle-absences
+  checked: 2026-12-24
 charlotte-wood-middle-bell-starts:
   kind: hours
   text: "8:15 a.m., or 9:30 a.m. on Wednesday"
@@ -982,6 +1077,11 @@ diablo-vista-middle-absence-online:
 diablo-vista-middle-absence-say:
   kind: rule
   text: "your child's full name, with the last name spelled, and grade, the reason, the dates, and your name and how you are related"
+  source: diablo-vista-middle-absences
+  checked: 2026-12-24
+diablo-vista-middle-absence-clear:
+  kind: rule
+  text: "Tell the school within two school days of your kid's return, or the absence is recorded as a \"cut.\""
   source: diablo-vista-middle-absences
   checked: 2026-12-24
 
@@ -1090,6 +1190,16 @@ los-cerros-middle-absence-say:
   text: "your child's full name, with the last name spelled, and grade, the reason, the dates, and your name and how you are related"
   source: los-cerros-middle-absences
   checked: 2026-12-24
+los-cerros-middle-absence-reason:
+  kind: rule
+  text: "If you don't give a reason, the absence counts as unexcused."
+  source: los-cerros-middle-absences
+  checked: 2026-12-24
+los-cerros-middle-absence-clear:
+  kind: rule
+  text: "Tell the school within two school days of your kid's return, or the absence is recorded as a \"cut.\""
+  source: los-cerros-middle-absences
+  checked: 2026-12-24
 
 # Pine Valley Middle
 pine-valley-middle-office-phone:
@@ -1152,6 +1262,16 @@ stone-valley-middle-absence-say:
   text: "your child's full name, with the last name spelled, and grade, the reason, the dates, and your name and how you are related"
   source: stone-valley-middle-absences
   checked: 2026-12-24
+stone-valley-middle-absence-reason:
+  kind: rule
+  text: "If you don't give a reason, the absence counts as unexcused."
+  source: stone-valley-middle-absences
+  checked: 2026-12-24
+stone-valley-middle-absence-clear:
+  kind: rule
+  text: "Tell the school within two school days of your kid's return, or the absence is recorded as a \"cut.\""
+  source: stone-valley-middle-absences
+  checked: 2026-12-24
 stone-valley-middle-bell-regular:
   kind: hours
   text: "8:15 a.m. to 2:45 p.m."
@@ -1202,6 +1322,21 @@ windemere-ranch-middle-absence-say:
   kind: rule
   text: "your child's full name and student ID, the reason, the date, and your name and how you are related"
   source: windemere-ranch-middle-absences
+  checked: 2026-12-24
+windemere-ranch-middle-absence-reason:
+  kind: rule
+  text: "If you don't give a reason, the absence counts as unexcused."
+  source: windemere-ranch-middle-messaging
+  checked: 2026-12-24
+windemere-ranch-middle-absence-clear:
+  kind: rule
+  text: "Tell the school within 48 hours, or the absence is changed to a \"cut.\""
+  source: windemere-ranch-middle-absences
+  checked: 2026-12-24
+windemere-ranch-middle-absence-clear-too:
+  kind: rule
+  text: "Another of the school's pages says within two school days of your kid's return."
+  source: windemere-ranch-middle-messaging
   checked: 2026-12-24
 
 # California High
@@ -1265,6 +1400,12 @@ california-high-absence-by:
   text: "the same morning, or within 48 hours"
   source: california-high-handbook
   section: "Attendance, \"To report an absence\""
+  checked: 2026-12-24
+california-high-absence-clear:
+  kind: rule
+  text: "Tell the school within two days of your kid's return, or the absence becomes a \"cut.\""
+  source: california-high-handbook
+  section: "Attendance"
   checked: 2026-12-24
 california-high-bell-regular:
   kind: hours
@@ -1415,6 +1556,11 @@ san-ramon-valley-high-absence-by:
 san-ramon-valley-high-absence-say:
   kind: rule
   text: "your child's full name and student ID, the dates, any times they arrive, leave or come back, the reason, and your name"
+  source: san-ramon-valley-high-absences
+  checked: 2026-12-24
+san-ramon-valley-high-absence-clear:
+  kind: rule
+  text: "Tell the school within two days of your kid's return, or the absence is recorded as unexcused, a \"cut.\""
   source: san-ramon-valley-high-absences
   checked: 2026-12-24
 
