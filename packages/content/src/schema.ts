@@ -58,8 +58,8 @@ export const fact = z.discriminatedUnion('kind', [
       .transform(String)
       .pipe(
         z.string().regex(
-          /^((1-)?\d{3}-\d{3}-\d{4}( ext\. \d+)?|\d{3})$/,
-          'write it as 925-555-0100, 1-800-555-0100, 925-555-0100 ext. 12 or 911',
+          /^((1-)?\d{3}-\d{3}-\d{4}( ext\. \d+)?|\d{3}|\d{6})$/,
+          'write it as 925-555-0100, 1-800-555-0100, 925-555-0100 ext. 12, 911, or 233733 for texts',
         ),
       ),
     /** Who answers, for the button that calls them: "Permit desk". */
