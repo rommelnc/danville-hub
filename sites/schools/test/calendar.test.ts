@@ -33,10 +33,10 @@ const ourWords = (label: string) =>
   label
     .replace(/ \(.*\)$/, '')
     .replace(/^Floating Work Day$/, 'Teacher work day')
-    .replace(/^TK-12 Staff Development Day$/, 'Teacher training day')
+    .replace(/^TK-12 Staff Development Day$/, 'Staff training day')
     .replace(/^TK-8 Conferences$/, 'Parent conferences')
     .replace(/^(First|Last) Day of School$/, '$1 day of school')
-    .replace(/^School Recess$/, 'School recess')
+    .replace(/^School Recess$/, 'Day off for students')
     .replace(/ Break$/, ' break')
     .replace(/^President's Day Holiday$/, 'Presidents’ Day')
     .replace(/(?: Day)? Holiday$/, ' Day');

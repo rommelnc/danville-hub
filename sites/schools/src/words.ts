@@ -16,7 +16,7 @@ export const span = (from: Day, through: Day) => {
 };
 /** The reason, ready to follow "it's": "winter break", "a teacher work day", "Presidents’ Day". */
 export const reason = (why: string) =>
-  (/^(Teacher|School)\b/.test(why) ? 'a ' : '') + why.replace(/^(Winter|Spring|Fall|Teacher|School)\b/, (word) => word.toLowerCase());
+  (/^(Teacher|Staff|Day)\b/.test(why) ? 'a ' : '') + why.replace(/^(Winter|Spring|Fall|Teacher|Staff|Day)\b/, (word) => word.toLowerCase());
 
 /**
  * Is there school on this day? One sentence to a line; the first is the headline.
@@ -52,7 +52,7 @@ export function answerFor(years: SchoolYear[], day: Day, level: Level, today: Da
     return [`${past ? 'It was a' : 'A'} ${dated('short day')}${some ? `, for <b>${LEVELS.tk8}</b>` : ''}.`, `${past ? 'It was' : 'It’s'} ${why}${s.finals ? ', and finals' : ''}.`, ...(past ? [] : ['Check your school’s bell schedule for the time it lets out.'])];
   }
   if (past) return [`There was ${dated('school')}.`];
-  const note = s.finals ? 'It’s finals.' : level === 'high' && schoolOn(years, day, 'tk8').state === 'short' ? `It’s a short day for ${LEVELS.tk8} only.` : '';
+  const note = s.finals ? 'It’s a finals day.' : level === 'high' && schoolOn(years, day, 'tk8').state === 'short' ? `It’s a short day for ${LEVELS.tk8} only.` : '';
   const year = years.find(({ last }) => day <= last)!;
   const off = year.off.find(({ from }) => from > day);
   return [`Yes, there’s ${dated('school')}.`, ...(note ? [note] : []), `The <b>${off ? `next day off is ${long(off.from)}` : `last day of school is ${long(year.last)}`}</b>.`];

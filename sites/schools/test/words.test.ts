@@ -38,7 +38,7 @@ describe('is there school on a day', () => {
     ['an ordinary day', '2027-01-06', 'tk8', 'Yes, there’s school on Wednesday, January 6. The next day off is Monday, January 18.'],
     ['conferences, for the younger grades', '2027-03-18', 'tk8', 'A short day on Thursday, March 18, for TK to 8th grade. It’s for parent conferences. Check your school’s bell schedule for the time it lets out.'],
     ['conferences, for high school', '2027-03-18', 'high', 'Yes, there’s school on Thursday, March 18. It’s a short day for TK to 8th grade only. The next day off is Friday, April 2.'],
-    ['finals', '2027-06-02', 'high', 'Yes, there’s school on Wednesday, June 2. It’s finals. The last day of school is Thursday, June 3.'],
+    ['finals', '2027-06-02', 'high', 'Yes, there’s school on Wednesday, June 2. It’s a finals day. The last day of school is Thursday, June 3.'],
     ['a short day for everyone', '2027-06-03', 'high', 'A short day on Thursday, June 3. It’s the last day of school, and finals. Check your school’s bell schedule for the time it lets out.'],
     ['the first day of a break that is still on', '2026-12-21', 'tk8', 'There was no school on Monday, December 21. It’s winter break. Students are back Tuesday, January 5.'],
     ['summer', '2027-07-10', 'tk8', 'No school on Saturday, July 10. It’s summer. School starts Thursday, August 12.'],
@@ -46,6 +46,7 @@ describe('is there school on a day', () => {
     ['a year we have not read', '2028-12-25', 'tk8', 'We don’t know about Monday, December 25, 2028. We haven’t read that school calendar yet.'],
     ['a year we no longer keep', '2025-01-01', 'tk8', 'We don’t know about Wednesday, January 1, 2025. We only keep this school year and the next.'],
     ['a day off in the past', '2026-10-02', 'tk8', 'There was no school on Friday, October 2. It was a teacher work day.'],
+    ['what the district calls a recess', '2027-05-28', 'tk8', 'No school on Friday, May 28. It’s a day off for students. Students are back Tuesday, June 1.'],
     ['a school day in the past', '2026-12-18', 'tk8', 'There was school on Friday, December 18.'],
   ])('%s', (_, day, level, answer) => {
     expect(read(day, level)).toBe(answer);

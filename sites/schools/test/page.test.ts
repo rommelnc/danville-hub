@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { loadCalendar, type Day, type Level } from '../src/index.ts';
-import { answerHtml, checkedOn, datesHtml, keyHtml, staleHtml, yearsHtml, type View } from '../src/page.ts';
+import { answerHtml, checkedOn, datesHtml, keyHtml, noteFor, staleHtml, yearsHtml, type View } from '../src/page.ts';
 
 const years = loadCalendar();
 const view = (today: Day, asked = today, level: Level = 'tk8'): View => ({ years, today, asked, level, icons: 'icons.svg' });
@@ -46,7 +46,7 @@ test('days off in a row join into one bar, with round ends', () => {
 
 test('the lists hold what is still ahead, in words', () => {
   const tk8 = text(datesHtml(view('2027-03-18')));
-  expect(tk8).toContain('Days off ahead Spring break Apr 2 to 9 School recess Fri, May 28 Memorial Day Mon, May 31 Short days ahead Parent conferences Mar 17 to 19 Last day of school Thu, Jun 3 Dates for 2027–28');
+  expect(tk8).toContain('Days off ahead Spring break Apr 2 to 9 Day off for students Fri, May 28 Memorial Day Mon, May 31 Short days ahead Parent conferences Mar 17 to 19 Last day of school Thu, Jun 3 Dates for 2027–28');
   expect(tk8).not.toContain('Finals');
   const high = text(datesHtml(view('2027-03-18', undefined, 'high')));
   expect(high).toContain('Short days ahead Last day of school Thu, Jun 3 Finals ahead');
@@ -66,6 +66,8 @@ test('a date typed with last year’s number offers the one people meant', () =>
 test('finals are in the key for high school only', () => {
   expect(keyHtml(view('2026-12-24'))).not.toContain('Finals');
   expect(keyHtml(view('2026-12-24', undefined, 'high'))).toContain('Finals');
+  expect(noteFor('high')).toContain('doesn’t say which grades have finals');
+  expect(noteFor('tk8')).not.toContain('finals');
 });
 
 test('facts nobody has checked for more than 90 days say so', () => {

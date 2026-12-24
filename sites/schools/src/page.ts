@@ -111,6 +111,11 @@ export function keyHtml({ level }: View): string {
   return kinds.map(([kind, name]) => `<li><span class="d ${kind}"></span>${name}</li>`).join('');
 }
 
+/** Under the key: what our words mean, and what we decided that the district doesn't say. */
+export const noteFor = (level: Level) =>
+  'The district calls a short day a “minimum day.” Schools can add their own, and those aren’t here.' +
+  (level === 'high' ? ' The district’s calendar doesn’t say which grades have finals. We show them for high school.' : '');
+
 export const titleFor = (level: Level) => `The school year for ${level === 'high' ? 'high school' : LEVELS.tk8}`;
 
 /** "2 official sources, checked Dec 23", with the year once it isn't this year. */

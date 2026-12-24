@@ -1,7 +1,7 @@
 // What a tap changes on the school year page. Without scripts the page still answers for the day it was built.
 import type { SchoolYear } from '../src/calendar.ts';
 import { add, isWeekend, opensOn, pacificToday, type Day } from '../src/days.ts';
-import { answerHtml, checkedOn, datesHtml, keyHtml, staleHtml, titleFor, yearsHtml, type View } from '../src/page.ts';
+import { answerHtml, checkedOn, datesHtml, keyHtml, noteFor, staleHtml, titleFor, yearsHtml, type View } from '../src/page.ts';
 import type { Level } from '../src/school-day.ts';
 import { answerFor } from '../src/words.ts';
 
@@ -61,6 +61,7 @@ function everything() {
   answer();
   get('year-title').textContent = titleFor(view.level);
   get('key').innerHTML = keyHtml(view);
+  get('note').textContent = noteFor(view.level);
   get('stale').innerHTML = staleHtml(view);
   get('checked').textContent = checkedOn(view);
   year.innerHTML = yearsHtml(view);
@@ -89,7 +90,9 @@ function step(arrow: HTMLElement, days: number) {
   const before = top();
   sentence.style.minHeight = `${sentence.offsetHeight}px`;
   ask(add(view.asked, days));
-  scrollBy({ top: top() - before, behavior: 'instant' });
+  // Up to where the sentence would leave the screen.
+  const room = Math.max(0, sentence.getBoundingClientRect().top - 12);
+  scrollBy({ top: Math.min(top() - before, room), behavior: 'instant' });
 }
 addEventListener('resize', () => (sentence.style.minHeight = ''));
 
