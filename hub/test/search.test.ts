@@ -79,6 +79,8 @@ describe('what people look for', () => {
       expect(offices('main number').join(), town).not.toContain('Water');
     }
     expect(look('main number').html).toContain('Town of Danville, main office');
+    // Two agencies share San Ramon.
+    for (const words of ['sewer pipe', 'broken sewer pipe', 'burst sewer pipe']) expect(searchOn('2026-12-24', 'san-ramon')(words).html, words).toContain('Sewer, in south San Ramon');
     expect(searchOn('2026-12-24', 'san-ramon')('broken cart').html).toContain('Garbage pickup');
   });
 

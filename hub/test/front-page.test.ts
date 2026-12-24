@@ -131,6 +131,7 @@ describe('when the nightly build has stopped', () => {
   test('the search says so under offices and closings, and never under a danger card', async () => {
     const page = await visit(late, 'search/');
     expect(await note(page)).toBe(0);
+    expect(await page.locator('#hits ~ .receipt').evaluate((line) => line.getBoundingClientRect().top - document.getElementById('hits')!.getBoundingClientRect().bottom)).toBeGreaterThan(20);
     for (const words of ['library', 'is the library open tomorrow', 'holiday', 'trash']) {
       await page.fill('#q', words);
       expect(await note(page), words).toBe(1);
