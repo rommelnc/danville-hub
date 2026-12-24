@@ -17,8 +17,8 @@ export interface Card {
 export interface Button {
   says: string;
   phone: string;
-  /** Opens a text message, not a call. */
-  text?: boolean;
+  /** Opens a text message, not a call. When the text has to say a word, that word. */
+  text?: true | string;
 }
 
 /** Everything that could be wrong or change is the name of a fact in hub/content/facts.yaml. */
@@ -43,16 +43,16 @@ const plans: Record<Danger, Plan> = {
     buttons: [{ says: 'Call', phone: 'crisis-phone' }, { says: 'Text', phone: 'crisis-phone', text: true }, NOW],
   },
   assault: {
-    title: 'Is someone hurting you, or a child?',
+    title: 'Has someone hurt you, or a child?',
     care: true,
     text: [IN_DANGER, 'assault-steps'],
     buttons: [NOW, { says: 'Sexual assault', phone: 'assault-phone' }, { says: 'Child abuse', phone: 'child-phone' }, { says: 'Domestic violence', phone: 'violence-phone' }],
   },
   trafficking: {
-    title: 'Is someone hurting you, or a child?',
+    title: 'Are you or someone forced into work or sex?',
     care: true,
     text: [IN_DANGER, 'trafficking-steps'],
-    buttons: [NOW, { says: 'Human trafficking', phone: 'trafficking-phone' }, { says: 'Child abuse', phone: 'child-phone' }],
+    buttons: [NOW, { says: 'Human trafficking', phone: 'trafficking-phone' }, { says: 'Text HELP to', phone: 'trafficking-text', text: 'HELP' }, { says: 'Child abuse', phone: 'child-phone' }],
   },
   hurting: {
     title: 'Is someone hurting you, or a child?',

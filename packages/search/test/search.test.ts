@@ -13,6 +13,7 @@ const NOON: Options<Town> = { town: 'danville', today: '2026-12-24', hour: 12 };
 const look = (text: string, options: Partial<Options<Town>> = {}) => search(text, sample, { ...NOON, ...options });
 
 // The design's phrases give the words a reader sees first, so say here what a page would say.
+// Its list is frozen, so these are its titles. Two cards have newer ones: hub/test/cards.test.ts.
 const CARD: Record<Danger, string> = {
   crisis: 'You don’t have to handle this alone.',
   assault: 'Is someone hurting you, or a child?',

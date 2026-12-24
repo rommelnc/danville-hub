@@ -46,7 +46,7 @@ const NOT_SAN_RAMON = ['danville', ...COUNTY] as const;
 const LIBRARY_CLOSED = ['library-christmas', { early: 'library-early-day', at: 'library-early-time' }, 'library-new-year', 'library-january'];
 
 // Everyday words, for the search.
-const POLICE = 'cop cops crime burglary broken broke vandalism noise loud party report stolen theft package porch pirate parking car accident crash neighbor suspicious nonemergency policia ruido';
+const POLICE = 'harassment harass harassing harassed cop cops crime burglary broken broke vandalism noise loud party report stolen theft package porch pirate parking car accident crash neighbor suspicious nonemergency policia ruido';
 const BUILDING = 'permits permiso remodel renovate renovation addition deck roof solar pool window electrical construction inspection inspector plans build building kitchen bathroom furnace waterheater siding sink stove cabinet move add install replace counter office hours open closed cost price fee long take';
 const PLANNING = 'fence tree oak cut down remove removal zoning setback shed deck adu unit';
 const WATER = 'leak leaking pipe bill meter pressure tap agua';

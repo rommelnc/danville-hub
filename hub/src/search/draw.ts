@@ -30,10 +30,13 @@ const hit = (first: string, rest: string[], after = '') => `<div class="hit"><st
 export const SOS = '<a href="tel:911">Emergency: <b>911</b></a><a href="tel:988">In crisis: <b>988</b></a>';
 const LOUD = '<p class="sos loud"><span>In danger? <a href="tel:911">Call <b>911</b></a></span><span>In crisis? <a href="tel:988">Call</a> or <a href="sms:988">text <b>988</b></a></span></p>';
 
+/** Opens a text message, with its word written when it needs one. iPhones look for the "&", and Android for the "?". */
+const texts = (phone: string, word: true | string) => `sms:${phone}${word === true ? '' : `?&amp;body=${word}`}`;
+
 /** The buttons come after the first lines, on the screen of a small phone. What only some people need comes after them. */
 export function cardHtml({ title, text, spanish, buttons, care, sources }: Card, around: Around): string {
   const button = ({ says, phone, text: sms }: Card['buttons'][number], i: number) =>
-    `<a class="btn${i > 0 ? ' quiet' : ''}" href="${sms ? `sms:${phone}` : dial(phone)}">${sms ? '' : icon(around, 'phone')}<span>${says.replace('&', '&amp;')} <span class="num">${phoneText(phone)}</span></span></a>`;
+    `<a class="btn${i > 0 ? ' quiet' : ''}" href="${sms ? texts(phone, sms) : dial(phone)}">${sms ? '' : icon(around, 'phone')}<span>${says.replace('&', '&amp;')} <span class="num">${phoneText(phone)}</span></span></a>`;
   const [first, ...rest] = text.map((line) => `<p>${line.replaceAll('&', '&amp;')}</p>`);
   return `<div class="hit ${care ? 'care' : 'urgent'}" role="alert"><strong>${title}</strong>
     ${first ?? ''}
