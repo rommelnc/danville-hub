@@ -149,6 +149,14 @@ san-ramon-planning-phone:
   source: san-ramon-permits
   section: "Planning & Zoning"
   checked: 2026-12-23
+# Their holiday schedule names only December 25 and January 1. The news says they stay closed in between.
+san-ramon-closed:
+  kind: date
+  on: 2026-12-25
+  until: 2027-01-03
+  source: san-ramon-closing
+  section: "City of San Ramon Holiday Office Closures. Opens again Monday, January 4"
+  checked: 2026-12-24
 san-ramon-city-phone:
   kind: phone
   phone: "925-973-2500"

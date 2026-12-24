@@ -2,7 +2,7 @@ import { factText, STALE_AFTER_DAYS, type Content, type Source } from '@danville
 import { towns, type Town } from '@danville-hub/design/astro/towns.ts';
 import { add, say, weekday, type Day } from '@danville-hub/schools/days.ts';
 import { holiday, holidays, sure } from '../today/days.ts';
-import type { Closings } from '../today/types.ts';
+import type { Services } from '../today/types.ts';
 import { areas, offices, type Area, type Office } from './offices.ts';
 
 /** An office with its facts filled in, ready to show. */
@@ -39,8 +39,8 @@ export const closingFacts = (closing: Closing) => (typeof closing === 'string' ?
 /** How many closings a row shows at most, so it stays short. The next one moves in when the first is over. */
 const CLOSINGS = 3;
 
-/** Who to call in one town. `today` drops closings that are over. `townList` is the Town of Danville's own list of closings. */
-export function whoToCall(town: Town, content: Content, today: string, townList: Closings): TownList {
+/** Who to call in one town. `today` drops closings that are over. `services` has the lists of closings. */
+export function whoToCall(town: Town, content: Content, today: string, services: Services): TownList {
   const ours = offices.filter((office) => !office.towns || office.towns.includes(town));
   const facts = [...new Set(ours.flatMap(uses))].map((name) => find(content.facts, name));
   const pages = new Set([...facts.map((fact) => fact.source), ...ours.flatMap(({ source }) => source ?? [])]);
@@ -48,7 +48,7 @@ export function whoToCall(town: Town, content: Content, today: string, townList:
   return {
     groups: areas.map((area) => ({
       area,
-      rows: ours.filter((office) => office.area === area).map((office) => rowFor(office, content, today, townList)),
+      rows: ours.filter((office) => office.area === area).map((office) => rowFor(office, content, today, services)),
     })),
     sources: [...pages].map((name) => find(content.sources, name)),
     checked,
@@ -59,7 +59,7 @@ export function whoToCall(town: Town, content: Content, today: string, townList:
 /** "anything-else-at-the-town": a link to a town's page can lead to one row. */
 export const rowId = ({ need }: Office) => need.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-export function rowFor(office: Office, { facts, sources }: Content, today: string, townList: Closings): Row {
+export function rowFor(office: Office, { facts, sources }: Content, today: string, services: Services): Row {
   const { need, who, tile, emergency, link, unsure } = office;
   const text = (name: string | undefined) => (name ? factText(find(facts, name)) : undefined);
   const page = office.source ?? (office.phone && find(facts, office.phone).source);
@@ -73,14 +73,15 @@ export function rowFor(office: Office, { facts, sources }: Content, today: strin
     where: text(office.where),
     hours: text(office.hours),
     closed: (office.closed ?? []).map((closing) => closingText(closing, facts)).filter(({ until }) => until >= today).slice(0, CLOSINGS),
-    doubt: doubtOf(office, today, townList),
+    doubt: doubtOf(office, today, services),
   };
 }
 
 /** The holidays in the next two weeks, as on the front page. */
-function doubtOf({ holidays: kept }: Office, today: Day, townList: Closings): Row['doubt'] {
+function doubtOf({ holidays: kept }: Office, today: Day, services: Services): Row['doubt'] {
   if (!kept) return undefined;
-  const days = Array.from({ length: 14 }, (_, i) => add(today, i)).filter((day) => weekday(day) % 6 > 0 && (kept === 'listed' ? sure(townList, day) === 'unsure' : holiday(day)));
+  const list = kept === 'danville' ? services.offices.closings : kept === 'san-ramon' ? services.cityClosings : undefined;
+  const days = Array.from({ length: 14 }, (_, i) => add(today, i)).filter((day) => weekday(day) % 6 > 0 && (list ? sure(list, day) === 'unsure' : holiday(day)));
   return days.length > 0 ? { text: `We don’t know if they’re open ${holidays(days, shortDay)}. Call before you go.`, until: days.at(-1)! } : undefined;
 }
 

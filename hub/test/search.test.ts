@@ -138,6 +138,8 @@ describe('what people look for', () => {
     expect(first('is town hall open today')).toBe('Town offices are open 8:30 to 5 on Thursday, December 24.');
     expect(look('town hall dec 28').lines.slice(0, 2)).toEqual(['Town offices are closed on Monday, December 28.', 'They open again Monday, January 4 at 8:30.']);
     expect(first('town hall jan 18')).toBe('We don’t know if town offices are open on Monday, January 18.');
+    // San Ramon's city offices stay closed between Christmas and New Year.
+    for (const words of ['city offices closed', 'city offices december 28']) expect(searchOn('2026-12-24', 'san-ramon')(words).lines.join().replaceAll('\u00a0', ' '), words).toContain('City office closing daysDecember 25 to January 3');
     expect(look('town hall jan 18').lines[1]).toBe('It’s Martin Luther King Jr. Day, and our list of closings doesn’t reach it. Call before you go: (925) 314-3388.');
     expect(first('is town hall open')).toBe('Town offices are open 8:30 to 5 on Thursday, December 24.');
     expect(look('town hall jan 19').lines.slice(0, 2)).toEqual(['Town offices should be open 8:30 to 5 on Tuesday, January 19.', 'Those are the usual hours. Our list of closings doesn’t reach that day.']);

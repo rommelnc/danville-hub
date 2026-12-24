@@ -70,7 +70,7 @@ function unknownDays(what: string, closings: Closings, today: Day): Dated[] {
 }
 
 function datesIn(services: Services, town: Town, today: Day): Dated[] {
-  const { offices, libraryClosings } = services;
+  const { offices, cityClosings, libraryClosings } = services;
   const { moved, unsure, through, trees, source } = haulerOf(services, town);
   const closed = (title: string, { closed: ranges, source: page }: Closings): Dated[] =>
     ranges.map(({ from, through: to }) => ({ title, also: 'open closed close holiday holidays', from, to, source: page }));
@@ -78,6 +78,7 @@ function datesIn(services: Services, town: Town, today: Day): Dated[] {
   const later = Array.from({ length: 366 }, (_, i) => add(today, i)).filter((day) => day > through && weekday(day) % 6 > 0 && holiday(day));
   return [
     ...(town === 'danville' ? [...closed('Town office closing days', offices.closings), ...unknownDays('town offices', offices.closings, today)] : []),
+    ...(town === 'san-ramon' ? [...closed('City office closing days', cityClosings), ...unknownDays('city offices', cityClosings, today)] : []),
     ...closed('Library closing days', libraryClosings),
     ...libraryClosings.early.map(({ on, closes }) => ({ title: `Library early closing, at ${clock(closes)}`, also: 'close closes closed', from: on, source: libraryClosings.source })),
     ...unknownDays('libraries', libraryClosings, today),

@@ -25,7 +25,7 @@ const { town, content } = Astro.props;
 const { name } = towns[town];
 const today = todayHere();
 const art = { icons, tiles };
-const { groups, sources, checked, oldFrom } = whoToCall(town, content, today, loadServices(import.meta.env.HUB_CONTENT, content.sources, today).offices.closings);
+const { groups, sources, checked, oldFrom } = whoToCall(town, content, today, loadServices(import.meta.env.HUB_CONTENT, content.sources, today));
 const anchor = (area: string) => area.toLowerCase().replaceAll(' ', '-');
 const checkedOn = `${shortDay(checked)}, ${checked.slice(0, 4)}`;
 ---
