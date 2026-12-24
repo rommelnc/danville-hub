@@ -672,7 +672,7 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .btn, .list .act, .say a.line, .offs button, details.sources summary, .under > p, .calls .reach a, .call .hours a { min-height: 0 !important; }
   .btn { padding: 5px 14px; } .list .row, .answers .row { min-height: 0; padding-block: 8px; } .answers .more { padding-bottom: 14px; } .calls .reach a { padding-block: 2px; }
   .big, .big.second { padding: 0; font-size: 1.75rem; box-shadow: none; } .ring { margin-top: 10px; }
-  h2, h3, h4, .route h3 + p, .serves .lead { break-after: avoid; break-inside: avoid; }
+  h2, h3:not(.need), h4:not(.need), .route h3 + p, .serves .lead { break-after: avoid; break-inside: avoid; }   /* the name of a row leads only its own row, not the next one */
   .top { padding-block: 0 4px; } .brand { min-height: 0; } .home .hello, .low .hello { padding-block: 8px 0; } .say { max-width: none; }
   .hello .poster { width: 48px; height: 48px; top: 12px; border-radius: 12px; } .poster ~ .say { padding-right: 60px; }   /* small on a sheet turned sideways too. With the link back gone, the first line is beside it */
   details.sources, .under { margin-top: 10px; }
@@ -690,16 +690,19 @@ dialog::backdrop { background: rgb(6 16 12 / .6); }
   .bells { margin-top: 10px; } .bells section, .bells section:last-child { border-bottom: 0; margin: 0; padding: 6px 0; }
   .bells dl { margin-top: 4px; } .bells dd { font-size: 1.25rem; }
   .split .unknown, .from { max-width: none; } .from { margin-top: 12px; }
+  /* The space between two parts belongs to the second one. Chromium won't let it stand at the end of a sheet, and would push the last line over with it */
+  .band { padding-bottom: 0; } .band + * { margin-top: var(--s8); }
   /* The end of the page is a few small lines, so it seldom takes a sheet of its own */
-  main > .band:nth-last-child(1 of section:not(.no-print)) { padding-bottom: 0; }
   .foot { break-inside: avoid; margin-top: 12px; padding-block: 6px 0; border-top: 1px solid var(--line); font-size: .8125rem; line-height: 1.4; }
   .foot .cols, .foot .cols > div, .foot nav, .foot h2, .foot p { display: inline; margin: 0; }
   .foot h2, .foot .small { font-size: inherit; } .foot h2 { letter-spacing: -.01em; } .foot h2::after { content: ". "; } .foot nav::before { content: " "; }
-  .month, .weeks, .unknown, .notice, .speech, .elsewhere, .hours, .bells, .bullets, li { break-inside: avoid; }
+  .month, .weeks, .unknown, .notice, .speech, .elsewhere, .hours, .bells, .bullets, li, .answers details { break-inside: avoid; }
   .route > li { break-inside: auto; }   /* a step can be longer than a sheet */
-  /* An answer stays whole. In a step, the number to call and the source stay with the words before them. Rows without a source of their own hold on to the row that has it */
-  .unknown:not(.call *) { break-after: avoid; } .do, .receipt { break-before: avoid; }
-  .answers:is(:has(> li .receipt), :has(+ .receipt)) > li:not(:has(.receipt)):has(+ li) { break-after: avoid; }
+  /* No sheet starts with a number to call or a source, and none ends with a doubt */
+  .do, .receipt { break-before: avoid; } .unknown:not(.call *) { break-after: avoid; }
+  /* Prices stay with their total, and with the source they share. A total lets go of the rows after it when a price before it has a source */
+  .answers > li:has(~ .total), .answers:has(+ .receipt) > li:not(:has(.receipt), li:has(.receipt) ~ .total):has(+ li) { break-after: avoid; }
+  .answers:has(+ .receipt) { display: contents; } * + .answers:has(+ .receipt) > li:first-child { margin-top: 16px; }   /* the source of a long list finds a better place to break only in its own box */
   .answers details::details-content { content-visibility: visible; }   /* on paper, every row is open */
 }
 @media print and (min-width: 43em) {   /* side by side, while the sheet has room for the reader's letters: printed at 125%, or in large text, everything stands in one column */

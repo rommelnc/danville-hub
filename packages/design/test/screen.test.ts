@@ -218,16 +218,16 @@ describe('on paper', () => {
    * On which sheet the first and the last words of each part land, and how far up from its lower edge, in points.
    * The PDF says so for every place that a link leads to, so this pins a place to each.
    */
-  const landed = async (page: Page, parts: string, paper?: Paper) => {
+  const landed = async (page: Page, parts: string | string[], paper?: Paper) => {
     await page.emulateMedia({ media: 'print' });
     const printed = await page.evaluate((parts) => {
       document.querySelectorAll('.pin').forEach((pin) => pin.remove());
-      const found = [...document.querySelectorAll(parts)].flatMap((part) => {
+      const found = parts.flatMap((picked) => [...document.querySelectorAll(picked)].map((part) => ({ part, picked }))).flatMap(({ part, picked }) => {
         const words: Text[] = [], texts = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
         for (let node = texts.nextNode(); node; node = texts.nextNode()) {
           if (node.nodeValue?.trim() && node.parentElement?.checkVisibility()) words.push(node as Text);
         }
-        return words.length > 0 ? [{ part, first: words[0]!, last: words.at(-1)! }] : [];
+        return words.length > 0 ? [{ part, picked, first: words[0]!, last: words.at(-1)! }] : [];
       });
       // Without a size of its own a pin stands on the line. Otherwise it can reach over the edge, to the sheet before
       const pin = (id: string, style = '') => Object.assign(document.createElement('i'), { id, className: 'pin', style: `font-size: 0; ${style}` });
@@ -242,8 +242,11 @@ describe('on paper', () => {
       });
       const links = found.map((_, i) => `<a href="#first-${i}">.</a><a href="#last-${i}">.</a>`);
       document.body.insertAdjacentHTML('beforeend', `<p class="pin" style="position: absolute; top: 0; font-size: 1px">${links.join('')}</p>`);
-      return found.map(({ part }) => ({ is: part.className, says: part.textContent.trim().replace(/\s+/g, ' ').slice(0, 40) }));
-    }, parts);
+      return found.map(({ part, picked }) => {
+        const { top, bottom } = part.getBoundingClientRect();
+        return { picked, top, bottom, says: part.textContent.trim().replace(/\s+/g, ' ').slice(0, 40) };
+      });
+    }, [parts].flat());
     const { pdf, sheets } = await print(page, paper);
     const pins = new Map([...pdf.matchAll(/\/((?:first|last)-\d+) \[(\d+) 0 R \/XYZ \S+ (\S+)/g)].map(([, id, sheet, up]) => [id, { sheet: sheets.indexOf(Number(sheet)) + 1, up: Number(up) }]));
     return printed.map((part, i) => ({ ...part, first: pins.get(`first-${i}`)!, last: pins.get(`last-${i}`)! }));
@@ -263,45 +266,46 @@ describe('on paper', () => {
     }
   });
 
-  test('prices that share one source stay on its sheet', async () => {
-    const page = await open('topic.html', { width: 1280 });
-    for (const paper of papers) {
-      const prices = await landed(page, '.answers:has(> .total) > li, .answers:has(> .total) + .receipt', paper);
-      expect(prices.length).toBeGreaterThan(3);
-      expect(new Set(prices.map(({ first }) => first.sheet)).size, JSON.stringify(paper)).toBe(1);
-    }
-  });
-
   /**
    * Prints copies of a block, each on a sheet of its own and 8 pixels higher than the one before, so that a sheet ends at every
-   * place in it. Then finds the copies whose `parts` are not all on one sheet, and says where each of those starts and ends.
+   * place in it. Or with a part that gets 8 pixels `taller` each time, so that it ends at every place after that part.
+   * Then finds the copies in which some parts that belong `together` would fit on one sheet but are on more, and says on which.
    */
-  const parted = async (page: Page, block: string, parts: string, scale = 1) => {
+  const parted = async (page: Page, block: string, together: string | string[], { scale = 1, taller = '' } = {}) => {
     const sheet = { width: Math.floor(720 / scale), height: Math.floor(960 / scale) };   // Letter, less half an inch on every side
     await page.setViewportSize(sheet);
     await page.emulateMedia({ media: 'print' });
-    const copies = await page.$eval(block, (block, height) => {
-      const places = Math.ceil(Math.min(block.clientHeight, height) / 8);
+    const copies = await page.$eval(block, (block, { height, taller }) => {
+      const places = Math.ceil(Math.min(block.clientHeight + 40, height) / 8);   // a copy can stand a little lower than its block
       block.after(...Array.from({ length: places }, (_, place) => {
         const above = document.createElement('div'), copy = block.cloneNode(true) as Element;
-        above.style.cssText = `break-before: page; height: ${height - 8 * place}px`;
+        above.style.cssText = `break-before: page; margin: 0; height: ${taller ? 0 : height - 8 * place}px`;
+        if (taller) copy.querySelector<HTMLElement>(taller)!.style.paddingTop = `${8 * place}px`;
         copy.classList.add('copy');
         return [above, copy];
       }).flat());
       return places;
-    }, sheet.height);
-    const all = (await landed(page, parts, { scale })).map(({ first, last }) => [first.sheet, last.sheet]);
+    }, { height: sheet.height, taller });
     expect(copies).toBeGreaterThan(3);
-    expect(all.length % copies).toBe(0);
-    return Array.from({ length: copies }, (_, copy) => all.slice((copy * all.length) / copies, ((copy + 1) * all.length) / copies))
-      .filter((sheets) => new Set(sheets.flat()).size > 1);
+    const all = await landed(page, together, { scale });
+    return [together].flat().flatMap((parts) => {
+      const found = all.filter(({ picked }) => picked === parts), each = found.length / copies;
+      expect(each, `parts of each copy that match ${parts}`).toSatisfy((count: number) => count > 0 && Number.isInteger(count));
+      return Array.from({ length: copies }, (_, copy) => found.slice(copy * each, (copy + 1) * each)).filter((parts) => parts.at(-1)!.bottom - parts[0]!.top < sheet.height - 40)   // the space above them needs room too
+        .map((fits) => ({ parts, sheets: fits.map(({ first, last }) => [first.sheet, last.sheet]) }));
+    }).filter(({ sheets }) => new Set(sheets.flat()).size > 1);
   };
 
   test.each([
     ['front.html', '.weeks'], ['place.html', '.hours'], ['place.html', '.bells'], ['place.html', '.bullets'],
     ['lookup.html', '#retaining-wall .unknown'], ['topic.html', '.notice'], ['topic.html', '.speech'], ['topic.html', '.elsewhere'],
+    ['lookup.html', '#retaining-wall'], ['topic.html', '.answers > .total'],
   ])('%s: %s stands on one sheet, wherever that sheet ends', async (name, block) => {
     expect(await parted(await open(name), block, '.copy')).toEqual([]);
+  });
+
+  test('two offices side by side each stand on one sheet, wherever that sheet ends', async () => {
+    expect(await parted(await open('list.html'), '.calls', ['.copy > li:first-child', '.copy > li:last-child'])).toEqual([]);
   });
 
   test.each(['h2', 'h3', 'h4'])('an %s stays with the words after it', async (title) => {
@@ -310,21 +314,81 @@ describe('on paper', () => {
     expect(await parted(page, '.pair', '.copy > *')).toEqual([]);
   });
 
-  test('in a step, a doubt, the number to call and the source stay together', async () => {
+  /** The prices in `topic.html`, made like those in the guides: some have a source of their own, before the total and at the end. */
+  const guidePrices = async () => {
+    const page = await open('topic.html');
+    await page.$eval('.answers:has(> .total)', (list) => {
+      const fees = list.children[1]!, source = list.nextElementSibling!;
+      fees.querySelector('.more')!.append(source.cloneNode(true));
+      list.append(fees.cloneNode(true));
+      list.lastElementChild!.querySelector('.more')!.insertAdjacentHTML('afterbegin', '<p>Both at once.</p><p>The town doesn’t say so.</p>');
+    });
+    return page;
+  };
+  const priceList = 'section:has(.total)', source = '.copy .answers + .receipt';
+
+  test.each([
+    ['topic.html', { scale: 1.5 }],
+    ['a guide', {}],
+    ['a guide', { scale: 1.5 }],
+    ['a guide', { taller: '.answers > li:nth-child(2)' }],
+  ])('prices stay with their total, and with the source they share: %s, %j', async (name, how) => {
+    const parts = name === 'topic.html' ? `.copy .answers > li, ${source}` : ['.copy h2, .copy .answers > li:nth-child(-n + 3)', `.copy .answers > li:nth-child(n + 4), ${source}`];
+    expect(await parted(name === 'topic.html' ? await open(name) : await guidePrices(), priceList, parts, how)).toEqual([]);
+  });
+
+  test('under a list that is longer than a sheet, the source is not left alone', async () => {
+    const page = await guidePrices();
+    await page.$eval('.answers:has(> .total)', (list) => {   // like the kitchen guide: no total, and two short rows at the end
+      list.id = 'many-prices';
+      list.querySelector('.total')!.remove();
+      list.insertBefore(list.lastElementChild!, list.children[2]!);
+      list.insertBefore(list.children[1]!.cloneNode(true), list.children[2]!);
+    });
+    expect(await parted(page, 'section:has(#many-prices)', `.copy .answers > li:last-child, ${source}`, { scale: 1.5, taller: '.answers > li:nth-child(4)' })).toEqual([]);
+  });
+
+  test('a list with a source under it keeps its distance from the words above it', async () => {
+    const page = await open('topic.html');
+    await page.emulateMedia({ media: 'print' });
+    const gap = await page.$eval('.answers:has(> .total)', (list) => {
+      list.insertAdjacentHTML('beforebegin', '<p>What the town asks</p>');
+      return list.firstElementChild!.getBoundingClientRect().top - list.previousElementSibling!.getBoundingClientRect().bottom;
+    });
+    expect(gap).toBeGreaterThanOrEqual(14);
+  });
+
+  test('the name of a row doesn’t hold a whole list together', async () => {
+    const page = await open('topic.html');
+    const row = '<li><div class="row"><h3 class="need">A row</h3><span class="fact">Yes</span></div></li>';
+    await page.$eval('main', (main, rows) => main.insertAdjacentHTML('beforeend', `<ul class="list answers rows">${rows}</ul>`), row.repeat(8));
+    // Only a sheet with less room than one row starts with the first of them
+    expect((await parted(page, '.rows', '.copy > li')).length).toBeGreaterThan(30);
+  });
+
+  test('the last line of a part stays, also when the space under that part no longer fits', async () => {
+    const page = await open('topic.html');
+    await page.$eval('main', (main) => main.insertAdjacentHTML('beforeend', '<section class="band ask"><div class="wrap split"><h2>Who to ask</h2><div><p>The permit desk.</p><p class="do"><a class="btn" href="tel:+1"><span>Call them</span></a></p><p class="receipt"><span>Their page</span></p></div></div></section>'));
+    expect(await parted(page, '.ask', '.copy')).toEqual([]);
+  });
+
+  test.each([
+    ['a doubt, then the number', '<div class="unknown"><p>We don’t know.</p></div><p>They can tell.</p><p class="do"><a class="btn" href="tel:+1"><span>Call them</span></a></p><p class="receipt"><span>Their page</span></p>', ['.copy > *']],
+    ['the number, then a doubt', '<p>They can tell.</p><p class="do"><a class="btn" href="tel:+1"><span>Call them</span></a></p><div class="unknown"><p>We don’t know.</p></div><p class="receipt"><span>Their page</span></p>', ['.copy > :nth-child(-n + 2)', '.copy > :nth-child(n + 3)']],
+  ])('in a step with %s, no sheet starts with the number or the source, and none ends with the doubt', async (_, words, together) => {
     const page = await open('topic.html', { width: 1280 });
-    await page.$eval('.route > li:last-child > div', (step) => step.insertAdjacentHTML('beforeend', `<div class="tied">
-      <div class="unknown"><p>We don’t know.</p></div><p>They can tell.</p><p class="do"><a class="btn" href="tel:+1"><span>Call them</span></a></p><p class="receipt"><span>Their page</span></p></div>`));
-    expect(await parted(page, '.tied', '.copy > *')).toEqual([]);
+    await page.$eval('.route > li:last-child > div', (step, words) => step.insertAdjacentHTML('beforeend', `<div class="tied">${words}</div>`), words);
+    expect(await parted(page, '.tied', together)).toEqual([]);
   });
 
   test('the end of the page never splits', async () => {
     const page = await open('place.html', { width: 1280 });
-    expect(await parted(page, '.foot', '.copy', 1.25)).toEqual([]);
+    expect(await parted(page, '.foot', '.copy', { scale: 1.25 })).toEqual([]);
   });
 
   test('who serves a home stands on one sheet, and printed larger, its title stays with the first office', async () => {
     expect(await parted(await open('front.html'), '.serves', '.copy')).toEqual([]);
-    expect(await parted(await open('front.html'), '.serves', '.copy h2, .copy .lead, .copy li:first-child', 1.25)).toEqual([]);
+    expect(await parted(await open('front.html'), '.serves', '.copy h2, .copy .lead, .copy li:first-child', { scale: 1.25 })).toEqual([]);
   });
 
   test('printed from a phone, after scrolling, the row of dates stays above the weeks', async () => {
