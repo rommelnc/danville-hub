@@ -28,6 +28,17 @@ function printed(year: string) {
   return months;
 }
 
+/** What we call a day off that the district's PDF prints as `label`. */
+const ourWords = (label: string) =>
+  label
+    .replace(/ \(.*\)$/, '')
+    .replace(/^Floating Work Day$/, 'Teacher work day')
+    .replace(/^TK-12 Staff Development Day$/, 'Teacher training day')
+    .replace(/^School Recess$/, 'School recess')
+    .replace(/ Break$/, ' break')
+    .replace(/^President's Day Holiday$/, 'Presidents’ Day')
+    .replace(/(?: Day)? Holiday$/, ' Day');
+
 describe.each(years)('$year matches the district’s PDF', (year) => {
   const months = printed(year.year);
   const labelled = (words: RegExp) =>
@@ -43,6 +54,11 @@ describe.each(years)('$year matches the district’s PDF', (year) => {
 
   test('days off', () => {
     expect(listed(year.off)).toEqual(labelled(/Holiday|Work Day|Staff Development|Break|Recess/));
+  });
+
+  test('the reason for each day off', () => {
+    const labels = (day: Day) => months.flatMap(({ dates }) => dates.filter(({ days }) => days.includes(day)).map(({ label }) => label));
+    for (const { from, why } of year.off) expect(labels(from).map((label) => ourWords(label)), from).toContain(why);
   });
 
   test('short days', () => {
@@ -106,7 +122,7 @@ describe('a calendar that can’t be right is refused', () => {
     ['a short day in a break', 'from: 2027-03-17, through: 2027-03-19', 'from: 2027-04-05, through: 2027-04-07', /both a school day and a day off/],
     ['a gap between two years', 'covers: { from: 2027-07-01', 'covers: { from: 2027-07-02', /the day after/],
     ['a date that doesn’t exist', 'last: 2027-06-03', 'last: 2027-06-31', /date/i],
-    ['a misspelled word', 'checked: 2026-12-23', 'cheked: 2026-12-23', /cheked/],
+    ['a misspelled word', 'checked:', 'cheked:', /cheked/],
   ])('%s', (_, right, wrong, problem) => {
     expect(yaml).toContain(right);
     expect(() => readCalendar(yaml.replace(right, wrong))).toThrow(problem);

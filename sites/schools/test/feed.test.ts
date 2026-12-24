@@ -27,6 +27,6 @@ describe('the calendar file', () => {
     expect(feed.endsWith('END:VCALENDAR\r\n')).toBe(true);
     expect(feed.replaceAll('\r\n', '')).not.toMatch(/[\r\n]/);
     for (const line of feed.split('\r\n')) expect(Buffer.byteLength(line)).toBeLessThanOrEqual(75);
-    expect(events[0]).toContain('calendar\\, read 2026-12-23');
+    expect(events[0]).toContain(`calendar\\, read ${years[0]!.source.checked}`);
   });
 });

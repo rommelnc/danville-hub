@@ -1,5 +1,5 @@
-# The dates the district prints beside each month of 2027-28, taken out of the PDF with pdftotext on 2026-12-23.
-# Not typed by hand, and not edited to match calendar.yaml.
+# The dates printed in the district's 2027-28 calendar, taken out of the PDF by tools/read-pdf.ts.
+# Leaves out what has no date ("TBD AP Exam Window") and the counts of teachers. A month with no count has 0 students.
 ## 2027-07, 0 students
 5 Independence Day Holiday
 ## 2027-08, 14 students
