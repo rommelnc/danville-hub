@@ -187,4 +187,4 @@ day, the reason for each day off and short day, and the number of school days ea
 
 **When the district changes a PDF:** every Monday `tools/check-source.ts` compares its calendar page and PDFs with ours
 (`.github/workflows/school-calendar.yml`). If something is different it opens an issue, or adds to the one it opened. It never changes a date. If it
-can't read the page, its run fails and says nothing about the dates.
+can't read the page, its run fails and says nothing about the dates. After two failures in a row it opens an issue about that.

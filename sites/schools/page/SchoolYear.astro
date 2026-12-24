@@ -1,12 +1,10 @@
 ---
 // The school year page, below the sky: the whole year, and every date in words. Needs SchoolAnswer.astro above it.
 import Icon from '@danville-hub/design/astro/Icon.astro';
-import { datesHtml, keyHtml, noteFor, titleFor, yearsHtml } from '../src/page.ts';
-import { currentYear } from '../src/words.ts';
-import { view } from './view.ts';
+import { datesHtml, keyHtml, noteFor, pdfHtml, titleFor, yearsHtml } from '../src/page.ts';
+import { SITES, view } from './view.ts';
 
-const { years, icons, today } = view;
-const now = currentYear(years, today);
+const { years, icons } = view;
 ---
 
 <style is:global>
@@ -27,12 +25,12 @@ const now = currentYear(years, today);
       <ul class="key" id="key" set:html={keyHtml(view)} />
       <p class="small soft" id="note">{noteFor(view.level)}</p>
       <div id="year" set:html={yearsHtml(view)} />
-      <p class="do"><a class="btn quiet" href={now.source.url}>Open the district’s {now.year.replace('-', '–')} calendar (PDF)<Icon name="out" /></a></p>
+      <p class="do" id="pdf" set:html={pdfHtml(view)} />
     </div>
     <aside>
       <div id="dates" set:html={datesHtml(view)} />
       <div class="unknown"><Icon name="ask" /><p>Some schools have extra short days that aren’t here. Check your school’s website calendar.</p></div>
-      <p class="small soft from">This is the San Ramon Valley school district: Danville, San Ramon, Alamo, Blackhawk and Diablo. Private schools and other districts keep their own calendars, so ask the school.</p>
+      <p class="small soft from">This is the San Ramon Valley school district: Danville, San Ramon, Alamo, Blackhawk and Diablo. Private schools and other districts keep their own calendars, so ask the school. The district’s S.I.T.E.S. program also has <a href={SITES}>its own calendar (PDF)</a>, with school days in June and July.</p>
       <p class="soft from">This page is new. Something wrong or missing? <a href="https://github.com/rommelnc/danville-hub/issues/new/choose">Tell us</a> on GitHub, which needs a free account.</p>
     </aside>
   </div>

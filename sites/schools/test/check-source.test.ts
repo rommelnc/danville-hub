@@ -21,7 +21,7 @@ test('says when the page links to another PDF, even if the old one is still ther
 });
 
 test('says when the PDF is gone, or can’t be taken apart any more', () => {
-  expect(differences(ours, page, new Map())).toEqual([expect.stringContaining('is gone')]);
+  expect(differences(ours, page, new Map())).toEqual([expect.stringContaining('is gone, or closed to us')]);
   expect(differences(ours, page, new Map([[url, null]]))).toEqual([expect.stringContaining('laid out differently')]);
 });
 

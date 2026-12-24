@@ -20,7 +20,7 @@ export function differences(ours: { year: string; url: string; dates: string }[]
   return ours.flatMap(({ year, url, dates }) => {
     const found: string[] = [];
     if (!page.includes(url)) found.push(`${year}: the district's page no longer links to the PDF we read (${url}). It may have posted a new one.`);
-    if (!now.has(url)) return [...found, ...(found.length ? [] : [`${year}: the PDF we read is gone (${url}).`])];
+    if (!now.has(url)) return [...found, ...(found.length ? [] : [`${year}: the PDF we read is gone, or closed to us (${url}).`])];
     const today = now.get(url);
     if (today === null) return [...found, `${year}: the PDF is laid out differently, so its dates can't be compared (${url}).`];
     // Each date with its month, "2027-01: 4 Floating Work Day", so that one that moves to another month shows.
@@ -44,7 +44,7 @@ export function differences(ours: { year: string; url: string; dates: string }[]
 export async function read(url: string, pause = 5000): Promise<Uint8Array | null> {
   for (let attempt = 1; ; attempt++) {
     await wait(pause);
-    const response = await fetch(url, { headers: { 'User-Agent': 'danville-hub-reader/0.1 (+https://github.com/rommelnc/danville-hub)' } }).catch(() => undefined);
+    const response = await fetch(url, { headers: { 'User-Agent': 'danville-hub-reader/0.1 (+https://github.com/rommelnc/danville-hub)' }, signal: AbortSignal.timeout(60_000) }).catch(() => undefined);
     if (response?.ok) return new Uint8Array(await response.arrayBuffer());
     // Where the district keeps its PDFs, one that isn't there answers 403.
     if (response && [403, 404, 410].includes(response.status)) return null;

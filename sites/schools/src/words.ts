@@ -33,7 +33,7 @@ export function answerFor(years: SchoolYear[], day: Day, level: Level, today: Da
   const headline = `${past ? `There was ${dated('no school')}` : dated('No school')}.`;
 
   if (s.state === 'unknown')
-    return [`<b>We don’t know about ${name}</b>.`, day < years[0]!.covers.from ? 'We only keep this school year and the next.' : 'We haven’t read that school calendar yet.'];
+    return [`<b>We don’t know about ${name}</b>.`, day < years[0]!.covers.from ? `We only keep calendars from ${say(years[0]!.covers.from, { month: 'long', year: 'numeric' })} on.` : 'We haven’t read that school calendar yet.'];
 
   const next = nextSchoolDay(years, day);
   if (s.state === 'summer') {

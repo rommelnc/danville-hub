@@ -1,9 +1,9 @@
 import { expect, test } from 'vitest';
 import { loadCalendar, type Day, type Level } from '../src/index.ts';
-import { answerHtml, checkedOn, datesHtml, keyHtml, noteFor, staleHtml, yearsHtml, type View } from '../src/page.ts';
+import { answerHtml, checkedOn, datesHtml, keyHtml, noteFor, pdfHtml, staleHtml, yearsHtml, type View } from '../src/page.ts';
 
 const years = loadCalendar();
-const view = (today: Day, asked = today, level: Level = 'tk8'): View => ({ years, today, asked, level, icons: 'icons.svg' });
+const view = (today: Day, asked = today, level: Level = 'tk8'): View => ({ years, today, asked, level, live: true, icons: 'icons.svg' });
 const text = (html: string) => html.replace(/<[^>]+>/g, ' ').replaceAll('\u00a0', ' ').replace(/\s+/g, ' ').trim();
 const day = (html: string, date: Day) => new RegExp(`<button[^>]*data-day="${date}"[^>]*>`).exec(html)?.[0].replaceAll('\u00a0', ' ') ?? '';
 const folds = (html: string) => [...html.matchAll(/<details class="gone"( open)?><summary>([^<]+)/g)].map(([, open, title]) => [title, !!open]);
@@ -66,8 +66,7 @@ test('a date typed with last year’s number offers the one people meant', () =>
 test('finals are in the key for high school only', () => {
   expect(keyHtml(view('2026-12-24'))).not.toContain('Finals');
   expect(keyHtml(view('2026-12-24', undefined, 'high'))).toContain('Finals');
-  expect(noteFor('high')).toContain('doesn’t say which grades have finals');
-  expect(noteFor('tk8')).not.toContain('finals');
+  for (const level of ['tk8', 'high'] as const) expect(noteFor(level)).toContain('doesn’t say which grades have finals');
 });
 
 test('facts nobody has checked for more than 90 days say so', () => {
@@ -75,4 +74,15 @@ test('facts nobody has checked for more than 90 days say so', () => {
   expect(staleHtml({ ...view('2027-03-23'), years: old })).toBe('');
   expect(text(staleHtml({ ...view('2027-03-24'), years: old }))).toBe('We last checked this on December 23, 2026, so it may have changed. Open the official calendar before you count on it.');
   expect(text(checkedOn({ ...view('2027-01-01'), years: old }))).toBe('Dec 23, 2026');
+});
+
+test('a built page doesn’t mark a day as today, because it can be read on another one', () => {
+  const built = { ...view('2026-12-24'), live: false };
+  expect(day(yearsHtml(built), '2026-12-24')).not.toMatch(/today|now/);
+  expect(keyHtml(built)).not.toContain('Today');
+});
+
+test('the button opens the calendar of the school year on screen', () => {
+  expect(pdfHtml(view('2027-06-03'))).toContain(years[0]!.source.url);
+  expect(pdfHtml(view('2027-06-04'))).toContain(years[1]!.source.url);
 });
