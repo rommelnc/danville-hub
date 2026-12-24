@@ -71,13 +71,13 @@ alamo-elementary-bell-minimum-morning-tk-and-kindergarten:
   text: "8 to 10:30 a.m."
   source: alamo-elementary-bells
   checked: 2026-12-24
-  note: "The first day of school ends earlier."
+  note: "In TK and kindergarten, the first day of school is different."
 alamo-elementary-bell-minimum-afternoon-tk:
   kind: hours
   text: "9:30 a.m. to noon"
   source: alamo-elementary-bells
   checked: 2026-12-24
-  note: "The first day of school is different."
+  note: "In TK and kindergarten, the first day of school is different."
 alamo-elementary-bell-minimum-grades-1-to-5:
   kind: hours
   text: "8 a.m. to noon"
@@ -355,9 +355,9 @@ hidden-hills-elementary-absence-email:
   email: "HHattend@srvusd.net"
   source: hidden-hills-elementary-absences
   checked: 2026-12-24
-hidden-hills-elementary-absence-say:
+hidden-hills-elementary-absence-ill:
   kind: rule
-  text: "your child's symptoms, briefly, if they are ill"
+  text: "their symptoms, briefly, if they are ill"
   source: hidden-hills-elementary-absences
   checked: 2026-12-24
 
@@ -612,6 +612,11 @@ rancho-romero-elementary-absence-say:
   text: "your child's full name, with the last name spelled, and grade, the reason, the dates, and your name and how you are related"
   source: rancho-romero-elementary-absences
   checked: 2026-12-24
+rancho-romero-elementary-absence-ill:
+  kind: rule
+  text: "their symptoms, briefly, if they are ill"
+  source: rancho-romero-elementary-procedures
+  checked: 2026-12-24
 
 # Sycamore Valley Elementary
 sycamore-valley-elementary-office-phone:
@@ -641,6 +646,11 @@ sycamore-valley-elementary-absence-phone:
 sycamore-valley-elementary-absence-say:
   kind: rule
   text: "your child's name, grade and teacher, the date, the reason, and your name and how you are related"
+  source: sycamore-valley-elementary-absences
+  checked: 2026-12-24
+sycamore-valley-elementary-absence-ill:
+  kind: rule
+  text: "their symptoms, briefly, if they are ill"
   source: sycamore-valley-elementary-absences
   checked: 2026-12-24
 sycamore-valley-elementary-bell-regular-morning-tk:
@@ -683,13 +693,13 @@ sycamore-valley-elementary-bell-minimum-morning-tk-and-kindergarten:
   text: "8 to 10:30 a.m."
   source: sycamore-valley-elementary-bells
   checked: 2026-12-24
-  note: "The first day of school ends earlier."
+  note: "In TK and kindergarten, the first and last days of school are different."
 sycamore-valley-elementary-bell-minimum-afternoon-tk:
   kind: hours
   text: "9:30 a.m. to noon"
   source: sycamore-valley-elementary-bells
   checked: 2026-12-24
-  note: "The first and last days of school can be different."
+  note: "In TK and kindergarten, the first and last days of school are different."
 sycamore-valley-elementary-bell-minimum-grades-1-to-5:
   kind: hours
   text: "8 a.m. to noon"
@@ -862,13 +872,13 @@ walt-disney-elementary-bell-minimum-morning-tk-and-kindergarten:
   text: "8 to 10:30 a.m."
   source: walt-disney-elementary-bells-tk-k
   checked: 2026-12-24
-  note: "The first day of school ends earlier. The file is titled \"Sample\"."
+  note: "In TK and kindergarten, the first and last days of school are different. The file is titled \"Sample\"."
 walt-disney-elementary-bell-minimum-afternoon-tk:
   kind: hours
   text: "9:30 a.m. to noon"
   source: walt-disney-elementary-bells-tk-k
   checked: 2026-12-24
-  note: "The first and last days of school can be different. The file is titled \"Sample\"."
+  note: "In TK and kindergarten, the first and last days of school are different. The file is titled \"Sample\"."
 walt-disney-elementary-bell-minimum-grades-1-to-5:
   kind: hours
   text: "8 a.m. to noon"
@@ -1226,10 +1236,16 @@ california-high-absence-phone:
   source: california-high-handbook
   section: "Attendance, \"To report an absence\""
   checked: 2026-12-24
-  note: "Open day and night. This is also the office's number. The attendance page gives a line for each group of last names."
+  note: "Open day and night. This is also the office's number."
 california-high-absence-say:
   kind: rule
   text: "the date, your child's first and last name, with the last name spelled, the reason, and who you are"
+  source: california-high-handbook
+  section: "Attendance, \"To report an absence\""
+  checked: 2026-12-24
+california-high-absence-by:
+  kind: rule
+  text: "the same morning, or within 48 hours"
   source: california-high-handbook
   section: "Attendance, \"To report an absence\""
   checked: 2026-12-24
@@ -1409,7 +1425,6 @@ del-amigo-high-absence-phone:
   phone: "925-479-1211"
   source: del-amigo-high-absences
   checked: 2026-12-24
-  note: "The attendance button on the school's home page gives the office's number instead."
 
 # Venture Independent Study
 venture-independent-study-office-phone:
@@ -1435,4 +1450,3 @@ venture-independent-study-absence-phone:
   phone: "925-479-1212"
   source: venture-independent-study-absences
   checked: 2026-12-24
-  note: "This comes from an old file. The attendance button on the school's home page gives the office's number instead."

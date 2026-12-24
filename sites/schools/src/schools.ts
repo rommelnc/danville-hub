@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadContent, type Fact, type Source } from '@danville-hub/content';
 import { parse } from 'yaml';
@@ -14,8 +15,12 @@ const school = z.strictObject({
   town: z.enum(['Alamo', 'Danville', 'San Ramon']),
   /** The district's file with its bell times. We link to it and have not read inside. */
   bells: webPage,
+  /** Anything people should know about that file. */
+  bellsNote: words.optional(),
   calendar: webPage,
-  /** What its pages don't say, or what we left out, about reporting an absence. */
+  /** Another way to report an absence, that we don't list ourselves. */
+  also: words.optional(),
+  /** What we couldn't find, or aren't sure of, about reporting an absence. */
   gap: words.optional(),
 });
 
@@ -39,10 +44,10 @@ export function giveFacts(list: readonly Listed[], facts: ReadonlyMap<string, Fa
   return schools;
 }
 
-/** Every school with its facts, in the district's order. Throws if anything in the files can't be right. */
-export function loadSchools(): { schools: School[]; sources: Map<string, Source> } {
-  const { facts, sources, problems } = loadContent(fileURLToPath(new URL('../content', import.meta.url)));
+/** Every school with its facts, in the district's order. Throws if anything in the files can't be right. A build moves this code, so a page passes the folder. */
+export function loadSchools(folder = fileURLToPath(new URL('..', import.meta.url))): { schools: School[]; sources: Map<string, Source> } {
+  const { facts, sources, problems } = loadContent(join(folder, 'content'));
   if (problems.length > 0) throw new Error(`sites/schools/content:\n${problems.join('\n')}`);
-  const list = z.record(z.string(), school).parse(parse(readFileSync(new URL('../schools.yaml', import.meta.url), 'utf8')));
+  const list = z.record(z.string(), school).parse(parse(readFileSync(join(folder, 'schools.yaml'), 'utf8')));
   return { schools: giveFacts(Object.entries(list).map(([id, details]) => ({ id, ...details })), facts), sources };
 }

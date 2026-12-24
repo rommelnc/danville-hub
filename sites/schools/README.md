@@ -55,6 +55,7 @@ calendar and bell schedule pages of the district's 36 schools. This is a list of
   and Tassajara Hills keep theirs in a Google document or behind a button, so we can't say.
 - **Nine schools give a way to report, but not what to say,** on the pages we could read: Bella Vista, Montair,
   Vista Grande, Iron Horse, Pine Valley, Dougherty Valley, Monte Vista, Del Amigo and Venture.
+  Hidden Hills only asks for symptoms.
 - **Three schools' own pages disagree about office hours.** John Baldwin says 8 a.m. and 7:30 a.m. Monte Vista
   says 7 a.m. and 7:30 a.m. Dougherty Valley says 7:30 a.m. to 4 p.m. and, on its contact page,
   7:45 a.m. to 4:15 p.m.

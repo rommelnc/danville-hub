@@ -1,4 +1,6 @@
 # The 36 schools, in the district's order: where each one's bell schedule and calendar are, and what we could not find.
+# "also" is a way to report an absence that we don't list ourselves, mostly because the address is one person's own.
+# "gap" is a doubt.
 # Their phone numbers, hours and times are in content/, each with its source.
 alamo-elementary:
   name: Alamo Elementary
@@ -18,7 +20,7 @@ bollinger-canyon-elementary:
   town: San Ramon
   bells: https://drive.google.com/file/d/1dS6cW0RryAg9cpxD1vad6-2YgEKNLcS8/view
   calendar: https://bces.srvusd.net/Calendar/
-  gap: "Its attendance page also has a button to report an absence by email. The page does not show the address."
+  also: The school also takes email, from a button on its attendance page.
 country-club-elementary:
   name: Country Club Elementary
   level: elementary
@@ -37,14 +39,14 @@ creekside-elementary:
   town: Danville
   bells: https://drive.google.com/file/d/1L6DLw7VN56YZJ0La-pRjoyQw9voWvZ3h/view
   calendar: https://cres.srvusd.net/Calendar/
-  gap: "Its attendance page sends families to a Google document, which we did not read. Its home page has a button to report an absence by email."
+  gap: "We couldn't read how this school wants to hear about an absence: it's in a Google document. Its home page also has a button to report one by email."
 golden-view-elementary:
   name: Golden View Elementary
   level: elementary
   town: San Ramon
   bells: https://drive.google.com/file/d/1IV4Vf7CPxNt9KjNoNH74e0rakgoygF_x/view
   calendar: https://gles.srvusd.net/Calendar/
-  gap: "It also takes email, at a staff member's own address, which we leave out."
+  also: The school also takes email. The address is on its attendance page.
 green-valley-elementary:
   name: Green Valley Elementary
   level: elementary
@@ -57,7 +59,7 @@ greenbrook-elementary:
   town: Danville
   bells: https://drive.google.com/file/d/1lIHKhAdX4x6qg78TP-7V1Xtz0l0sbuML/view
   calendar: https://gbes.srvusd.net/Calendar/
-  gap: "We found nothing about absences on the pages we read. Its family handbook is a Google document, which we did not read."
+  gap: "We couldn't find how this school wants to hear about an absence. It may be in its family handbook, a Google document we can't read."
 hidden-hills-elementary:
   name: Hidden Hills Elementary
   level: elementary
@@ -70,7 +72,7 @@ john-baldwin-elementary:
   town: Danville
   bells: https://drive.google.com/file/d/1-gmrJvSCMikgQorr5ML2TgKswTaBji-3/view
   calendar: https://jbes.srvusd.net/Calendar/
-  gap: "It also takes email, at a staff member's own address, which we leave out."
+  also: The school also takes email. The address is on its attendance page.
 live-oak-elementary:
   name: Live Oak Elementary
   level: elementary
@@ -83,7 +85,7 @@ montair-elementary:
   town: Danville
   bells: https://drive.google.com/file/d/1yWCMEkLmMvFqedgEnhf2Bs-5WqpyIYfv/view
   calendar: https://mtes.srvusd.net/Calendar/
-  gap: "It also takes email, at a staff member's own address, which we leave out."
+  also: The school also takes email. The address is on its attendance page.
 montevideo-elementary:
   name: Montevideo Elementary
   level: elementary
@@ -96,7 +98,7 @@ neil-armstrong-elementary:
   town: San Ramon
   bells: https://drive.google.com/file/d/1qXA0Y2PTEFwYumm5Wu1Alf62I_h1KRRU/view
   calendar: https://naes.srvusd.net/Calendar/
-  gap: "It also takes email, at a staff member's own address, which we leave out."
+  also: The school also takes email. The address is on its attendance page.
 quail-run-elementary:
   name: Quail Run Elementary
   level: elementary
@@ -121,7 +123,7 @@ tassajara-hills-elementary:
   town: Danville
   bells: https://drive.google.com/file/d/1Eoyt296XgHz_UC_DdSPCbFTBwNP7R_AO/view
   calendar: https://thes.srvusd.net/Calendar/
-  gap: "Its home page has a button to report an absence by email, and a Google document about attendance, which we did not read."
+  gap: "We couldn't read how this school wants to hear about an absence: it's in a Google document. Its home page also has a button to report one by email."
 twin-creeks-elementary:
   name: Twin Creeks Elementary
   level: elementary
@@ -182,7 +184,7 @@ stone-valley-middle:
   town: Alamo
   bells: https://drive.google.com/file/d/1tQ03G7mBvRlrKVp-SrAtCsruYu332FXM/view
   calendar: https://svms.srvusd.net/Calendar/
-  gap: "It also takes email, at a staff member's own address, which we leave out."
+  also: The school also takes email. The address is on its attendance page.
 windemere-ranch-middle:
   name: Windemere Ranch Middle
   level: middle
@@ -195,37 +197,41 @@ california-high:
   town: San Ramon
   bells: https://drive.google.com/file/d/1nOCBlh0z647HR7wm9uoRvRaTSleGJGg6/view
   calendar: https://chs.srvusd.net/Calendar/
-  gap: "It also takes email, at a staff member's own address, which we leave out."
+  also: The school also takes email. The address is on its attendance page.
 dougherty-valley-high:
   name: Dougherty Valley High
   level: high
   town: San Ramon
   bells: https://drive.google.com/file/d/1ztXUigry5-7GIJrbiJgQlVMFlMTxtCpS/view
   calendar: https://dvhs.srvusd.net/Calendar/
-  gap: "It also takes email, at a staff member's own address, which we leave out."
+  also: The school also takes email. The address is on its attendance page.
 monte-vista-high:
   name: Monte Vista High
   level: high
   town: Danville
   bells: https://drive.google.com/file/d/1tgFZqGGqCbW3_W2ttSsF--vErNeqg6dC/view
   calendar: https://mvhs.srvusd.net/Calendar/
-  gap: "It also takes email, at a staff member's own address, which we leave out."
+  also: The school also takes email. The address is on its attendance page.
 san-ramon-valley-high:
   name: San Ramon Valley High
   level: high
   town: Danville
   bells: https://drive.google.com/file/d/1zX50okU9ZbpJCWVwGQjFpZzSPVD95n7s/view
   calendar: https://srvhs.srvusd.net/Calendar/
-  gap: "It also takes email, at a staff member's own address, which we leave out."
+  also: The school also takes email. The address is on its attendance page.
 del-amigo-high:
   name: Del Amigo High
   level: high
   town: San Ramon
   bells: https://drive.google.com/file/d/1kZSPm_WM13VUJhCl0_N2QiAH_-KXvm-V/view
   calendar: https://dahs.srvusd.net/School-Info/Calendar/
+  bellsNote: The file shows no school year, so it may be old.
+  gap: "The attendance button on its home page gives the office's number instead. If this one doesn't work, call the office."
 venture-independent-study:
   name: Venture Independent Study
   level: independent-study
   town: San Ramon
   bells: https://drive.google.com/file/d/1kZSPm_WM13VUJhCl0_N2QiAH_-KXvm-V/view
   calendar: https://veis.srvusd.net/Calendar/
+  bellsNote: The file shows no school year, so it may be old.
+  gap: "This number comes from an old file. The attendance button on its home page gives the office's number instead. If this one doesn't work, call the office."
