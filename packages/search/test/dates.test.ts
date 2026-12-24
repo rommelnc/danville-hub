@@ -23,6 +23,12 @@ test.each([
   expect(find(text)?.day).toBe(day);
 });
 
+test('after New Year, a day without a year is still in this school year', () => {
+  expect([find('jan 15', '2027-01-20')?.day, find('march 3', '2027-01-20')?.day]).toEqual(['2027-01-15', '2027-03-03']);
+  expect(find('october 5', '2027-01-20')?.day).toBe('2026-10-05');
+  expect(find('october 5', '2027-08-20')?.day).toBe('2027-10-05');
+});
+
 test('a day that doesn’t exist is never bent into a real one', () => {
   expect(find('february 30')?.wrong).toBe('There’s no February 30.');
   expect(find('feb 29')?.wrong).toBe('There’s no February 29 in 2027.');

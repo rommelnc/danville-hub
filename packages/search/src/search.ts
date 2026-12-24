@@ -165,7 +165,7 @@ export function search<Town extends string>(text: string, catalog: Catalog<Town>
     const onDay = day ? dates.filter((event) => event.from <= day && day <= lastDay(event)) : [];
     if (left.length === 0) {
       if (week) return { ...so, found: 'sure', asked: { about: 'school-week', monday: week }, groups };
-      if (off) return { ...so, found: 'sure', asked: { about: 'school-break', name: off, year }, groups, go: catalog.schoolYear };
+      if (off) return { ...so, found: 'sure', asked: { about: 'school-break', name: off, year }, groups, go: goTo(catalog.schoolYear, place) };
       const schoolOnly = new RegExp(SCHOOL, 'i').test(date.rest);
       if (onDay.length > 0 && !schoolOnly) groups.push({ kind: 'dates', items: onDay, on: day });
       return { ...so, found: 'sure', asked: { about: 'school', day: day!, level: level(query) }, groups, go: goTo(catalog.schoolDay(day!), place) };

@@ -5,7 +5,8 @@ import { answerFor, answerForBreak, answerForWeek } from '../../design/preview/s
 import { state } from '../../design/preview/state.js';
 import { libraryOn, townOn } from '../../design/preview/today.js';
 import phrases from '../../design/test/phrases.json' with { type: 'json' };
-import { dangerIn, dangerReader, dangers, everyday, search, showsAlone, type Asked, type Danger, type Options, type Results } from '../src/index.ts';
+import { dangerIn, dangerReader, dangers, everyday, search, showsAlone, type Asked, type Danger, type Event, type Options, type Results } from '../src/index.ts';
+import ours from './phrases.json' with { type: 'json' };
 import { sample, type Town } from './sample.ts';
 
 const NOON: Options<Town> = { town: 'danville', today: '2026-12-24', hour: 12 };
@@ -58,6 +59,13 @@ describe('danger', () => {
     expect(found.go).toBeUndefined();
   });
 
+  // The design's list is frozen with its preview. What fails a real person from now on goes in ours.
+  test.each(ours.help)('"%s" brings up help for %s', (text = '', danger) => {
+    const found = look(text);
+    expect(found.danger).toBe(danger);
+    expect(found.go).toBeUndefined();
+  });
+
   test('someone in crisis or being hurt sees help and nothing else', () => {
     const alone = phrases.help.map(([text = '']) => look(text)).filter(({ danger }) => showsAlone(danger));
     expect(alone.length).toBeGreaterThan(50);
@@ -80,19 +88,27 @@ describe('danger', () => {
       return texts.every((text) => read(text) === dangerIn(text));
     });
   test.each(Object.keys(dangers) as Danger[])('every danger under "%s" is needed by a phrase', (kind) => {
-    const texts = phrases.help.map(([text = '']) => text);
+    const texts = [...phrases.help, ...ours.help].map(([text = '']) => text);
     expect(idle(texts, dangers[kind], (line) => dangerReader({ ...dangers, [kind]: dangers[kind].filter((other) => other !== line) }))).toEqual([]);
   });
   test('every everyday name is needed by a phrase', () => {
-    expect(idle(phrases.calm, everyday, (line) => dangerReader(dangers, everyday.filter((other) => other !== line)))).toEqual([]);
+    expect(idle([...phrases.calm, ...ours.calm], everyday, (line) => dangerReader(dangers, everyday.filter((other) => other !== line)))).toEqual([]);
   });
 
-  test.each(phrases.calm)('"%s" is no reason for an alarm', (text) => {
+  test.each([...phrases.calm, ...ours.calm])('"%s" is no reason for an alarm', (text) => {
     expect(dangerIn(text)).toBeUndefined();
   });
 
+  test('beside a card, a wild guess stays away and Enter leads nowhere', () => {
+    expect(look('fire on january 15').go).toBeUndefined();
+    expect(look('alamo elementary').go).toBe('#alamo-elementary');
+    expect(look('fire at alamo elementary')).not.toHaveProperty('go', '#alamo-elementary');
+    expect(look('gas smell at the kitchen').go).toBeUndefined();
+    for (const [text = ''] of phrases.help) expect(look(text).found, text).toBe('sure');
+  });
+
   test('one wrong letter in a danger word still brings up help', () => {
-    for (const text of ['suicde', 'overdoes', 'seisure', 'my baby is chokin', 'intrudr', 'earthqake', 'ambulence', 'carbon monoxid']) expect(dangerIn(text), text).toBeDefined();
+    for (const text of ['suicde', 'overdoes', 'seisure', 'my baby is chokin', 'intrudr', 'earthqake', 'ambulence', 'carbon monoxid', 'im so depresed', 'depresion']) expect(dangerIn(text), text).toBeDefined();
     for (const text of ['cooking class', 'dog breeding', 'blending in']) expect(dangerIn(text), text).toBeUndefined();
   });
 });
@@ -148,5 +164,39 @@ describe('answers', () => {
   test('"is school open" means tomorrow once today’s classes are over', () => {
     expect(look('is school open', { hour: 14 }).asked).toMatchObject({ day: '2026-12-24' });
     expect(look('is school open', { hour: 15 }).asked).toMatchObject({ day: '2026-12-25' });
+  });
+
+  test('a break with a place or a year is still a break, and no burglary', () => {
+    expect(look('spring break in alamo')).toMatchObject({ asked: { about: 'school-break', name: 'Spring break' }, place: { town: 'alamo' }, go: undefined });
+    expect(look('spring break in alamo').danger).toBeUndefined();
+    expect(look('when is spring break in 2027').asked).toEqual({ about: 'school-break', name: 'Spring break', year: '2027' });
+    expect(look('spring break').go).toBe('#school');
+  });
+
+  test('Enter never goes past a card about another town', () => {
+    for (const text of ['january 15 alamo', 'winter break in san ramon', 'garbage san ramon']) expect(look(text), text).toMatchObject({ place: { moved: true }, go: undefined });
+  });
+
+  test('Enter never skips something else found for that day', () => {
+    const only = { answers: [{ title: 'Trees on January 5', href: '#trees' }], offices: [], hours: [] };
+    const trees = (dates: Event[]) => search('trees january 5', { ...sample, inTown: () => ({ ...only, dates }) }, NOON);
+    expect(trees([]).go).toBe('#trees');
+    const both = trees([{ title: 'Trees go out', from: '2027-01-05' }]);
+    expect(both.groups.map(({ kind }) => kind)).toEqual(['dates', 'answers']);
+    expect(both.go).toBeUndefined();
+  });
+
+  test('another town’s results have no guides for this one', () => {
+    expect(look('kitchen permit').groups.map(({ kind }) => kind)).toContain('guides');
+    expect(look('kitchen permit alamo').groups.map(({ kind }) => kind)).not.toContain('guides');
+  });
+
+  test('dates that are over are not offered', () => {
+    const closings = (today: string) => {
+      state.day = today;
+      return look('library closed', { today }).groups.flatMap((group) => (group.kind === 'dates' ? group.items.map(({ from }) => from) : []));
+    };
+    expect(closings('2026-12-24')[0]).toBe('2026-12-24');
+    expect(closings('2026-12-26')[0]).toBe('2026-12-31');
   });
 });

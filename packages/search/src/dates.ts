@@ -46,9 +46,9 @@ function real(day: number, month: number, year: string | undefined, today: strin
   return { day: iso(y, month, day) };
 }
 
-/** A holiday or a break by its name, with the year when it's typed: "christmas 2027". */
+/** A holiday or a break by its name, with the year when it's typed: "christmas 2027", "spring break in 2027". */
 function named(name: string, make: (year: string | undefined, today: string, schoolStarts: string) => Found): [RegExp, Make] {
-  return [new RegExp(String.raw`\b(?:${name})\b(?: (20\d\d))?`), (match, today, schoolStarts) => make(match[1], today, schoolStarts)];
+  return [new RegExp(String.raw`\b(?:${name})\b(?: (?:in |of )?(20\d\d))?`), (match, today, schoolStarts) => make(match[1], today, schoolStarts)];
 }
 const pause = (off: Break) => (year: string | undefined): Found => ({ off, year });
 const fixed = (month: number, day: number) => (year: string | undefined, today: string, schoolStarts: string) =>
