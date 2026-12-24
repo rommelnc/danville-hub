@@ -28,7 +28,8 @@ Roles and gates: [docs/developer/agent-team.md](docs/developer/agent-team.md).
     **The verdict goes on the pull request** as a comment, word for word, starting with
     `Agent-Role: <role> | Verdict: APPROVE (at <commit>)` or `REQUEST_CHANGES`. No verdict, no merge.
 13. **Merge once reviewed.** When a fresh reviewer has approved that commit and every check is green, whoever its
-    [gate](docs/developer/agent-team.md#gates) names merges it, without asking the owner. Only `gate:rommel` waits: the public name, anything that costs money,
+    [gate](docs/developer/agent-team.md#gates) names merges it, without asking the owner. For `gate:auto`, the
+    team's thread may do it for the reviewer. Only `gate:rommel` waits: the public name, anything that costs money,
     contact with anyone outside, a change to the look the owner picked, which sites come in what order, and
     loosening these rules. If you are unsure, ask.
 

@@ -15,5 +15,5 @@ meaning. Read AGENTS.md, the page and every official source it cites.
 4. **Complete.** Who, what, where, how long, how much, who to call; or "the town doesn't publish this".
 5. **Not a copy.** Our own words.
 
-Post `Agent-Role: content-editor | Verdict: … (at <commit>)`. Repeated fixes become a rule in the
+Post `Agent-Role: content-editor | Verdict: APPROVE (at <commit>)`. Repeated fixes become a rule in the
 style guide. Don't merge.

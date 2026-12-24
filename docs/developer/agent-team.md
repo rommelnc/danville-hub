@@ -52,7 +52,7 @@ label. Changes to the shared design or data shape are always `gate:tl`.
 
 | Role | Does | Never |
 |---|---|---|
-| **[Implementer](../../.claude/agents/implementer.md)** | Turns one issue into one small pull request. Takes stock, writes and codes. Also leads the team's release | Merges anything its reviewer hasn't approved |
+| **[Implementer](../../.claude/agents/implementer.md)** | Turns one issue into one small pull request. Takes stock, writes and codes. Also leads the team's release | Reviews its own work; merges beyond [what is allowed](#where-each-role-lives) |
 | **[Reviewer](../../.claude/agents/reviewer.md)** | Reviews the team's pull requests; merges what the gate allows | Reviews its own work |
 
 ### What we changed from UnBBayes, and why
@@ -77,17 +77,23 @@ let's see how it goes"). There is one place to look, and work goes on when the o
 | Chief of Staff | The coordinator in the project's chat |
 | Uber TL, and the org's tools | The "Uber TL" thread: plan, rules, metrics, and reviews of `gate:tl` changes |
 | Product designer | The "Product designer" thread, at maximum effort |
-| A team's implementer | The team's own thread: "Hub team", "Town team", "Schools team" |
+| A team's implementer | The team's own thread: "Hub team", "Town team", "Schools team". Research has none yet: the Uber TL thread hands out its issues |
 | Reviewer, design critic, content editor | A new agent for each change, started by the thread that needs it, with no background |
 | Source steward | A scheduled check, once the first pages are live |
 
 **How a thread keeps the roles apart:**
 
-- **It never reviews its own work.** It starts a reviewer and gives it the commit, the issue and AGENTS.md, not
-  its own reasons. It posts the reviewer's verdict word for word, whatever it says.
-- **It may press the merge button for the reviewer,** only on the commit the verdict approves, with every check
-  green. For `gate:tl`, the Uber TL thread must have approved that commit too.
-- **When the Uber TL thread wrote the change,** a new agent in the Uber TL role approves it.
+- **It never reviews its own work.** It starts a reviewer and gives it the commit, the issue, AGENTS.md and the
+  reviewer's role file, not its own reasons. It posts the reviewer's verdict word for word, whatever it says.
+- **The reviewer names the gate,** on the line after its verdict. The thread sets that label and never lowers it.
+- **One reviewer per commit.** `REQUEST_CHANGES` blocks that commit. After a fix, the same reviewer checks the new
+  one, or a new reviewer who gets the earlier verdict after forming its own view. If they disagree, it goes to the
+  Uber TL, not to another reviewer.
+- **Who presses the merge button:** for `gate:auto`, the team's thread, only on the commit the verdict approves
+  and with every check green. For `gate:tl`, and for `gate:rommel` after the owner's quoted yes, only the Uber TL
+  thread. The design thread never merges.
+- **When the Uber TL thread wrote the change,** a new agent in the Uber TL role approves it as well as the fresh
+  reviewer. They are never the same agent.
 - **Between threads,** work is handed over on a GitHub issue or pull request, with a message to say it is there.
 
 **A new team** starts when a site is picked and reviews keep up: one thread, one label, one milestone, one folder.
@@ -101,7 +107,7 @@ bring a new perspective.
 
 - **The reviewer gets** the work, who it is for and its "done when". Not the author's reasoning, until they
   have written down their own view.
-- **A new agent each time,** for design and for code. A reviewer who helped plan the work doesn't count.
+- **A new agent for each change,** design or code. A reviewer who helped plan the work doesn't count.
 - **Who:** the team's reviewer for code and text, a design critic for designs, and a new agent of any role
   for plans. Specialist reviews come on top.
 - **An approval covers one commit.** After any later change, the reviewer checks what changed and approves the
@@ -109,8 +115,9 @@ bring a new perspective.
 - **It ends.** One full round, and a second only after big changes. What the author and the reviewer still disagree on
   goes to the Uber TL, or to the owner when it is about direction.
 - **The verdict is written down.** Every review ends as a comment on the pull request, on a line of its own:
-  `Agent-Role: reviewer | Verdict: APPROVE (at <commit>)`, or `REQUEST_CHANGES`, with the role that reviewed. Nothing
-  merges without one. We also count review waits and rework from these lines, so keep the form exact.
+  `Agent-Role: reviewer | Verdict: APPROVE (at <commit>)`, or `REQUEST_CHANGES`, with the role that reviewed. The
+  Uber TL can also answer `ESCALATE`, which doesn't allow a merge. Nothing merges without an `APPROVE`. We also
+  count review waits and rework from these lines, so keep the form exact.
 - **The author answers every point,** by changing the work or saying why not.
 - **Design gets the most capable model at maximum effort,** for the designer and the critic.
 
@@ -170,8 +177,8 @@ Learned while running the same model on UnBBayes.
 
 ## Keeping it cheap
 
-- **Short sessions.** Start fresh for each task. Most of an agent's cost is re-reading its own history.
-  GitHub holds the state.
+- **Short histories.** Give each review and each separate task to a new agent. Most of an agent's cost is
+  re-reading its own history. GitHub holds the state.
 - **Few messages.** Hand off or ask; don't send status.
 - **No empty rounds.** A scheduled run exits at once if nothing changed.
 - **Smaller model first.** The largest model is for design, at maximum effort, and for the Uber TL.
