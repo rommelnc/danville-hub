@@ -159,7 +159,7 @@ describe('the finished pages in examples/', () => {
 
   test('topic.html tells people about an extra paper in the step where they hand it in', () => {
     const [steps = '', after = ''] = page('topic.html').split(/<\/ol>\s*<\/div><\/section>/);
-    const extra = each(after, /<li id="([^"]+)"><details>\s*<summary class="row"><span class="need">[^<]+<\/span><span class="fact">An extra/g);
+    const extra = each(after, /<li id="([^"]+)"><details>\s*<summary class="row"><h3 class="need">[^<]+<\/h3><span class="fact">An extra/g);
     expect(extra.length).toBeGreaterThan(0);
     for (const id of extra) expect(steps).toContain(`<a href="#${id}">`);
   });
@@ -221,8 +221,14 @@ describe('the finished pages in examples/', () => {
 
   test('front.html says what the preview works out for that day', () => {
     expect(differ('front.html', pageHome().body)).toEqual({
-      onlyHere: ['Find your school'],
-      onlyInPreview: ['Sample: Alamo Elementary', 'Tell us your day and we’ll mark it:', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'],   // the days need a script
+      onlyHere: [
+        'Find your school', 'Who serves a home in Danville', 'The town handles permits and police. Almost everything else is someone else.',
+        'We read each number on an official page. The oldest check was on December 23, 2026.',
+      ],
+      onlyInPreview: [
+        'Sample: Alamo Elementary', 'Tell us your day and we’ll mark it:', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri',   // the days need a script
+        'Nine offices serve one home in Danville', 'The town handles permits, police and parks. Almost everything else is someone else.',
+      ],
     });
   });
 

@@ -28,15 +28,23 @@ python3 -m http.server 8123 -d packages/design
    23, 2026.
 3. **Need another block?** Find it below, open that page of the preview, and copy its markup from the
    browser. Every class is in `design.css`.
-4. **Go through the list** at the end of Look and feel, then ask the designer for a review.
+4. **Print it.** Menus and buttons that only lead to another page stay off the paper by themselves. Give the class
+   `no-print` to any other line or part of the page that is nothing but links.
+5. **Go through the list** at the end of Look and feel, then ask the designer for a review.
 
-**Rows that open** work with no script. This one opens the row that an address such as `#fence` points to:
+**Rows that open** work with no script. This one opens the row that an address such as `#fence` points to, also when
+someone closes it and follows the same link again:
 
 ```js
 const openRow = () => document.getElementById(location.hash.slice(1))?.querySelector(':scope > details')?.setAttribute('open', '');
 addEventListener('hashchange', openRow);
+addEventListener('click', (event) => { if (event.target.closest('a')?.hash === location.hash) openRow(); });
 openRow();
 ```
+
+**The sheet that picks a town** is on the front page: copy its markup from `hub/src/front/FrontPage.astro` and its
+script from `live.ts`, beside it. Links to `#towns` open it. Back, Escape and a tap beside it close it, and it works
+without scripts too.
 
 | Block | Classes | See it in the preview |
 |---|---|---|
@@ -61,12 +69,13 @@ openRow();
 | `astro/` | Parts for Astro pages: `Icon`, `Tile`, each town's view, and the season and sky for the hour |
 | `tools/skyline.py` | Draws a town's view from public elevation maps |
 | `preview/` | The clickable preview: plain scripts, no build. A reference, not the site's code |
-| `test/` | What must stay true: words, search, contrast, links, phone numbers, sources, weight |
+| `test/` | What must stay true: words, search, contrast, links, phone numbers, sources, weight. `screen.test.ts` opens the finished pages in a browser: large text, high contrast, paper |
 
 **The preview is frozen** at what the official pages said on December 23, 2026. Nobody updates it, and no
-site reads from it. When a site team rebuilds one of its rules, that rule's tests move with it. The search
-rules are rebuilt in [`packages/search`](../search/src/search.ts): they must pass this
-`test/phrases.json` too, and new phrases go in their own list.
+site reads from it. Once a page is live, look there for how it should be, not at the preview. When a site team
+rebuilds one of its rules, that rule's tests move with it. The search rules are rebuilt in
+[`packages/search`](../search/src/search.ts): they must pass this `test/phrases.json` too, and new phrases go in
+their own list.
 
 **The tests can't tell if a fact is right.** Every phone number is written once, in `preview/data.js`, and
 the finished front page and school page have to say what the preview works out from it. So a slip in a copy

@@ -44,10 +44,10 @@ bar at the top changes the day and the light; it isn't part of the design.
 page](../../packages/design/examples/front.html), [a guide](../../packages/design/examples/topic.html), [a
 page to look things up in](../../packages/design/examples/lookup.html), [a
 list](../../packages/design/examples/list.html) and [one place](../../packages/design/examples/place.html).
-Their comments use the numbers below. For anything they leave out, the preview is the reference. The
-[README](../../packages/design/README.md) says how to use the styles, fonts and drawings in a site. All
-facts in these pages are samples, read on December 23, 2026: take yours from the official sources, never
-from here.
+Their comments use the numbers below. For anything they leave out, look at the live page. If it isn't built yet,
+the preview is the reference. The [README](../../packages/design/README.md) says how to use the styles, fonts and
+drawings in a site. All facts in these pages are samples, read on December 23, 2026: take yours from the official
+sources, never from here.
 
 ### Who comes, and what they read first
 
@@ -67,7 +67,8 @@ from here.
    opposite of what it says, so "until", "back" and "closed" are always bold too: "**No school until January
    5**".
 3. **Sources stay with the answer:** which page says so, linked, and the day we checked it. The folded list
-   at the top holds every source on the page, and the number beside it counts them.
+   at the top holds every source that the answer and the receipts further down rest on, and the number beside it
+   counts them. An office's name links to the page its number came from.
 4. **Dashed means not sure.** When we don't know, or two official pages disagree, we say so in a dashed box, and
    put the office to ask and its number right beside it.
 5. **"Unofficial" is under the name on every page.** No official seal, logo, flag, photo or colors.
@@ -83,12 +84,12 @@ from here.
 
 ![The front page on a phone, cut into three columns, with its parts numbered](look-and-feel/front.webp)
 
-1. **Name, "Unofficial" and the town.** The button changes the town. On a wide screen the main links and the
-   search are here too.
+1. **Name, "Unofficial" and the town.** The town's name opens "Where's home?", a sheet over the page with the five
+   towns. On a wide screen the main links and the search are here too.
 2. **The date and the big sentence.** One line for each service that is different today, with its poster.
    The whole line is a link to the page that says more. [How to write the lines](#the-big-sentence).
-3. **Sources,** folded: "4 official sources, checked Dec 23". Then "This is for Danville. Live somewhere
-   else?" until they pick a town.
+3. **Sources,** folded: "6 official sources, checked Dec 23". They are what the big sentence and the two weeks rest
+   on. Then "This is for Danville. Live somewhere else?", which opens the same sheet, until they pick a town.
 4. **The view.** Mount Diablo is named. The sun and moon are drawn only when they are really in that part of
    the sky, and never behind words.
 5. **What do you need to do?** The five things people come for, as posters. The same poster marks the same
@@ -96,8 +97,12 @@ from here.
 6. **The next two weeks.** One row for each service. The words say everything; the bar shows the same thing.
    Someone who tells us their garbage day sees their own days marked.
 7. **After that.** The next three dates worth knowing.
-8. **Who serves one home.** The house, what runs to it, and who runs it, with phone numbers.
+8. **Who serves a home.** The house, what runs to it, and who runs it, with phone numbers. One line under them says
+   when we last checked the numbers.
 9. **Footer.** Who makes the site, how to report a mistake, how the view was drawn, and every page.
+
+**Each town has a front page** with its own address, such as `/danville/`, so a shared link always shows the same town.
+The site's own address opens the town that the reader picked, or Danville.
 
 On phones, **Search or ask** and **Menu** stay at the bottom. They step aside while you read down and return
 when you scroll up.
@@ -179,7 +184,7 @@ The same row serves a look-up, the prices and the special cases of a guide.
 
 | Part | How to write it |
 |---|---|
-| The name | The thing, in the reader's words, in six words or fewer. A second, smaller line only when they need it to know "is this me?" |
+| The name | The thing, in the reader's words, in six words or fewer. A second, smaller line only when they need it to know "is this me?" It is a heading, so people who listen can jump from row to row: `h3` under a section's title, `h4` inside a step or another row |
 | The short answer | Four words or fewer, and true on its own: "Yes", "Yes, $331". When several prices fit, give the lowest: "Yes, from $122". A price is large, without a box |
 | **When it depends** | Say on what, if people can tell for their own project: "Usually not if small", "If big or protected". Never only "It depends" |
 | **Ask first** | When we don't know, or two official pages disagree, even if most cases are clear. Always these two words, in a dashed frame. Nothing else beside a row is dashed |
@@ -294,7 +299,7 @@ Class names are in [`design.css`](../../packages/design/design.css). The
 | Who to call | `calls` | Offices and numbers | Need, office, number, source, closings, doubts |
 | Names or questions | `list`, `jobs` | Schools, places, pages; questions people ask | A name that says it all, and where it leads |
 | Times | `bells`, `hours` | When each grade gets out, when an office is open | Times, and which days they cover |
-| Call to action | `big`, `btn`, `btn quiet` | `big` once at the top of a page. One `btn` in each step; the second choice is `quiet` | A verb |
+| Call to action | `big`, `btn`, `btn quiet` | `big` once at the top of a page. One `btn` in each step; the second choice is `quiet`. The number beside a doubt turns quiet by itself when the step has a button of its own | A verb |
 | Open now | `state`, `state shut` | Whether an office is open. A green dot, or an empty ring | Its hours |
 | Project | `print`, `ticks`, `verdict`, `lanes` | Choices that change the answer, on blueprint | The rules behind the choices |
 | Days | `d off`, `d half`, `d test` | A calendar. Always with its key | Dates |
@@ -346,12 +351,12 @@ to get wrong.
 |---|---|
 | Under the name | Unofficial, by neighbors. *On a phone:* Unofficial |
 | Sources | 4 official sources, checked Dec 23 |
-| Receipt | Danville Permit Center. Checked Dec 23 |
+| Receipt | Danville Permit Center. Checked Dec 23. *Under a list of offices:* We read each number on an official page. The oldest check was on December 23, 2026. |
 | First versions of a page | This page is new. Something wrong or missing? Tell us. |
 | Who makes it | Made by neighbors, not by the town |
 | About the AI | AI reads the official pages and puts them in plain words. It can be wrong, so every answer links to its page. Open it before you count on it. |
-| Search box | Search or ask. *Inside it:* Try "trash" or "jan 15" |
-| Town | Where's home? *Then a list, with a note under each:* Inside the town limits · The whole city · Run by the county. *Below it:* "Near Danville" is for homes with a Danville address outside the town limits. The county handles their permits. |
+| Search box | Search or ask. *Until it answers questions (Hub 0.3):* Search. *Inside it:* Try "trash" or "jan 15" |
+| Town | Where's home? *Then a list, with a note under each:* Inside the town limits · The whole city · Run by the county. *Below it:* Some homes with a Danville address are on county land. See who serves those |
 | Closed office | Closed until Monday, January 4. *The day before it opens:* Closed until tomorrow |
 | A day from another year | Checked Dec 23, 2026 |
 | Beside a row | Yes · No · Yes, $331 · Usually not if small. *When we don't know:* Ask first |
@@ -386,7 +391,7 @@ marks.
 | The question box can't answer (Hub 0.3) | "We couldn't get an answer just now. These pages may help:" and the search results |
 | A report is sent | "Thank you. A neighbor reads every one." |
 | A report can't be sent | "That didn't go through. Your words are still here. Try again in a minute." |
-| No scripts | Every page still reads right for the whole day. Search, the town and Menu are links first: to a page with every guide and number, a page to pick a town, and the footer. A script turns them into sheets |
+| No scripts | Every page still reads right for the whole day. Search and Menu are plain links: to the search page, which then lists every guide and number, and to the footer. The sheet with the towns opens without a script too |
 | Wrong address | "That page isn't here." Then the search and the front page |
 
 **What day is it?** The site is built every night, so each page already holds the day's lines when it
@@ -400,8 +405,9 @@ One box for a word, a date, a place or a whole question. The rules, in order:
 
 1. **Danger first.** Gas, smoke, fallen power lines, carbon monoxide, poison, someone hurt: what to do now,
    and the number, before any result. The longer danger words count with a wrong letter too. Someone who may
-   hurt themselves, or is being hurt, sees who to call and nothing else. This check runs on the reader's own
-   device, before their words go anywhere or any AI is asked.
+   hurt themselves, or is being hurt, sees who to call and nothing else. The buttons to call come right after the first
+   sentences, above a phone's keyboard. This check runs on the reader's own device, before their words go anywhere or
+   any AI is asked.
 2. **No list of words catches everything.** So 911 and 988 stay under the box whatever people type, and when
    we aren't sure what someone means, they come first, in a box of their own.
 3. **A false alarm costs little, a missed one a lot.** When in doubt, the card shows. What people asked for
@@ -413,6 +419,8 @@ One box for a word, a date, a place or a whole question. The rules, in order:
 7. **Enter opens a page only when one result is clearly right.** Otherwise it puts the keyboard away and
    shows the list.
 8. **Everyday words count:** trash, basura, "christmas tree", "my kid is sick", "3/18".
+9. **Never say no to someone who is still typing.** "jan" is on the way to "jan 15". A danger shows at once, and an
+   answer as soon as it fits. "We don't have that yet" and "the closest" wait until nobody has typed for half a second.
 
 [`phrases.json`](../../packages/design/test/phrases.json) has 557 phrases from testing, with what each must
 show first, and the site's search has to pass it. Every line on the lists of dangers and everyday names has
@@ -488,14 +496,23 @@ next, a new thing pops into the kitchen drawing. With "reduce motion" on, nothin
   kitchen plan has a description that follows the ticks.
 - **Rows that open** are the browser's own `details`. Enter and Space open them, a screen reader reads the name,
   the short answer and "collapsed", and in most browsers a search in the page finds what is inside.
-- **At 200% text or 320 pixels,** everything wraps into one column and nothing scrolls sideways.
+- **At 200% text or 320 pixels,** everything wraps into one column and nothing scrolls sideways. In very large text a
+  step's number and a row's short answer go over or under the words, so the words get the whole line, and from 360
+  pixels a phone number stays in one piece.
 - **High contrast:** blue becomes solid, short days are filled below their number, the day in the answer takes
-  the device's own highlight color, buttons get borders.
+  the device's own highlight color, buttons, sheets and boxes get borders.
 - **On paper** it's always light, even from a dark phone. The sky and the other big fills go, and the small marks
   keep their colors. Rows with a short answer are open, and the folded list of sources prints as one line with its
-  date. Menus, arrows that open things, anything that floats, and buttons that only move around the page stay off the
-  paper, and so do folded months and the next school year. No month, office, doubt or shaded box is cut in two, and
-  December to June fit on the first sheet.
+  date. What only works on a screen stays off: menus, arrows that open things, anything that floats, buttons that only
+  lead to another page, folded months and the next school year. A line or a part of a page that is nothing but links
+  gets `no-print`.
+- **Paper is short.** Offices, the shaded box and the times when school lets out stand in two columns, and the end of
+  the page is a few small lines. The front page takes two sheets, a school's page usually one, and December to June
+  fit on the calendar's first. No month, office or doubt is cut in two.
+
+![Three printed sheets side by side: the front page on two, and a school's page on one](look-and-feel/paper.webp)
+
+*The front page on two sheets, and a school's page on one.*
 
 ## A page is done when
 
@@ -508,7 +525,7 @@ next, a new thing pops into the kitchen drawing. With "reduce motion" on, nothin
 - [ ] Its title and description make sense to someone who sees only those.
 - [ ] It reads right with scripts off.
 - [ ] `npm run check` passes, and someone has looked at it on a phone and a wide screen, in light and dark,
-      with 200% text and by keyboard only.
+      with 200% text, by keyboard only and on paper.
 - [ ] No official seal, logo, photo or copied text.
 - [ ] The designer has reviewed it.
 
