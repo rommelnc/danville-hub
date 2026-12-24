@@ -74,7 +74,7 @@ originals: [permit-center, permit-status, online-permits, schedule-inspection, i
 
    *You*
 
-   Once the [status](source:permit-status) says "Approved", sign the permit in every spot and pay what is left. If the permit is in your name, the town also needs [your signed form](#step-1). The work can start when it says "Issued", and not before.
+   Once the [status](source:permit-status) says "Approved", sign the permit in every spot and pay what is left. If the permit is in your name, the town also needs [your signed form, and proof that the signature is yours](#step-1). The work can start when it says "Issued", and not before.
 
 7. ### Book the inspection
 

@@ -20,7 +20,7 @@ originals: [permit-center, fee-schedule, water-heater, tankless, furnace-ac, sch
 
    The town doesn't say who usually applies. The [town's form](source:owner-builder) says that {{owner-risk}}.
 
-   **Is the permit in your name?** Then {{owner-form}}. [Read what you take on](apply-and-inspections.md#step-1) first.
+   **Is the permit in your name?** Then {{owner-form}}. It also asks for proof of your signature. [Read what you take on and what to bring](apply-and-inspections.md#step-1) first.
 
    Before you hire anyone, [check a contractor's license](https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx).
 
