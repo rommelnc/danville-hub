@@ -1,0 +1,50 @@
+name: Has the district changed its calendar?
+
+on:
+  schedule:
+    - cron: '40 13 * * 1' # Mondays, 5:40 a.m. in winter, Pacific
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency: school-calendar
+
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: sudo apt-get update && sudo apt-get install --yes poppler-utils
+      - name: Compare the district's PDFs with ours
+        id: look
+        # 1 means something changed, and the next step says so. Anything else that isn't 0 fails the run.
+        run: |
+          code=0
+          node sites/schools/tools/check-source.ts > changes.md || code=$?
+          cat changes.md
+          if [ "$code" -gt 1 ]; then exit "$code"; fi
+          echo "changed=$code" >> "$GITHUB_OUTPUT"
+      - name: Open an issue, unless one is open
+        if: steps.look.outputs.changed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: 'Schools: the district changed its calendar'
+        run: |
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$TITLE\"" --json number --jq length)
+          if [ "$open" != 0 ]; then echo 'Already reported.'; exit 0; fi
+          {
+            cat changes.md
+            echo
+            echo 'Read the new PDF, then follow "To add a year" in sites/schools/README.md. Until then the school year page may be wrong.'
+          } > issue.md
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file issue.md --label project:schools --label gate:auto
