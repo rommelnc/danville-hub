@@ -6,10 +6,10 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # Every night, so each page already holds the new day's lines before families get up. The last start is 12:20 a.m. in
-    # winter and 1:20 a.m. in summer, Pacific. GitHub can start hours late (7.5 on the first night), so two come earlier:
-    # with any delay up to about 12 hours, one of the three lands between midnight and 6 a.m. in winter.
-    - cron: '20 1,4,8 * * *'
+    # Every night, so each page already holds the new day's lines before families get up. GitHub starts these 6 to 7.5 hours
+    # late and leaves some out (issue 170). With that delay, the first four land between 12:20 and 4:50 a.m. Pacific in
+    # winter, and between 1:20 and 5:50 a.m. in summer. The last is for a night when GitHub is on time.
+    - cron: '20 2,3,4,5,8 * * *'
 
 permissions:
   contents: read
