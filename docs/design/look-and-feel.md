@@ -580,23 +580,33 @@ next, a new thing pops into the kitchen drawing. With "reduce motion" on, nothin
 - **High contrast:** blue becomes solid, short days are filled below their number, the day in the answer takes
   the device's own highlight color. Buttons, sheets and shaded boxes get borders.
 - **On paper** it's always light, even from a dark phone. The sky and the other big fills go, and the small marks
-  keep their colors. Rows with a short answer are open, and the folded list of sources prints as one line with its
-  date. What only works on a screen stays off: menus, arrows that open things, anything that floats, buttons that only
-  lead to another page or change this one, folded months and the next school year. A line or a part of a page that is
-  nothing but links gets `no-print`.
-- **Paper is short.** Offices, the shaded box and the times when school lets out stand in two columns, nothing keeps the
-  height of a fingertip, and the end of the page is a few small lines. The front page takes two sheets, and December to
-  June fit on the calendar's first. A school's page can fit on one, once what only leads elsewhere has `no-print`.
+  keep their colors. Rows with a short answer are open. What only works on a screen stays off: menus, arrows, "Open",
+  anything that floats, the frame around a number, buttons that only lead to another page or change this one, folded
+  months and the next school year. A line or a part of a page that is nothing but links gets `no-print`.
+- **Paper can't be tapped.** An office without a number prints its web address in place of "Look it up". The folded list
+  of sources prints as one line with its date, but only on a page that names no source anywhere else.
+- **Paper is short.** Offices, the list of schools, the shaded boxes and the times when school lets out stand in two
+  columns. Nothing keeps the height of a fingertip, lines stand closer together, and the end of the page is a few small
+  lines. The front page takes two sheets, December to June fit on the calendar's first, and a school's page fits on one,
+  once what only leads elsewhere has `no-print`. The longest of the 36 just fits. In a browser where it doesn't, its times
+  move to a second sheet together.
+- **Its letters are not small.** Many people print because a screen is hard to read. The words, numbers and times they
+  need have 12 points or more. Small print has 10½: labels, names of offices, closings, doubts, web addresses, sources
+  and notes. Only the letters over the days (almost 10) and the end of the page (9) are smaller.
 - **Printed larger, it still reads.** People who can't read small print at 125% or more, or have large text set. Then
   everything stands in one column. A day stays on one line with its month. A phone number or an email address never
   breaks: nobody can tap paper, so they copy it by hand.
-- **What belongs together stays on one sheet, as long as it fits on one:** a month, an office, a shaded box, an answer
-  with its number to call and its source, and prices with their total. A step, a long list, and what comes after a total
-  run on to the next sheet. Even then, no sheet starts with a number to call, and none ends with a doubt.
+- **What belongs together stays on one sheet, as long as it fits on one:** a month, an office, a shaded box, the times
+  when school lets out with their notes, a short answer with its number to call and its source, prices with their total,
+  a line with the start of the list it leads into, and a step's number with its first words. A step, a long list, and
+  what comes after a total run on to the next sheet. So can an answer with four pieces or more (a piece is a paragraph, a
+  point in a list, the number or the source), with at least two of them on each sheet. Even then, no sheet starts with a
+  number to call, none ends with a doubt, and no source is cut in two. The end of the page never stands alone: it takes
+  the group before it along to a new sheet.
 
-![Three printed sheets side by side: the front page on two, and a school's page on one](look-and-feel/paper.webp)
+![Three printed sheets side by side: the start of the front page, the start of the offices to call in two columns, and a school's whole page](look-and-feel/paper.webp)
 
-*The front page on two sheets, and a school's page on one.*
+*From the left: the first of two sheets for the front page, the first of two for who to call, and a school's page, which fits on one.*
 
 ## A page is done when
 
