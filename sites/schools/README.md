@@ -203,6 +203,6 @@ day, the reason for each day off and short day, and the number of school days ea
 **The S.I.T.E.S. program** has a calendar of its own, which we only link to. Its address and the day we read it are in
 `src/summer.ts`. For next year's, run `read-pdf.ts` with the number of school days the PDF gives, such as 200, at the end.
 
-**When the district changes a PDF:** every Monday `tools/check-source.ts` compares its calendar page and PDFs with ours
+**When the district changes a PDF:** every Monday, Wednesday and Friday `tools/check-source.ts` compares its calendar page and PDFs with ours
 (`.github/workflows/school-calendar.yml`). If something is different it opens an issue, or adds to the one it opened. It never changes a date. If it
 can't read the page, its run fails and says nothing about the dates. After two failures in a row it opens an issue about that.
