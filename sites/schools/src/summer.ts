@@ -1,6 +1,6 @@
 /**
  * The calendar of the district's S.I.T.E.S. program, which also has school in summer. We link to it and say only that:
- * "S.I.T.E.S. In Session" is on July 1-13 and June 14-30. The weekly check compares it with test/district/, like the others.
+ * "S.I.T.E.S. In Session" is on July 1-13 and June 14-30. The check in tools/check-source.ts compares it with test/district/, like the others.
  */
 export const SUMMER = {
   year: '2026-27',
